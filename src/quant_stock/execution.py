@@ -118,6 +118,7 @@ def _simulate_account(
     hold_buffer: int = 0,
     delisting_grace_sessions: int = 60,
     delisting_haircut: float = 0.0,
+    trade_step: float = 1.0,
 ) -> tuple[pd.DataFrame, pd.DataFrame, dict]:
     by_date = {
         pd.Timestamp(date): group.set_index("symbol").to_dict("index")
@@ -138,6 +139,7 @@ def _simulate_account(
     delisted_settlements = 0
     delisting_haircut_total = 0.0
     buffer_retained_total = 0
+    partial_moves = 0
     unsettled_count = 0
     session_pos = {date: i for i, date in enumerate(all_dates)}
     for step, date in enumerate(dates):
@@ -224,11 +226,35 @@ def _simulate_account(
                 # limits are evaluated at the opening price, never later bars.
                 if row and _positive(row.get("raw_open")):
                     lot = _lot_size(symbol)
-                    desired[symbol] = math.floor(nav_open * weight / float(row["raw_open"]) / lot) * lot
+                    target = math.floor(nav_open * weight / float(row["raw_open"]) / lot) * lot
+                    current = holdings.get(symbol, 0.0)
+                    if trade_step >= 1.0 or baseline:
+                        desired[symbol] = target
+                    else:
+                        # Partial entries: build toward the target weight over
+                        # several rebalances instead of jumping there. Because
+                        # exits are immediate (see below) while entries only
+                        # advance a fraction per period, a book whose target
+                        # list turns over faster than the build schedule never
+                        # reaches full investment. That is inherent to the rule:
+                        # the idle cash is the price of trading less.
+                        gap = target - current
+                        move = math.floor(abs(gap) * trade_step / lot) * lot
+                        desired[symbol] = current + (move if gap > 0 else -move)
+                        partial_moves += 1
                 else:
                     desired[symbol] = holdings.get(symbol, 0.0)
                     blocked += 1
                     orders.append({"date": date, "signal_date": previous_date, "symbol": symbol, "side": "buy" if symbol not in holdings else "rebalance", "status": "blocked", "reason": _block_reason(row, symbol, date, "buy") or "raw_price_missing", "quantity": 0.0, "price": None, "commission": 0.0, "slippage": 0.0})
+            if trade_step < 1.0 and not baseline:
+                # Exits are NOT stepped. Stepping them was tried and abandoned:
+                # with a target list that turns over about 64% per period, slow
+                # exits queue up dozens of stale names (average holdings blew up
+                # from 10 to 55). A name that left the target list is sold at
+                # this open as before; only entries and top-ups are smoothed.
+                for symbol in list(holdings):
+                    if symbol not in desired:
+                        desired[symbol] = 0.0
             universe = sorted(set(holdings) | set(desired))
             # Sell first, retaining suspended or lower-limit holdings in NAV.
             for symbol in universe:
@@ -329,6 +355,8 @@ def _simulate_account(
         "delisting_haircut_total": float(delisting_haircut_total),
         "pending_settlement_positions": pending_settlement,
         "hold_buffer": int(hold_buffer),
+        "trade_step": float(trade_step),
+        "partial_moves": int(partial_moves),
         "buffer_retained_orders": int(buffer_retained_total),
         "ending_holdings": holdings,
     }
@@ -348,12 +376,13 @@ def simulate_portfolio(
     hold_buffer: int = 0,
     delisting_grace_sessions: int = 60,
     delisting_haircut: float = 0.0,
+    trade_step: float = 1.0,
 ) -> PortfolioResult:
     if not 0 < top_fraction <= 1 or not 0 < max_weight <= 1:
         raise ValueError("股票比例及单股仓位上限必须在 (0,1]。")
     if rebalance_every < 1 or min(cost_bps, slippage_bps, min_commission) < 0 or slippage_bps >= 10_000 or initial_cash <= 0 or (top_k is not None and top_k < 1):
         raise ValueError("调仓间隔、成本和初始资金设置无效。")
-    if hold_buffer < 0 or delisting_grace_sessions < 1 or not 0 <= delisting_haircut < 1:
+    if hold_buffer < 0 or delisting_grace_sessions < 1 or not 0 <= delisting_haircut < 1 or not 0 < trade_step <= 1:
         raise ValueError("排名缓冲、退市结算宽限期或折价率设置无效。")
     if predictions.empty:
         raise ValueError("没有可回测的预测。")
@@ -385,7 +414,7 @@ def simulate_portfolio(
         dates = dates[dates <= signals["date"].max()]
     if dates.empty:
         raise ValueError("信号之后没有行情，无法模拟成交。")
-    kwargs = dict(panel=data, predictions=signals, dates=dates, top_fraction=top_fraction, top_k=top_k, rebalance_every=rebalance_every, cost_bps=cost_bps, slippage_bps=slippage_bps, initial_cash=initial_cash, max_weight=max_weight, min_commission=min_commission, hold_buffer=hold_buffer, delisting_grace_sessions=delisting_grace_sessions, delisting_haircut=delisting_haircut)
+    kwargs = dict(panel=data, predictions=signals, dates=dates, top_fraction=top_fraction, top_k=top_k, rebalance_every=rebalance_every, cost_bps=cost_bps, slippage_bps=slippage_bps, initial_cash=initial_cash, max_weight=max_weight, min_commission=min_commission, hold_buffer=hold_buffer, delisting_grace_sessions=delisting_grace_sessions, delisting_haircut=delisting_haircut, trade_step=trade_step)
     strategy, trades, details = _simulate_account(**kwargs, baseline=False)
     benchmark, _, bench_details = _simulate_account(**kwargs, baseline=True)
     strategy["benchmark_net_return"] = benchmark["net_return"].to_numpy()

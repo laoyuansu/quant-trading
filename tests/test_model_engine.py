@@ -263,6 +263,38 @@ class ExecutionTests(unittest.TestCase):
         self.assertGreater(cut.metrics["delisting_haircut_total"], 0)
         self.assertLess(cut.daily_returns["equity"].iloc[-1], full.daily_returns["equity"].iloc[-1])
 
+    def test_partial_entry_keeps_book_at_top_k_and_reduces_turnover(self):
+        board = price_panel(12, ("000001", "000002", "000003", "000004"))
+        dates = sorted(board["date"].unique())
+        rows = []
+        for index, day in enumerate(dates[:-1]):
+            order = ["000001", "000002", "000003", "000004"]
+            rotate = index % 2
+            for rank, symbol in enumerate(order[rotate:] + order[:rotate]):
+                rows.append({"date": day, "symbol": symbol, "score": 10.0 - rank, "horizon": 5})
+        signals = pd.DataFrame(rows)
+        full = simulate_portfolio(board, signals, top_k=2, max_weight=1, rebalance_every=1, trade_step=1.0)
+        stepped = simulate_portfolio(board, signals, top_k=2, max_weight=1, rebalance_every=1, trade_step=0.5)
+        # Partial entries must never widen the book past the target count.
+        self.assertLessEqual(stepped.daily_returns["holdings"].max(), 2)
+        self.assertLessEqual(stepped.daily_returns["turnover"].sum(), full.daily_returns["turnover"].sum())
+
+    def test_partial_entry_does_not_strand_exited_names(self):
+        board = price_panel(12, ("000001", "000002", "000003", "000004"))
+        dates = sorted(board["date"].unique())
+        rows = []
+        for index, day in enumerate(dates[:-1]):
+            order = ["000001", "000002", "000003", "000004"]
+            rotate = index % 3
+            for rank, symbol in enumerate(order[rotate:] + order[:rotate]):
+                rows.append({"date": day, "symbol": symbol, "score": 10.0 - rank, "horizon": 5})
+        signals = pd.DataFrame(rows)
+        stepped = simulate_portfolio(board, signals, top_k=2, max_weight=1, rebalance_every=1, trade_step=0.33)
+        # Exits are immediate; a leftover partial exit would show up as a book
+        # that drifts above top_k.
+        self.assertLessEqual(stepped.daily_returns["holdings"].max(), 2)
+        self.assertTrue((stepped.trades.loc[stepped.trades.status == "filled", "quantity"] > 0).all())
+
     def test_hold_buffer_reduces_turnover_without_changing_slot_count(self):
         board = price_panel(12, ("000001", "000002", "000003", "000004"))
         dates = sorted(board["date"].unique())
