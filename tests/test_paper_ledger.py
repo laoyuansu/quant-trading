@@ -206,6 +206,78 @@ class RebalanceCadenceTests(unittest.TestCase):
         self.assertTrue(paper.rebalance_due(pd.Timestamp("2026-11-03"), 10, pd.Timestamp("2026-10-20")))
 
 
+class PendingFillUpgradeTests(unittest.TestCase):
+    """A fill written before its quote existed must be completable later.
+
+    ``paper-settle`` runs on the signal session, when the execution session has
+    no quotes yet: every row lands as 等待入场日行情. If those rows could never
+    be replaced, re-running settle once the quotes arrive would append nothing,
+    every order would stay pending forever, and the execution-cost estimate
+    would never collect a single observation.
+    """
+
+    def _fill(self, status, value):
+        return pd.DataFrame([{"order_id": "a", "symbol": "000001", "side": "buy",
+                              "open_vs_vwap_bps": value, "status": status}])
+
+    def test_pending_row_is_completed_by_a_later_settle(self):
+        path = paper.LEDGER / "_test_upgrade.csv"
+        paper.LEDGER.mkdir(parents=True, exist_ok=True)
+        paper._append_unique(path, self._fill("等待入场日行情", np.nan), ["order_id"])
+        try:
+            out = paper._append_unique(path, self._fill("已回填", 12.5), ["order_id"],
+                                       upgrade_pending=True)
+        finally:
+            path.unlink(missing_ok=True)
+        self.assertEqual(len(out), 1)
+        self.assertEqual(out.iloc[0]["status"], "已回填")
+        self.assertAlmostEqual(float(out.iloc[0]["open_vs_vwap_bps"]), 12.5)
+
+    def test_a_settled_measurement_is_never_rewritten(self):
+        # A later data revision must not silently change a recorded observation.
+        path = paper.LEDGER / "_test_upgrade2.csv"
+        paper.LEDGER.mkdir(parents=True, exist_ok=True)
+        paper._append_unique(path, self._fill("已回填", 12.5), ["order_id"])
+        try:
+            out = paper._append_unique(path, self._fill("已回填", 99.0), ["order_id"],
+                                       upgrade_pending=True)
+        finally:
+            path.unlink(missing_ok=True)
+        self.assertAlmostEqual(float(out.iloc[0]["open_vs_vwap_bps"]), 12.5)
+
+    def test_other_orders_are_untouched_while_one_upgrades(self):
+        path = paper.LEDGER / "_test_upgrade3.csv"
+        paper.LEDGER.mkdir(parents=True, exist_ok=True)
+        stored = pd.DataFrame([
+            {"order_id": "a", "symbol": "000001", "side": "buy", "open_vs_vwap_bps": np.nan, "status": "等待入场日行情"},
+            {"order_id": "b", "symbol": "000002", "side": "buy", "open_vs_vwap_bps": np.nan, "status": "等待入场日行情"},
+        ])
+        paper._append_unique(path, stored, ["order_id"])
+        try:
+            out = paper._append_unique(path, self._fill("已回填", 7.0), ["order_id"],
+                                       upgrade_pending=True)
+        finally:
+            path.unlink(missing_ok=True)
+        self.assertEqual(len(out), 2)
+        row = out.set_index("order_id")
+        self.assertEqual(row.loc["a", "status"], "已回填")
+        self.assertEqual(row.loc["b", "status"], "等待入场日行情")
+
+    def test_orders_do_not_get_the_upgrade_behaviour(self):
+        # An order is a commitment, not a measurement: recording the same id
+        # again must not overwrite it unless the caller asked for that.
+        path = paper.LEDGER / "_test_upgrade4.csv"
+        paper.LEDGER.mkdir(parents=True, exist_ok=True)
+        first = pd.DataFrame([{"order_id": "a", "status": "已回填", "v": 1.0}])
+        paper._append_unique(path, first, ["order_id"])
+        try:
+            out = paper._append_unique(path, pd.DataFrame([{"order_id": "a", "status": "已回填", "v": 2.0}]),
+                                       ["order_id"])
+        finally:
+            path.unlink(missing_ok=True)
+        self.assertAlmostEqual(float(out.iloc[0]["v"]), 1.0)
+
+
 class OrderReplaceTests(unittest.TestCase):
     def test_same_signal_date_replaces_the_earlier_plan(self):
         # Direction depends on the position book, so re-recording one signal date

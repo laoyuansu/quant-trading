@@ -33,15 +33,31 @@ POSITIONS = LEDGER / "positions.csv"
 REPORT = LEDGER / "slippage_report.json"
 
 
+SETTLED_STATUS = "已回填"
+
+
 def _append_unique(path: Path, rows: pd.DataFrame, key: list[str],
-                   replace_where: tuple[str, object] | None = None) -> pd.DataFrame:
+                   replace_where: tuple[str, object] | None = None,
+                   upgrade_pending: bool = False) -> pd.DataFrame:
     """Append rows that are not already present, keeping the file immutable otherwise.
 
-    ``replace_where`` allows one controlled exception: rows already stored for the
-    same value of that column are dropped and replaced. Recording orders needs
-    this, because the direction depends on the position book at the moment of
-    recording — re-running the same signal date after a settlement must not be
+    Two controlled exceptions exist, because the ledger has two kinds of rows:
+    a *commitment* (an order, a position event) is written once and never
+    revised, while a *measurement* (a fill) is recorded when its session's quote
+    is still missing and is only completed later.
+
+    ``replace_where`` drops stored rows sharing one column value. Recording
+    orders needs this: direction depends on the position book at the moment of
+    recording, so re-running the same signal date after a settlement must not be
     silently ignored in favour of the earlier, now-stale guess.
+
+    ``upgrade_pending`` lets an unfinished measurement be replaced by a finished
+    one. Without it ``drop_duplicates(keep="first")`` keeps the *stored* row, so
+    a row written as "等待入场日行情" could never later become "已回填" — every
+    order would stay forever pending no matter how many times ``paper-settle``
+    ran, and the cost estimate would have no observations at all. A row that is
+    already settled is still never overwritten, so a measurement taken under one
+    day's data cannot be silently rewritten by a later revision.
     """
     if path.exists():
         existing = pd.read_csv(path, dtype={"symbol": str})
@@ -49,6 +65,10 @@ def _append_unique(path: Path, rows: pd.DataFrame, key: list[str],
             column, value = replace_where
             if column in existing:
                 existing = existing.loc[existing[column] != value]
+        if upgrade_pending and "status" in existing and key:
+            incoming = set(rows[key[0]].astype(str))
+            pending = existing[key[0]].astype(str).isin(incoming) & existing["status"].ne(SETTLED_STATUS)
+            existing = existing.loc[~pending]
         for column in existing.columns:
             if column not in rows:
                 rows[column] = np.nan
@@ -294,7 +314,12 @@ def settle_orders(config: dict) -> pd.DataFrame:
         entry = pd.to_datetime(order.earliest_execution_date, errors="coerce")
         record = {"order_id": order.order_id, "symbol": order.symbol, "side": order.side,
                   "action": getattr(order, "action", "open" if order.side == "buy" else "close"),
-                  "entry_date": entry, "reference_price": np.nan, "vwap": np.nan,
+                  # Stored as a plain date string, matching orders.csv. Keeping
+                  # it as a Timestamp leaves the column datetime64, and to_csv
+                  # then writes "2026-10-28 00:00:00" beside a bare "2026-10-28"
+                  # — two formats for the same day in one joined table.
+                  "entry_date": entry.strftime("%Y-%m-%d") if pd.notna(entry) else "",
+                  "reference_price": np.nan, "vwap": np.nan,
                   "open_vs_vwap_bps": np.nan, "settled_at": now(),
                   "status": "等待入场日行情"}
         if pd.isna(entry):
@@ -314,13 +339,15 @@ def settle_orders(config: dict) -> pd.DataFrame:
             deviation = (opening / vwap - 1) * 10_000
             # A buy executed at the open pays this deviation; a sell receives it.
             record["open_vs_vwap_bps"] = deviation if order.side == "buy" else -deviation
-            record["status"] = "已回填"
+            record["status"] = SETTLED_STATUS
         else:
             record["status"] = "行情可用但缺少成交额，无法计算VWAP"
         rows.append(record)
     frame = pd.DataFrame(rows)
     LEDGER.mkdir(parents=True, exist_ok=True)
-    settled = _append_unique(FILLS, frame, ["order_id"])
+    # A fill row starts as "等待入场日行情" and is completed by a later settle run.
+    # It must be allowed to upgrade, unlike an order or a position event.
+    settled = _append_unique(FILLS, frame, ["order_id"], upgrade_pending=True)
     _sync_positions()
     return settled
 
@@ -334,7 +361,7 @@ def _sync_positions() -> pd.DataFrame:
     if not FILLS.exists():
         return pd.DataFrame()
     fills = pd.read_csv(FILLS, dtype={"symbol": str})
-    settled = fills.loc[fills["status"] == "已回填"].copy()
+    settled = fills.loc[fills["status"] == SETTLED_STATUS].copy()
     if settled.empty:
         return pd.DataFrame()
     settled["symbol"] = settled["symbol"].astype(str).str.zfill(6)
@@ -357,7 +384,7 @@ def summarise(fills_path: Path = FILLS, report_path: Path | None = None) -> dict
     if not fills_path.exists():
         raise FileNotFoundError("尚无回填记录，请先运行 paper-settle。")
     fills = pd.read_csv(fills_path, dtype={"symbol": str})
-    usable = fills.loc[fills["status"] == "已回填"].dropna(subset=["open_vs_vwap_bps"])
+    usable = fills.loc[fills["status"] == SETTLED_STATUS].dropna(subset=["open_vs_vwap_bps"])
     if usable.empty:
         return {"status": "数据不足", "note": "没有任何已回填的执行记录。", "n": 0}
     values = usable["open_vs_vwap_bps"].astype(float)

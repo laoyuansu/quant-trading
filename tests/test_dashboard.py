@@ -114,6 +114,28 @@ class DashboardContractTests(unittest.TestCase):
         self.assertEqual(app.dataframe[0].value["状态"].tolist(), ["等待"])
         self.assertTrue(any("数据不足" in item.value for item in app.warning))
 
+    def test_execution_ledger_is_visible_with_its_pending_state(self):
+        # The cost ledger had no page section at all, so a recorded order and a
+        # stuck 待回填 row were both invisible — the one thing that would have
+        # made the never-fills defect obvious on sight.
+        execution = self.root / "outputs" / "paper" / "execution"
+        execution.mkdir(parents=True)
+        pd.DataFrame([{"order_id": "a", "signal_date": "2026-10-09", "earliest_execution_date": "2026-10-12",
+                       "symbol": "000001", "action": "open", "side": "buy", "horizon": 10,
+                       "rank": 1, "reference_price": None, "status": "条件满足"}]).to_csv(
+            execution / "orders.csv", index=False)
+        pd.DataFrame([{"order_id": "a", "symbol": "000001", "side": "buy",
+                       "status": "等待入场日行情", "open_vs_vwap_bps": None}]).to_csv(
+            execution / "fills.csv", index=False)
+        app = AppTest.from_file(str(self.dashboard), default_timeout=30).run()
+        app.radio[0].set_value("前瞻记录").run()
+        self.assertEqual(len(app.exception), 0)
+        labels = {item.label: item.value for item in app.metric}
+        self.assertEqual(labels.get("委托笔数"), "1")
+        self.assertEqual(labels.get("待回填"), "1")
+        self.assertEqual(labels.get("已回填"), "0")
+        self.assertTrue(any("尚未回填" in item.value for item in app.info))
+
     def test_nested_snapshot_and_replay_are_visible(self):
         paper = self.root / "outputs" / "paper"
         snapshots = paper / "snapshots"

@@ -1,8 +1,8 @@
 {
   "status": "passed",
-  "checked_at": "2026-10-27T22:29:29.924603+08:00",
+  "checked_at": "2026-10-27T22:42:11.625906+08:00",
   "method": "Streamlit AppTest with actual local research and paper artifacts",
-  "dashboard_sha256": "48a20f5dcf89f2c9fb9bb87acb7492fe907c21bdfac96de6dacdd98d451f82c4",
+  "dashboard_sha256": "2219e0a1966e37367fa3a7119be9353ccee576de8d82a953ec94488faaa793ff",
   "source_artifacts": {
     "summary.json": "587e5330549faa6b24f8753bfa193bf95287fe4f77bd1be7a60c46fa7678ae13",
     "experiments.csv": "7fbd19313682212c30ee56afd8d7b9d2ca862e1b70e492d70196d96d00d40a38",
@@ -81,8 +81,10 @@
     },
     "前瞻记录": {
       "exceptions": 0,
-      "tables": 2,
-      "immutable_snapshots_and_pending_replay_visible": true
+      "tables": 3,
+      "immutable_snapshots_and_pending_replay_visible": true,
+      "execution_ledger_visible": true,
+      "execution_orders": 10
     }
   },
   "return_checks": {

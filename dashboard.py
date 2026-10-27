@@ -16,6 +16,7 @@ RAW_DIR = ROOT / "data" / "raw"
 RESEARCH_DIR = ROOT / "outputs" / "research"
 LEGACY_DIR = ROOT / "outputs"
 PAPER_DIR = ROOT / "outputs" / "paper"
+EXECUTION_DIR = PAPER_DIR / "execution"
 MARKET_DIR = ROOT / "outputs" / "market"
 EVENTS_DIR = ROOT / "outputs" / "events"
 ACCENT = "#79D6B0"
@@ -722,6 +723,47 @@ elif page == "前瞻记录":
     elif not forecasts.empty:
         st.caption("行情更新后可运行回放，区分尚未到期、到期观察和事后记录。")
         st.code(".\\.venv\\Scripts\\python.exe -m quant_stock paper-replay", language="powershell")
+
+    # The execution ledger measures a different thing from the replay above:
+    # the replay asks "did the signal pay off", this asks "what did it cost to
+    # act on it". It is a separate page section because neither answers the other.
+    st.divider()
+    st.subheader("执行成本台账")
+    st.caption("记录策略本会下的单与信号次日开盘基准价，回填后统计开盘价相对当日成交均价的偏离。"
+               "这不是真实滑点——真实滑点还需要券商回报，日线数据给不出。")
+    entries = read_frame(EXECUTION_DIR / "orders.csv")
+    fills = read_frame(EXECUTION_DIR / "fills.csv")
+    if entries.empty:
+        st.info("尚无模拟盘委托。运行 predict 生成候选后，按调仓节奏记录第一份委托。")
+        st.code(".\\.venv\\Scripts\\python.exe -m quant_stock paper-orders", language="powershell")
+    else:
+        settled = int(fills["status"].eq("已回填").sum()) if "status" in fills else 0
+        pending = len(fills) - settled if not fills.empty else len(entries)
+        cols = st.columns(3)
+        cols[0].metric("委托笔数", len(entries))
+        cols[1].metric("已回填", settled)
+        cols[2].metric("待回填", pending)
+        display_table(entries.sort_values("signal_date", ascending=False).tail(100),
+                      ["signal_date", "earliest_execution_date", "symbol", "action", "side",
+                       "horizon", "rank", "reference_price", "status"])
+        st.caption("调仓周期为 10 个交易日；同一信号日重跑会覆盖当日计划，其余日期只增不改。")
+    if not fills.empty:
+        filled = fills.loc[fills["status"].eq("已回填")] if "status" in fills else fills.iloc[0:0]
+        if filled.empty:
+            st.info("委托已记录，但执行日行情尚未回填。执行日收盘后运行 paper-settle。")
+            st.code(".\\.venv\\Scripts\\python.exe -m quant_stock paper-settle", language="powershell")
+        else:
+            display_table(filled.tail(100),
+                          ["symbol", "side", "entry_date", "reference_price", "vwap",
+                           "open_vs_vwap_bps", "status"])
+            report = read_json(EXECUTION_DIR / "slippage_report.json")
+            if report:
+                st.write(f"已观测样本 **{report.get('n', 0)}** 笔，均值 "
+                         f"**{number(report.get('mean_bps'), 2)} bp**。")
+                st.caption(str(report.get("interpretation", "")))
+                if "样本不足" in str(report.get("status", "")):
+                    st.warning(f"样本不足（{report.get('n', 0)} 笔）：目前只能记描述统计，"
+                               "不能据此判断执行成本的分布。")
 
 elif page == "全市场准备":
     st.write("从证券名录、实际行情到训练资格逐项核验。覆盖进度与一期研究结果分别保存。")

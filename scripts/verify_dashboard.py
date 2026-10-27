@@ -120,10 +120,16 @@ for page in ("实验与分期", "信号检验", "行情与数据", "前瞻记录
         report["pages"][page]["historical_cohort_symbols"] = len(selected)
         report["pages"][page]["historical_cohort_coverage_visible"] = True
     elif page == "前瞻记录":
-        assert len(app.dataframe) == 2
-        assert "到期观察收益" in app.dataframe[1].value.columns
-        assert app.dataframe[1].value["状态"].eq("等待未来行情").all()
+        # Select by content, not position: the page also carries the execution
+        # cost ledger, and a positional index silently pointed at the wrong table
+        # as soon as that section was added.
+        replay_tables = [table.value for table in app.dataframe if "到期观察收益" in table.value.columns]
+        assert replay_tables, "前瞻回放表缺失"
+        assert replay_tables[0]["状态"].eq("等待未来行情").all()
         report["pages"][page]["immutable_snapshots_and_pending_replay_visible"] = True
+        ledger = [table.value for table in app.dataframe if "action" in table.value.columns]
+        report["pages"][page]["execution_ledger_visible"] = bool(ledger)
+        report["pages"][page]["execution_orders"] = len(ledger[0]) if ledger else 0
 output = root / "reports/UI_VALIDATION.json"
 output.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
 print(json.dumps(report, ensure_ascii=False, indent=2))
