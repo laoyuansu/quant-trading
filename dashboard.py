@@ -295,6 +295,41 @@ def experiment_frame(experiments: pd.DataFrame, selected: str | None, filename: 
     return pd.DataFrame()
 
 
+def regraded_choice(artifact: Path, choice: dict) -> dict:
+    """Grade a completed experiment with the current rule, not the stored verdict.
+
+    ``result.json`` freezes the gate as it was when the run finished. The
+    screening rule has since changed (the data-quality blocker moved off
+    ``stale_valuation_count``), so the stored verdict no longer matches what
+    today's code would say — 9 of 12 experiments read ``insufficient_data``
+    there while the current rule calls them ``failed``, and the page then told
+    the reader to wait for a data fix that would never change the answer.
+
+    Re-grading is a change of grading code, not a new run: it consumes no
+    budget and touches no artifact. A field the old artifact never stored is
+    reported as unverified rather than assumed to pass.
+    """
+    import sys
+    sys.path.insert(0, str(ROOT / "src"))
+    from quant_stock.research import research_gate
+
+    folds_path = artifact / "fold_metrics.csv"
+    if not folds_path.exists():
+        return choice
+    stored = read_json(artifact / "result.json")
+    quality = read_json(RESEARCH_DIR / "quality.json") or summary.get("data_quality", {})
+    try:
+        graded = research_gate(stored, quality, read_frame(folds_path))
+    except Exception:
+        return choice
+    unverified = [name for name in ("unsettled_valuation_count", "benchmark_unsettled_valuation_count")
+                  if name not in stored]
+    graded["note"] = str(graded.get("note", ""))
+    graded["regraded"] = True
+    graded["unverified_inputs"] = unverified
+    return {**choice, "gate": graded}
+
+
 def experiment_detail(experiments: pd.DataFrame, selected: str | None) -> dict:
     rows = experiment_filter(experiments, selected)
     if selected and not rows.empty and "artifact_dir" in rows:
@@ -304,7 +339,7 @@ def experiment_detail(experiments: pd.DataFrame, selected: str | None) -> dict:
             if artifact.is_relative_to(RESEARCH_DIR.resolve()):
                 detail = read_json(artifact / "result.json")
                 if detail.get("experiment_id") == selected:
-                    return detail
+                    return regraded_choice(artifact, detail)
     for choice in summary.get("selected_by_horizon", {}).values():
         if choice.get("experiment_id") == selected:
             return choice
@@ -512,7 +547,16 @@ elif page == "组合回测":
         options = main_returns["experiment_id"].dropna().astype(str).unique().tolist()
     selected = None
     if options:
+        # Open on the best experiment by net excess, not on summary.metrics:
+        # run_research hardcodes its "main" to the 5-day run, so the primary
+        # label pointed at lightgbm31_h5 (+1.7%, −35% drawdown) while the only
+        # candidate worth forward validation is lightgbm15_h10 (+24.8%, −25%).
+        # Ranking is by the same net excess the research plan selects on.
         preferred = summary.get("selected_experiment")
+        if "excess_total_return" in completed:
+            ranked = completed.dropna(subset=["excess_total_return"])
+            if not ranked.empty:
+                preferred = str(ranked.loc[ranked["excess_total_return"].idxmax(), "experiment_id"])
         selected = st.selectbox("回测实验", options, index=options.index(preferred) if preferred in options else 0, key="backtest_experiment")
         returns = experiment_frame(completed, selected, "daily_returns.csv", main_returns)
     else:

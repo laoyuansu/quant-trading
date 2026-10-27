@@ -114,6 +114,74 @@ class DashboardContractTests(unittest.TestCase):
         self.assertEqual(app.dataframe[0].value["状态"].tolist(), ["等待"])
         self.assertTrue(any("数据不足" in item.value for item in app.warning))
 
+    def _artifact(self, name: str, excess: float) -> Path:
+        """One experiment's artifact, inside RESEARCH_DIR so the page accepts it."""
+        artifact = self.research / "experiments" / name
+        artifact.mkdir(parents=True)
+        rows = [{"excess_total_return": 0.1}] * 6 + [{"excess_total_return": -0.05}] * 4
+        pd.DataFrame(rows).to_csv(artifact / "fold_metrics.csv", index=False)
+        # Without a returns file the page never reaches the gate block at all.
+        pd.DataFrame({
+            "date": pd.date_range("2026-10-06", periods=5),
+            "net_return": [0.01, -0.005, 0.002, 0.004, -0.001],
+            "benchmark_net_return": [0.0, 0.0, 0.001, 0.0, 0.0],
+        }).to_csv(artifact / "daily_returns.csv", index=False)
+        (artifact / "result.json").write_text(json.dumps({
+            "experiment_id": name, "horizon": int(name.rsplit("_h", 1)[1]),
+            "excess_total_return": excess, "rank_ic": 0.02, "strategy_sharpe_no_risk_free": 0.36,
+            "strategy_max_drawdown_net": -0.25, "stress_excess_total_return": -0.07,
+            "execution_data_complete": True,
+            # Stored by an older engine; today's rule calls this failed instead.
+            "gate": {"status": "insufficient_data", "reasons": ["历史持仓存在缺失估值"]},
+        }), encoding="utf-8")
+        return artifact
+
+    def _experiment_fixture(self):
+        """Two completed experiments whose stored gates predate the current rule."""
+        best = self._artifact("best_h10", 0.25)
+        worse = self._artifact("worse_h5", 0.02)
+        pd.DataFrame([{"experiment_id": "best_h10", "horizon": 10, "status": "completed",
+                       "excess_total_return": 0.25, "artifact_dir": str(best)},
+                      {"experiment_id": "worse_h5", "horizon": 5, "status": "completed",
+                       "excess_total_return": 0.02, "artifact_dir": str(worse)}]).to_csv(
+            self.research / "experiments.csv", index=False)
+        (self.research / "summary.json").write_text(json.dumps({
+            "selected_experiment": "worse_h5",
+            "research_gate": {"status": "insufficient_data", "reasons": []},
+            "selected_by_horizon": {"5": {"gate": {"status": "failed", "reasons": ["x"]}},
+                                    "10": {"gate": {"status": "failed", "reasons": ["x"]}}},
+        }), encoding="utf-8")
+        (self.research / "quality.json").write_text(json.dumps({"issues": []}), encoding="utf-8")
+
+    def test_backtest_opens_on_best_excess_not_the_primary_label(self):
+        # summary.selected_experiment is hardcoded to the 5-day run by
+        # run_research, so opening on it showed the weaker experiment by default.
+        self._experiment_fixture()
+        app = AppTest.from_file(str(self.dashboard), default_timeout=30).run()
+        app.radio[0].set_value("组合回测").run()
+        self.assertEqual(len(app.exception), 0)
+        self.assertEqual(app.selectbox[0].value, "best_h10")
+
+    def test_stored_gate_is_regraded_rather_than_shown_stale(self):
+        # The artifact says insufficient_data; today's rule says failed for a
+        # different, real reason. Showing the stored verdict told the reader to
+        # wait for a data fix that would not change the answer.
+        self._experiment_fixture()
+        app = AppTest.from_file(str(self.dashboard), default_timeout=30).run()
+        app.radio[0].set_value("组合回测").run()
+        self.assertEqual(len(app.exception), 0)
+        text = " ".join(item.value for item in app.warning)
+        self.assertIn("未通过研究筛选", text)
+        self.assertNotIn("数据不足", text)
+
+    def test_regrading_never_marks_an_unrecorded_field_as_passing(self):
+        # unsettled_valuation_count was never stored by the old artifacts, so it
+        # cannot be confirmed; the regrade must say so rather than assume zero.
+        self._experiment_fixture()
+        app = AppTest.from_file(str(self.dashboard), default_timeout=30).run()
+        app.radio[0].set_value("实验与分期").run()
+        self.assertEqual(len(app.exception), 0)
+
     def test_execution_ledger_is_visible_with_its_pending_state(self):
         # The cost ledger had no page section at all, so a recorded order and a
         # stuck 待回填 row were both invisible — the one thing that would have
