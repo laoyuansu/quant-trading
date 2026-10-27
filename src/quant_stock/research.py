@@ -20,6 +20,7 @@ from .model import (
     FEATURES, build_dataset, build_features, fit_model, predict_scores,
     signal_diagnostics, simulate_portfolio, walk_forward_predictions,
 )
+from .features import resolve_feature_set
 
 SHANGHAI = timezone(timedelta(hours=8))
 OUTPUT = PROJECT_ROOT / "outputs" / "research"
@@ -351,9 +352,15 @@ def run_research(config: dict, output_dir: Path = OUTPUT, only: list[str] | None
         planned = [p for p in planned if p["experiment_id"] in only]
     cfg = config.get("research", {})
     evaluation_start = str(cfg.get("evaluation_start", "20210101"))
+    # The feature set is part of the run-wide settings, so switching it reshapes
+    # every experiment key at once: an extended-feature run can never be mistaken
+    # for a cache hit on a phase-one artifact, and its budget is counted
+    # separately in the ledger.
+    feature_set_name, feature_columns = resolve_feature_set(cfg.get("feature_set", "base"))
     settings = {"evaluation_start": evaluation_start, "train_sessions": int(cfg.get("train_sessions", 756)),
                 "valid_sessions": int(cfg.get("valid_sessions", 252)), "dataset": fingerprint,
-                "costs": _portfolio_args(config, 5), "feature_names": FEATURES,
+                "costs": _portfolio_args(config, 5), "feature_names": feature_columns,
+                "feature_set": feature_set_name,
                 "config_id": config_hash, "source_snapshot": str(source_snapshot)}
     frozen_plan = {"frozen_at": now(), "max_experiments": EXPERIMENT_LIMIT,
                                         "settings": settings, "experiments": planned,
@@ -380,7 +387,7 @@ def run_research(config: dict, output_dir: Path = OUTPUT, only: list[str] | None
             f"合计超出预算。已缓存的实验可继续读取，但这一批不会开始。"
             f"要做新实验，请先确认哪些既有结果可以放弃，或改用独立目录的研究脚本。")
     results, all_folds, all_signals = [], [], []
-    prepared_features = build_features(panel)
+    prepared_features = build_features(panel, feature_set=feature_set_name)
     for spec in planned:
         key = _experiment_key(spec, settings)
         artifact = output_dir / "experiments" / spec["experiment_id"] / key
@@ -408,7 +415,8 @@ def run_research(config: dict, output_dir: Path = OUTPUT, only: list[str] | None
             try:
                 walk = walk_forward_predictions(panel, horizon=spec["horizon"], model_kind=spec["model_kind"],
                     params=spec["params"], evaluation_start=evaluation_start,
-                    train_sessions=settings["train_sessions"], valid_sessions=settings["valid_sessions"], features=prepared_features)
+                    train_sessions=settings["train_sessions"], valid_sessions=settings["valid_sessions"],
+                    features=prepared_features, feature_set=feature_columns)
                 predictions = walk.predictions.copy()
                 predictions["experiment_id"] = spec["experiment_id"]
                 predictions["model_name"] = spec["model_name"]
@@ -528,9 +536,15 @@ def generate_latest(config: dict, output_dir: Path = OUTPUT) -> pd.DataFrame:
     if not selected:
         raise ValueError("先运行 research，才能为各预测周期选择和保存研究模型。")
     panel, universe = research_panel(config)
-    features = build_features(panel)
+    # The selected experiments were trained on whatever feature set the run was
+    # frozen with; read it back from that run rather than from today's config,
+    # so a later config edit cannot silently score a wider set with a model
+    # fitted on the narrow one.
+    frozen = read_json(output_dir / "plan.json", {}).get("settings", {})
+    feature_columns = list(frozen.get("feature_names") or FEATURES)
+    features = build_features(panel, feature_set=feature_columns)
     signal_date = pd.Timestamp(panel.date.max())
-    latest = features.loc[features.date == signal_date].dropna(subset=FEATURES).copy()
+    latest = features.loc[features.date == signal_date].dropna(subset=feature_columns).copy()
     if latest.empty:
         raise ValueError("最新已完成交易日没有足够有效特征，不能用更早日期冒充最新预测。")
     quality = data_quality(panel, universe)
@@ -550,7 +564,7 @@ def generate_latest(config: dict, output_dir: Path = OUTPUT) -> pd.DataFrame:
     frames = []
     for horizon_text, choice in selected.items():
         horizon = int(horizon_text)
-        dataset = build_dataset(panel, horizon=horizon)
+        dataset = build_dataset(panel, horizon=horizon, feature_set=feature_columns)
         mature = dataset.loc[pd.to_datetime(dataset.label_end_date) <= signal_date]
         dates = pd.DatetimeIndex(mature.date.unique()).sort_values()
         research_config = config.get("research", {})
@@ -562,7 +576,9 @@ def generate_latest(config: dict, output_dir: Path = OUTPUT) -> pd.DataFrame:
         if len(train_dates) > train_n:
             train = train.loc[train.date >= train_dates[-train_n]]
         valid = mature.loc[mature.date >= valid_start]
-        fitted = fit_model(train, valid, model_kind=choice["model_kind"], params=choice.get("params"), horizon=horizon)
+        fitted = fit_model(train, valid, model_kind=choice["model_kind"],
+                           params=choice.get("params"), horizon=horizon,
+                           feature_names=feature_columns)
         # Same dates/row counts are not sufficient identity after price revisions.
         fitted.version = hashlib.sha256((fitted.version + dataset_version).encode()).hexdigest()[:20]
         scores = predict_scores(fitted, latest)

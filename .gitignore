@@ -40,4 +40,9 @@ outputs/buffer_study/*/predictions.csv
 outputs/buffer_study/*/experiments/*/*/predictions.csv
 outputs/buffer_study/*/experiments/*/*/last_fold_model.joblib
 outputs/buffer_study/*/models/*.joblib
+# 扩特征研究同此口径：三个变体的对比结论要留，逐行预测和模型不入库。
+outputs/feature_study/*/predictions.csv
+outputs/feature_study/*/experiments/*/*/predictions.csv
+outputs/feature_study/*/experiments/*/*/last_fold_model.joblib
+outputs/feature_study/*/models/*.joblib
 !outputs/.gitkeep

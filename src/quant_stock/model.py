@@ -13,7 +13,8 @@ from sklearn.linear_model import Ridge
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
-from .features import FEATURES, build_dataset, build_features, build_labels, market_calendar
+from .features import (FEATURES, build_dataset, build_features, build_labels,
+                       market_calendar, resolve_feature_set)
 from .execution import PortfolioResult, performance_metrics, simulate_portfolio
 
 
@@ -68,14 +69,22 @@ def fit_model(
     model_kind: str = "lightgbm",
     params: dict | None = None,
     horizon: int = 5,
+    feature_names: list[str] | None = None,
 ) -> FittedModel:
-    """Fit preprocessing only on training data; validation controls early stop."""
+    """Fit preprocessing only on training data; validation controls early stop.
+
+    ``feature_names`` defaults to the frozen phase-one fifteen. A caller that
+    trains on a wider set must pass it here *and* through
+    :func:`predict_scores`, because the fitted estimator's column layout is
+    positional — feeding a differently-ordered frame scores noise.
+    """
     params = dict(params or {})
+    columns = list(FEATURES if feature_names is None else feature_names)
     kind = {"lgbm": "lightgbm", "linear": "ridge"}.get(model_kind, model_kind)
     if kind not in {"momentum", "ridge", "lightgbm"}:
         raise ValueError(f"未知模型：{model_kind}")
-    training = train.dropna(subset=FEATURES + ["target", "label_end_date"]).copy()
-    validation = valid.dropna(subset=FEATURES + ["target", "label_end_date"]).copy()
+    training = train.dropna(subset=columns + ["target", "label_end_date"]).copy()
+    validation = valid.dropna(subset=columns + ["target", "label_end_date"]).copy()
     if len(training) < 50 or validation.empty:
         raise ValueError("训练至少需要 50 条有效记录，验证段不能为空。")
     if pd.to_datetime(training["label_end_date"]).max() >= pd.to_datetime(validation["date"]).min():
@@ -87,23 +96,23 @@ def fit_model(
         estimator = None
     elif kind == "ridge":
         estimator = make_pipeline(StandardScaler(), Ridge(alpha=float(params.get("alpha", 100.0))))
-        estimator.fit(training[FEATURES], training["target"])
+        estimator.fit(training[columns], training["target"])
     else:
         settings = {key: value for key, value in params.items() if key != "early_stopping_rounds"}
         estimator = _new_model(settings)
-        validation_args = ({"eval_X": validation[FEATURES], "eval_y": validation["target"]}
+        validation_args = ({"eval_X": validation[columns], "eval_y": validation["target"]}
                            if "eval_X" in inspect.signature(estimator.fit).parameters
-                           else {"eval_set": [(validation[FEATURES], validation["target"])]})
-        estimator.fit(training[FEATURES], training["target"], **validation_args,
+                           else {"eval_set": [(validation[columns], validation["target"])]})
+        estimator.fit(training[columns], training["target"], **validation_args,
                       callbacks=[early_stopping(int(params.get("early_stopping_rounds", 40)), verbose=False)])
         best = int(estimator.best_iteration_)
     trained_until = pd.Timestamp(training["label_end_date"].max()).strftime("%Y-%m-%d")
     validation_until = pd.Timestamp(validation["label_end_date"].max()).strftime("%Y-%m-%d")
     content = hashlib.sha256()
     for frame in (training, validation):
-        content.update(pd.util.hash_pandas_object(frame[["date", "symbol", *FEATURES, "target"]], index=False).to_numpy().tobytes())
-    identity = json.dumps({"kind": kind, "horizon": horizon, "params": params, "features": FEATURES, "train_end": trained_until, "valid_end": validation_until, "rows": len(training), "data_hash": content.hexdigest()}, sort_keys=True)
-    return FittedModel(estimator, kind, horizon, FEATURES.copy(), trained_until, validation_until, params, hashlib.sha256(identity.encode()).hexdigest()[:16], best)
+        content.update(pd.util.hash_pandas_object(frame[["date", "symbol", *columns, "target"]], index=False).to_numpy().tobytes())
+    identity = json.dumps({"kind": kind, "horizon": horizon, "params": params, "features": columns, "train_end": trained_until, "valid_end": validation_until, "rows": len(training), "data_hash": content.hexdigest()}, sort_keys=True)
+    return FittedModel(estimator, kind, horizon, columns, trained_until, validation_until, params, hashlib.sha256(identity.encode()).hexdigest()[:16], best)
 
 
 def predict_scores(fitted: FittedModel, features: pd.DataFrame) -> pd.DataFrame:
@@ -130,8 +139,10 @@ def walk_forward_predictions(
     valid_sessions: int = 252,
     min_train_sessions: int = 252,
     features: pd.DataFrame | None = None,
+    feature_set: str | list[str] | None = None,
 ) -> WalkForwardResult:
-    dataset = build_dataset(panel, horizon, features=features)
+    _, columns = resolve_feature_set(feature_set)
+    dataset = build_dataset(panel, horizon, features=features, feature_set=feature_set)
     calendar = market_calendar(panel)
     first = pd.Timestamp(evaluation_start)
     if first > calendar.max():
@@ -164,7 +175,8 @@ def walk_forward_predictions(
         ].dropna(subset=["target"])
         if training["date"].nunique() < min_train_sessions or validation.empty:
             continue
-        latest = fit_model(training, validation, model_kind, params, horizon)
+        latest = fit_model(training, validation, model_kind, params, horizon,
+                           feature_names=columns)
         predicted = predict_scores(latest, evaluation)
         predicted["fold"] = number
         # Historical output needs scores and outcomes, not a second copy of all

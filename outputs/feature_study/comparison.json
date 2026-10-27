@@ -1,0 +1,85 @@
+{
+  "generated_at": "2026-10-27T23:59:18.953652",
+  "production_started_before": 19,
+  "study_experiments": 3,
+  "production_budget_after": 22,
+  "scope": "仅 lightgbm15_h10；独立账本与目录，未改写一期 12 组产物",
+  "acceptance_rule": "t值>1.5 且 去掉最好2个季度后超额>0；阈值在首轮训练前写死",
+  "variants": [
+    {
+      "variant": "base",
+      "note": "对照组：重构后的 h10，应与冻结产物的读数一致",
+      "features": 15,
+      "experiment": "lightgbm15_h10",
+      "quarters": 24,
+      "quarter_mean": 0.010059950694501158,
+      "quarter_std": 0.06167553849686641,
+      "t_stat": 0.7990768022345547,
+      "quarter_sum": 0.2414388166680278,
+      "trimmed_sum": -0.02612123175452996,
+      "positive_share": 0.6666666666666666,
+      "baseline_t_stat": 0.8,
+      "baseline_trimmed_sum": -0.026,
+      "criteria": {
+        "t值>1.5": false,
+        "去掉最好2个季度后超额>0": false
+      },
+      "passed": false,
+      "verdict": "改善不成立",
+      "headline_excess": 0.24788694083643148,
+      "headline_drawdown": -0.25089276959790474,
+      "headline_sharpe": 0.3649238199002665,
+      "rank_ic": 0.024173532450086938
+    },
+    {
+      "variant": "extended",
+      "note": "扩特征：15 个基础 + 22 个 Alpha158 风格特征",
+      "features": 37,
+      "experiment": "lightgbm15_h10",
+      "quarters": 24,
+      "quarter_mean": 0.005632852166617163,
+      "quarter_std": 0.0755316540480252,
+      "t_stat": 0.36534652335217815,
+      "quarter_sum": 0.1351884519988119,
+      "trimmed_sum": -0.25513672344842353,
+      "positive_share": 0.375,
+      "baseline_t_stat": 0.8,
+      "baseline_trimmed_sum": -0.026,
+      "criteria": {
+        "t值>1.5": false,
+        "去掉最好2个季度后超额>0": false
+      },
+      "passed": false,
+      "verdict": "改善不成立",
+      "headline_excess": 0.042534177325034284,
+      "headline_drawdown": -0.45241240453888776,
+      "headline_sharpe": 0.22958531043107644,
+      "rank_ic": 0.032684185729850705
+    },
+    {
+      "variant": "extended_core",
+      "note": "扩特征子集：去掉 120 日长窗口，检验改善是否依赖最长记忆",
+      "features": 31,
+      "experiment": "lightgbm15_h10",
+      "quarters": 24,
+      "quarter_mean": -0.0005106654676383521,
+      "quarter_std": 0.055829059353626996,
+      "t_stat": -0.04481070752242414,
+      "quarter_sum": -0.01225597122332045,
+      "trimmed_sum": -0.2339517474670727,
+      "positive_share": 0.4166666666666667,
+      "baseline_t_stat": 0.8,
+      "baseline_trimmed_sum": -0.026,
+      "criteria": {
+        "t值>1.5": false,
+        "去掉最好2个季度后超额>0": false
+      },
+      "passed": false,
+      "verdict": "改善不成立",
+      "headline_excess": -0.03983268273843099,
+      "headline_drawdown": -0.35465601265427027,
+      "headline_sharpe": 0.16769229863395477,
+      "rank_ic": 0.03410462607908434
+    }
+  ]
+}
