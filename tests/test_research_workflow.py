@@ -145,5 +145,100 @@ class CoverageGapTests(unittest.TestCase):
             self.assertEqual(cli._coverage_gaps(panel, {}), [])
 
 
+class BudgetGuardTests(unittest.TestCase):
+    """A batch that cannot fit the budget must refuse before the first training."""
+
+    def setUp(self):
+        temporary_root = r.PROJECT_ROOT / ".tmp"
+        temporary_root.mkdir(exist_ok=True)
+        self.temporary = tempfile.TemporaryDirectory(dir=temporary_root)
+        self.out = Path(self.temporary.name)
+
+    def tearDown(self):
+        self.temporary.cleanup()
+
+    def _settings(self, **overrides):
+        settings = {"dataset": "fixture", "evaluation_start": "20210101",
+                    "train_sessions": 756, "valid_sessions": 252,
+                    "costs": {"cost_bps": 10, "slippage_bps": 5},
+                    "feature_names": ["ret_1"], "config_id": "cfg", "source_snapshot": "snap"}
+        settings.update(overrides)
+        return settings
+
+    def test_uncached_counts_only_what_would_train(self):
+        planned = r.experiment_plan()[:3]
+        settings = self._settings()
+        key = r._experiment_key(planned[0], settings)
+        artifact = self.out / "experiments" / planned[0]["experiment_id"] / key
+        artifact.mkdir(parents=True)
+        (artifact / "result.json").write_text("{}", encoding="utf-8")
+        pending = r._uncached(planned, settings, self.out, set())
+        self.assertEqual(pending, [item["experiment_id"] for item in planned[1:]])
+
+    def test_interrupted_attempt_is_not_counted_twice(self):
+        # A resume costs no new budget unit, so it must not push the batch over.
+        planned = r.experiment_plan()[:2]
+        settings = self._settings()
+        started = {r._experiment_key(spec, settings) for spec in planned}
+        self.assertEqual(r._uncached(planned, settings, self.out, started), [])
+
+    def test_changed_fingerprint_makes_every_experiment_pending(self):
+        # This is the trap: editing a hashed module reshapes all keys at once, so
+        # a "re-run" is really a full retrain and must be refused when budget is short.
+        planned = r.experiment_plan()
+        before, after = self._settings(), self._settings(dataset="edited")
+        key = r._experiment_key(planned[0], before)
+        artifact = self.out / "experiments" / planned[0]["experiment_id"] / key
+        artifact.mkdir(parents=True)
+        (artifact / "result.json").write_text("{}", encoding="utf-8")
+        self.assertEqual(len(r._uncached(planned, after, self.out, set())), len(planned))
+
+    def test_run_refuses_before_training_when_budget_is_short(self):
+        # The pre-flight must raise at the top of run_research, before any
+        # ledger row or model artifact is written.
+        panel = pd.DataFrame([{"symbol": "000001", "date": pd.Timestamp("2026-10-26"),
+                               "close": 10.0, "raw_open": 10.0}])
+        ledger = self.out / "experiment_ledger.jsonl"
+        rows = [{"event": "started", "key": f"old{i}"} for i in range(r.EXPERIMENT_LIMIT - 1)]
+        ledger.write_text("\n".join(json.dumps(row) for row in rows) + "\n", encoding="utf-8")
+        with patch.object(r, "research_panel", return_value=(panel, {})), \
+             patch.object(r, "data_quality", return_value={"issues": [], "execution_data_complete": True}), \
+             patch.object(r, "build_features", side_effect=AssertionError("训练不应开始")):
+            with self.assertRaises(RuntimeError) as raised:
+                r.run_research({}, output_dir=self.out)
+        self.assertIn("超出预算", str(raised.exception))
+        remaining = [json.loads(line) for line in ledger.read_text(encoding="utf-8").splitlines() if line.strip()]
+        self.assertEqual(len(remaining), r.EXPERIMENT_LIMIT - 1, "拒绝时不得写入新的 started 记录")
+
+
+class FeeSettingTests(unittest.TestCase):
+    """Both fee knobs must be readable from the table the user would edit."""
+
+    def test_research_section_is_honoured_for_both(self):
+        config = {"research": {"cost_bps": 2.5, "slippage_bps": 7.0}}
+        args = r._portfolio_args(config, 10)
+        self.assertAlmostEqual(args["cost_bps"], 2.5)
+        self.assertAlmostEqual(args["slippage_bps"], 7.0)
+
+    def test_top_level_still_works_for_older_configs(self):
+        config = {"cost_bps": 3.0}
+        self.assertAlmostEqual(r._portfolio_args(config, 10)["cost_bps"], 3.0)
+
+    def test_research_section_wins_over_top_level(self):
+        config = {"cost_bps": 99.0, "research": {"cost_bps": 2.5}}
+        self.assertAlmostEqual(r._portfolio_args(config, 10)["cost_bps"], 2.5)
+
+    def test_stress_tier_still_doubles_both(self):
+        config = {"research": {"cost_bps": 2.5, "slippage_bps": 7.0}}
+        args = r._portfolio_args(config, 10, stress=True)
+        self.assertAlmostEqual(args["cost_bps"], 5.0)
+        self.assertAlmostEqual(args["slippage_bps"], 14.0)
+
+    def test_unset_fees_keep_the_documented_defaults(self):
+        args = r._portfolio_args({}, 10)
+        self.assertAlmostEqual(args["cost_bps"], 10.0)
+        self.assertAlmostEqual(args["slippage_bps"], 5.0)
+
+
 if __name__ == "__main__":
     unittest.main()

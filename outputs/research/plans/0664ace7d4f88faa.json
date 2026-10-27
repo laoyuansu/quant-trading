@@ -1,0 +1,163 @@
+{
+  "frozen_at": "2026-10-27T22:29:55.575362+08:00",
+  "max_experiments": 24,
+  "settings": {
+    "evaluation_start": "20210101",
+    "train_sessions": 756,
+    "valid_sessions": 252,
+    "dataset": "1b07a82bba7dd54f",
+    "costs": {
+      "top_k": 10,
+      "rebalance_every": 5,
+      "cost_bps": 10.0,
+      "slippage_bps": 5.0,
+      "initial_cash": 1000000.0,
+      "max_weight": 0.1,
+      "hold_buffer": 0,
+      "delisting_grace_sessions": 60,
+      "delisting_haircut": 0.0
+    },
+    "feature_names": [
+      "ret_1",
+      "ret_5",
+      "ret_10",
+      "ret_20",
+      "ret_60",
+      "volatility_20",
+      "volume_ratio_20",
+      "range_pct",
+      "ma_gap_20",
+      "ma_gap_60",
+      "volume_change_5",
+      "close_location",
+      "intraday_return",
+      "downside_volatility_20",
+      "momentum_reversal"
+    ],
+    "config_id": "050cfd9320701f46",
+    "source_snapshot": "D:\\Codex\\量化炒股\\outputs\\research\\source_snapshots\\1b07a82bba7dd54f"
+  },
+  "experiments": [
+    {
+      "experiment_id": "momentum_h5",
+      "model_name": "momentum",
+      "model_kind": "momentum",
+      "horizon": 5,
+      "params": {},
+      "rebalance_every": 5
+    },
+    {
+      "experiment_id": "ridge_h5",
+      "model_name": "ridge",
+      "model_kind": "ridge",
+      "horizon": 5,
+      "params": {
+        "alpha": 10.0
+      },
+      "rebalance_every": 5
+    },
+    {
+      "experiment_id": "lightgbm15_h5",
+      "model_name": "lightgbm15",
+      "model_kind": "lightgbm",
+      "horizon": 5,
+      "params": {
+        "num_leaves": 15,
+        "learning_rate": 0.03
+      },
+      "rebalance_every": 5
+    },
+    {
+      "experiment_id": "lightgbm31_h5",
+      "model_name": "lightgbm31",
+      "model_kind": "lightgbm",
+      "horizon": 5,
+      "params": {
+        "num_leaves": 31,
+        "learning_rate": 0.05
+      },
+      "rebalance_every": 5
+    },
+    {
+      "experiment_id": "momentum_h10",
+      "model_name": "momentum",
+      "model_kind": "momentum",
+      "horizon": 10,
+      "params": {},
+      "rebalance_every": 10
+    },
+    {
+      "experiment_id": "ridge_h10",
+      "model_name": "ridge",
+      "model_kind": "ridge",
+      "horizon": 10,
+      "params": {
+        "alpha": 10.0
+      },
+      "rebalance_every": 10
+    },
+    {
+      "experiment_id": "lightgbm15_h10",
+      "model_name": "lightgbm15",
+      "model_kind": "lightgbm",
+      "horizon": 10,
+      "params": {
+        "num_leaves": 15,
+        "learning_rate": 0.03
+      },
+      "rebalance_every": 10
+    },
+    {
+      "experiment_id": "lightgbm31_h10",
+      "model_name": "lightgbm31",
+      "model_kind": "lightgbm",
+      "horizon": 10,
+      "params": {
+        "num_leaves": 31,
+        "learning_rate": 0.05
+      },
+      "rebalance_every": 10
+    },
+    {
+      "experiment_id": "momentum_h20",
+      "model_name": "momentum",
+      "model_kind": "momentum",
+      "horizon": 20,
+      "params": {},
+      "rebalance_every": 20
+    },
+    {
+      "experiment_id": "ridge_h20",
+      "model_name": "ridge",
+      "model_kind": "ridge",
+      "horizon": 20,
+      "params": {
+        "alpha": 10.0
+      },
+      "rebalance_every": 20
+    },
+    {
+      "experiment_id": "lightgbm15_h20",
+      "model_name": "lightgbm15",
+      "model_kind": "lightgbm",
+      "horizon": 20,
+      "params": {
+        "num_leaves": 15,
+        "learning_rate": 0.03
+      },
+      "rebalance_every": 20
+    },
+    {
+      "experiment_id": "lightgbm31_h20",
+      "model_name": "lightgbm31",
+      "model_kind": "lightgbm",
+      "horizon": 20,
+      "params": {
+        "num_leaves": 31,
+        "learning_rate": 0.05
+      },
+      "rebalance_every": 20
+    }
+  ],
+  "screening": "net excess >0, rankIC >0, Sharpe >0, drawdown >=-30%, positive quarters >50%, stress excess >0"
+}

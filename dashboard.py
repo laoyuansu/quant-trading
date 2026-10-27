@@ -139,10 +139,24 @@ def readable_message(value: object) -> str:
 
 
 def gate_view(value: object) -> tuple[dict, bool, str]:
+    """Three states, because two of them mean opposite things for the reader.
+
+    ``insufficient_data`` says the numbers cannot be computed yet (a data or
+    bookkeeping problem). ``failed`` says they were computed and did not clear
+    the bar (a result). Collapsing both into "数据不足" told the reader to wait
+    for a fix that would not change the verdict, and hid the actual criterion
+    that failed. ``passed`` likewise overstates: it is a historical screen, not
+    forward validation, so its label says so.
+    """
     detail = value if isinstance(value, dict) else {"status": value}
     status = str(detail.get("status", "insufficient_data"))
     passed = status in ("passed", "pass", "通过", "已通过")
-    label = "通过研究筛选" if passed else ("数据不足" if status in ("insufficient_data", "数据不足", "unknown", "None") else "未通过研究筛选")
+    if passed:
+        label = "历史筛选通过（待前瞻验证）"
+    elif status in ("insufficient_data", "数据不足", "unknown", "None"):
+        label = "数据不足"
+    else:
+        label = "未通过研究筛选"
     return detail, passed, label
 
 

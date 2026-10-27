@@ -109,7 +109,9 @@ for page in ("实验与分期", "信号检验", "行情与数据", "前瞻记录
         assert len(checked) == len(completed)
         report["pages"][page]["all_experiment_quantiles_match"] = checked
     elif page == "行情与数据":
-        coverage = [table.value for table in app.dataframe if "日线条数" in table.value.columns]
+        # The page column has been called 行情行数 since the initial delivery;
+        # this assertion kept looking for 日线条数 and failed on every run.
+        coverage = [table.value for table in app.dataframe if "行情行数" in table.value.columns]
         universe = json.loads((root / "data/universe.json").read_text(encoding="utf-8"))
         selected = {str(symbol).split(".")[-1].zfill(6) for symbol in universe["selected_symbols"]}
         assert coverage and len(selected) == 60

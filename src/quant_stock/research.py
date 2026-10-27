@@ -228,6 +228,29 @@ def experiment_plan() -> list[dict]:
     return result
 
 
+def _experiment_key(spec: dict, settings: dict) -> str:
+    """Cache key for one experiment: its own spec plus the run-wide settings."""
+    return hashlib.sha256(json.dumps({**spec, **settings}, sort_keys=True,
+                                     default=_json_default).encode()).hexdigest()[:16]
+
+
+def _uncached(planned: list[dict], settings: dict, output_dir: Path,
+              started_keys: set[str]) -> list[str]:
+    """Experiments this run would have to train from scratch.
+
+    Cached results and already-started attempts cost nothing, so only the
+    remainder can consume budget. Counting them up front is what lets the run
+    refuse before it touches anything.
+    """
+    pending = []
+    for spec in planned:
+        key = _experiment_key(spec, settings)
+        cached = (output_dir / "experiments" / spec["experiment_id"] / key / "result.json").exists()
+        if not cached and key not in started_keys:
+            pending.append(spec["experiment_id"])
+    return pending
+
+
 def _ledger_rows(path: Path) -> list[dict]:
     if not path.exists():
         return []
@@ -272,12 +295,24 @@ def research_gate(row: dict, quality: dict, folds: pd.DataFrame) -> dict:
             "criteria": checks, "note": "30%回撤是本轮研究筛选值，不是用户实盘风险预算或未来亏损上限。"}
 
 
+def _fee_setting(config: dict, name: str, default: float) -> float:
+    """Read a fee in basis points, preferring ``[research]`` over the top level.
+
+    ``cost_bps`` used to be read from the top-level table only, while
+    ``slippage_bps`` was read from ``[research]`` first. Setting either one next
+    to the other — the obvious place, since that is where ``slippage_bps``
+    lives — therefore silently ignored the commission and kept the default
+    10bp. Both are now resolved the same way, ``[research]`` first.
+    """
+    return float(config.get("research", {}).get(name, config.get(name, default)))
+
+
 def _portfolio_args(config: dict, horizon: int, stress: bool = False) -> dict:
     cfg = config.get("research", {})
     factor = 2 if stress else 1
     return {"top_k": int(cfg.get("top_k", 10)), "rebalance_every": horizon,
-            "cost_bps": float(config.get("cost_bps", 10)) * factor,
-            "slippage_bps": float(cfg.get("slippage_bps", 5)) * factor,
+            "cost_bps": _fee_setting(config, "cost_bps", 10.0) * factor,
+            "slippage_bps": _fee_setting(config, "slippage_bps", 5.0) * factor,
             "initial_cash": float(cfg.get("initial_cash", 1_000_000)), "max_weight": float(cfg.get("max_weight", .1)),
             "hold_buffer": int(cfg.get("hold_buffer", 0)),
             "delisting_grace_sessions": int(cfg.get("delisting_grace_sessions", 60)),
@@ -329,10 +364,25 @@ def run_research(config: dict, output_dir: Path = OUTPUT, only: list[str] | None
         write_json(archived_plan, frozen_plan)
     write_json(output_dir / "plan.json", frozen_plan)
     ledger_path = output_dir / "experiment_ledger.jsonl"
+    # Budget is checked here, before the first ``started`` row is written. The
+    # per-experiment check further down aborts mid-loop, which is too late: by
+    # then the earlier experiments of the batch have already trained, spent
+    # their budget units, and been recorded — leaving a partial run that cost
+    # real budget and produced no usable comparison. Any change to a fingerprinted
+    # module or to ``config.toml`` reshapes every key at once, so "a full re-run"
+    # is the normal case after an engine edit and it must fail cleanly.
+    attempts = _ledger_rows(ledger_path)
+    started_keys = {record.get("key") for record in attempts if record.get("event") == "started"}
+    pending = _uncached(planned, settings, output_dir, started_keys)
+    if len(started_keys) + len(pending) > EXPERIMENT_LIMIT:
+        raise RuntimeError(
+            f"本次需要新训练 {len(pending)} 组，而账本已用 {len(started_keys)}/{EXPERIMENT_LIMIT}，"
+            f"合计超出预算。已缓存的实验可继续读取，但这一批不会开始。"
+            f"要做新实验，请先确认哪些既有结果可以放弃，或改用独立目录的研究脚本。")
     results, all_folds, all_signals = [], [], []
     prepared_features = build_features(panel)
     for spec in planned:
-        key = hashlib.sha256(json.dumps({**spec, **settings}, sort_keys=True, default=_json_default).encode()).hexdigest()[:16]
+        key = _experiment_key(spec, settings)
         artifact = output_dir / "experiments" / spec["experiment_id"] / key
         result_path = artifact / "result.json"
         if result_path.exists():
@@ -348,6 +398,8 @@ def run_research(config: dict, output_dir: Path = OUTPUT, only: list[str] | None
                     results.append({**spec, "status": "failed", "error": failures[-1].get("error"), "key": key})
                     continue
             elif len(started) >= EXPERIMENT_LIMIT:
+                # The pre-flight check above should have caught this; kept as a
+                # backstop in case the ledger grew from another writer since.
                 raise RuntimeError("首轮24组完整实验预算已达到；现有结果已保留，不能自动增加试验。")
             else:
                 _append_ledger(ledger_path, {"event": "started", "key": key, "spec": spec, "settings": settings, "at": now()})
@@ -420,7 +472,7 @@ def run_research(config: dict, output_dir: Path = OUTPUT, only: list[str] | None
         for spec in experiment_plan():
             if spec["experiment_id"] in present:
                 continue
-            key = hashlib.sha256(json.dumps({**spec, **settings}, sort_keys=True, default=_json_default).encode()).hexdigest()[:16]
+            key = _experiment_key(spec, settings)
             artifact = output_dir / "experiments" / spec["experiment_id"] / key
             if (artifact / "result.json").exists():
                 results.append(read_json(artifact / "result.json"))

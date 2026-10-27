@@ -1,13 +1,13 @@
 {
   "status": "passed",
-  "checked_at": "2026-10-27T07:48:11.794580+08:00",
+  "checked_at": "2026-10-27T22:29:29.924603+08:00",
   "method": "Streamlit AppTest with actual local research and paper artifacts",
-  "dashboard_sha256": "d23f7346749f00561aa374924c9e489188e5fbd8e6b34af3b9320d595eb2a62c",
+  "dashboard_sha256": "48a20f5dcf89f2c9fb9bb87acb7492fe907c21bdfac96de6dacdd98d451f82c4",
   "source_artifacts": {
-    "summary.json": "b35c57f5ffc2193d7ab259efa63ce7f42bde771e1dec858fe71ae067df5a88ea",
+    "summary.json": "587e5330549faa6b24f8753bfa193bf95287fe4f77bd1be7a60c46fa7678ae13",
     "experiments.csv": "7fbd19313682212c30ee56afd8d7b9d2ca862e1b70e492d70196d96d00d40a38",
-    "latest_candidates.csv": "bece2df9cfeab983b626d10d5628c51882d2ce54627156bec911f06b0d7f982c",
-    "entry_checks.csv": "e49d3bba42c68b167f6c89da96d9c7eb28338b105dfdc868382848d4d9575c16"
+    "latest_candidates.csv": "fa8b3556377f9e90d43362c391d514eb20fbf42d866efb6d4819fffd32841eb7",
+    "entry_checks.csv": "b4d697305ed0e962fc58e6f4289e3c8fff59d8e1fb63f58b45a3e6702dc278a9"
   },
   "pages": {
     "最新候选": {
@@ -23,7 +23,7 @@
         "10": 57,
         "20": 57
       },
-      "gate": "insufficient_data",
+      "gate": "failed",
       "displayed_rankings_match": true,
       "failed_gate_keeps_waiting": true,
       "conditions_context_and_risk_visible": true,

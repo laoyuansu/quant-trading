@@ -72,6 +72,38 @@ class DashboardContractTests(unittest.TestCase):
         self.assertEqual(app.dataframe[0].value["状态"].tolist(), ["等待"])
         self.assertTrue(any("未通过" in item.value for item in app.warning))
 
+    def _gate_warnings(self) -> list[str]:
+        app = AppTest.from_file(str(self.dashboard), default_timeout=30).run()
+        self.assertEqual(len(app.exception), 0)
+        return [item.value for item in app.warning]
+
+    def test_failed_gate_is_not_reported_as_missing_data(self):
+        # "failed" means the numbers were computed and did not clear the bar.
+        # Showing it as 数据不足 tells the reader to wait for a data fix that
+        # would not change the verdict.
+        self.create_candidates()
+        summary = json.loads((self.research / "summary.json").read_text(encoding="utf-8"))
+        summary["selected_by_horizon"]["5"]["gate"] = {"status": "failed", "reasons": ["测试：扣费后未超过基准"]}
+        (self.research / "summary.json").write_text(json.dumps(summary), encoding="utf-8")
+        candidates = pd.read_csv(self.research / "latest_candidates.csv", dtype={"symbol": str})
+        candidates.loc[candidates.horizon == 5, "research_gate"] = "failed"
+        candidates.to_csv(self.research / "latest_candidates.csv", index=False)
+        self.assertFalse(any("数据不足" in text for text in self._gate_warnings()))
+
+    def test_insufficient_data_still_reads_as_missing_data(self):
+        self.create_candidates()
+        candidates = pd.read_csv(self.research / "latest_candidates.csv", dtype={"symbol": str})
+        candidates.loc[candidates.horizon == 5, "research_gate"] = "insufficient_data"
+        candidates.to_csv(self.research / "latest_candidates.csv", index=False)
+        self.assertTrue(any("数据不足" in text for text in self._gate_warnings()))
+
+    def test_passed_gate_is_labelled_as_pending_forward_validation(self):
+        # A historical screen is not forward proof; the label must not imply it is.
+        self.create_candidates()
+        app = AppTest.from_file(str(self.dashboard), default_timeout=30).run()
+        self.assertEqual(len(app.exception), 0)
+        self.assertIn("前瞻记录验证", " ".join(item.value for item in app.success))
+
     def test_current_candidate_gate_overrides_old_passed_summary(self):
         self.create_candidates()
         candidates = pd.read_csv(self.research / "latest_candidates.csv", dtype={"symbol": str})
