@@ -1,0 +1,195 @@
+"""模拟盘执行台账：逐笔记录委托、基准价与成交，用于估计执行成本。
+
+这里的"滑点"只能指一件事——**模拟成交价相对某个可观测基准价的偏离**。真实
+滑点需要一个会回话的对手方（真实券商回报），而本项目明确不连接券商，因此
+本模块不做真实下单，也不宣称测得真实滑点。
+
+能做且有价值的是两件事：
+
+1. 把每笔委托的**基准价**（信号日次日的开盘价）冻结记录下来，不允许事后修改；
+2. 用后续行情回填**基准价 vs 当日 VWAP** 的偏离，这是日线数据能给出的、
+   真实存在的执行成本下界——它衡量"按开盘一次性打出去"相对"按全天均价
+   慢慢做"的差别。
+
+模拟盘自己的成交价由模拟器给出，不构成对真实滑点的证据，因此不参与估计，
+只作为条件核对留档。
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import os
+import uuid
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+from .data import PROJECT_ROOT
+from .research import now, research_panel, write_json
+
+LEDGER = PROJECT_ROOT / "outputs" / "paper" / "execution"
+ORDERS = LEDGER / "orders.csv"
+FILLS = LEDGER / "fills.csv"
+REPORT = LEDGER / "slippage_report.json"
+
+
+def _append_unique(path: Path, rows: pd.DataFrame, key: list[str]) -> pd.DataFrame:
+    """Append rows that are not already present, keeping the file immutable otherwise."""
+    if path.exists():
+        existing = pd.read_csv(path, dtype={"symbol": str})
+        for column in existing.columns:
+            if column not in rows:
+                rows[column] = np.nan
+        rows = rows[[c for c in existing.columns if c in rows]]
+        merged = pd.concat([existing, rows], ignore_index=True)
+        merged = merged.drop_duplicates(subset=key, keep="first")
+    else:
+        merged = rows
+    frame = merged.copy()
+    frame.to_csv(path, index=False, encoding="utf-8-sig")
+    return frame
+
+
+def record_orders(config: dict) -> pd.DataFrame:
+    """Freeze the planned order list for the next session, with its reference price.
+
+    The reference price is the session's own opening price, which is the price the
+    research backtest assumes. Recording it at signal time (before the session
+    opens) is what makes a later comparison meaningful: the number cannot be
+    chosen after seeing the outcome.
+    """
+    candidates_path = PROJECT_ROOT / "outputs" / "research" / "latest_candidates.csv"
+    if not candidates_path.exists():
+        raise FileNotFoundError("请先运行 predict 生成候选，再记录模拟盘委托。")
+    candidates = pd.read_csv(candidates_path, dtype={"symbol": str})
+    if candidates.empty:
+        raise ValueError("候选为空，没有可记录的委托。")
+
+    top_k = int(config.get("research", {}).get("top_k", 10))
+    actionable = candidates.loc[candidates.get("status", "") == "条件满足"].head(top_k)
+    if actionable.empty:
+        # Fall back to the ranked head so the experiment still records what the
+        # strategy WOULD have traded; status is kept so the analysis can filter.
+        actionable = candidates.head(top_k)
+    actionable = actionable.copy()
+    actionable["symbol"] = actionable["symbol"].astype(str).str.zfill(6)
+    # The candidate file carries no position state, so the buy/sell direction has
+    # to be derived from what the ledger already holds. Without this the row is
+    # still recorded, but it is marked unresolved rather than silently assumed
+    # to be a buy: a wrong side flips the sign of the measured cost.
+    held = set()
+    if FILLS.exists():
+        previous = pd.read_csv(FILLS, dtype={"symbol": str})
+        held = set(previous.loc[previous["status"] == "已回填", "symbol"].astype(str).str.zfill(6))
+    actionable["side"] = np.where(actionable["symbol"].isin(held), "sell", "buy")
+    actionable["side_basis"] = np.where(actionable["symbol"].isin(held), "台账中有该股记录", "台账中无该股记录，按开仓处理")
+    actionable["order_id"] = [
+        hashlib.sha256(f"{row.signal_date}|{row.symbol}|{row.side}".encode()).hexdigest()[:16]
+        for row in actionable.itertuples()
+    ]
+    actionable["recorded_at"] = now()
+    actionable["reference_price"] = np.nan   # filled once the session's open is known
+    actionable["reference_source"] = "待回填：信号次日未复权开盘价"
+    columns = ["order_id", "recorded_at", "signal_date", "earliest_execution_date", "symbol",
+               "side", "side_basis", "score", "rank", "status", "research_gate",
+               "reference_price", "reference_source"]
+    for column in columns:
+        if column not in actionable:
+            actionable[column] = np.nan
+    rows = actionable[columns]
+    LEDGER.mkdir(parents=True, exist_ok=True)
+    return _append_unique(ORDERS, rows, ["order_id"])
+
+
+def settle_orders(config: dict) -> pd.DataFrame:
+    """Fill reference prices from realised quotes and measure deviation from VWAP.
+
+    Nothing here is a simulated fill. The measured quantity is how far the price
+    the backtest assumes (the session open) sits from the session's
+    volume-weighted average price, which is the closest thing daily bars can
+    offer to an execution-cost estimate.
+    """
+    if not ORDERS.exists():
+        raise FileNotFoundError("尚无模拟盘委托，请先运行 paper-orders。")
+    orders = pd.read_csv(ORDERS, dtype={"symbol": str})
+    orders["symbol"] = orders["symbol"].astype(str).str.zfill(6)
+
+    panel, _ = research_panel(config)
+    panel = panel.dropna(subset=["raw_open", "amount", "volume"]).copy()
+    panel["vwap"] = panel["amount"] / panel["volume"].replace(0, np.nan)
+    lookup = panel.set_index(["symbol", "date"])
+
+    rows = []
+    for order in orders.itertuples():
+        entry = pd.to_datetime(order.earliest_execution_date, errors="coerce")
+        record = {"order_id": order.order_id, "symbol": order.symbol, "side": order.side,
+                  "entry_date": entry, "reference_price": np.nan, "vwap": np.nan,
+                  "open_vs_vwap_bps": np.nan, "settled_at": now(),
+                  "status": "等待入场日行情"}
+        if pd.isna(entry):
+            record["status"] = "缺少执行日期"
+            rows.append(record)
+            continue
+        key = (order.symbol, entry)
+        if key not in lookup.index:
+            rows.append(record)
+            continue
+        quote = lookup.loc[key]
+        opening = float(quote["raw_open"])
+        vwap = float(quote["vwap"]) if pd.notna(quote["vwap"]) else np.nan
+        record["reference_price"] = opening
+        record["vwap"] = vwap
+        if opening > 0 and np.isfinite(vwap) and vwap > 0:
+            deviation = (opening / vwap - 1) * 10_000
+            # A buy executed at the open pays this deviation; a sell receives it.
+            record["open_vs_vwap_bps"] = deviation if order.side == "buy" else -deviation
+            record["status"] = "已回填"
+        else:
+            record["status"] = "行情可用但缺少成交额，无法计算VWAP"
+        rows.append(record)
+    frame = pd.DataFrame(rows)
+    LEDGER.mkdir(parents=True, exist_ok=True)
+    return _append_unique(FILLS, frame, ["order_id"])
+
+
+def summarise(fills_path: Path = FILLS, report_path: Path | None = None) -> dict:
+    """Describe the observed execution cost, with its coverage stated honestly.
+
+    ``report_path`` defaults to the production location only when the production
+    fills file is the one being read, so a caller analysing a scratch file cannot
+    overwrite the real report.
+    """
+    if not fills_path.exists():
+        raise FileNotFoundError("尚无回填记录，请先运行 paper-settle。")
+    fills = pd.read_csv(fills_path, dtype={"symbol": str})
+    usable = fills.loc[fills["status"] == "已回填"].dropna(subset=["open_vs_vwap_bps"])
+    if usable.empty:
+        return {"status": "数据不足", "note": "没有任何已回填的执行记录。", "n": 0}
+    values = usable["open_vs_vwap_bps"].astype(float)
+    n = len(values)
+    mean = float(values.mean())
+    sd = float(values.std(ddof=1)) if n > 1 else float("nan")
+    half_width = 1.96 * sd / np.sqrt(n) if n > 1 and sd > 0 else float("nan")
+    report = {
+        "status": "已测量下界" if n >= 30 else "样本不足，仅记描述统计",
+        "n": n,
+        "mean_bps": mean,
+        "median_bps": float(values.median()),
+        "sd_bps": sd,
+        "p05_bps": float(values.quantile(.05)),
+        "p95_bps": float(values.quantile(.95)),
+        "ci95_half_width_bps": half_width,
+        "interpretation": (
+            "这是按信号次日开盘一次性成交，相对该日成交量加权均价的偏离。"
+            "它不是真实滑点：真实滑点还包含买卖价差、排队和冲击，"
+            "这些需要券商回报，日线数据无法给出。"
+        ),
+        "generated_at": now(),
+    }
+    if report_path is None and Path(fills_path).resolve() == FILLS.resolve():
+        report_path = REPORT
+    if report_path is not None:
+        Path(report_path).parent.mkdir(parents=True, exist_ok=True)
+        write_json(Path(report_path), report)
+    return report

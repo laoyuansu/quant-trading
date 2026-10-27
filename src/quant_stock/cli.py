@@ -6,6 +6,7 @@ from pathlib import Path
 import tomllib
 
 from .data import DEFAULT_RAW_DIR, PROJECT_ROOT, download_many
+from .paper import record_orders, settle_orders, summarise
 from .research import (
     OUTPUT, check_entries, data_quality, experiment_plan, generate_latest, get_universe, now,
     record_forecast, replay_forecasts, research_panel, run_research, write_json,
@@ -100,6 +101,22 @@ def command_check_entry(args: argparse.Namespace) -> None:
     print('模拟条件检查：outputs/research/entry_checks.csv；原预测保持不变。')
 
 
+def command_paper_orders(args: argparse.Namespace) -> None:
+    result = record_orders(_load_config(args.config))
+    print(f'模拟盘委托：{len(result)} 条，已写入 outputs/paper/execution/orders.csv（未发送任何订单）')
+
+
+def command_paper_settle(args: argparse.Namespace) -> None:
+    result = settle_orders(_load_config(args.config))
+    counts = result['status'].value_counts().to_string()
+    print(counts)
+    print('回填结果：outputs/paper/execution/fills.csv')
+
+
+def command_paper_slippage(args: argparse.Namespace) -> None:
+    print(json.dumps(summarise(), ensure_ascii=False, indent=2, default=str))
+
+
 def command_daily(args: argparse.Namespace) -> None:
     if args.fetch:
         command_fetch(argparse.Namespace(config=args.config, symbols=None, start_date=None, end_date=None, adjust=None, provider=None))
@@ -142,6 +159,9 @@ def build_parser() -> argparse.ArgumentParser:
         ('paper-record', '保存不可覆盖的前瞻预测快照', command_paper_record),
         ('paper-replay', '用后续行情回放前瞻观察记录', command_paper_replay),
         ('check-entry', '用已知开盘报价检查模拟买入条件，不发送订单', command_check_entry),
+        ('paper-orders', '记录模拟盘委托清单与基准价，不发送订单', command_paper_orders),
+        ('paper-settle', '回填执行日的基准价与VWAP偏离', command_paper_settle),
+        ('paper-slippage', '汇总已观测的执行成本分布', command_paper_slippage),
     ):
         sub = commands.add_parser(name, help=help_text)
         sub.set_defaults(handler=handler)
