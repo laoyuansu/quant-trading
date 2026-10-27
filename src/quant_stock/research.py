@@ -160,10 +160,20 @@ def data_quality(panel: pd.DataFrame, universe: dict | None = None) -> dict:
     known = calendar[calendar <= completed_by]
     calendar_current = len(calendar) > 0 and calendar.max() >= pd.Timestamp(clock.date())
     age_sessions = int(((known > latest) & (known <= completed_by)).sum()) if calendar_current else None
+    # A provider can publish the newest session late (BaoStock often lags a
+    # session on the evening of a trading day). Split the two consequences:
+    # research evaluation is unaffected by one missing session at the edge,
+    # because every label is historical and the whole panel shares the same
+    # cut-off; a live candidate signal is NOT unaffected, because it would be
+    # presented as executable while one session behind.
+    publication_lag = age_sessions if age_sessions is not None else 0
+    lag_beyond_publication = publication_lag > 1
     if not calendar_current:
         issues.append("交易日历不足，无法确认行情是否更新到最新已完成交易日")
-    elif age_sessions and age_sessions > 0:
-        issues.append(f"行情落后 {age_sessions} 个已完成交易日")
+    elif lag_beyond_publication:
+        issues.append(f"行情落后 {publication_lag} 个已完成交易日，超过数据源正常发布延迟")
+    if publication_lag > 0:
+        limitations.append(f"行情落后最新已完成交易日 {publication_lag} 个，最新候选不视为可执行信号")
     if next_execution_date(latest) is None:
         issues.append("缺少下一交易日的已确认日历，执行日保持未知")
     if latest > pd.Timestamp(clock.date()):
@@ -196,7 +206,11 @@ def data_quality(panel: pd.DataFrame, universe: dict | None = None) -> dict:
             "limitations": list(dict.fromkeys(limitations)), "coverage": coverage,
             "latest_date": latest, "symbols": int(panel.symbol.nunique()), "rows": len(panel),
             "execution_data_complete": execution_complete, "calendar_current": calendar_current,
-            "data_age_sessions": age_sessions, "is_stale": bool(age_sessions is not None and age_sessions > 0),
+            "data_age_sessions": age_sessions,
+            # Live-signal staleness stays strict: any missing session at the edge
+            # means a fresh candidate cannot be called executable today.
+            "is_stale": bool(age_sessions is not None and age_sessions > 0),
+            "research_stale": bool(lag_beyond_publication),
             "universe": universe, "manifest_audit": audit_coverage}
 
 
@@ -238,8 +252,10 @@ def research_gate(row: dict, quality: dict, folds: pd.DataFrame) -> dict:
         reasons.append("少于4个历史季度评估区间")
     if not bool(row.get("execution_data_complete", False)):
         reasons.append("模拟成交数据不完整")
-    if finite("stale_valuation_count", 0) > 0 or finite("benchmark_stale_valuation_count", 0) > 0:
-        reasons.append("历史持仓存在缺失估值，保守维持原价的结果不足以通过筛选")
+    # Single-session suspensions are normal and are recorded separately; only a
+    # quote gap that outlives the documented settlement window is a defect.
+    if finite("unsettled_valuation_count", 0) > 0 or finite("benchmark_unsettled_valuation_count", 0) > 0:
+        reasons.append("历史持仓存在超期未结算的缺失估值，停牌或退市处理不完整")
     if reasons:
         return {"status": "insufficient_data", "reasons": reasons}
     checks = {
@@ -262,7 +278,10 @@ def _portfolio_args(config: dict, horizon: int, stress: bool = False) -> dict:
     return {"top_k": int(cfg.get("top_k", 10)), "rebalance_every": horizon,
             "cost_bps": float(config.get("cost_bps", 10)) * factor,
             "slippage_bps": float(cfg.get("slippage_bps", 5)) * factor,
-            "initial_cash": float(cfg.get("initial_cash", 1_000_000)), "max_weight": float(cfg.get("max_weight", .1))}
+            "initial_cash": float(cfg.get("initial_cash", 1_000_000)), "max_weight": float(cfg.get("max_weight", .1)),
+            "hold_buffer": int(cfg.get("hold_buffer", 0)),
+            "delisting_grace_sessions": int(cfg.get("delisting_grace_sessions", 60)),
+            "delisting_haircut": float(cfg.get("delisting_haircut", 0.0))}
 
 
 def run_research(config: dict, output_dir: Path = OUTPUT, only: list[str] | None = None) -> dict:

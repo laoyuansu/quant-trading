@@ -1,0 +1,78 @@
+{
+  "generated_at": "2026-10-27T16:43:07.422961",
+  "production_started_before": 15,
+  "study_experiments": 3,
+  "production_budget_after": 18,
+  "scope": "仅 h10；独立账本与目录，未改写一期 12 组产物",
+  "variants": [
+    {
+      "variant": "buffer0",
+      "hold_buffer": 0,
+      "note": "对照组：无排名缓冲",
+      "experiment": "lightgbm15_h10",
+      "total_return": 0.3604251737234845,
+      "benchmark_return": 0.112538232887053,
+      "excess": 0.24788694083643148,
+      "stress_excess": -0.06745534322681923,
+      "max_drawdown": -0.25089276959790474,
+      "sharpe": 0.3649238199002665,
+      "rank_ic": 0.024173532450086938,
+      "turnover": 0.1266967440492462,
+      "avg_cost": 0.00019034184300046453,
+      "buffer_retained": 0,
+      "delisted_settlements": 0,
+      "unsettled": 0,
+      "bench_unsettled": 0,
+      "gate": "failed",
+      "gate_reasons": [
+        "提高成本后的累计收益未超过对应基准"
+      ]
+    },
+    {
+      "variant": "buffer1",
+      "hold_buffer": 1,
+      "note": "排名缓冲 1 位（相当于持仓数的 10%）",
+      "experiment": "lightgbm15_h10",
+      "total_return": 0.34112051923939823,
+      "benchmark_return": 0.112538232887053,
+      "excess": 0.22858228635234523,
+      "stress_excess": -0.07080497640940986,
+      "max_drawdown": -0.2517647508032209,
+      "sharpe": 0.3528218712393587,
+      "rank_ic": 0.024173532450086938,
+      "turnover": 0.12357845624468758,
+      "avg_cost": 0.0001856911338472426,
+      "buffer_retained": 27,
+      "delisted_settlements": 0,
+      "unsettled": 0,
+      "bench_unsettled": 0,
+      "gate": "failed",
+      "gate_reasons": [
+        "提高成本后的累计收益未超过对应基准"
+      ]
+    },
+    {
+      "variant": "buffer2",
+      "hold_buffer": 2,
+      "note": "排名缓冲 2 位（相当于持仓数的 20%）",
+      "experiment": "lightgbm15_h10",
+      "total_return": 0.2656398520952219,
+      "benchmark_return": 0.112538232887053,
+      "excess": 0.1531016192081689,
+      "stress_excess": -0.1175316634285486,
+      "max_drawdown": -0.27463901018666137,
+      "sharpe": 0.30421163516593963,
+      "rank_ic": 0.024173532450086938,
+      "turnover": 0.11894157843185592,
+      "avg_cost": 0.00017878852274217397,
+      "buffer_retained": 63,
+      "delisted_settlements": 0,
+      "unsettled": 0,
+      "bench_unsettled": 0,
+      "gate": "failed",
+      "gate_reasons": [
+        "提高成本后的累计收益未超过对应基准"
+      ]
+    }
+  ]
+}

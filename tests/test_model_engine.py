@@ -235,6 +235,54 @@ class ExecutionTests(unittest.TestCase):
         self.assertGreater(row.stale_positions, 0)
         self.assertGreater(row.holdings, 0)
 
+    def test_short_suspension_is_pending_not_a_valuation_defect(self):
+        panel = self.panel.loc[~((self.panel["symbol"] == "000001") & (self.panel["date"] == self.dates[2]))]
+        result = simulate_portfolio(panel, self.signals(), top_k=1, max_weight=1, rebalance_every=1,
+                                    delisting_grace_sessions=10)
+        self.assertEqual(result.metrics["unsettled_valuation_count"], 0)
+        self.assertEqual(result.metrics["pending_settlement_positions"], 0)
+        self.assertGreater(result.metrics["stale_valuation_count"], 0)
+
+    def test_quote_gap_beyond_grace_settles_to_cash(self):
+        panel = self.panel.loc[~((self.panel["symbol"] == "000001") & (self.panel["date"] >= self.dates[3]))].copy()
+        result = simulate_portfolio(panel, self.signals(), top_k=1, max_weight=1, rebalance_every=1,
+                                    delisting_grace_sessions=2, delisting_haircut=0.0)
+        self.assertGreater(result.metrics["delisted_settlements"], 0)
+        settled = result.trades.loc[result.trades.status == "delisted_settlement"]
+        self.assertEqual(len(settled), 1)
+        self.assertEqual(settled.iloc[0]["symbol"], "000001")
+        self.assertEqual(result.metrics["unsettled_valuation_count"], 0)
+        self.assertNotIn("000001", result.metrics["ending_holdings"])
+
+    def test_delisting_haircut_reduces_recovered_cash(self):
+        panel = self.panel.loc[~((self.panel["symbol"] == "000001") & (self.panel["date"] >= self.dates[3]))].copy()
+        full = simulate_portfolio(panel, self.signals(), top_k=1, max_weight=1, rebalance_every=1,
+                                  delisting_grace_sessions=2, delisting_haircut=0.0)
+        cut = simulate_portfolio(panel, self.signals(), top_k=1, max_weight=1, rebalance_every=1,
+                                 delisting_grace_sessions=2, delisting_haircut=0.5)
+        self.assertGreater(cut.metrics["delisting_haircut_total"], 0)
+        self.assertLess(cut.daily_returns["equity"].iloc[-1], full.daily_returns["equity"].iloc[-1])
+
+    def test_hold_buffer_reduces_turnover_without_changing_slot_count(self):
+        board = price_panel(12, ("000001", "000002", "000003", "000004"))
+        dates = sorted(board["date"].unique())
+        rows = []
+        for index, day in enumerate(dates[:-1]):
+            # Rotate the leader each session so an unbuffered book trades constantly.
+            order = ["000001", "000002", "000003", "000004"]
+            rotate = index % 4
+            ranked = order[rotate:] + order[:rotate]
+            for rank, symbol in enumerate(ranked):
+                rows.append({"date": day, "symbol": symbol, "score": 10.0 - rank, "horizon": 5})
+        signals = pd.DataFrame(rows)
+        plain = simulate_portfolio(board, signals, top_k=2, max_weight=1, rebalance_every=1, hold_buffer=0)
+        buffered = simulate_portfolio(board, signals, top_k=2, max_weight=1, rebalance_every=1, hold_buffer=2)
+        # Retention must actually change behaviour, not merely not break it.
+        self.assertGreater(buffered.metrics["buffer_retained_orders"], 0)
+        self.assertLess(buffered.daily_returns["turnover"].sum(), plain.daily_returns["turnover"].sum())
+        # A buffer keeps incumbents; it must never widen the book beyond top_k.
+        self.assertLessEqual(buffered.daily_returns["holdings"].max(), 2)
+
 
 if __name__ == "__main__":
     unittest.main()

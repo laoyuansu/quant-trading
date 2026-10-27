@@ -32,4 +32,9 @@ outputs/research/predictions.csv
 outputs/research/experiments/*/*/predictions.csv
 outputs/research/experiments/*/*/last_fold_model.joblib
 outputs/market/training/runs/*/data_snapshots/
+# 缓冲研究同样只保留指标与订单，不保留逐行预测和模型二进制。
+outputs/buffer_study/*/predictions.csv
+outputs/buffer_study/*/experiments/*/*/predictions.csv
+outputs/buffer_study/*/experiments/*/*/last_fold_model.joblib
+outputs/buffer_study/*/models/*.joblib
 !outputs/.gitkeep

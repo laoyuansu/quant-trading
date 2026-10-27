@@ -115,6 +115,9 @@ def _simulate_account(
     max_weight: float,
     min_commission: float,
     baseline: bool,
+    hold_buffer: int = 0,
+    delisting_grace_sessions: int = 60,
+    delisting_haircut: float = 0.0,
 ) -> tuple[pd.DataFrame, pd.DataFrame, dict]:
     by_date = {
         pd.Timestamp(date): group.set_index("symbol").to_dict("index")
@@ -126,11 +129,17 @@ def _simulate_account(
     holdings: dict[str, float] = {}
     marks: dict[str, float] = {}
     factors: dict[str, float] = {}
+    last_quote_date: dict[str, pd.Timestamp] = {}
     cash = float(initial_cash)
     previous_nav = float(initial_cash)
     records, orders = [], []
     stale_count = 0
     corporate_actions = 0
+    delisted_settlements = 0
+    delisting_haircut_total = 0.0
+    buffer_retained_total = 0
+    unsettled_count = 0
+    session_pos = {date: i for i, date in enumerate(all_dates)}
     for step, date in enumerate(dates):
         rows = by_date.get(date, {})
         # Adjust economic quantities from available total-return factors. These
@@ -148,9 +157,35 @@ def _simulate_account(
             symbol: float(rows[symbol]["raw_open"]) if symbol in rows and _positive(rows[symbol].get("raw_open")) else marks[symbol]
             for symbol in holdings
         }
-        nav_open = cash + sum(holdings[s] * open_marks[s] for s in holdings)
         market_pos = date_index[date]
         previous_date = all_dates[market_pos - 1] if market_pos > 0 else None
+        # A holding that has produced no quote for a long stretch cannot be sold
+        # through the normal path. Marking it at the last price forever silently
+        # assumes full recovery, which is the stale-valuation defect. Settle it
+        # to cash after a documented grace period so the outcome is explicit and
+        # the benchmark cannot keep an untradable name on its books indefinitely.
+        for symbol in list(holdings):
+            if symbol in rows:
+                last_quote_date[symbol] = date
+            last_seen = last_quote_date.get(symbol, date)
+            if session_pos[date] - session_pos.get(last_seen, session_pos[date]) < delisting_grace_sessions:
+                continue
+            quantity = holdings[symbol]
+            recovery = marks.get(symbol) or open_marks.get(symbol) or 0.0
+            proceeds = quantity * recovery * (1 - delisting_haircut)
+            cash += proceeds
+            delisting_haircut_total += quantity * recovery * delisting_haircut
+            orders.append({"date": date, "signal_date": previous_date, "symbol": symbol, "side": "sell",
+                           "status": "delisted_settlement", "reason": "no_quote_grace_expired",
+                           "quantity": quantity, "price": recovery * (1 - delisting_haircut),
+                           "commission": 0.0, "slippage": 0.0})
+            del holdings[symbol]
+            marks.pop(symbol, None)
+            factors.pop(symbol, None)
+            open_marks.pop(symbol, None)
+            last_quote_date.pop(symbol, None)
+            delisted_settlements += 1
+        nav_open = cash + sum(holdings[s] * open_marks.get(s, marks.get(s, 0.0)) for s in holdings)
         day_signal = signals.get(previous_date)
         traded_amount = 0.0
         commission_total = 0.0
@@ -159,7 +194,28 @@ def _simulate_account(
         if step % rebalance_every == 0 and day_signal is not None and not day_signal.empty:
             selection = day_signal if baseline else day_signal.loc[day_signal["score"] > 0]
             count = len(selection) if baseline else min(len(selection), top_k or max(1, math.ceil(len(selection) * top_fraction)))
-            selected = selection.head(count)
+            ranked = selection.head(count)
+            if baseline or hold_buffer <= 0:
+                selected = ranked
+                buffer_retained = 0
+            else:
+                # Rank-buffer retention: an existing holding is kept while it
+                # stays inside the wider window, instead of being sold the
+                # moment it slips one rank. This is the turnover control the
+                # Qlib TopkDropout workflow uses. Fresh entries still come only
+                # from the top ``count`` names, so new money is not spread
+                # thinner; the slot count stays fixed at ``count``.
+                wider_symbols = list(selection.head(count + hold_buffer)["symbol"])
+                keep = [symbol for symbol in wider_symbols if symbol in holdings]
+                for symbol in ranked["symbol"]:
+                    if len(keep) >= count:
+                        break
+                    if symbol not in keep:
+                        keep.append(symbol)
+                selected = selection.loc[selection["symbol"].isin(keep)].head(count)
+                buffer_retained = sum(1 for symbol in selected["symbol"] if symbol not in set(ranked["symbol"]))
+                buffer_retained_total += buffer_retained
+            count = len(selected)
             weight = min(1 / count, 1.0 if baseline else max_weight) if count else 0.0
             desired: dict[str, float] = {}
             for symbol in selected["symbol"]:
@@ -234,14 +290,27 @@ def _simulate_account(
                 slippage_total += slip
                 orders.append({"date": date, "signal_date": previous_date, "symbol": symbol, "side": "buy", "status": "filled", "reason": "", "quantity": amount, "price": price, "commission": fee, "slippage": slip})
         stale_today = 0
+        pending_settlement = 0
+        unsettled_today = 0
         for symbol in holdings:
             row = rows.get(symbol)
             if row and _positive(row.get("raw_close")):
                 marks[symbol] = float(row["raw_close"])
+                continue
+            # Every holding without a quote today is recorded, so a missing bar
+            # never silently disappears from the series. The distinction that
+            # matters for the research gate is whether the position is inside
+            # the documented settlement window (normal suspension) or has
+            # outlived it without being settled (an actual valuation defect).
+            stale_today += 1
+            age = session_pos[date] - session_pos.get(last_quote_date.get(symbol, date), session_pos[date])
+            if age < delisting_grace_sessions:
+                pending_settlement += 1
             else:
-                stale_today += 1
+                unsettled_today += 1
         stale_count += stale_today
-        nav = cash + sum(quantity * marks[symbol] for symbol, quantity in holdings.items())
+        unsettled_count += unsettled_today
+        nav = cash + sum(quantity * marks.get(symbol, 0.0) for symbol, quantity in holdings.items())
         cost = (commission_total + slippage_total) / previous_nav
         net = nav / previous_nav - 1
         records.append({
@@ -253,7 +322,14 @@ def _simulate_account(
         previous_nav = nav
     return pd.DataFrame(records), pd.DataFrame(orders, columns=["date", "signal_date", "symbol", "side", "status", "reason", "quantity", "price", "commission", "slippage"]), {
         "stale_valuation_count": stale_count,
+        "unsettled_valuation_count": unsettled_count,
         "corporate_action_adjustments": corporate_actions,
+        "delisted_settlements": delisted_settlements,
+        "delisting_haircut": float(delisting_haircut),
+        "delisting_haircut_total": float(delisting_haircut_total),
+        "pending_settlement_positions": pending_settlement,
+        "hold_buffer": int(hold_buffer),
+        "buffer_retained_orders": int(buffer_retained_total),
         "ending_holdings": holdings,
     }
 
@@ -269,11 +345,16 @@ def simulate_portfolio(
     initial_cash: float = 1_000_000,
     max_weight: float = 0.1,
     min_commission: float = 5.0,
+    hold_buffer: int = 0,
+    delisting_grace_sessions: int = 60,
+    delisting_haircut: float = 0.0,
 ) -> PortfolioResult:
     if not 0 < top_fraction <= 1 or not 0 < max_weight <= 1:
         raise ValueError("股票比例及单股仓位上限必须在 (0,1]。")
     if rebalance_every < 1 or min(cost_bps, slippage_bps, min_commission) < 0 or slippage_bps >= 10_000 or initial_cash <= 0 or (top_k is not None and top_k < 1):
         raise ValueError("调仓间隔、成本和初始资金设置无效。")
+    if hold_buffer < 0 or delisting_grace_sessions < 1 or not 0 <= delisting_haircut < 1:
+        raise ValueError("排名缓冲、退市结算宽限期或折价率设置无效。")
     if predictions.empty:
         raise ValueError("没有可回测的预测。")
     if "horizon" in predictions and predictions["horizon"].nunique() > 1:
@@ -304,7 +385,7 @@ def simulate_portfolio(
         dates = dates[dates <= signals["date"].max()]
     if dates.empty:
         raise ValueError("信号之后没有行情，无法模拟成交。")
-    kwargs = dict(panel=data, predictions=signals, dates=dates, top_fraction=top_fraction, top_k=top_k, rebalance_every=rebalance_every, cost_bps=cost_bps, slippage_bps=slippage_bps, initial_cash=initial_cash, max_weight=max_weight, min_commission=min_commission)
+    kwargs = dict(panel=data, predictions=signals, dates=dates, top_fraction=top_fraction, top_k=top_k, rebalance_every=rebalance_every, cost_bps=cost_bps, slippage_bps=slippage_bps, initial_cash=initial_cash, max_weight=max_weight, min_commission=min_commission, hold_buffer=hold_buffer, delisting_grace_sessions=delisting_grace_sessions, delisting_haircut=delisting_haircut)
     strategy, trades, details = _simulate_account(**kwargs, baseline=False)
     benchmark, _, bench_details = _simulate_account(**kwargs, baseline=True)
     strategy["benchmark_net_return"] = benchmark["net_return"].to_numpy()
@@ -314,6 +395,13 @@ def simulate_portfolio(
     metrics = performance_metrics(strategy)
     metrics.update(details)
     metrics["benchmark_stale_valuation_count"] = bench_details["stale_valuation_count"]
+    metrics["benchmark_unsettled_valuation_count"] = bench_details["unsettled_valuation_count"]
+    metrics["benchmark_pending_settlement_positions"] = bench_details["pending_settlement_positions"]
+    metrics["benchmark_delisted_settlements"] = bench_details["delisted_settlements"]
+    metrics["pending_settlement_positions"] = details["pending_settlement_positions"]
     metrics["execution_data_complete"] = all(column in data and data[column].notna().all() for column in ("raw_open", "raw_close", "raw_preclose", "tradestatus", "is_st"))
-    metrics["execution_assumptions"] = "次日开盘、保守涨跌停限制、现金与整手；固定综合费率和滑点；公司行动按复权因子近似再投资；缺价持仓保留上次估值，退市回收和特殊规则未完整建模。"
+    metrics["execution_assumptions"] = (
+        f"次日开盘、保守涨跌停限制、现金与整手；固定综合费率和滑点；公司行动按复权因子近似再投资；"
+        f"连续 {delisting_grace_sessions} 个交易日无行情视为退市，按最后价格扣减 {delisting_haircut:.0%} 后结算为现金；"
+        f"排名缓冲 {hold_buffer} 位；退市实际回收现金、换股比例与特殊规则仍未完整建模。")
     return PortfolioResult(strategy, trades, metrics)
