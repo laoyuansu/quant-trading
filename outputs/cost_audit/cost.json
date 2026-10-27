@@ -1,0 +1,169 @@
+{
+  "generated_at": "2026-10-27T19:39:08.495563",
+  "source_predictions": "D:\\Codex\\量化炒股\\outputs\\research\\experiments\\lightgbm15_h10\\212589b0b7efeab8\\predictions.csv",
+  "note": "离线测量，未训练、未记账、不计入实验预算",
+  "fee_schedule_bps": {
+    "commission": 2.5,
+    "stamp_duty_sell_only": 5.0,
+    "transfer_fee": 0.1,
+    "round_trip": 10.2,
+    "equivalent_per_side": 5.1
+  },
+  "orders": {
+    "filled": 2214,
+    "notional": 244923976.13270682,
+    "median_notional": 125880.0,
+    "median_participation": 0.0003325171882789228,
+    "p95_participation": 0.0018796981678414926,
+    "max_participation": 0.004301962936499236
+  },
+  "fees": {
+    "notional": 244923976.13270682,
+    "commission": 61230.99403317671,
+    "stamp_duty": 61015.626566353414,
+    "transfer_fee": 2449.2397613270687,
+    "total": 124695.86036085719,
+    "effective_bps": 5.091206762595321
+  },
+  "slippage_scan": [
+    {
+      "slippage_bps": 0,
+      "round_trip_bps": 10.2,
+      "net": 0.6147242024161395,
+      "benchmark": 0.11591854232207166,
+      "excess": 0.4988056600940678,
+      "mdd": -0.24252974928431648
+    },
+    {
+      "slippage_bps": 2,
+      "round_trip_bps": 14.2,
+      "net": 0.5535903580889159,
+      "benchmark": 0.11470838573360997,
+      "excess": 0.4388819723553059,
+      "mdd": -0.24415765032613357
+    },
+    {
+      "slippage_bps": 4,
+      "round_trip_bps": 18.2,
+      "net": 0.5035295276333454,
+      "benchmark": 0.11331321816619777,
+      "excess": 0.3902163094671476,
+      "mdd": -0.2461546409668307
+    },
+    {
+      "slippage_bps": 5,
+      "round_trip_bps": 20.2,
+      "net": 0.47783221043514246,
+      "benchmark": 0.11490836865847776,
+      "excess": 0.3629238417766647,
+      "mdd": -0.24706725513510286
+    },
+    {
+      "slippage_bps": 6,
+      "round_trip_bps": 22.2,
+      "net": 0.4521773996863401,
+      "benchmark": 0.11240344229949129,
+      "excess": 0.3397739573868488,
+      "mdd": -0.2478133551374624
+    },
+    {
+      "slippage_bps": 8,
+      "round_trip_bps": 26.2,
+      "net": 0.40673639967387976,
+      "benchmark": 0.11217004367225569,
+      "excess": 0.29456635600162406,
+      "mdd": -0.24898507544940474
+    },
+    {
+      "slippage_bps": 10,
+      "round_trip_bps": 30.2,
+      "net": 0.3594753090276639,
+      "benchmark": 0.11121636670366453,
+      "excess": 0.24825894232399937,
+      "mdd": -0.24970382087223253
+    },
+    {
+      "slippage_bps": 12,
+      "round_trip_bps": 34.2,
+      "net": 0.30781978344698935,
+      "benchmark": 0.10991037441436391,
+      "excess": 0.19790940903262544,
+      "mdd": -0.25141732928223537
+    },
+    {
+      "slippage_bps": 14,
+      "round_trip_bps": 38.2,
+      "net": 0.2613756525940818,
+      "benchmark": 0.10750609252920484,
+      "excess": 0.15386956006487695,
+      "mdd": -0.2533340263688668
+    },
+    {
+      "slippage_bps": 15,
+      "round_trip_bps": 40.2,
+      "net": 0.23900999473903606,
+      "benchmark": 0.1066744234159942,
+      "excess": 0.13233557132304186,
+      "mdd": -0.25435226658187204
+    },
+    {
+      "slippage_bps": 16,
+      "round_trip_bps": 42.2,
+      "net": 0.21626092010188058,
+      "benchmark": 0.10610918932556812,
+      "excess": 0.11015173077631246,
+      "mdd": -0.2546571542507382
+    },
+    {
+      "slippage_bps": 18,
+      "round_trip_bps": 46.2,
+      "net": 0.17680582110369003,
+      "benchmark": 0.1053826538258178,
+      "excess": 0.07142316727787223,
+      "mdd": -0.2605722581635379
+    },
+    {
+      "slippage_bps": 20,
+      "round_trip_bps": 50.2,
+      "net": 0.13385792847918854,
+      "benchmark": 0.10437639956782307,
+      "excess": 0.029481528911365462,
+      "mdd": -0.2666035475363545
+    },
+    {
+      "slippage_bps": 21,
+      "round_trip_bps": 52.2,
+      "net": 0.11324126803174273,
+      "benchmark": 0.10397979704223137,
+      "excess": 0.009261470989511356,
+      "mdd": -0.2720845916852983
+    },
+    {
+      "slippage_bps": 22,
+      "round_trip_bps": 54.2,
+      "net": 0.09138280481815086,
+      "benchmark": 0.10250988670070327,
+      "excess": -0.011127081882552403,
+      "mdd": -0.27864086576435887
+    },
+    {
+      "slippage_bps": 25,
+      "round_trip_bps": 60.2,
+      "net": 0.038098154100243864,
+      "benchmark": 0.09708861476922359,
+      "excess": -0.05899046066897973,
+      "mdd": -0.29514662626487176
+    },
+    {
+      "slippage_bps": 30,
+      "round_trip_bps": 70.2,
+      "net": -0.05128077031608069,
+      "benchmark": 0.09296973588278568,
+      "excess": -0.14425050619886637,
+      "mdd": -0.3240555519991394
+    }
+  ],
+  "last_profitable_round_trip_bps": 52.2,
+  "first_unprofitable_round_trip_bps": 54.2,
+  "slippage_headroom_bps_per_side": 21.0
+}
