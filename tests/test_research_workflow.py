@@ -110,5 +110,40 @@ class ResearchWorkflowTests(unittest.TestCase):
         self.assertIn("事后", result.iloc[0]["status"])
 
 
+class CoverageGapTests(unittest.TestCase):
+    """An interrupted download must not silently shrink the cross-section."""
+
+    def _panel(self, latest_symbols, prior_symbols):
+        rows = [{"symbol": s, "date": pd.Timestamp("2026-10-23"), "close": 10.0} for s in prior_symbols]
+        rows += [{"symbol": s, "date": pd.Timestamp("2026-10-26"), "close": 10.0} for s in latest_symbols]
+        return pd.DataFrame(rows)
+
+    def test_missing_latest_bars_are_reported(self):
+        from quant_stock import cli
+        panel = self._panel(["000001", "000002"], ["000001", "000002", "000003"])
+        with patch.object(r, "get_universe", return_value=(["000001", "000002", "000003"], {})):
+            gaps = cli._coverage_gaps(panel, {})
+        self.assertEqual(gaps, ["000003"])
+
+    def test_a_newly_listed_name_is_not_a_gap(self):
+        # 000004 has no prior bar, so it was never part of the comparison set.
+        from quant_stock import cli
+        panel = self._panel(["000001", "000004"], ["000001"])
+        with patch.object(r, "get_universe", return_value=(["000001", "000004"], {})):
+            self.assertEqual(cli._coverage_gaps(panel, {}), [])
+
+    def test_names_outside_the_universe_are_ignored(self):
+        from quant_stock import cli
+        panel = self._panel(["000001"], ["000001", "600000"])
+        with patch.object(r, "get_universe", return_value=(["000001"], {})):
+            self.assertEqual(cli._coverage_gaps(panel, {}), [])
+
+    def test_complete_session_reports_nothing(self):
+        from quant_stock import cli
+        panel = self._panel(["000001", "000002"], ["000001", "000002"])
+        with patch.object(r, "get_universe", return_value=(["000001", "000002"], {})):
+            self.assertEqual(cli._coverage_gaps(panel, {}), [])
+
+
 if __name__ == "__main__":
     unittest.main()

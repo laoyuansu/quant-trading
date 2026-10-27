@@ -72,8 +72,42 @@ def command_backtest(args: argparse.Namespace) -> None:
     run_research(config, only=[f'lightgbm15_h{args.horizon}'])
 
 
+def _coverage_gaps(panel, config: dict) -> list[str]:
+    """Symbols that traded on the newest session but have no bar for it.
+
+    ``data_quality`` checks that every row present on the latest date is complete,
+    which is a different question from whether every security is present at all.
+    An interrupted download satisfies it: 31 of 60 names carry the new session,
+    the other 29 are simply absent, and the panel looks complete because nothing
+    it contains is null. Scoring a cross-sectional model on a 31-name universe
+    while reporting a 60-name one would silently change the strategy.
+
+    A name that genuinely did not trade (suspension) is still absent, so this
+    reports the gap rather than refusing outright; the caller decides.
+    """
+    import pandas as pd
+    from .research import get_universe
+    symbols, _ = get_universe(config)
+    latest = pd.Timestamp(panel["date"].max())
+    present = set(panel.loc[panel["date"] == latest, "symbol"].astype(str).str.zfill(6))
+    previous = sorted(pd.Timestamp(d) for d in panel["date"].unique() if pd.Timestamp(d) < latest)
+    if not previous:
+        return []
+    prior = set(panel.loc[panel["date"] == previous[-1], "symbol"].astype(str).str.zfill(6))
+    expected = {str(s).zfill(6) for s in symbols} & prior
+    return sorted(expected - present)
+
+
 def command_predict(args: argparse.Namespace) -> None:
-    candidates = generate_latest(_load_config(args.config))
+    config = _load_config(args.config)
+    panel, _ = research_panel(config)
+    gaps = _coverage_gaps(panel, config)
+    if gaps:
+        raise SystemExit(
+            f"最新交易日的行情不完整：{len(gaps)} 只上一交易日有行情的证券缺少当日数据"
+            f"（{', '.join(gaps[:8])}{'…' if len(gaps) > 8 else ''}）。"
+            "现在生成预测会让横截面排序建立在缩小的股票池上。请先补齐行情。")
+    candidates = generate_latest(config)
     print(candidates[['symbol', 'horizon', 'rank', 'status', 'signal_date', 'earliest_execution_date']].head(15).to_string(index=False))
     print(f'已保存 {len(candidates)} 条研究预测至 {OUTPUT / "latest_candidates.csv"}')
 

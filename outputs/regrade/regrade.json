@@ -1,0 +1,150 @@
+{
+  "generated_at": "2026-10-27T20:49:01",
+  "note": "用现行 research_gate 重新评定既存产物；没有训练、没有写入实验账本、不改变冻结的筛选规则。旧产物未记录 unsettled_valuation_count，该阻塞项无法核验。",
+  "rows": [
+    {
+      "experiment_id": "momentum_h5",
+      "horizon": 5,
+      "stored_gate": "insufficient_data",
+      "stored_reason": "历史持仓存在缺失估值，保守维持原价的结果不足以通过筛选",
+      "current_gate": "failed",
+      "criteria_total": 6,
+      "criteria_passed": 0,
+      "failed_criteria": "扣费累计收益未超过同费率等权基准; 平均Rank IC未为正; 扣费夏普未为正; 最大回撤超过预设研究筛选上限30%; 提高成本后的累计收益未超过对应基准; 不超过一半季度取得正超额收益",
+      "positive_quarters": 0.2916666666666667,
+      "unverified_inputs": "unsettled_valuation_count; benchmark_unsettled_valuation_count"
+    },
+    {
+      "experiment_id": "ridge_h5",
+      "horizon": 5,
+      "stored_gate": "insufficient_data",
+      "stored_reason": "历史持仓存在缺失估值，保守维持原价的结果不足以通过筛选",
+      "current_gate": "failed",
+      "criteria_total": 6,
+      "criteria_passed": 1,
+      "failed_criteria": "扣费累计收益未超过同费率等权基准; 扣费夏普未为正; 最大回撤超过预设研究筛选上限30%; 提高成本后的累计收益未超过对应基准; 不超过一半季度取得正超额收益",
+      "positive_quarters": 0.25,
+      "unverified_inputs": "unsettled_valuation_count; benchmark_unsettled_valuation_count"
+    },
+    {
+      "experiment_id": "lightgbm15_h5",
+      "horizon": 5,
+      "stored_gate": "insufficient_data",
+      "stored_reason": "历史持仓存在缺失估值，保守维持原价的结果不足以通过筛选",
+      "current_gate": "failed",
+      "criteria_total": 6,
+      "criteria_passed": 2,
+      "failed_criteria": "扣费累计收益未超过同费率等权基准; 最大回撤超过预设研究筛选上限30%; 提高成本后的累计收益未超过对应基准; 不超过一半季度取得正超额收益",
+      "positive_quarters": 0.4583333333333333,
+      "unverified_inputs": "unsettled_valuation_count; benchmark_unsettled_valuation_count"
+    },
+    {
+      "experiment_id": "lightgbm31_h5",
+      "horizon": 5,
+      "stored_gate": "insufficient_data",
+      "stored_reason": "历史持仓存在缺失估值，保守维持原价的结果不足以通过筛选",
+      "current_gate": "failed",
+      "criteria_total": 6,
+      "criteria_passed": 3,
+      "failed_criteria": "最大回撤超过预设研究筛选上限30%; 提高成本后的累计收益未超过对应基准; 不超过一半季度取得正超额收益",
+      "positive_quarters": 0.4583333333333333,
+      "unverified_inputs": "unsettled_valuation_count; benchmark_unsettled_valuation_count"
+    },
+    {
+      "experiment_id": "momentum_h10",
+      "horizon": 10,
+      "stored_gate": "insufficient_data",
+      "stored_reason": "历史持仓存在缺失估值，保守维持原价的结果不足以通过筛选",
+      "current_gate": "failed",
+      "criteria_total": 6,
+      "criteria_passed": 0,
+      "failed_criteria": "扣费累计收益未超过同费率等权基准; 平均Rank IC未为正; 扣费夏普未为正; 最大回撤超过预设研究筛选上限30%; 提高成本后的累计收益未超过对应基准; 不超过一半季度取得正超额收益",
+      "positive_quarters": 0.2916666666666667,
+      "unverified_inputs": "unsettled_valuation_count; benchmark_unsettled_valuation_count"
+    },
+    {
+      "experiment_id": "ridge_h10",
+      "horizon": 10,
+      "stored_gate": "insufficient_data",
+      "stored_reason": "历史持仓存在缺失估值，保守维持原价的结果不足以通过筛选",
+      "current_gate": "failed",
+      "criteria_total": 6,
+      "criteria_passed": 2,
+      "failed_criteria": "扣费累计收益未超过同费率等权基准; 最大回撤超过预设研究筛选上限30%; 提高成本后的累计收益未超过对应基准; 不超过一半季度取得正超额收益",
+      "positive_quarters": 0.375,
+      "unverified_inputs": "unsettled_valuation_count; benchmark_unsettled_valuation_count"
+    },
+    {
+      "experiment_id": "lightgbm15_h10",
+      "horizon": 10,
+      "stored_gate": "insufficient_data",
+      "stored_reason": "历史持仓存在缺失估值，保守维持原价的结果不足以通过筛选",
+      "current_gate": "failed",
+      "criteria_total": 6,
+      "criteria_passed": 5,
+      "failed_criteria": "提高成本后的累计收益未超过对应基准",
+      "positive_quarters": 0.6666666666666666,
+      "unverified_inputs": "unsettled_valuation_count; benchmark_unsettled_valuation_count"
+    },
+    {
+      "experiment_id": "lightgbm31_h10",
+      "horizon": 10,
+      "stored_gate": "insufficient_data",
+      "stored_reason": "历史持仓存在缺失估值，保守维持原价的结果不足以通过筛选",
+      "current_gate": "failed",
+      "criteria_total": 6,
+      "criteria_passed": 2,
+      "failed_criteria": "扣费累计收益未超过同费率等权基准; 最大回撤超过预设研究筛选上限30%; 提高成本后的累计收益未超过对应基准; 不超过一半季度取得正超额收益",
+      "positive_quarters": 0.4166666666666667,
+      "unverified_inputs": "unsettled_valuation_count; benchmark_unsettled_valuation_count"
+    },
+    {
+      "experiment_id": "momentum_h20",
+      "horizon": 20,
+      "stored_gate": "insufficient_data",
+      "stored_reason": "历史持仓存在缺失估值，保守维持原价的结果不足以通过筛选",
+      "current_gate": "failed",
+      "criteria_total": 6,
+      "criteria_passed": 0,
+      "failed_criteria": "扣费累计收益未超过同费率等权基准; 平均Rank IC未为正; 扣费夏普未为正; 最大回撤超过预设研究筛选上限30%; 提高成本后的累计收益未超过对应基准; 不超过一半季度取得正超额收益",
+      "positive_quarters": 0.20833333333333334,
+      "unverified_inputs": "unsettled_valuation_count; benchmark_unsettled_valuation_count"
+    },
+    {
+      "experiment_id": "ridge_h20",
+      "horizon": 20,
+      "stored_gate": "insufficient_data",
+      "stored_reason": "历史持仓存在缺失估值，保守维持原价的结果不足以通过筛选",
+      "current_gate": "failed",
+      "criteria_total": 6,
+      "criteria_passed": 1,
+      "failed_criteria": "扣费累计收益未超过同费率等权基准; 扣费夏普未为正; 最大回撤超过预设研究筛选上限30%; 提高成本后的累计收益未超过对应基准; 不超过一半季度取得正超额收益",
+      "positive_quarters": 0.3333333333333333,
+      "unverified_inputs": "unsettled_valuation_count; benchmark_unsettled_valuation_count"
+    },
+    {
+      "experiment_id": "lightgbm15_h20",
+      "horizon": 20,
+      "stored_gate": "insufficient_data",
+      "stored_reason": "历史持仓存在缺失估值，保守维持原价的结果不足以通过筛选",
+      "current_gate": "failed",
+      "criteria_total": 6,
+      "criteria_passed": 2,
+      "failed_criteria": "扣费累计收益未超过同费率等权基准; 最大回撤超过预设研究筛选上限30%; 提高成本后的累计收益未超过对应基准; 不超过一半季度取得正超额收益",
+      "positive_quarters": 0.5,
+      "unverified_inputs": "unsettled_valuation_count; benchmark_unsettled_valuation_count"
+    },
+    {
+      "experiment_id": "lightgbm31_h20",
+      "horizon": 20,
+      "stored_gate": "insufficient_data",
+      "stored_reason": "历史持仓存在缺失估值，保守维持原价的结果不足以通过筛选",
+      "current_gate": "failed",
+      "criteria_total": 6,
+      "criteria_passed": 2,
+      "failed_criteria": "扣费累计收益未超过同费率等权基准; 最大回撤超过预设研究筛选上限30%; 提高成本后的累计收益未超过对应基准; 不超过一半季度取得正超额收益",
+      "positive_quarters": 0.4583333333333333,
+      "unverified_inputs": "unsettled_valuation_count; benchmark_unsettled_valuation_count"
+    }
+  ]
+}

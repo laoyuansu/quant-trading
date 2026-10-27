@@ -135,6 +135,30 @@ class PositionLogTests(unittest.TestCase):
         self.assertEqual(str(held["000001"]["entry_date"].date()), "2026-02-02")
 
 
+class RebalanceCadenceTests(unittest.TestCase):
+    def test_first_entry_always_passes(self):
+        # An empty ledger has no phase yet, so it must accept its first order.
+        self.assertTrue(paper.rebalance_due(pd.Timestamp("2026-10-26"), 10, None))
+
+    def test_rerunning_the_same_date_is_not_a_new_rebalance(self):
+        # Settling a date and re-recording it refreshes direction; it must not
+        # be treated as an extra rebalance or the cadence silently shortens.
+        anchor = pd.Timestamp("2026-10-20")
+        self.assertTrue(paper.rebalance_due(anchor, 10, anchor))
+
+    def test_date_before_the_last_rebalance_is_refused(self):
+        self.assertFalse(paper.rebalance_due(pd.Timestamp("2026-10-19"), 20, pd.Timestamp("2026-10-20")))
+
+    def test_off_schedule_date_is_refused(self):
+        # 2026-10-20 was a recorded rebalance; 2026-10-27 is only five sessions
+        # later, so booking it would halve the rebalance interval.
+        self.assertFalse(paper.rebalance_due(pd.Timestamp("2026-10-27"), 10, pd.Timestamp("2026-10-20")))
+
+    def test_horizon_sessions_later_passes(self):
+        # Ten trading sessions after 2026-10-20 is 2026-11-03.
+        self.assertTrue(paper.rebalance_due(pd.Timestamp("2026-11-03"), 10, pd.Timestamp("2026-10-20")))
+
+
 class OrderReplaceTests(unittest.TestCase):
     def test_same_signal_date_replaces_the_earlier_plan(self):
         # Direction depends on the position book, so re-recording one signal date

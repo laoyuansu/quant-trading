@@ -24,6 +24,9 @@ data/market_inventory/sources/
 # --- 运行期锁与进程文件 -----------------------------------------------------
 data/market/download.lock
 outputs/market/training/.run.lock
+# 下载与探针的逐行日志是过程输出，结论已写入 reports/。
+outputs/fetch_*.log
+outputs/*.log
 
 # --- 可重算的大型产物 -------------------------------------------------------
 # 保留 result.json / fold_metrics.csv / 汇总指标；逐行预测、模型二进制和

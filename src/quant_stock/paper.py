@@ -18,8 +18,6 @@ from __future__ import annotations
 
 import hashlib
 import json
-import os
-import uuid
 from pathlib import Path
 
 import numpy as np
@@ -95,13 +93,96 @@ def current_positions(positions_path: Path | None = None) -> dict[str, dict]:
     return held
 
 
-def record_orders(config: dict) -> pd.DataFrame:
+def _sessions_between(earlier, later) -> int | None:
+    """Signed count of trading sessions from `earlier` to `later`.
+
+    Positive when `later` is ahead: the sessions strictly after `earlier` and up
+    to and including `later`. Negative in the other order, so a caller can tell
+    "not yet due" from "already behind the booked date" instead of both collapsing
+    to zero.
+    """
+    from .research import calendar_dates
+    calendar = calendar_dates()
+    if len(calendar) == 0:
+        return None
+    earlier, later = pd.Timestamp(earlier).normalize(), pd.Timestamp(later).normalize()
+    if later >= earlier:
+        return int(((calendar > earlier) & (calendar <= later)).sum())
+    return -int(((calendar > later) & (calendar <= earlier)).sum())
+
+
+def last_signal_date(orders_path: Path | None = None):
+    """The most recent signal date already recorded, or None for an empty ledger."""
+    path = Path(orders_path) if orders_path is not None else ORDERS
+    if not path.exists():
+        return None
+    orders = pd.read_csv(path, dtype={"symbol": str})
+    if orders.empty or "signal_date" not in orders:
+        return None
+    return pd.to_datetime(orders["signal_date"], errors="coerce").max()
+
+
+def rebalance_due(signal_date, horizon: int, previous_signal=None) -> bool:
+    """Whether `horizon` trading sessions have passed since the last rebalance.
+
+    The backtest steps its counter from the first evaluated session, so its phase
+    is an artifact of where the prediction history happens to start. The ledger
+    is a forward measurement and cannot inherit that phase, so it defines its own
+    schedule: the first entry seeds it, and every later entry lands exactly
+    `horizon` sessions after the previous one.
+
+    Enforcing this matters more than it looks. Recording on an off-schedule date
+    halves the effective rebalance interval, which doubles turnover and would
+    make the measured execution cost describe a strategy nobody backtested.
+
+    Re-recording the same signal date is allowed — that is the settlement rerun,
+    which has to refresh the direction from the position book. An empty ledger
+    accepts its first entry; an unreadable calendar passes rather than freezing
+    the ledger.
+    """
+    if previous_signal is None:
+        return True
+    elapsed = _sessions_between(previous_signal, signal_date)
+    if elapsed is None:
+        return True
+    if elapsed < 0:
+        return False          # older than what is already booked: never a new rebalance
+    return elapsed % horizon == 0
+
+
+def _selected_horizon() -> int:
+    """The horizon of the experiment the summary names as primary.
+
+    Read from the research summary rather than from ``config.toml`` on purpose:
+    ``config.toml`` is hashed into every experiment cache key, so adding a key
+    there would invalidate all 12 cached runs and burn the remaining budget on a
+    re-train that proves nothing. The summary already records which experiment is
+    primary, and that is the strategy the ledger is meant to shadow.
+    """
+    path = PROJECT_ROOT / "outputs" / "research" / "summary.json"
+    if path.exists():
+        summary = json.loads(path.read_text(encoding="utf-8"))
+        horizon = (summary.get("metrics") or {}).get("horizon")
+        if horizon is not None:
+            try:
+                return int(horizon)
+            except (TypeError, ValueError):
+                pass
+    return 10
+
+
+def record_orders(config: dict, horizon: int | None = None) -> pd.DataFrame:
     """Freeze the planned order list for the next session, with its reference price.
 
     The reference price is the session's own opening price, which is the price the
     research backtest assumes. Recording it at signal time (before the session
     opens) is what makes a later comparison meaningful: the number cannot be
     chosen after seeing the outcome.
+
+    The horizon matters: ``latest_candidates`` stacks the 5/10/20-day models one
+    after another, so a bare ``head(top_k)`` records the 5-day list while every
+    later step assumes the 10-day one. The list is filtered to one horizon, and
+    the rebalance cadence is that horizon.
     """
     candidates_path = PROJECT_ROOT / "outputs" / "research" / "latest_candidates.csv"
     if not candidates_path.exists():
@@ -110,7 +191,13 @@ def record_orders(config: dict) -> pd.DataFrame:
     if candidates.empty:
         raise ValueError("候选为空，没有可记录的委托。")
 
-    top_k = int(config.get("research", {}).get("top_k", 10))
+    research = config.get("research", {})
+    horizon = int(horizon) if horizon is not None else _selected_horizon()
+    if "horizon" in candidates:
+        candidates = candidates.loc[pd.to_numeric(candidates["horizon"], errors="coerce") == horizon]
+        if candidates.empty:
+            raise ValueError(f"候选文件中没有 {horizon} 日模型的结果，无法记录与该周期一致的委托。")
+    top_k = int(research.get("top_k", 10))
     actionable = candidates.loc[candidates.get("status", "") == "条件满足"].head(top_k)
     if actionable.empty:
         # Fall back to the ranked head so the experiment still records what the
@@ -118,6 +205,12 @@ def record_orders(config: dict) -> pd.DataFrame:
         actionable = candidates.head(top_k)
     actionable = actionable.copy()
     actionable["symbol"] = actionable["symbol"].astype(str).str.zfill(6)
+    signal_date = pd.Timestamp(actionable["signal_date"].iloc[0])
+    previous = last_signal_date()
+    if not rebalance_due(signal_date, horizon, previous_signal=previous):
+        print(f"{signal_date.date()} 距上次调仓 {previous.date() if previous is not None else '-'} "
+              f"尚未满 {horizon} 个交易日，本轮不记录新委托；持仓与既有委托保持不变。")
+        return pd.read_csv(ORDERS, dtype={"symbol": str}) if ORDERS.exists() else pd.DataFrame()
     # Direction comes from the position log. A name currently held and still in
     # the target list is a top-up; a name not held is an entry; a name held but
     # no longer in the target list is an exit, and those exits have to be
@@ -146,12 +239,16 @@ def record_orders(config: dict) -> pd.DataFrame:
     ]
     combined["recorded_at"] = now()
     combined["holding_before"] = combined["symbol"].isin(held)
+    # Which model produced this list. Orders booked before this column existed
+    # carry no value; that is recorded as unknown rather than back-filled from
+    # the current config, which may no longer be the horizon that was used.
+    combined["horizon"] = horizon
     actionable = combined
     actionable["reference_price"] = np.nan   # filled once the session's open is known
     actionable["reference_source"] = "待回填：信号次日未复权开盘价"
     columns = ["order_id", "recorded_at", "signal_date", "earliest_execution_date", "symbol",
-               "action", "side", "side_basis", "holding_before", "score", "rank", "status",
-               "research_gate", "reference_price", "reference_source"]
+               "action", "side", "side_basis", "holding_before", "horizon",
+               "score", "rank", "status", "research_gate", "reference_price", "reference_source"]
     for column in columns:
         if column not in actionable:
             actionable[column] = np.nan
