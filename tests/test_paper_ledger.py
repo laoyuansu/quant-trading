@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import unittest
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
@@ -71,6 +72,102 @@ class ExecutionCostTests(unittest.TestCase):
             path.unlink(missing_ok=True)
         self.assertEqual(report["status"], "数据不足")
         self.assertEqual(report["n"], 0)
+
+
+class PositionLogTests(unittest.TestCase):
+    def _log(self, rows: list[dict]) -> Path:
+        path = paper.LEDGER / "_test_positions.csv"
+        paper.LEDGER.mkdir(parents=True, exist_ok=True)
+        pd.DataFrame(rows).to_csv(path, index=False, encoding="utf-8-sig")
+        return path
+
+    def test_open_then_close_leaves_nothing_held(self):
+        path = self._log([
+            {"order_id": "a", "entry_date": "2026-01-05", "symbol": "000001", "event": "OPEN", "side": "buy"},
+            {"order_id": "b", "entry_date": "2026-01-15", "symbol": "000001", "event": "CLOSE", "side": "sell"},
+        ])
+        try:
+            self.assertEqual(paper.current_positions(path), {})
+        finally:
+            path.unlink(missing_ok=True)
+
+    def test_closed_name_is_not_resurrected_by_an_older_open(self):
+        path = self._log([
+            {"order_id": "a", "entry_date": "2026-01-05", "symbol": "000001", "event": "OPEN", "side": "buy"},
+            {"order_id": "b", "entry_date": "2026-01-15", "symbol": "000001", "event": "CLOSE", "side": "sell"},
+            {"order_id": "c", "entry_date": "2026-01-20", "symbol": "000002", "event": "OPEN", "side": "buy"},
+        ])
+        try:
+            held = paper.current_positions(path)
+        finally:
+            path.unlink(missing_ok=True)
+        self.assertNotIn("000001", held)
+        self.assertIn("000002", held)
+        # The surviving position must keep the price paid for it, not the close.
+        self.assertEqual(str(held["000002"]["entry_date"].date()), "2026-01-20")
+
+    def test_events_are_ordered_by_date_not_by_file_order(self):
+        path = self._log([
+            {"order_id": "b", "entry_date": "2026-01-15", "symbol": "000001", "event": "CLOSE", "side": "sell"},
+            {"order_id": "a", "entry_date": "2026-01-05", "symbol": "000001", "event": "OPEN", "side": "buy"},
+        ])
+        try:
+            self.assertEqual(paper.current_positions(path), {})
+        finally:
+            path.unlink(missing_ok=True)
+
+    def test_missing_log_means_nothing_held(self):
+        path = paper.LEDGER / "_test_absent.csv"
+        path.unlink(missing_ok=True)
+        self.assertEqual(paper.current_positions(path), {})
+
+    def test_reopening_a_name_keeps_the_latest_entry(self):
+        path = self._log([
+            {"order_id": "a", "entry_date": "2026-01-05", "symbol": "000001", "event": "OPEN", "side": "buy"},
+            {"order_id": "b", "entry_date": "2026-01-15", "symbol": "000001", "event": "CLOSE", "side": "sell"},
+            {"order_id": "c", "entry_date": "2026-02-02", "symbol": "000001", "event": "OPEN", "side": "buy"},
+        ])
+        try:
+            held = paper.current_positions(path)
+        finally:
+            path.unlink(missing_ok=True)
+        self.assertIn("000001", held)
+        self.assertEqual(str(held["000001"]["entry_date"].date()), "2026-02-02")
+
+
+class OrderReplaceTests(unittest.TestCase):
+    def test_same_signal_date_replaces_the_earlier_plan(self):
+        # Direction depends on the position book, so re-recording one signal date
+        # after a settlement must overwrite that date instead of being ignored.
+        path = paper.LEDGER / "_test_orders.csv"
+        paper.LEDGER.mkdir(parents=True, exist_ok=True)
+        first = pd.DataFrame([{"order_id": "a", "signal_date": "2026-01-05", "symbol": "000001",
+                               "action": "open", "side": "buy"}])
+        paper._append_unique(path, first, ["order_id"])
+        second = pd.DataFrame([{"order_id": "a", "signal_date": "2026-01-05", "symbol": "000001",
+                                "action": "add", "side": "buy"}])
+        try:
+            merged = paper._append_unique(path, second, ["order_id"],
+                                          replace_where=("signal_date", "2026-01-05"))
+        finally:
+            path.unlink(missing_ok=True)
+        self.assertEqual(len(merged), 1)
+        self.assertEqual(merged.iloc[0]["action"], "add")
+
+    def test_other_signal_dates_are_preserved(self):
+        path = paper.LEDGER / "_test_orders2.csv"
+        paper.LEDGER.mkdir(parents=True, exist_ok=True)
+        old = pd.DataFrame([{"order_id": "a", "signal_date": "2026-01-04", "symbol": "000001",
+                             "action": "open", "side": "buy"}])
+        paper._append_unique(path, old, ["order_id"])
+        new = pd.DataFrame([{"order_id": "b", "signal_date": "2026-01-05", "symbol": "000002",
+                             "action": "open", "side": "buy"}])
+        try:
+            merged = paper._append_unique(path, new, ["order_id"],
+                                          replace_where=("signal_date", "2026-01-05"))
+        finally:
+            path.unlink(missing_ok=True)
+        self.assertEqual(len(merged), 2)
 
 
 if __name__ == "__main__":

@@ -31,13 +31,26 @@ from .research import now, research_panel, write_json
 LEDGER = PROJECT_ROOT / "outputs" / "paper" / "execution"
 ORDERS = LEDGER / "orders.csv"
 FILLS = LEDGER / "fills.csv"
+POSITIONS = LEDGER / "positions.csv"
 REPORT = LEDGER / "slippage_report.json"
 
 
-def _append_unique(path: Path, rows: pd.DataFrame, key: list[str]) -> pd.DataFrame:
-    """Append rows that are not already present, keeping the file immutable otherwise."""
+def _append_unique(path: Path, rows: pd.DataFrame, key: list[str],
+                   replace_where: tuple[str, object] | None = None) -> pd.DataFrame:
+    """Append rows that are not already present, keeping the file immutable otherwise.
+
+    ``replace_where`` allows one controlled exception: rows already stored for the
+    same value of that column are dropped and replaced. Recording orders needs
+    this, because the direction depends on the position book at the moment of
+    recording — re-running the same signal date after a settlement must not be
+    silently ignored in favour of the earlier, now-stale guess.
+    """
     if path.exists():
         existing = pd.read_csv(path, dtype={"symbol": str})
+        if replace_where is not None:
+            column, value = replace_where
+            if column in existing:
+                existing = existing.loc[existing[column] != value]
         for column in existing.columns:
             if column not in rows:
                 rows[column] = np.nan
@@ -49,6 +62,37 @@ def _append_unique(path: Path, rows: pd.DataFrame, key: list[str]) -> pd.DataFra
     frame = merged.copy()
     frame.to_csv(path, index=False, encoding="utf-8-sig")
     return frame
+
+
+def current_positions(positions_path: Path | None = None) -> dict[str, dict]:
+    """Replay the position event log into the set of names currently held.
+
+    The log is an append-only set of OPEN/CLOSE events, one per executed order.
+    Fills are deliberately *not* used as the position source: ``fills.csv``
+    contains sell rows too, so treating "has a fill" as "is held" would leave a
+    sold name marked as held forever. That defect was present before this log
+    existed and is what this function replaces.
+
+    A name is held when its most recent event is OPEN. Events are ordered by
+    entry date and then by order id, so the result does not depend on file order.
+    """
+    path = Path(positions_path) if positions_path is not None else POSITIONS
+    if not path.exists():
+        return {}
+    log = pd.read_csv(path, dtype={"symbol": str})
+    if log.empty:
+        return {}
+    log["symbol"] = log["symbol"].astype(str).str.zfill(6)
+    log["entry_date"] = pd.to_datetime(log["entry_date"], errors="coerce")
+    log = log.sort_values(["entry_date", "order_id"], kind="stable")
+    held: dict[str, dict] = {}
+    for event in log.itertuples():
+        symbol = str(event.symbol)
+        if str(event.event).upper() == "OPEN":
+            held[symbol] = {"entry_date": event.entry_date, "order_id": event.order_id}
+        else:
+            held.pop(symbol, None)
+    return held
 
 
 def record_orders(config: dict) -> pd.DataFrame:
@@ -74,32 +118,49 @@ def record_orders(config: dict) -> pd.DataFrame:
         actionable = candidates.head(top_k)
     actionable = actionable.copy()
     actionable["symbol"] = actionable["symbol"].astype(str).str.zfill(6)
-    # The candidate file carries no position state, so the buy/sell direction has
-    # to be derived from what the ledger already holds. Without this the row is
-    # still recorded, but it is marked unresolved rather than silently assumed
-    # to be a buy: a wrong side flips the sign of the measured cost.
-    held = set()
-    if FILLS.exists():
-        previous = pd.read_csv(FILLS, dtype={"symbol": str})
-        held = set(previous.loc[previous["status"] == "已回填", "symbol"].astype(str).str.zfill(6))
-    actionable["side"] = np.where(actionable["symbol"].isin(held), "sell", "buy")
-    actionable["side_basis"] = np.where(actionable["symbol"].isin(held), "台账中有该股记录", "台账中无该股记录，按开仓处理")
-    actionable["order_id"] = [
+    # Direction comes from the position log. A name currently held and still in
+    # the target list is a top-up; a name not held is an entry; a name held but
+    # no longer in the target list is an exit, and those exits have to be
+    # recorded explicitly because they are the other half of every rebalance.
+    held = current_positions()
+    target = set(actionable["symbol"])
+    in_target = actionable["symbol"].isin(held)
+    # Both cases buy: an entry and a top-up differ in size, not in direction.
+    actionable["side"] = "buy"
+    actionable["action"] = np.where(in_target, "add", "open")
+
+    exits = pd.DataFrame([
+        {"symbol": symbol, "action": "close", "side": "sell",
+         "side_basis": "持仓台账中有该股，但本期目标名单已无此股",
+         "score": np.nan, "rank": np.nan, "status": "退出",
+         "research_gate": actionable["research_gate"].iloc[0] if "research_gate" in actionable else np.nan,
+         "signal_date": actionable["signal_date"].iloc[0],
+         "earliest_execution_date": actionable["earliest_execution_date"].iloc[0]}
+        for symbol in sorted(set(held) - target)
+    ])
+    actionable["side_basis"] = np.where(in_target, "持仓台账中已有该股，本期仍在目标名单", "持仓台账中无该股，本期进入目标名单")
+    combined = pd.concat([actionable, exits], ignore_index=True) if not exits.empty else actionable
+    combined["order_id"] = [
         hashlib.sha256(f"{row.signal_date}|{row.symbol}|{row.side}".encode()).hexdigest()[:16]
-        for row in actionable.itertuples()
+        for row in combined.itertuples()
     ]
-    actionable["recorded_at"] = now()
+    combined["recorded_at"] = now()
+    combined["holding_before"] = combined["symbol"].isin(held)
+    actionable = combined
     actionable["reference_price"] = np.nan   # filled once the session's open is known
     actionable["reference_source"] = "待回填：信号次日未复权开盘价"
     columns = ["order_id", "recorded_at", "signal_date", "earliest_execution_date", "symbol",
-               "side", "side_basis", "score", "rank", "status", "research_gate",
-               "reference_price", "reference_source"]
+               "action", "side", "side_basis", "holding_before", "score", "rank", "status",
+               "research_gate", "reference_price", "reference_source"]
     for column in columns:
         if column not in actionable:
             actionable[column] = np.nan
     rows = actionable[columns]
     LEDGER.mkdir(parents=True, exist_ok=True)
-    return _append_unique(ORDERS, rows, ["order_id"])
+    # Re-running the same signal date replaces that date's plan: the direction is
+    # only knowable from the position book, which may have moved since.
+    return _append_unique(ORDERS, rows, ["order_id"],
+                          replace_where=("signal_date", rows["signal_date"].iloc[0]))
 
 
 def settle_orders(config: dict) -> pd.DataFrame:
@@ -124,6 +185,7 @@ def settle_orders(config: dict) -> pd.DataFrame:
     for order in orders.itertuples():
         entry = pd.to_datetime(order.earliest_execution_date, errors="coerce")
         record = {"order_id": order.order_id, "symbol": order.symbol, "side": order.side,
+                  "action": getattr(order, "action", "open" if order.side == "buy" else "close"),
                   "entry_date": entry, "reference_price": np.nan, "vwap": np.nan,
                   "open_vs_vwap_bps": np.nan, "settled_at": now(),
                   "status": "等待入场日行情"}
@@ -150,7 +212,31 @@ def settle_orders(config: dict) -> pd.DataFrame:
         rows.append(record)
     frame = pd.DataFrame(rows)
     LEDGER.mkdir(parents=True, exist_ok=True)
-    return _append_unique(FILLS, frame, ["order_id"])
+    settled = _append_unique(FILLS, frame, ["order_id"])
+    _sync_positions()
+    return settled
+
+
+def _sync_positions() -> pd.DataFrame:
+    """Mirror every settled fill into the position event log, once.
+
+    Only rows that actually produced a reference price become events: an order
+    still waiting for its session must not change what the book holds.
+    """
+    if not FILLS.exists():
+        return pd.DataFrame()
+    fills = pd.read_csv(FILLS, dtype={"symbol": str})
+    settled = fills.loc[fills["status"] == "已回填"].copy()
+    if settled.empty:
+        return pd.DataFrame()
+    settled["symbol"] = settled["symbol"].astype(str).str.zfill(6)
+    settled["event"] = np.where(
+        settled.get("action", pd.Series("", index=settled.index)).eq("close") | settled["side"].eq("sell"),
+        "CLOSE", "OPEN")
+    events = settled[["order_id", "entry_date", "symbol", "event", "side"]].copy()
+    events["recorded_at"] = now()
+    LEDGER.mkdir(parents=True, exist_ok=True)
+    return _append_unique(POSITIONS, events, ["order_id"])
 
 
 def summarise(fills_path: Path = FILLS, report_path: Path | None = None) -> dict:
