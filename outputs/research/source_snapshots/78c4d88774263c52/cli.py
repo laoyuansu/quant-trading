@@ -1,0 +1,158 @@
+from __future__ import annotations
+
+import argparse
+import json
+from pathlib import Path
+import tomllib
+
+from .data import DEFAULT_RAW_DIR, PROJECT_ROOT, download_many
+from .research import (
+    OUTPUT, check_entries, data_quality, experiment_plan, generate_latest, get_universe, now,
+    record_forecast, replay_forecasts, research_panel, run_research, write_json,
+)
+
+CONFIG_PATH = PROJECT_ROOT / 'config.toml'
+
+
+def _load_config(path: Path = CONFIG_PATH) -> dict:
+    with Path(path).open('rb') as stream:
+        return tomllib.load(stream)
+
+
+def _normalize_date(value: str) -> str:
+    if value.lower() == 'today':
+        return now().strftime('%Y%m%d')
+    import pandas as pd
+    return pd.Timestamp(value).strftime('%Y%m%d')
+
+
+def _symbols_from_arg(value: str | None, config: dict) -> list[str]:
+    return [item.strip() for item in value.split(',') if item.strip()] if value else get_universe(config)[0]
+
+
+def command_fetch(args: argparse.Namespace) -> None:
+    config = _load_config(args.config)
+    paths, failures = download_many(
+        symbols=_symbols_from_arg(args.symbols, config),
+        start_date=_normalize_date(args.start_date or str(config.get('start_date', '20150101'))),
+        end_date=_normalize_date(args.end_date or str(config.get('end_date', 'today'))),
+        adjust=args.adjust if args.adjust is not None else str(config.get('adjust', 'qfq')),
+        provider=args.provider or str(config.get('provider', 'baostock')), output_dir=DEFAULT_RAW_DIR,
+    )
+    print(f'已保存 {len(paths)} 只证券；失败 {len(failures)} 只。清单：data/manifest.json')
+
+
+def command_cohort(args: argparse.Namespace) -> None:
+    from .universe import fetch_historical_cohort, fetch_trade_calendar
+    result = fetch_historical_cohort(args.as_of, args.limit, args.end_date)
+    print(json.dumps({'selected': len(result['selected_symbols']), 'failed': result.get('failed_symbols', [])}, ensure_ascii=False))
+    print(json.dumps(fetch_trade_calendar(start_date=args.as_of, end_date=args.calendar_end), ensure_ascii=False))
+
+
+def command_research(args: argparse.Namespace) -> None:
+    config = _load_config(args.config)
+    if args.evaluation_start:
+        config.setdefault('research', {})['evaluation_start'] = args.evaluation_start
+    summary = run_research(config, only=args.only.split(',') if args.only else None)
+    print(json.dumps({'completed': summary['completed_experiments'], 'failed': summary['failed_experiments'],
+                      'selected': summary['selected_experiment'], 'gate': summary['research_gate']}, ensure_ascii=False, indent=2))
+
+
+def command_backtest(args: argparse.Namespace) -> None:
+    config = _load_config(args.config)
+    if args.train_end:
+        import pandas as pd
+        config.setdefault('research', {})['evaluation_start'] = str((pd.Timestamp(args.train_end) + pd.Timedelta(days=1)).date())
+    if args.cost_bps is not None:
+        config['cost_bps'] = args.cost_bps
+    if args.top_fraction is not None:
+        symbols, _ = get_universe(config)
+        config.setdefault('research', {})['top_k'] = max(1, int(len(symbols) * args.top_fraction))
+    run_research(config, only=[f'lightgbm15_h{args.horizon}'])
+
+
+def command_predict(args: argparse.Namespace) -> None:
+    candidates = generate_latest(_load_config(args.config))
+    print(candidates[['symbol', 'horizon', 'rank', 'status', 'signal_date', 'earliest_execution_date']].head(15).to_string(index=False))
+    print(f'已保存 {len(candidates)} 条研究预测至 {OUTPUT / "latest_candidates.csv"}')
+
+
+def command_doctor(args: argparse.Namespace) -> None:
+    panel, universe = research_panel(_load_config(args.config))
+    result = data_quality(panel, universe)
+    write_json(OUTPUT / 'quality.json', result)
+    print(json.dumps({k: value for k, value in result.items() if k not in {'coverage', 'universe'}}, ensure_ascii=False, indent=2, default=str))
+
+
+def command_paper_record(args: argparse.Namespace) -> None:
+    print(f'预测快照：{record_forecast()}')
+
+
+def command_paper_replay(args: argparse.Namespace) -> None:
+    result = replay_forecasts(_load_config(args.config))
+    print(result['status'].value_counts().to_string())
+    print('回放结果：outputs/paper/replay.csv')
+
+
+def command_check_entry(args: argparse.Namespace) -> None:
+    result = check_entries(_load_config(args.config))
+    print(result['entry_status'].value_counts().to_string())
+    print('模拟条件检查：outputs/research/entry_checks.csv；原预测保持不变。')
+
+
+def command_daily(args: argparse.Namespace) -> None:
+    if args.fetch:
+        command_fetch(argparse.Namespace(config=args.config, symbols=None, start_date=None, end_date=None, adjust=None, provider=None))
+    command_predict(args)
+    command_paper_record(args)
+    command_check_entry(args)
+    command_paper_replay(args)
+
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(prog='quant-stock', description='A股量化研究与候选分析工作台')
+    parser.add_argument('--config', type=Path, default=CONFIG_PATH, help='配置文件路径')
+    commands = parser.add_subparsers(dest='command', required=True)
+    fetch = commands.add_parser('fetch', help='更新当前研究股票池行情并保存版本')
+    fetch.add_argument('--symbols')
+    fetch.add_argument('--start-date')
+    fetch.add_argument('--end-date')
+    fetch.add_argument('--adjust', choices=('', 'qfq', 'hfq'))
+    fetch.add_argument('--provider', choices=('baostock', 'akshare'))
+    fetch.set_defaults(handler=command_fetch)
+    cohort = commands.add_parser('fetch-cohort', help='从历史日期成分建立固定队列并下载行情')
+    cohort.add_argument('--as-of', default='2015-01-05')
+    cohort.add_argument('--limit', type=int, default=60)
+    cohort.add_argument('--end-date', default='today')
+    cohort.add_argument('--calendar-end', default='2027-01-31')
+    cohort.set_defaults(handler=command_cohort)
+    research = commands.add_parser('research', help='执行预设滚动实验，最多24组，保存模型和最新研究候选')
+    research.add_argument('--only', help='仅执行计划中指定实验，逗号分隔；完整实验仍计入预算')
+    research.add_argument('--evaluation-start')
+    research.set_defaults(handler=command_research)
+    backtest = commands.add_parser('backtest', help='兼容入口：修正时序的LightGBM滚动回测')
+    backtest.add_argument('--train-end')
+    backtest.add_argument('--top-fraction', type=float)
+    backtest.add_argument('--cost-bps', type=float)
+    backtest.add_argument('--horizon', type=int, choices=(5, 10, 20), default=5)
+    backtest.set_defaults(handler=command_backtest)
+    for name, help_text, handler in (
+        ('predict', '重新拟合近期成熟标签并生成最新候选', command_predict),
+        ('doctor', '检查研究股票池、成交数据和交易日历', command_doctor),
+        ('paper-record', '保存不可覆盖的前瞻预测快照', command_paper_record),
+        ('paper-replay', '用后续行情回放前瞻观察记录', command_paper_replay),
+        ('check-entry', '用已知开盘报价检查模拟买入条件，不发送订单', command_check_entry),
+    ):
+        sub = commands.add_parser(name, help=help_text)
+        sub.set_defaults(handler=handler)
+    daily = commands.add_parser('daily', help='最新推理、前瞻记录及回放；--fetch先更新行情')
+    daily.add_argument('--fetch', action='store_true')
+    daily.set_defaults(handler=command_daily)
+    plan = commands.add_parser('plan', help='查看预设实验，不启动训练')
+    plan.set_defaults(handler=lambda args: print(json.dumps(experiment_plan(), ensure_ascii=False, indent=2)))
+    return parser
+
+
+def main() -> None:
+    args = build_parser().parse_args()
+    args.handler(args)

@@ -1,0 +1,131 @@
+{
+  "status": "completed_signal_research",
+  "generated_at": "2026-10-27 09:00:21.469458+08:00",
+  "data_fingerprint": "9ce640ac855132395f47",
+  "research_gate": "insufficient_data",
+  "run_dir": "D:\\Codex\\量化炒股\\outputs\\market\\training\\runs\\9ce640ac855132395f47",
+  "horizons": {
+    "5": {
+      "status": "completed",
+      "horizon": 5,
+      "experiment_id": "market_signal_lightgbm15_h5",
+      "data_fingerprint": "9ce640ac855132395f47",
+      "model_version": "fb6be4d19c509e513848",
+      "model_sha256": "5cd73a12ce395f4ac07607b6ccd5a86510cb2765d7847f0b9f55caeca5a9a153",
+      "trained_until": "2025-09-24",
+      "validation_until": "2026-10-26",
+      "folds": 5,
+      "evaluation_rows": 14792,
+      "rank_ic": 0.06001702277653943,
+      "latest_rows": 61,
+      "artifact_dir": "D:\\Codex\\量化炒股\\outputs\\market\\training\\runs\\9ce640ac855132395f47\\h5",
+      "completed_at": "2026-10-27 09:00:15.492258+08:00",
+      "fitted_scope": {
+        "train_rows": 45601,
+        "valid_rows": 15032,
+        "train_securities": 61,
+        "valid_securities": 60,
+        "train_start": "2022-08-08",
+        "valid_start": "2025-09-25",
+        "train_label_max": "2025-09-24",
+        "valid_label_max": "2026-10-26"
+      },
+      "research_gate": "insufficient_data",
+      "return_scope": "individual gross forward labels; no portfolio return claim"
+    },
+    "10": {
+      "status": "completed",
+      "horizon": 10,
+      "experiment_id": "market_signal_lightgbm15_h10",
+      "data_fingerprint": "9ce640ac855132395f47",
+      "model_version": "a934fbc4900a1c18d693",
+      "model_sha256": "9a59cbe394ab803559c56be3f96cafe255742758ae5f8054d24d5488ce735cba",
+      "trained_until": "2025-09-17",
+      "validation_until": "2026-10-26",
+      "folds": 5,
+      "evaluation_rows": 14493,
+      "rank_ic": 0.08483951587929266,
+      "latest_rows": 61,
+      "artifact_dir": "D:\\Codex\\量化炒股\\outputs\\market\\training\\runs\\9ce640ac855132395f47\\h10",
+      "completed_at": "2026-10-27 09:00:18.559644+08:00",
+      "fitted_scope": {
+        "train_rows": 45580,
+        "valid_rows": 15033,
+        "train_securities": 61,
+        "valid_securities": 60,
+        "train_start": "2022-07-25",
+        "valid_start": "2025-09-18",
+        "train_label_max": "2025-09-17",
+        "valid_label_max": "2026-10-26"
+      },
+      "research_gate": "insufficient_data",
+      "return_scope": "individual gross forward labels; no portfolio return claim"
+    },
+    "20": {
+      "status": "completed",
+      "horizon": 20,
+      "experiment_id": "market_signal_lightgbm15_h20",
+      "data_fingerprint": "9ce640ac855132395f47",
+      "model_version": "697742d160c33bd34810",
+      "model_sha256": "94f07ff457a4579c9dd0b80d9ac9606e2dc049a0a81d959d42253cf4be10120e",
+      "trained_until": "2025-09-03",
+      "validation_until": "2026-10-26",
+      "folds": 4,
+      "evaluation_rows": 13893,
+      "rank_ic": 0.06851066469125995,
+      "latest_rows": 61,
+      "artifact_dir": "D:\\Codex\\量化炒股\\outputs\\market\\training\\runs\\9ce640ac855132395f47\\h20",
+      "completed_at": "2026-10-27 09:00:21.375805+08:00",
+      "fitted_scope": {
+        "train_rows": 45582,
+        "valid_rows": 15033,
+        "train_securities": 61,
+        "valid_securities": 60,
+        "train_start": "2022-06-27",
+        "valid_start": "2025-09-04",
+        "train_label_max": "2025-09-03",
+        "valid_label_max": "2026-10-26"
+      },
+      "research_gate": "insufficient_data",
+      "return_scope": "individual gross forward labels; no portfolio return claim"
+    }
+  },
+  "signal_date": "2026-10-26",
+  "prediction_rows": 183,
+  "coverage": {
+    "inventory_count": 5917,
+    "available_count": 64,
+    "feature_ready_securities": 62,
+    "by_exchange": [
+      {
+        "exchange": "SSE",
+        "inventory_count": 2467,
+        "available_count": 2,
+        "rows": 4628,
+        "execution_complete_count": 2
+      },
+      {
+        "exchange": "SZSE",
+        "inventory_count": 3097,
+        "available_count": 61,
+        "rows": 168140,
+        "execution_complete_count": 61
+      },
+      {
+        "exchange": "BSE",
+        "inventory_count": 353,
+        "available_count": 1,
+        "rows": 583,
+        "execution_complete_count": 0
+      }
+    ],
+    "full_market_verified": false
+  },
+  "ai_events_used_for_training": false,
+  "limitations": [
+    "只覆盖本次实际取得并具备历史特征的证券；名录数不等于已训练数量。",
+    "历史代码映射、全市场历史资格及退市结算仍有未验证部分。",
+    "此阶段评估排序信号，尚未验证全市场可投资基准、成本与成交，所有输出仅为研究观察。",
+    "AI事件先独立前瞻记录，未用现代模型的历史解读冒充无污染训练特征。"
+  ]
+}

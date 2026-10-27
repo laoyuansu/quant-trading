@@ -1,0 +1,35 @@
+# --- 环境与临时文件 ---------------------------------------------------------
+.venv/
+.tmp/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# --- 第三方行情数据 ---------------------------------------------------------
+# BaoStock / 交易所名录的再分发需遵守来源条款（见 reports/SOURCES.md）。
+# 本地文件保留在磁盘，仓库只保存其哈希、范围与来源记录。
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+data/market/bars/
+data/market/features/
+data/market/sources/
+data/snapshots/
+data/events/documents/
+data/market_inventory/sources/
+
+# --- 运行期锁与进程文件 -----------------------------------------------------
+data/market/download.lock
+outputs/market/training/.run.lock
+
+# --- 可重算的大型产物 -------------------------------------------------------
+# 保留 result.json / fold_metrics.csv / 汇总指标；逐行预测、模型二进制和
+# 数据快照可由源码与本仓库中的参数重新生成，不入库。
+outputs/research/predictions.csv
+outputs/research/experiments/*/*/predictions.csv
+outputs/research/experiments/*/*/last_fold_model.joblib
+outputs/market/training/runs/*/data_snapshots/
+!outputs/.gitkeep

@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "checked_at": "2026-10-27T08:40:07.680438+08:00",
+  "as_of": "2026-10-27",
+  "status": "inventory_prepared_coverage_incomplete",
+  "source_status": "cached_master",
+  "source_provider": "baostock",
+  "source_snapshot": "D:\\Codex\\量化炒股\\data\\market_inventory\\sources\\stock_basic_bd97ab2ecfca48d942abdeb6bb393683e4efcaf7dca30d021dcbebbfa7f20676.csv",
+  "source_sha256": "bd97ab2ecfca48d942abdeb6bb393683e4efcaf7dca30d021dcbebbfa7f20676",
+  "cached_master_mtime": "2026-10-26T23:47:38.052305+08:00",
+  "refresh_error": null,
+  "source_rows": 9022,
+  "candidate_a_share_securities": 5563,
+  "excluded_rows": 3459,
+  "exchanges": [
+    {
+      "exchange": "SSE",
+      "candidate_securities": 2467,
+      "source_delisted_securities": 149,
+      "local_daily_files_present": 4,
+      "coverage_verified": false
+    },
+    {
+      "exchange": "SZSE",
+      "candidate_securities": 3096,
+      "source_delisted_securities": 191,
+      "local_daily_files_present": 62,
+      "coverage_verified": false
+    },
+    {
+      "exchange": "BSE",
+      "candidate_securities": 0,
+      "source_delisted_securities": 0,
+      "local_daily_files_present": 0,
+      "coverage_verified": false
+    }
+  ],
+  "listing_interval_states": {
+    "within_reported_listing_interval": 5223,
+    "delisted_by_date": 340
+  },
+  "outputs": {
+    "securities": "D:\\Codex\\量化炒股\\data\\market_inventory\\securities.csv",
+    "excluded": "D:\\Codex\\量化炒股\\data\\market_inventory\\excluded.csv"
+  },
+  "complete_all_a_coverage_verified": false,
+  "full_market_training_started": false,
+  "limitations": [
+    "Candidate inventory from one provider master, not independently reconciled with all exchange listings.",
+    "Listing intervals are source metadata, not reconstructed daily membership or trading eligibility.",
+    "Current status is retained for audit and does not exclude delisted securities from the inventory.",
+    "Exchange and code keys are not stable issuer IDs across code migration; historical mapping is unverified.",
+    "Local daily file presence does not establish identity, date coverage, execution fields, or model eligibility.",
+    "Terminal delisting cash/merger settlement and BSE historical data coverage are unverified.",
+    "Cached source modification time is filesystem metadata, not proof of original publication or availability."
+  ]
+}

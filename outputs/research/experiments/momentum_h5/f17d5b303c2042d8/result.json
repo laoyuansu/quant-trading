@@ -1,0 +1,51 @@
+{
+  "experiment_id": "momentum_h5",
+  "model_name": "momentum",
+  "model_kind": "momentum",
+  "horizon": 5,
+  "params": {},
+  "rebalance_every": 5,
+  "out_of_sample_sessions": 1405,
+  "strategy_total_return_net": -0.6248282189360046,
+  "strategy_annualized_return_net": -0.16124684879390117,
+  "strategy_max_drawdown_net": -0.731440825847988,
+  "strategy_sharpe_no_risk_free": -0.5928694117973762,
+  "benchmark_total_return_net": 0.1171181970241233,
+  "excess_total_return_net": -0.6641610690225881,
+  "information_ratio": -1.1424894610987213,
+  "mean_daily_turnover": 0.16758328171034556,
+  "mean_daily_trading_cost": 0.00025372859032241703,
+  "stale_valuation_count": 0,
+  "corporate_action_adjustments": 57,
+  "ending_holdings": {
+    "000002": 10700.0,
+    "000538": 600.0,
+    "000869": 2100.0,
+    "000503": 4700.0,
+    "000069": 21500.0,
+    "000402": 15900.0,
+    "000400": 1600.0,
+    "000156": 5100.0,
+    "000729": 3200.0,
+    "000917": 5500.0
+  },
+  "benchmark_stale_valuation_count": 494,
+  "execution_data_complete": true,
+  "execution_assumptions": "次日开盘、保守涨跌停限制、现金与整手；固定综合费率和滑点；公司行动按复权因子近似再投资；缺价持仓保留上次估值，退市回收和特殊规则未完整建模。",
+  "status": "completed",
+  "key": "f17d5b303c2042d8",
+  "artifact_dir": "D:\\Codex\\量化炒股\\outputs\\research\\experiments\\momentum_h5\\f17d5b303c2042d8",
+  "dataset": "78c4d88774263c52",
+  "fold_count": 24,
+  "rank_ic": -0.02084809090914923,
+  "completed_at": "2026-10-27T00:26:03.453075+08:00",
+  "excess_total_return": -0.7419464159601279,
+  "stress_excess_total_return": -0.8429863116545203,
+  "selection_score": -0.7419464159601279,
+  "gate": {
+    "status": "insufficient_data",
+    "reasons": [
+      "历史持仓存在缺失估值，保守维持原价的结果不足以通过筛选"
+    ]
+  }
+}

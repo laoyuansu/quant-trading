@@ -1,0 +1,334 @@
+from __future__ import annotations
+
+import hashlib
+import json
+import shutil
+import time
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Iterable
+
+import akshare as ak
+import baostock as bs
+import baostock.common.context as bs_context
+import pandas as pd
+
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+DEFAULT_RAW_DIR = PROJECT_ROOT / "data" / "raw"
+_COLUMN_NAMES = {
+    "日期": "date", "开盘": "open", "最高": "high", "最低": "low", "收盘": "close",
+    "成交量": "volume", "成交额": "amount", "换手率": "turnover", "turn": "turnover",
+    "涨跌幅": "pct_change_reported", "pctChg": "pct_change_reported", "isST": "is_st",
+}
+_NUMERIC_COLUMNS = ("open", "high", "low", "close", "preclose", "volume", "amount", "turnover",
+                    "pct_change_reported", "tradestatus", "is_st", "adjustflag")
+_REQUIRED_COLUMNS = ("date", "open", "high", "low", "close", "volume")
+
+
+def _utc_now() -> str:
+    return datetime.now(timezone.utc).isoformat()
+
+
+class _GuardedSocket:
+    """Bound each SDK request and detect EOF that the SDK's receive loop misses."""
+    def __init__(self, connection, seconds: float):
+        self.connection = connection
+        self.seconds = seconds
+        self.deadline = time.monotonic() + seconds
+
+    def settimeout(self, seconds: float) -> None:
+        self.seconds = seconds
+        self.connection.settimeout(seconds)
+
+    def send(self, value):
+        self.deadline = time.monotonic() + self.seconds
+        return self.connection.send(value)
+
+    def recv(self, size):
+        remaining = self.deadline - time.monotonic()
+        if remaining <= 0:
+            raise TimeoutError("BaoStock request exceeded its time limit")
+        self.connection.settimeout(remaining)
+        value = self.connection.recv(size)
+        if not value:
+            raise ConnectionError("BaoStock closed the connection before a complete response")
+        return value
+
+    def close(self):
+        return self.connection.close()
+
+
+def _configure_socket_timeout(seconds: float = 45.0) -> None:
+    connection = getattr(bs_context, "default_socket", None)
+    if connection is not None:
+        if not isinstance(connection, _GuardedSocket):
+            connection = _GuardedSocket(connection, seconds)
+            bs_context.default_socket = connection
+        connection.settimeout(seconds)
+
+
+def _close_baostock_session() -> None:
+    connection = getattr(bs_context, "default_socket", None)
+    try:
+        if connection is not None:
+            connection.settimeout(3.0)
+        bs.logout()
+    finally:
+        if connection is not None:
+            connection.close()
+            bs_context.default_socket = None
+
+
+def _write_json(path: Path, value: dict) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    if path.exists() and path.name in {"manifest.json", "universe.json"}:
+        digest = hashlib.sha256(path.read_bytes()).hexdigest()
+        archive = path.parent / "snapshots" / "metadata" / digest / path.name
+        archive.parent.mkdir(parents=True, exist_ok=True)
+        if not archive.exists():
+            shutil.copy2(path, archive)
+    temporary = path.with_suffix(path.suffix + ".tmp")
+    temporary.write_text(json.dumps(value, ensure_ascii=False, indent=2, allow_nan=False) + "\n", encoding="utf-8")
+    temporary.replace(path)
+
+
+def normalize_symbol(symbol: str) -> str:
+    value = str(symbol).strip().split(".")[-1]
+    if not value.isdigit() or len(value) > 6:
+        raise ValueError(f"Invalid A-share symbol: {symbol!r}")
+    return value.zfill(6)
+
+
+def normalize_daily_frame(frame: pd.DataFrame, symbol: str) -> pd.DataFrame:
+    if frame.empty:
+        raise ValueError(f"No daily rows returned for {symbol}")
+    result = frame.rename(columns={c: _COLUMN_NAMES[c] for c in frame if c in _COLUMN_NAMES}).copy()
+    missing = [c for c in _REQUIRED_COLUMNS if c not in result]
+    if missing:
+        raise ValueError(f"Market data for {symbol} is missing columns: {missing}")
+    result["date"] = pd.to_datetime(result["date"], errors="coerce")
+    for column in _NUMERIC_COLUMNS:
+        if column in result:
+            result[column] = pd.to_numeric(result[column], errors="coerce")
+    result["symbol"] = normalize_symbol(symbol)
+    result = result.dropna(subset=["date", "close"]).sort_values("date").drop_duplicates(["symbol", "date"], keep="last")
+    keep = ["symbol", "date", "open", "high", "low", "close", "volume"]
+    keep.extend(c for c in _NUMERIC_COLUMNS if c not in keep and c in result)
+    return result[keep].reset_index(drop=True)
+
+
+def _baostock_code(symbol: str) -> str:
+    if symbol.startswith(("5", "6", "9")):
+        exchange = "sh"
+    elif symbol.startswith(("0", "1", "2", "3")):
+        exchange = "sz"
+    elif symbol.startswith(("4", "8")):
+        exchange = "bj"
+    else:
+        raise ValueError(f"Cannot infer exchange for BaoStock symbol {symbol}")
+    return f"{exchange}.{symbol}"
+
+
+def result_frame(result) -> pd.DataFrame:
+    if result.error_code != "0":
+        raise RuntimeError(f"BaoStock query failed: {result.error_code} {result.error_msg}")
+    rows = []
+    while result.next():
+        rows.append(result.get_row_data())
+    if result.error_code != "0":
+        raise RuntimeError(f"BaoStock pagination failed: {result.error_code} {result.error_msg}")
+    # SDK next() may return False after a transport failure without changing
+    # error_code. A still-full final page means its completion is unverified.
+    if result.data and len(result.data) == int(result.per_page_count):
+        raise ConnectionError("BaoStock pagination stopped at a full page; response completeness is unknown")
+    return pd.DataFrame(rows, columns=result.fields)
+
+
+def _query_baostock_daily(symbol: str, start_date: str, end_date: str, adjust: str) -> pd.DataFrame:
+    flags = {"hfq": "1", "qfq": "2", "": "3"}
+    if adjust not in flags:
+        raise ValueError("BaoStock adjust must be 'qfq', 'hfq', or an empty string.")
+    code = _baostock_code(symbol)
+    fields = "date,open,high,low,close,preclose,volume,amount,adjustflag,turn,pctChg,tradestatus,isST"
+    start = pd.to_datetime(start_date).strftime("%Y-%m-%d")
+    end = pd.to_datetime(end_date).strftime("%Y-%m-%d")
+    frame = result_frame(bs.query_history_k_data_plus(code, fields, start_date=start, end_date=end, frequency="d", adjustflag=flags[adjust]))
+    if frame.empty:
+        raise ValueError(f"BaoStock returned no daily rows for {symbol}")
+    return frame
+
+
+def _baostock_daily_frame(symbol: str, start_date: str, end_date: str, adjust: str) -> pd.DataFrame:
+    login = bs.login()
+    if login.error_code != "0":
+        raise ConnectionError(f"BaoStock login failed: {login.error_code} {login.error_msg}")
+    _configure_socket_timeout()
+    try:
+        return _query_baostock_daily(symbol, start_date, end_date, adjust)
+    finally:
+        _close_baostock_session()
+
+
+def _register_file(path: Path, metadata: dict) -> None:
+    manifest_path = path.parent.parent / "manifest.json"
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8")) if manifest_path.exists() else {"schema_version": 2, "files": {}, "failures": []}
+    manifest.setdefault("files", {})[path.stem.replace("_daily", "")] = metadata
+    manifest["updated_at"] = _utc_now()
+    manifest["pricing_note"] = "OHLC are adjusted feature prices; raw_* are unadjusted execution/display prices."
+    _write_json(manifest_path, manifest)
+
+
+def _save_daily(frame: pd.DataFrame, symbol: str, provider: str, adjust: str, output_dir: Path, start_date: str, end_date: str) -> Path:
+    output_dir.mkdir(parents=True, exist_ok=True)
+    path = output_dir / f"{symbol}_daily.parquet"
+    downloaded_at = _utc_now()
+    frame["provider"], frame["adjust"], frame["downloaded_at"] = provider, adjust or "none", downloaded_at
+    previous_snapshot = None
+    if path.exists():
+        old_hash = hashlib.sha256(path.read_bytes()).hexdigest()
+        archive = output_dir.parent / "snapshots" / old_hash / path.name
+        archive.parent.mkdir(parents=True, exist_ok=True)
+        if not archive.exists():
+            shutil.copy2(path, archive)
+        previous_snapshot = str(archive.relative_to(output_dir.parent))
+    temporary = output_dir / f".{symbol}_daily.tmp.parquet"
+    frame.to_parquet(temporary, index=False)
+    temporary.replace(path)
+    invalid = frame[["open", "high", "low", "close"]].le(0).any(axis=1) | (frame["high"] < frame["low"])
+    _register_file(path, {
+        "path": str(path.relative_to(output_dir.parent)), "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
+        "provider": provider, "adjust": adjust or "none", "downloaded_at": downloaded_at,
+        "request_start": str(start_date), "request_end": str(end_date), "rows": len(frame),
+        "start": frame["date"].min().strftime("%Y-%m-%d"), "end": frame["date"].max().strftime("%Y-%m-%d"),
+        "raw_price_rows": int(frame["raw_close"].notna().sum()) if "raw_close" in frame else 0,
+        "status_rows": int(frame["tradestatus"].notna().sum()) if "tradestatus" in frame else 0,
+        "invalid_ohlc_rows": int(invalid.sum()), "previous_snapshot": previous_snapshot,
+    })
+    return path
+
+
+def _download_daily_logged(symbol: str, start_date: str, end_date: str, adjust: str, output_dir: Path) -> Path:
+    adjusted = normalize_daily_frame(_query_baostock_daily(symbol, start_date, end_date, adjust), symbol)
+    raw = adjusted.copy() if not adjust else normalize_daily_frame(_query_baostock_daily(symbol, start_date, end_date, ""), symbol)
+    cols = [c for c in ("open", "high", "low", "close", "preclose") if c in raw]
+    adjusted = adjusted.merge(raw[["date", *cols]].rename(columns={c: f"raw_{c}" for c in cols}), on="date", how="left", validate="one_to_one")
+    return _save_daily(adjusted, symbol, "baostock", adjust, output_dir, start_date, end_date)
+
+
+def download_daily(symbol: str, start_date: str, end_date: str, adjust: str = "qfq", provider: str = "baostock", output_dir: Path = DEFAULT_RAW_DIR) -> Path:
+    symbol, output_dir = normalize_symbol(symbol), Path(output_dir)
+    if provider == "baostock":
+        login = bs.login()
+        if login.error_code != "0":
+            raise ConnectionError(f"BaoStock login failed: {login.error_code} {login.error_msg}")
+        _configure_socket_timeout()
+        try:
+            return _download_daily_logged(symbol, start_date, end_date, adjust, output_dir)
+        finally:
+            _close_baostock_session()
+    if provider != "akshare":
+        raise ValueError(f"Unsupported data provider: {provider}")
+    adjusted = normalize_daily_frame(ak.stock_zh_a_hist(symbol=symbol, period="daily", start_date=start_date, end_date=end_date, adjust=adjust), symbol)
+    raw = adjusted.copy() if not adjust else normalize_daily_frame(ak.stock_zh_a_hist(symbol=symbol, period="daily", start_date=start_date, end_date=end_date, adjust=""), symbol)
+    cols = ["open", "high", "low", "close"]
+    adjusted = adjusted.merge(raw[["date", *cols]].rename(columns={c: f"raw_{c}" for c in cols}), on="date", how="left", validate="one_to_one")
+    return _save_daily(adjusted, symbol, provider, adjust, output_dir, start_date, end_date)
+
+
+def download_many(symbols: Iterable[str], start_date: str, end_date: str, adjust: str = "qfq", provider: str = "baostock", output_dir: Path = DEFAULT_RAW_DIR) -> tuple[list[Path], list[tuple[str, str]]]:
+    paths, failures, output_dir = [], [], Path(output_dir)
+    symbols = list(dict.fromkeys(normalize_symbol(s) for s in symbols))
+    if not symbols:
+        raise ValueError("No symbols configured. Add codes to config.toml or pass --symbols.")
+    if provider == "baostock":
+        login = bs.login()
+        if login.error_code != "0":
+            raise ConnectionError(f"BaoStock login failed: {login.error_code} {login.error_msg}")
+        _configure_socket_timeout()
+    try:
+        for index, symbol in enumerate(symbols, 1):
+            print(f"[{index}/{len(symbols)}] Downloading {symbol} ...", flush=True)
+            try:
+                path = _download_daily_logged(symbol, start_date, end_date, adjust, output_dir) if provider == "baostock" else download_daily(symbol, start_date, end_date, adjust, provider, output_dir)
+                paths.append(path)
+                print(f"  saved {path.name}", flush=True)
+            except Exception as exc:
+                failures.append((symbol, str(exc)))
+                print(f"  failed: {exc}", flush=True)
+                if provider == "baostock":
+                    _close_baostock_session()
+                    login = bs.login()
+                    if login.error_code != "0":
+                        break
+                    _configure_socket_timeout()
+            time.sleep(0.1)
+    finally:
+        if provider == "baostock":
+            _close_baostock_session()
+    manifest_path = output_dir.parent / "manifest.json"
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8")) if manifest_path.exists() else {"schema_version": 2, "files": {}}
+    manifest["last_fetch"] = {"symbols": symbols, "start": str(start_date), "end": str(end_date), "success_count": len(paths), "downloaded_at": _utc_now()}
+    manifest["failures"] = [{"symbol": s, "error": error} for s, error in failures]
+    _write_json(manifest_path, manifest)
+    if not paths:
+        raise RuntimeError("No data downloaded. " + "; ".join(f"{s}: {e}" for s, e in failures))
+    return paths, failures
+
+
+def load_panel(input_dir: Path = DEFAULT_RAW_DIR, symbols: Iterable[str] | None = None, start_date: str | None = None, end_date: str | None = None) -> pd.DataFrame:
+    input_dir = Path(input_dir)
+    selected = {normalize_symbol(s) for s in symbols} if symbols is not None else None
+    files = sorted(p for p in input_dir.glob("*_daily.parquet") if selected is None or p.stem.replace("_daily", "") in selected)
+    if not files:
+        raise FileNotFoundError(f"No selected *_daily.parquet files found in {input_dir}. Run fetch first.")
+    panel = pd.concat([pd.read_parquet(p) for p in files], ignore_index=True)
+    missing = [c for c in ("symbol", *_REQUIRED_COLUMNS) if c not in panel]
+    if missing:
+        raise ValueError(f"Local data is missing columns: {missing}")
+    panel["symbol"] = panel["symbol"].map(normalize_symbol)
+    panel["date"] = pd.to_datetime(panel["date"], errors="coerce")
+    panel = panel.dropna(subset=["symbol", "date", "close"])
+    if start_date:
+        panel = panel.loc[panel["date"] >= pd.Timestamp(start_date)]
+    if end_date and str(end_date).lower() != "today":
+        panel = panel.loc[panel["date"] <= pd.Timestamp(end_date)]
+    return panel.drop_duplicates(["symbol", "date"], keep="last").sort_values(["symbol", "date"]).reset_index(drop=True)
+
+
+def data_quality_summary(data_dir: Path | None = None) -> dict:
+    data_dir = Path(data_dir or (PROJECT_ROOT / "data"))
+    def read(name):
+        path = data_dir / name
+        return json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+    manifest, universe = read("manifest.json"), read("universe.json")
+    selected = universe.get("selected_symbols", [])
+    entries = manifest.get("files", {})
+    expected = selected or list(entries)
+    present = {p.stem.replace("_daily", "") for p in (data_dir / "raw").glob("*_daily.parquet")}
+    relevant = [entries[s] for s in expected if s in entries and s in present]
+    limitations = list(universe.get("limitations", []))
+    missing = [s for s in expected if s not in entries or s not in present]
+    hash_mismatches = [s for s in expected if s in entries and s in present and
+                       hashlib.sha256((data_dir / "raw" / f"{s}_daily.parquet").read_bytes()).hexdigest() != entries[s].get("sha256")]
+    if missing:
+        limitations.append(f"Missing selected daily files: {','.join(missing)}")
+    raw_missing = sum(max(0, int(e.get("rows", 0)) - int(e.get("raw_price_rows", 0))) for e in relevant)
+    status_missing = sum(max(0, int(e.get("rows", 0)) - int(e.get("status_rows", 0))) for e in relevant)
+    if raw_missing or status_missing:
+        limitations.append(f"Missing raw quote rows: {raw_missing}; missing trading-status rows: {status_missing}")
+    if hash_mismatches:
+        limitations.append(f"File hashes do not match manifest: {','.join(hash_mismatches)}")
+    dataset_version = hashlib.sha256(json.dumps({s: entries[s].get("sha256") for s in expected if s in entries}, sort_keys=True).encode()).hexdigest()[:16]
+    return {
+        "manifest": manifest, "universe": universe, "coverage": {
+            "selected_symbols": len(selected), "available_symbols": len(relevant),
+            "rows": sum(int(e.get("rows", 0)) for e in relevant), "missing_symbols": missing,
+            "hash_mismatches": hash_mismatches,
+            "raw_price_missing_rows": raw_missing, "status_missing_rows": status_missing,
+            "start": min((e["start"] for e in relevant), default=None),
+            "end": max((e["end"] for e in relevant), default=None),
+        }, "limitations": limitations, "source_verified": bool(universe.get("historical_snapshot_verified", False)),
+        "cohort_definition": universe.get("selection_method", "Unversioned demonstration files"),
+        "security_names": universe.get("security_names", {}), "calendar": read("calendar_metadata.json"),
+        "dataset_version": dataset_version,
+    }

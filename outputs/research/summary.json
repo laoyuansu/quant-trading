@@ -1,0 +1,1442 @@
+{
+  "generated_at": "2026-10-27T00:32:14.152392+08:00",
+  "status": "completed",
+  "dataset": "78c4d88774263c52",
+  "selected_experiment": "lightgbm31_h5",
+  "selected_by_horizon": {
+    "5": {
+      "experiment_id": "lightgbm31_h5",
+      "model_name": "lightgbm31",
+      "model_kind": "lightgbm",
+      "horizon": 5,
+      "params": {
+        "num_leaves": 31,
+        "learning_rate": 0.05
+      },
+      "rebalance_every": 5,
+      "out_of_sample_sessions": 1405,
+      "strategy_total_return_net": 0.133914809111229,
+      "strategy_annualized_return_net": 0.02279716214249139,
+      "strategy_max_drawdown_net": -0.35194342103582976,
+      "strategy_sharpe_no_risk_free": 0.21227532220284898,
+      "benchmark_total_return_net": 0.1171181970241233,
+      "excess_total_return_net": 0.01503566241410259,
+      "information_ratio": 0.08655267375284939,
+      "mean_daily_turnover": 0.20445177357592204,
+      "mean_daily_trading_cost": 0.0003079842280374709,
+      "stale_valuation_count": 0,
+      "corporate_action_adjustments": 68,
+      "ending_holdings": {
+        "000001": 9800.0,
+        "000581": 6300.0,
+        "000538": 2100.0,
+        "000651": 2800.0,
+        "000858": 1500.0,
+        "000400": 5000.0,
+        "000027": 18300.0,
+        "000895": 4700.0,
+        "000625": 16100.0,
+        "000060": 21400.0
+      },
+      "benchmark_stale_valuation_count": 494,
+      "execution_data_complete": true,
+      "execution_assumptions": "次日开盘、保守涨跌停限制、现金与整手；固定综合费率和滑点；公司行动按复权因子近似再投资；缺价持仓保留上次估值，退市回收和特殊规则未完整建模。",
+      "status": "completed",
+      "key": "9981de5e6ff7cb82",
+      "artifact_dir": "D:\\Codex\\量化炒股\\outputs\\research\\experiments\\lightgbm31_h5\\9981de5e6ff7cb82",
+      "dataset": "78c4d88774263c52",
+      "fold_count": 24,
+      "rank_ic": 0.013247522255063258,
+      "completed_at": "2026-10-27T00:27:49.582524+08:00",
+      "excess_total_return": 0.0167966120871057,
+      "stress_excess_total_return": -0.3705447633458909,
+      "selection_score": 0.0167966120871057,
+      "gate": {
+        "status": "insufficient_data",
+        "reasons": [
+          "历史持仓存在缺失估值，保守维持原价的结果不足以通过筛选"
+        ]
+      }
+    },
+    "10": {
+      "experiment_id": "lightgbm15_h10",
+      "model_name": "lightgbm15",
+      "model_kind": "lightgbm",
+      "horizon": 10,
+      "params": {
+        "num_leaves": 15,
+        "learning_rate": 0.03
+      },
+      "rebalance_every": 10,
+      "out_of_sample_sessions": 1405,
+      "strategy_total_return_net": 0.3604251737234845,
+      "strategy_annualized_return_net": 0.05675864865884517,
+      "strategy_max_drawdown_net": -0.25089276959790474,
+      "strategy_sharpe_no_risk_free": 0.3649238199002665,
+      "benchmark_total_return_net": 0.11253823288705367,
+      "excess_total_return_net": 0.2228120647981333,
+      "information_ratio": 0.381957865213052,
+      "mean_daily_turnover": 0.1266967440492462,
+      "mean_daily_trading_cost": 0.00019034184300046453,
+      "stale_valuation_count": 0,
+      "corporate_action_adjustments": 73,
+      "ending_holdings": {
+        "000001": 11800.0,
+        "000598": 19400.0,
+        "000538": 2500.0,
+        "000625": 19300.0,
+        "000651": 3400.0,
+        "000858": 1800.0,
+        "000338": 6560.543048950876,
+        "000895": 5700.0,
+        "000778": 37900.0,
+        "000825": 40600.0
+      },
+      "benchmark_stale_valuation_count": 494,
+      "execution_data_complete": true,
+      "execution_assumptions": "次日开盘、保守涨跌停限制、现金与整手；固定综合费率和滑点；公司行动按复权因子近似再投资；缺价持仓保留上次估值，退市回收和特殊规则未完整建模。",
+      "status": "completed",
+      "key": "212589b0b7efeab8",
+      "artifact_dir": "D:\\Codex\\量化炒股\\outputs\\research\\experiments\\lightgbm15_h10\\212589b0b7efeab8",
+      "dataset": "78c4d88774263c52",
+      "fold_count": 24,
+      "rank_ic": 0.024173532450086938,
+      "completed_at": "2026-10-27T00:29:28.180540+08:00",
+      "excess_total_return": 0.2478869408364308,
+      "stress_excess_total_return": -0.06745534322681923,
+      "selection_score": 0.2478869408364308,
+      "gate": {
+        "status": "insufficient_data",
+        "reasons": [
+          "历史持仓存在缺失估值，保守维持原价的结果不足以通过筛选"
+        ]
+      }
+    },
+    "20": {
+      "experiment_id": "lightgbm15_h20",
+      "model_name": "lightgbm15",
+      "model_kind": "lightgbm",
+      "horizon": 20,
+      "params": {
+        "num_leaves": 15,
+        "learning_rate": 0.03
+      },
+      "rebalance_every": 20,
+      "out_of_sample_sessions": 1405,
+      "strategy_total_return_net": -0.0626806368360674,
+      "strategy_annualized_return_net": -0.011543016814313245,
+      "strategy_max_drawdown_net": -0.3108378324898673,
+      "strategy_sharpe_no_risk_free": 0.04730203508900805,
+      "benchmark_total_return_net": 0.1204031472857725,
+      "excess_total_return_net": -0.16340884490138097,
+      "information_ratio": -0.24193432477040464,
+      "mean_daily_turnover": 0.06783934227976648,
+      "mean_daily_trading_cost": 0.00010191410108540753,
+      "stale_valuation_count": 0,
+      "corporate_action_adjustments": 64,
+      "ending_holdings": {
+        "000001": 8100.0,
+        "000338": 4510.373346153728,
+        "000538": 1700.0,
+        "000598": 13300.0,
+        "000778": 26200.0,
+        "000858": 1300.0,
+        "000895": 3900.0,
+        "000651": 2300.0,
+        "000625": 13300.0,
+        "000728": 13100.0
+      },
+      "benchmark_stale_valuation_count": 494,
+      "execution_data_complete": true,
+      "execution_assumptions": "次日开盘、保守涨跌停限制、现金与整手；固定综合费率和滑点；公司行动按复权因子近似再投资；缺价持仓保留上次估值，退市回收和特殊规则未完整建模。",
+      "status": "completed",
+      "key": "4aac4101116459e9",
+      "artifact_dir": "D:\\Codex\\量化炒股\\outputs\\research\\experiments\\lightgbm15_h20\\4aac4101116459e9",
+      "dataset": "78c4d88774263c52",
+      "fold_count": 24,
+      "rank_ic": 0.007512144717149089,
+      "completed_at": "2026-10-27T00:31:39.086435+08:00",
+      "excess_total_return": -0.1830837841218399,
+      "stress_excess_total_return": -0.3055690067629401,
+      "selection_score": -0.1830837841218399,
+      "gate": {
+        "status": "insufficient_data",
+        "reasons": [
+          "历史持仓存在缺失估值，保守维持原价的结果不足以通过筛选"
+        ]
+      }
+    }
+  },
+  "research_gate": {
+    "status": "insufficient_data",
+    "reasons": [
+      "历史持仓存在缺失估值，保守维持原价的结果不足以通过筛选"
+    ]
+  },
+  "data_quality": {
+    "status": "ready",
+    "issues": [],
+    "limitations": [
+      "Fixed historical cohort, not the evolving historical HS300 index and not all A shares.",
+      "Code-order subset is concentrated and does not represent the whole market.",
+      "Provider history has not been independently reconciled with exchange constituent notices.",
+      "Delisted names remain selected; missing terminal prices or cash settlement require explicit handling.",
+      "历史固定队列与全市场/动态指数不同；结论仅覆盖该队列，不外推为全A股有效。",
+      "日线不能还原盘口排队和成交量冲击，公司行动按复权价格与实际报价作近似处理。",
+      "历史评估已用于研究选择，不是从未查看过的最终测试；需要后续前瞻样本。"
+    ],
+    "coverage": [
+      {
+        "symbol": "000001",
+        "start_date": "2015-01-05T00:00:00",
+        "end_date": "2026-10-26T00:00:00",
+        "rows": 2868
+      },
+      {
+        "symbol": "000002",
+        "start_date": "2015-01-05T00:00:00",
+        "end_date": "2026-10-26T00:00:00",
+        "rows": 2868
+      },
+      {
+        "symbol": "000009",
+        "start_date": "2015-01-05T00:00:00",
+        "end_date": "2026-10-26T00:00:00",
+        "rows": 2868
+      },
+      {
+        "symbol": "000024",
+        "start_date": "2015-01-05T00:00:00",
+        "end_date": "2015-12-30T00:00:00",
+        "rows": 243
+      },
+      {
+        "symbol": "000027",
+        "start_date": "2015-01-05T00:00:00",
+        "end_date": "2026-10-26T00:00:00",
+        "rows": 2868
+      },
+      {
+        "symbol": "000039",
+        "start_date": "2015-01-05T00:00:00",
+        "end_date": "2026-10-26T00:00:00",
+        "rows": 2868
+      },
+      {
+        "symbol": "000060",
+        "start_date": "2015-01-05T00:00:00",
+        "end_date": "2026-10-26T00:00:00",
+        "rows": 2868
+      },
+      {
+        "symbol": "000061",
+        "start_date": "2015-01-05T00:00:00",
+        "end_date": "2026-10-26T00:00:00",
+        "rows": 2868
+      },
+      {
+        "symbol": "000063",
+        "start_date": "2015-01-05T00:00:00",
+        "end_date": "2026-10-26T00:00:00",
+        "rows": 2868
+      },
+      {
+        "symbol": "000069",
+        "start_date": "2015-01-05T00:00:00",
+        "end_date": "2026-10-26T00:00:00",
+        "rows": 2868
+      },
+      {
+        "symbol": "000100",
+        "start_date": "2015-01-05T00:00:00",
+        "end_date": "2026-10-26T00:00:00",
+        "rows": 2868
+      },
+      {
+        "symbol": "000156",
+        "start_date": "2015-01-05T00:00:00",
+        "end_date": "2026-10-26T00:00:00",
+        "rows": 2868
+      },
+      {
+        "symbol": "000157",
+        "start_date": "2015-01-05T00:00:00",
+        "end_date": "2026-10-26T00:00:00",
+        "rows": 2868
+      },
+      {
+        "symbol": "000333",
+        "start_date": "2015-01-05T00:00:00",
+        "end_date": "2026-10-26T00:00:00",
+        "rows": 2868
+      },
+      {
+        "symbol": "000338",
+        "start_date": "2015-01-05T00:00:00",
+        "end_date": "2026-10-26T00:00:00",
+        "rows": 2868
+      },
+      {
+        "symbol": "000400",
+        "start_date": "2015-01-05T00:00:00",
+        "end_date": "2026-10-26T00:00:00",
+        "rows": 2868
+      },
+      {
+        "symbol": "000401",
+        "start_date": "2015-01-05T00:00:00",
+        "end_date": "2026-10-26T00:00:00",
+        "rows": 2868
+      },
+      {
+        "symbol": "000402",
+        "start_date": "2015-01-05T00:00:00",
+        "end_date": "2026-10-26T00:00:00",
+        "rows": 2868
+      },
+      {
+        "symbol": "000413",
+        "start_date": "2015-01-05T00:00:00",
+        "end_date": "2024-10-11T00:00:00",
+        "rows": 2374
+      },
+      {
+        "symbol": "000423",
+        "start_date": "2015-01-05T00:00:00",
+        "end_date": "2026-10-26T00:00:00",
+        "rows": 2868
+      },
+      {
+        "symbol": "000425",
+        "start_date": "2015-01-05T00:00:00",
+        "end_date": "2026-10-26T00:00:00",
+        "rows": 2868
+      },
+      {
+        "symbol": "000503",
+        "start_date": "2015-01-05T00:00:00",
+        "end_date": "2026-10-26T00:00:00",
+        "rows": 2868
+      },
+      {
+        "symbol": "000536",
+        "start_date": "2015-01-05T00:00:00",
+        "end_date": "2026-10-26T00:00:00",
+        "rows": 2868
+      },
+      {
+        "symbol": "000538",
+        "start_date": "2015-01-05T00:00:00",
+        "end_date": "2026-10-26T00:00:00",
+        "rows": 2868
+      },
+      {
+        "symbol": "000559",
+        "start_date": "2015-01-05T00:00:00",
+        "end_date": "2026-10-26T00:00:00",
+        "rows": 2868
+      },
+      {
+        "symbol": "000562",
+        "start_date": "2015-01-05T00:00:00",
+        "end_date": "2015-01-26T00:00:00",
+        "rows": 16
+      },
+      {
+        "symbol": "000568",
+        "start_date": "2015-01-05T00:00:00",
+        "end_date": "2026-10-26T00:00:00",
+        "rows": 2868
+      },
+      {
+        "symbol": "000581",
+        "start_date": "2015-01-05T00:00:00",
+        "end_date": "2026-10-26T00:00:00",
+        "rows": 2868
+      },
+      {
+        "symbol": "000598",
+        "start_date": "2015-01-05T00:00:00",
+        "end_date": "2026-10-26T00:00:00",
+        "rows": 2868
+      },
+      {
+        "symbol": "000623",
+        "start_date": "2015-01-05T00:00:00",
+        "end_date": "2026-10-26T00:00:00",
+        "rows": 2868
+      },
+      {
+        "symbol": "000625",
+        "start_date": "2015-01-05T00:00:00",
+        "end_date": "2026-10-26T00:00:00",
+        "rows": 2868
+      },
+      {
+        "symbol": "000629",
+        "start_date": "2015-01-05T00:00:00",
+        "end_date": "2026-10-26T00:00:00",
+        "rows": 2868
+      },
+      {
+        "symbol": "000630",
+        "start_date": "2015-01-05T00:00:00",
+        "end_date": "2026-10-26T00:00:00",
+        "rows": 2868
+      },
+      {
+        "symbol": "000651",
+        "start_date": "2015-01-05T00:00:00",
+        "end_date": "2026-10-26T00:00:00",
+        "rows": 2868
+      },
+      {
+        "symbol": "000686",
+        "start_date": "2015-01-05T00:00:00",
+        "end_date": "2026-10-26T00:00:00",
+        "rows": 2868
+      },
+      {
+        "symbol": "000709",
+        "start_date": "2015-01-05T00:00:00",
+        "end_date": "2026-10-26T00:00:00",
+        "rows": 2868
+      },
+      {
+        "symbol": "000725",
+        "start_date": "2015-01-05T00:00:00",
+        "end_date": "2026-10-26T00:00:00",
+        "rows": 2868
+      },
+      {
+        "symbol": "000728",
+        "start_date": "2015-01-05T00:00:00",
+        "end_date": "2026-10-26T00:00:00",
+        "rows": 2868
+      },
+      {
+        "symbol": "000729",
+        "start_date": "2015-01-05T00:00:00",
+        "end_date": "2026-10-26T00:00:00",
+        "rows": 2868
+      },
+      {
+        "symbol": "000750",
+        "start_date": "2015-01-05T00:00:00",
+        "end_date": "2026-10-26T00:00:00",
+        "rows": 2868
+      },
+      {
+        "symbol": "000768",
+        "start_date": "2015-01-05T00:00:00",
+        "end_date": "2026-10-26T00:00:00",
+        "rows": 2868
+      },
+      {
+        "symbol": "000776",
+        "start_date": "2015-01-05T00:00:00",
+        "end_date": "2026-10-26T00:00:00",
+        "rows": 2868
+      },
+      {
+        "symbol": "000778",
+        "start_date": "2015-01-05T00:00:00",
+        "end_date": "2026-10-26T00:00:00",
+        "rows": 2868
+      },
+      {
+        "symbol": "000783",
+        "start_date": "2015-01-05T00:00:00",
+        "end_date": "2026-10-26T00:00:00",
+        "rows": 2868
+      },
+      {
+        "symbol": "000792",
+        "start_date": "2015-01-05T00:00:00",
+        "end_date": "2026-10-26T00:00:00",
+        "rows": 2868
+      },
+      {
+        "symbol": "000793",
+        "start_date": "2015-01-05T00:00:00",
+        "end_date": "2026-10-26T00:00:00",
+        "rows": 2868
+      },
+      {
+        "symbol": "000800",
+        "start_date": "2015-01-05T00:00:00",
+        "end_date": "2026-10-26T00:00:00",
+        "rows": 2868
+      },
+      {
+        "symbol": "000825",
+        "start_date": "2015-01-05T00:00:00",
+        "end_date": "2026-10-26T00:00:00",
+        "rows": 2868
+      },
+      {
+        "symbol": "000826",
+        "start_date": "2015-01-05T00:00:00",
+        "end_date": "2026-10-26T00:00:00",
+        "rows": 2868
+      },
+      {
+        "symbol": "000831",
+        "start_date": "2015-01-05T00:00:00",
+        "end_date": "2026-10-26T00:00:00",
+        "rows": 2868
+      },
+      {
+        "symbol": "000839",
+        "start_date": "2015-01-05T00:00:00",
+        "end_date": "2026-10-26T00:00:00",
+        "rows": 2868
+      },
+      {
+        "symbol": "000858",
+        "start_date": "2015-01-05T00:00:00",
+        "end_date": "2026-10-26T00:00:00",
+        "rows": 2868
+      },
+      {
+        "symbol": "000869",
+        "start_date": "2015-01-05T00:00:00",
+        "end_date": "2026-10-26T00:00:00",
+        "rows": 2868
+      },
+      {
+        "symbol": "000876",
+        "start_date": "2015-01-05T00:00:00",
+        "end_date": "2026-10-26T00:00:00",
+        "rows": 2868
+      },
+      {
+        "symbol": "000878",
+        "start_date": "2015-01-05T00:00:00",
+        "end_date": "2026-10-26T00:00:00",
+        "rows": 2868
+      },
+      {
+        "symbol": "000883",
+        "start_date": "2015-01-05T00:00:00",
+        "end_date": "2026-10-26T00:00:00",
+        "rows": 2868
+      },
+      {
+        "symbol": "000895",
+        "start_date": "2015-01-05T00:00:00",
+        "end_date": "2026-10-26T00:00:00",
+        "rows": 2868
+      },
+      {
+        "symbol": "000898",
+        "start_date": "2015-01-05T00:00:00",
+        "end_date": "2026-10-26T00:00:00",
+        "rows": 2868
+      },
+      {
+        "symbol": "000917",
+        "start_date": "2015-01-05T00:00:00",
+        "end_date": "2026-10-26T00:00:00",
+        "rows": 2868
+      },
+      {
+        "symbol": "000937",
+        "start_date": "2015-01-05T00:00:00",
+        "end_date": "2026-10-26T00:00:00",
+        "rows": 2868
+      }
+    ],
+    "latest_date": "2026-10-26T00:00:00",
+    "symbols": 60,
+    "rows": 166109,
+    "execution_data_complete": true,
+    "calendar_current": true,
+    "data_age_sessions": 0,
+    "is_stale": false,
+    "universe": {
+      "schema_version": 1,
+      "type": "fixed_historical_cohort",
+      "as_of": "2015-01-05",
+      "created_at": "2026-10-26T15:47:38.072040+00:00",
+      "provider": "baostock",
+      "membership_snapshot": "data\\hs300_members_2015-01-05.csv",
+      "membership_count": 300,
+      "selected_symbols": [
+        "000001",
+        "000002",
+        "000009",
+        "000024",
+        "000027",
+        "000039",
+        "000060",
+        "000061",
+        "000063",
+        "000069",
+        "000100",
+        "000156",
+        "000157",
+        "000333",
+        "000338",
+        "000400",
+        "000401",
+        "000402",
+        "000413",
+        "000423",
+        "000425",
+        "000503",
+        "000536",
+        "000538",
+        "000559",
+        "000562",
+        "000568",
+        "000581",
+        "000598",
+        "000623",
+        "000625",
+        "000629",
+        "000630",
+        "000651",
+        "000686",
+        "000709",
+        "000725",
+        "000728",
+        "000729",
+        "000750",
+        "000768",
+        "000776",
+        "000778",
+        "000783",
+        "000792",
+        "000793",
+        "000800",
+        "000825",
+        "000826",
+        "000831",
+        "000839",
+        "000858",
+        "000869",
+        "000876",
+        "000878",
+        "000883",
+        "000895",
+        "000898",
+        "000917",
+        "000937"
+      ],
+      "selection_method": "first 60 codes sorted ascending from historical HS300 snapshot; no current status filter",
+      "members": [
+        {
+          "updateDate": "2015-01-05",
+          "code": "sz.000001",
+          "code_name": "平安银行",
+          "symbol": "000001",
+          "ipoDate": "1991-04-03",
+          "outDate": "",
+          "type": "1",
+          "status": "1"
+        },
+        {
+          "updateDate": "2015-01-05",
+          "code": "sz.000002",
+          "code_name": "万科A",
+          "symbol": "000002",
+          "ipoDate": "1991-01-29",
+          "outDate": "",
+          "type": "1",
+          "status": "1"
+        },
+        {
+          "updateDate": "2015-01-05",
+          "code": "sz.000009",
+          "code_name": "中国宝安",
+          "symbol": "000009",
+          "ipoDate": "1991-06-25",
+          "outDate": "",
+          "type": "1",
+          "status": "1"
+        },
+        {
+          "updateDate": "2015-01-05",
+          "code": "sz.000024",
+          "code_name": "招商地产",
+          "symbol": "000024",
+          "ipoDate": "1993-06-07",
+          "outDate": "2015-12-30",
+          "type": "1",
+          "status": "0"
+        },
+        {
+          "updateDate": "2015-01-05",
+          "code": "sz.000027",
+          "code_name": "深圳能源",
+          "symbol": "000027",
+          "ipoDate": "1993-09-03",
+          "outDate": "",
+          "type": "1",
+          "status": "1"
+        },
+        {
+          "updateDate": "2015-01-05",
+          "code": "sz.000039",
+          "code_name": "中集集团",
+          "symbol": "000039",
+          "ipoDate": "1994-04-08",
+          "outDate": "",
+          "type": "1",
+          "status": "1"
+        },
+        {
+          "updateDate": "2015-01-05",
+          "code": "sz.000060",
+          "code_name": "中金岭南",
+          "symbol": "000060",
+          "ipoDate": "1997-01-23",
+          "outDate": "",
+          "type": "1",
+          "status": "1"
+        },
+        {
+          "updateDate": "2015-01-05",
+          "code": "sz.000061",
+          "code_name": "农产品",
+          "symbol": "000061",
+          "ipoDate": "1997-01-10",
+          "outDate": "",
+          "type": "1",
+          "status": "1"
+        },
+        {
+          "updateDate": "2015-01-05",
+          "code": "sz.000063",
+          "code_name": "中兴通讯",
+          "symbol": "000063",
+          "ipoDate": "1997-11-18",
+          "outDate": "",
+          "type": "1",
+          "status": "1"
+        },
+        {
+          "updateDate": "2015-01-05",
+          "code": "sz.000069",
+          "code_name": "华侨城A",
+          "symbol": "000069",
+          "ipoDate": "1997-09-10",
+          "outDate": "",
+          "type": "1",
+          "status": "1"
+        },
+        {
+          "updateDate": "2015-01-05",
+          "code": "sz.000100",
+          "code_name": "TCL集团",
+          "symbol": "000100",
+          "ipoDate": "2004-01-30",
+          "outDate": "",
+          "type": "1",
+          "status": "1"
+        },
+        {
+          "updateDate": "2015-01-05",
+          "code": "sz.000156",
+          "code_name": "华数传媒",
+          "symbol": "000156",
+          "ipoDate": "2000-09-06",
+          "outDate": "",
+          "type": "1",
+          "status": "1"
+        },
+        {
+          "updateDate": "2015-01-05",
+          "code": "sz.000157",
+          "code_name": "中联重科",
+          "symbol": "000157",
+          "ipoDate": "2000-10-12",
+          "outDate": "",
+          "type": "1",
+          "status": "1"
+        },
+        {
+          "updateDate": "2015-01-05",
+          "code": "sz.000333",
+          "code_name": "美的集团",
+          "symbol": "000333",
+          "ipoDate": "2013-09-18",
+          "outDate": "",
+          "type": "1",
+          "status": "1"
+        },
+        {
+          "updateDate": "2015-01-05",
+          "code": "sz.000338",
+          "code_name": "潍柴动力",
+          "symbol": "000338",
+          "ipoDate": "2007-04-30",
+          "outDate": "",
+          "type": "1",
+          "status": "1"
+        },
+        {
+          "updateDate": "2015-01-05",
+          "code": "sz.000400",
+          "code_name": "许继电气",
+          "symbol": "000400",
+          "ipoDate": "1997-04-18",
+          "outDate": "",
+          "type": "1",
+          "status": "1"
+        },
+        {
+          "updateDate": "2015-01-05",
+          "code": "sz.000401",
+          "code_name": "冀东水泥",
+          "symbol": "000401",
+          "ipoDate": "1996-06-14",
+          "outDate": "",
+          "type": "1",
+          "status": "1"
+        },
+        {
+          "updateDate": "2015-01-05",
+          "code": "sz.000402",
+          "code_name": "金融街",
+          "symbol": "000402",
+          "ipoDate": "1996-06-26",
+          "outDate": "",
+          "type": "1",
+          "status": "1"
+        },
+        {
+          "updateDate": "2015-01-05",
+          "code": "sz.000413",
+          "code_name": "东旭光电",
+          "symbol": "000413",
+          "ipoDate": "1996-09-25",
+          "outDate": "2024-10-11",
+          "type": "1",
+          "status": "0"
+        },
+        {
+          "updateDate": "2015-01-05",
+          "code": "sz.000423",
+          "code_name": "东阿阿胶",
+          "symbol": "000423",
+          "ipoDate": "1996-07-29",
+          "outDate": "",
+          "type": "1",
+          "status": "1"
+        },
+        {
+          "updateDate": "2015-01-05",
+          "code": "sz.000425",
+          "code_name": "徐工机械",
+          "symbol": "000425",
+          "ipoDate": "1996-08-28",
+          "outDate": "",
+          "type": "1",
+          "status": "1"
+        },
+        {
+          "updateDate": "2015-01-05",
+          "code": "sz.000503",
+          "code_name": "国新健康",
+          "symbol": "000503",
+          "ipoDate": "1992-11-30",
+          "outDate": "",
+          "type": "1",
+          "status": "1"
+        },
+        {
+          "updateDate": "2015-01-05",
+          "code": "sz.000536",
+          "code_name": "华映科技",
+          "symbol": "000536",
+          "ipoDate": "1993-11-26",
+          "outDate": "",
+          "type": "1",
+          "status": "1"
+        },
+        {
+          "updateDate": "2015-01-05",
+          "code": "sz.000538",
+          "code_name": "云南白药",
+          "symbol": "000538",
+          "ipoDate": "1993-12-15",
+          "outDate": "",
+          "type": "1",
+          "status": "1"
+        },
+        {
+          "updateDate": "2015-01-05",
+          "code": "sz.000559",
+          "code_name": "万向钱潮",
+          "symbol": "000559",
+          "ipoDate": "1994-01-10",
+          "outDate": "",
+          "type": "1",
+          "status": "1"
+        },
+        {
+          "updateDate": "2015-01-05",
+          "code": "sz.000562",
+          "code_name": "宏源证券",
+          "symbol": "000562",
+          "ipoDate": "1994-02-02",
+          "outDate": "2015-01-26",
+          "type": "1",
+          "status": "0"
+        },
+        {
+          "updateDate": "2015-01-05",
+          "code": "sz.000568",
+          "code_name": "泸州老窖",
+          "symbol": "000568",
+          "ipoDate": "1994-05-09",
+          "outDate": "",
+          "type": "1",
+          "status": "1"
+        },
+        {
+          "updateDate": "2015-01-05",
+          "code": "sz.000581",
+          "code_name": "威孚高科",
+          "symbol": "000581",
+          "ipoDate": "1998-09-24",
+          "outDate": "",
+          "type": "1",
+          "status": "1"
+        },
+        {
+          "updateDate": "2015-01-05",
+          "code": "sz.000598",
+          "code_name": "兴蓉环境",
+          "symbol": "000598",
+          "ipoDate": "1996-05-29",
+          "outDate": "",
+          "type": "1",
+          "status": "1"
+        },
+        {
+          "updateDate": "2015-01-05",
+          "code": "sz.000623",
+          "code_name": "吉林敖东",
+          "symbol": "000623",
+          "ipoDate": "1996-10-28",
+          "outDate": "",
+          "type": "1",
+          "status": "1"
+        },
+        {
+          "updateDate": "2015-01-05",
+          "code": "sz.000625",
+          "code_name": "长安汽车",
+          "symbol": "000625",
+          "ipoDate": "1997-06-10",
+          "outDate": "",
+          "type": "1",
+          "status": "1"
+        },
+        {
+          "updateDate": "2015-01-05",
+          "code": "sz.000629",
+          "code_name": "攀钢钒钛",
+          "symbol": "000629",
+          "ipoDate": "1996-11-15",
+          "outDate": "",
+          "type": "1",
+          "status": "1"
+        },
+        {
+          "updateDate": "2015-01-05",
+          "code": "sz.000630",
+          "code_name": "铜陵有色",
+          "symbol": "000630",
+          "ipoDate": "1996-11-20",
+          "outDate": "",
+          "type": "1",
+          "status": "1"
+        },
+        {
+          "updateDate": "2015-01-05",
+          "code": "sz.000651",
+          "code_name": "格力电器",
+          "symbol": "000651",
+          "ipoDate": "1996-11-18",
+          "outDate": "",
+          "type": "1",
+          "status": "1"
+        },
+        {
+          "updateDate": "2015-01-05",
+          "code": "sz.000686",
+          "code_name": "东北证券",
+          "symbol": "000686",
+          "ipoDate": "1997-02-27",
+          "outDate": "",
+          "type": "1",
+          "status": "1"
+        },
+        {
+          "updateDate": "2015-01-05",
+          "code": "sz.000709",
+          "code_name": "河钢股份",
+          "symbol": "000709",
+          "ipoDate": "1997-04-16",
+          "outDate": "",
+          "type": "1",
+          "status": "1"
+        },
+        {
+          "updateDate": "2015-01-05",
+          "code": "sz.000725",
+          "code_name": "京东方A",
+          "symbol": "000725",
+          "ipoDate": "2001-01-12",
+          "outDate": "",
+          "type": "1",
+          "status": "1"
+        },
+        {
+          "updateDate": "2015-01-05",
+          "code": "sz.000728",
+          "code_name": "国元证券",
+          "symbol": "000728",
+          "ipoDate": "1997-06-16",
+          "outDate": "",
+          "type": "1",
+          "status": "1"
+        },
+        {
+          "updateDate": "2015-01-05",
+          "code": "sz.000729",
+          "code_name": "燕京啤酒",
+          "symbol": "000729",
+          "ipoDate": "1997-07-16",
+          "outDate": "",
+          "type": "1",
+          "status": "1"
+        },
+        {
+          "updateDate": "2015-01-05",
+          "code": "sz.000750",
+          "code_name": "国海证券",
+          "symbol": "000750",
+          "ipoDate": "1997-07-09",
+          "outDate": "",
+          "type": "1",
+          "status": "1"
+        },
+        {
+          "updateDate": "2015-01-05",
+          "code": "sz.000768",
+          "code_name": "中航飞机",
+          "symbol": "000768",
+          "ipoDate": "1997-06-26",
+          "outDate": "",
+          "type": "1",
+          "status": "1"
+        },
+        {
+          "updateDate": "2015-01-05",
+          "code": "sz.000776",
+          "code_name": "广发证券",
+          "symbol": "000776",
+          "ipoDate": "1997-06-11",
+          "outDate": "",
+          "type": "1",
+          "status": "1"
+        },
+        {
+          "updateDate": "2015-01-05",
+          "code": "sz.000778",
+          "code_name": "新兴铸管",
+          "symbol": "000778",
+          "ipoDate": "1997-06-06",
+          "outDate": "",
+          "type": "1",
+          "status": "1"
+        },
+        {
+          "updateDate": "2015-01-05",
+          "code": "sz.000783",
+          "code_name": "长江证券",
+          "symbol": "000783",
+          "ipoDate": "1997-07-31",
+          "outDate": "",
+          "type": "1",
+          "status": "1"
+        },
+        {
+          "updateDate": "2015-01-05",
+          "code": "sz.000792",
+          "code_name": "盐湖股份",
+          "symbol": "000792",
+          "ipoDate": "1997-09-04",
+          "outDate": "",
+          "type": "1",
+          "status": "1"
+        },
+        {
+          "updateDate": "2015-01-05",
+          "code": "sz.000793",
+          "code_name": "华闻传媒",
+          "symbol": "000793",
+          "ipoDate": "1997-07-29",
+          "outDate": "",
+          "type": "1",
+          "status": "1"
+        },
+        {
+          "updateDate": "2015-01-05",
+          "code": "sz.000800",
+          "code_name": "一汽轿车",
+          "symbol": "000800",
+          "ipoDate": "1997-06-18",
+          "outDate": "",
+          "type": "1",
+          "status": "1"
+        },
+        {
+          "updateDate": "2015-01-05",
+          "code": "sz.000825",
+          "code_name": "太钢不锈",
+          "symbol": "000825",
+          "ipoDate": "1998-10-21",
+          "outDate": "",
+          "type": "1",
+          "status": "1"
+        },
+        {
+          "updateDate": "2015-01-05",
+          "code": "sz.000826",
+          "code_name": "启迪桑德",
+          "symbol": "000826",
+          "ipoDate": "1998-02-25",
+          "outDate": "",
+          "type": "1",
+          "status": "1"
+        },
+        {
+          "updateDate": "2015-01-05",
+          "code": "sz.000831",
+          "code_name": "五矿稀土",
+          "symbol": "000831",
+          "ipoDate": "1998-09-11",
+          "outDate": "",
+          "type": "1",
+          "status": "1"
+        },
+        {
+          "updateDate": "2015-01-05",
+          "code": "sz.000839",
+          "code_name": "中信国安",
+          "symbol": "000839",
+          "ipoDate": "1997-10-31",
+          "outDate": "",
+          "type": "1",
+          "status": "1"
+        },
+        {
+          "updateDate": "2015-01-05",
+          "code": "sz.000858",
+          "code_name": "五粮液",
+          "symbol": "000858",
+          "ipoDate": "1998-04-27",
+          "outDate": "",
+          "type": "1",
+          "status": "1"
+        },
+        {
+          "updateDate": "2015-01-05",
+          "code": "sz.000869",
+          "code_name": "张裕A",
+          "symbol": "000869",
+          "ipoDate": "2000-10-26",
+          "outDate": "",
+          "type": "1",
+          "status": "1"
+        },
+        {
+          "updateDate": "2015-01-05",
+          "code": "sz.000876",
+          "code_name": "新希望",
+          "symbol": "000876",
+          "ipoDate": "1998-03-11",
+          "outDate": "",
+          "type": "1",
+          "status": "1"
+        },
+        {
+          "updateDate": "2015-01-05",
+          "code": "sz.000878",
+          "code_name": "云南铜业",
+          "symbol": "000878",
+          "ipoDate": "1998-06-02",
+          "outDate": "",
+          "type": "1",
+          "status": "1"
+        },
+        {
+          "updateDate": "2015-01-05",
+          "code": "sz.000883",
+          "code_name": "湖北能源",
+          "symbol": "000883",
+          "ipoDate": "1998-05-19",
+          "outDate": "",
+          "type": "1",
+          "status": "1"
+        },
+        {
+          "updateDate": "2015-01-05",
+          "code": "sz.000895",
+          "code_name": "双汇发展",
+          "symbol": "000895",
+          "ipoDate": "1998-12-10",
+          "outDate": "",
+          "type": "1",
+          "status": "1"
+        },
+        {
+          "updateDate": "2015-01-05",
+          "code": "sz.000898",
+          "code_name": "鞍钢股份",
+          "symbol": "000898",
+          "ipoDate": "1997-12-25",
+          "outDate": "",
+          "type": "1",
+          "status": "1"
+        },
+        {
+          "updateDate": "2015-01-05",
+          "code": "sz.000917",
+          "code_name": "电广传媒",
+          "symbol": "000917",
+          "ipoDate": "1999-03-25",
+          "outDate": "",
+          "type": "1",
+          "status": "1"
+        },
+        {
+          "updateDate": "2015-01-05",
+          "code": "sz.000937",
+          "code_name": "冀中能源",
+          "symbol": "000937",
+          "ipoDate": "1999-09-09",
+          "outDate": "",
+          "type": "1",
+          "status": "1"
+        }
+      ],
+      "historical_snapshot_verified": true,
+      "limitations": [
+        "Fixed historical cohort, not the evolving historical HS300 index and not all A shares.",
+        "Code-order subset is concentrated and does not represent the whole market.",
+        "Provider history has not been independently reconciled with exchange constituent notices.",
+        "Delisted names remain selected; missing terminal prices or cash settlement require explicit handling."
+      ],
+      "delisted_selected": [
+        "000024",
+        "000413",
+        "000562"
+      ],
+      "research_only": true,
+      "security_names": {
+        "000001": "平安银行",
+        "000002": "万科A",
+        "000009": "中国宝安",
+        "000024": "招商地产",
+        "000027": "深圳能源",
+        "000039": "中集集团",
+        "000060": "中金岭南",
+        "000061": "农产品",
+        "000063": "中兴通讯",
+        "000069": "华侨城A",
+        "000100": "TCL集团",
+        "000156": "华数传媒",
+        "000157": "中联重科",
+        "000333": "美的集团",
+        "000338": "潍柴动力",
+        "000400": "许继电气",
+        "000401": "冀东水泥",
+        "000402": "金融街",
+        "000413": "东旭光电",
+        "000423": "东阿阿胶",
+        "000425": "徐工机械",
+        "000503": "国新健康",
+        "000536": "华映科技",
+        "000538": "云南白药",
+        "000559": "万向钱潮",
+        "000562": "宏源证券",
+        "000568": "泸州老窖",
+        "000581": "威孚高科",
+        "000598": "兴蓉环境",
+        "000623": "吉林敖东",
+        "000625": "长安汽车",
+        "000629": "攀钢钒钛",
+        "000630": "铜陵有色",
+        "000651": "格力电器",
+        "000686": "东北证券",
+        "000709": "河钢股份",
+        "000725": "京东方A",
+        "000728": "国元证券",
+        "000729": "燕京啤酒",
+        "000750": "国海证券",
+        "000768": "中航飞机",
+        "000776": "广发证券",
+        "000778": "新兴铸管",
+        "000783": "长江证券",
+        "000792": "盐湖股份",
+        "000793": "华闻传媒",
+        "000800": "一汽轿车",
+        "000825": "太钢不锈",
+        "000826": "启迪桑德",
+        "000831": "五矿稀土",
+        "000839": "中信国安",
+        "000858": "五粮液",
+        "000869": "张裕A",
+        "000876": "新希望",
+        "000878": "云南铜业",
+        "000883": "湖北能源",
+        "000895": "双汇发展",
+        "000898": "鞍钢股份",
+        "000917": "电广传媒",
+        "000937": "冀中能源"
+      },
+      "downloaded_symbols": [
+        "000001",
+        "000002",
+        "000009",
+        "000024",
+        "000027",
+        "000039",
+        "000060",
+        "000061",
+        "000063",
+        "000069",
+        "000100",
+        "000156",
+        "000157",
+        "000333",
+        "000338",
+        "000400",
+        "000401",
+        "000402",
+        "000413",
+        "000423",
+        "000425",
+        "000503",
+        "000536",
+        "000538",
+        "000559",
+        "000562",
+        "000568",
+        "000581",
+        "000598",
+        "000623",
+        "000625",
+        "000629",
+        "000630",
+        "000651",
+        "000686",
+        "000709",
+        "000725",
+        "000728",
+        "000729",
+        "000750",
+        "000768",
+        "000776",
+        "000778",
+        "000783",
+        "000792",
+        "000793",
+        "000800",
+        "000825",
+        "000826",
+        "000831",
+        "000839",
+        "000858",
+        "000869",
+        "000876",
+        "000878",
+        "000883",
+        "000895",
+        "000898",
+        "000917",
+        "000937"
+      ],
+      "failed_symbols": []
+    },
+    "manifest_audit": {
+      "selected_symbols": 60,
+      "available_symbols": 60,
+      "rows": 166109,
+      "missing_symbols": [],
+      "hash_mismatches": [],
+      "raw_price_missing_rows": 0,
+      "status_missing_rows": 0,
+      "start": "2015-01-05",
+      "end": "2026-10-26"
+    }
+  },
+  "completed_experiments": 12,
+  "failed_experiments": 0,
+  "experiment_budget": 24,
+  "comparison_period": "已用于模型选择的历史滚动评估，非最终未见测试",
+  "model_version": "78c4d88774263c52",
+  "metrics": {
+    "experiment_id": "lightgbm31_h5",
+    "model_name": "lightgbm31",
+    "model_kind": "lightgbm",
+    "horizon": 5,
+    "params": {
+      "num_leaves": 31,
+      "learning_rate": 0.05
+    },
+    "rebalance_every": 5,
+    "out_of_sample_sessions": 1405,
+    "strategy_total_return_net": 0.133914809111229,
+    "strategy_annualized_return_net": 0.02279716214249139,
+    "strategy_max_drawdown_net": -0.35194342103582976,
+    "strategy_sharpe_no_risk_free": 0.21227532220284898,
+    "benchmark_total_return_net": 0.1171181970241233,
+    "excess_total_return_net": 0.01503566241410259,
+    "information_ratio": 0.08655267375284939,
+    "mean_daily_turnover": 0.20445177357592204,
+    "mean_daily_trading_cost": 0.0003079842280374709,
+    "stale_valuation_count": 0,
+    "corporate_action_adjustments": 68,
+    "ending_holdings": {
+      "000001": 9800.0,
+      "000581": 6300.0,
+      "000538": 2100.0,
+      "000651": 2800.0,
+      "000858": 1500.0,
+      "000400": 5000.0,
+      "000027": 18300.0,
+      "000895": 4700.0,
+      "000625": 16100.0,
+      "000060": 21400.0
+    },
+    "benchmark_stale_valuation_count": 494,
+    "execution_data_complete": true,
+    "execution_assumptions": "次日开盘、保守涨跌停限制、现金与整手；固定综合费率和滑点；公司行动按复权因子近似再投资；缺价持仓保留上次估值，退市回收和特殊规则未完整建模。",
+    "status": "completed",
+    "key": "9981de5e6ff7cb82",
+    "artifact_dir": "D:\\Codex\\量化炒股\\outputs\\research\\experiments\\lightgbm31_h5\\9981de5e6ff7cb82",
+    "dataset": "78c4d88774263c52",
+    "fold_count": 24,
+    "rank_ic": 0.013247522255063258,
+    "completed_at": "2026-10-27T00:27:49.582524+08:00",
+    "excess_total_return": 0.0167966120871057,
+    "stress_excess_total_return": -0.3705447633458909,
+    "selection_score": 0.0167966120871057,
+    "gate": {
+      "status": "insufficient_data",
+      "reasons": [
+        "历史持仓存在缺失估值，保守维持原价的结果不足以通过筛选"
+      ]
+    }
+  },
+  "latest_signal_date": "2026-10-26T00:00:00",
+  "latest_generated_at": "2026-10-27T08:37:17.531484+08:00"
+}

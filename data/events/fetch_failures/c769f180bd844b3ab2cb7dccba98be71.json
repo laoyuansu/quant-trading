@@ -1,0 +1,5 @@
+{
+  "source_url": "https://www.csrc.gov.cn/csrc/c100028/c7663814/content.shtml",
+  "attempted_at": "2026-10-27T08:53:24.861412+08:00",
+  "error": "ValueError: Recognizable article body not found; page shells are not accepted as source text."
+}

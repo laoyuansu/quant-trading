@@ -1,0 +1,516 @@
+{
+  "sources": [
+    {
+      "security_id": "SZSE:000001",
+      "path": "D:\\Codex\\量化炒股\\data\\market\\bars\\SZSE_000001.parquet",
+      "sha256": "aea76cb349a28fdfe13ff1733d296de0795b2e1c5271102949b9de9feb3724b2",
+      "feature_rows": 1307,
+      "feature_cache": "D:\\Codex\\量化炒股\\data\\market\\features\\bcb7127a9b4050b37d506665.parquet",
+      "snapshot_path": "D:\\Codex\\量化炒股\\outputs\\market\\training\\runs\\9ce640ac855132395f47\\data_snapshots\\SZSE_000001_aea76cb349a28fdf.parquet"
+    },
+    {
+      "security_id": "SZSE:000002",
+      "path": "D:\\Codex\\量化炒股\\data\\market\\bars\\SZSE_000002.parquet",
+      "sha256": "91ebefeb6cb54a3cc9a352ce53dad9bccf69bde772d2825682d002331f5ff676",
+      "feature_rows": 1307,
+      "feature_cache": "D:\\Codex\\量化炒股\\data\\market\\features\\938bf438b16763b640b81231.parquet",
+      "snapshot_path": "D:\\Codex\\量化炒股\\outputs\\market\\training\\runs\\9ce640ac855132395f47\\data_snapshots\\SZSE_000002_91ebefeb6cb54a3c.parquet"
+    },
+    {
+      "security_id": "SZSE:000009",
+      "path": "D:\\Codex\\量化炒股\\data\\market\\bars\\SZSE_000009.parquet",
+      "sha256": "0aa0a1c54e502561263c7f93f21f72ef2838e2e116bd7c185bdc7a68b9b1763f",
+      "feature_rows": 1307,
+      "feature_cache": "D:\\Codex\\量化炒股\\data\\market\\features\\88f8f4b0b577a6e371438049.parquet",
+      "snapshot_path": "D:\\Codex\\量化炒股\\outputs\\market\\training\\runs\\9ce640ac855132395f47\\data_snapshots\\SZSE_000009_0aa0a1c54e502561.parquet"
+    },
+    {
+      "security_id": "SZSE:000027",
+      "path": "D:\\Codex\\量化炒股\\data\\market\\bars\\SZSE_000027.parquet",
+      "sha256": "ade51c35aa2ad795c6f787f4f72d4ca33c8bbab01adc77fad79530a5ce40c242",
+      "feature_rows": 1307,
+      "feature_cache": "D:\\Codex\\量化炒股\\data\\market\\features\\4891145d3ebfaa3913b9e602.parquet",
+      "snapshot_path": "D:\\Codex\\量化炒股\\outputs\\market\\training\\runs\\9ce640ac855132395f47\\data_snapshots\\SZSE_000027_ade51c35aa2ad795.parquet"
+    },
+    {
+      "security_id": "SZSE:000039",
+      "path": "D:\\Codex\\量化炒股\\data\\market\\bars\\SZSE_000039.parquet",
+      "sha256": "1069f4c49c819b469f40893354b8a558bbbf1f5c39162384116f94d2cc5d6861",
+      "feature_rows": 1307,
+      "feature_cache": "D:\\Codex\\量化炒股\\data\\market\\features\\d27e85de99a3a926e236385d.parquet",
+      "snapshot_path": "D:\\Codex\\量化炒股\\outputs\\market\\training\\runs\\9ce640ac855132395f47\\data_snapshots\\SZSE_000039_1069f4c49c819b46.parquet"
+    },
+    {
+      "security_id": "SZSE:000060",
+      "path": "D:\\Codex\\量化炒股\\data\\market\\bars\\SZSE_000060.parquet",
+      "sha256": "9ebd8c837764fce3eec0db42843826863617dd932b3a8550405ed0081209f123",
+      "feature_rows": 1307,
+      "feature_cache": "D:\\Codex\\量化炒股\\data\\market\\features\\b0cae4c6b93b9d3ebd559e49.parquet",
+      "snapshot_path": "D:\\Codex\\量化炒股\\outputs\\market\\training\\runs\\9ce640ac855132395f47\\data_snapshots\\SZSE_000060_9ebd8c837764fce3.parquet"
+    },
+    {
+      "security_id": "SZSE:000061",
+      "path": "D:\\Codex\\量化炒股\\data\\market\\bars\\SZSE_000061.parquet",
+      "sha256": "45aaea6f33a77a6cd5b477d3480e3492920528000f2c572e3433e30b47b0f807",
+      "feature_rows": 1307,
+      "feature_cache": "D:\\Codex\\量化炒股\\data\\market\\features\\208e16b60bc045937c4de674.parquet",
+      "snapshot_path": "D:\\Codex\\量化炒股\\outputs\\market\\training\\runs\\9ce640ac855132395f47\\data_snapshots\\SZSE_000061_45aaea6f33a77a6c.parquet"
+    },
+    {
+      "security_id": "SZSE:000063",
+      "path": "D:\\Codex\\量化炒股\\data\\market\\bars\\SZSE_000063.parquet",
+      "sha256": "92249f6098d8e7ba7676d68d2df423849953055d0a06ff1fc4529ae4e062e1e1",
+      "feature_rows": 1307,
+      "feature_cache": "D:\\Codex\\量化炒股\\data\\market\\features\\ed60731264ab5396b565f14a.parquet",
+      "snapshot_path": "D:\\Codex\\量化炒股\\outputs\\market\\training\\runs\\9ce640ac855132395f47\\data_snapshots\\SZSE_000063_92249f6098d8e7ba.parquet"
+    },
+    {
+      "security_id": "SZSE:000069",
+      "path": "D:\\Codex\\量化炒股\\data\\market\\bars\\SZSE_000069.parquet",
+      "sha256": "3a5d2cb3cc8b12c97df76aaa2ee33cbc1a2413629752126df71d07ce049a3c2f",
+      "feature_rows": 1307,
+      "feature_cache": "D:\\Codex\\量化炒股\\data\\market\\features\\d4cfe758579e498a54478a46.parquet",
+      "snapshot_path": "D:\\Codex\\量化炒股\\outputs\\market\\training\\runs\\9ce640ac855132395f47\\data_snapshots\\SZSE_000069_3a5d2cb3cc8b12c9.parquet"
+    },
+    {
+      "security_id": "SZSE:000100",
+      "path": "D:\\Codex\\量化炒股\\data\\market\\bars\\SZSE_000100.parquet",
+      "sha256": "256948f4eed13b1d7aadf775df648cc382bd5a48e5ccd26c85a5a3e04b004d35",
+      "feature_rows": 1307,
+      "feature_cache": "D:\\Codex\\量化炒股\\data\\market\\features\\b7eb62d019296ed7a8d6f21c.parquet",
+      "snapshot_path": "D:\\Codex\\量化炒股\\outputs\\market\\training\\runs\\9ce640ac855132395f47\\data_snapshots\\SZSE_000100_256948f4eed13b1d.parquet"
+    },
+    {
+      "security_id": "SZSE:000156",
+      "path": "D:\\Codex\\量化炒股\\data\\market\\bars\\SZSE_000156.parquet",
+      "sha256": "40eb06afdd73efd12e65987a8bef413260da233d2fa78e1936ba8045f935482a",
+      "feature_rows": 1307,
+      "feature_cache": "D:\\Codex\\量化炒股\\data\\market\\features\\000942d5d17328c3a097b885.parquet",
+      "snapshot_path": "D:\\Codex\\量化炒股\\outputs\\market\\training\\runs\\9ce640ac855132395f47\\data_snapshots\\SZSE_000156_40eb06afdd73efd1.parquet"
+    },
+    {
+      "security_id": "SZSE:000157",
+      "path": "D:\\Codex\\量化炒股\\data\\market\\bars\\SZSE_000157.parquet",
+      "sha256": "d1ab986d5603980d0f0bb0af56950e047d3174e92ef6a7ce29fb225135c9e465",
+      "feature_rows": 1307,
+      "feature_cache": "D:\\Codex\\量化炒股\\data\\market\\features\\9c4d5eb3a2fd9426704bcf75.parquet",
+      "snapshot_path": "D:\\Codex\\量化炒股\\outputs\\market\\training\\runs\\9ce640ac855132395f47\\data_snapshots\\SZSE_000157_d1ab986d5603980d.parquet"
+    },
+    {
+      "security_id": "SZSE:000333",
+      "path": "D:\\Codex\\量化炒股\\data\\market\\bars\\SZSE_000333.parquet",
+      "sha256": "ce78896f4a456bcf87093a6b22438ff32ebfff74a647d39824bc2b6713e6d4aa",
+      "feature_rows": 1307,
+      "feature_cache": "D:\\Codex\\量化炒股\\data\\market\\features\\a3a2c92db36b5c28139555c7.parquet",
+      "snapshot_path": "D:\\Codex\\量化炒股\\outputs\\market\\training\\runs\\9ce640ac855132395f47\\data_snapshots\\SZSE_000333_ce78896f4a456bcf.parquet"
+    },
+    {
+      "security_id": "SZSE:000338",
+      "path": "D:\\Codex\\量化炒股\\data\\market\\bars\\SZSE_000338.parquet",
+      "sha256": "30e5fd2563fae79836ac29190f9fc51c896bba0c64a36f262418afd7aadab2f0",
+      "feature_rows": 1307,
+      "feature_cache": "D:\\Codex\\量化炒股\\data\\market\\features\\2e7ab03153163fd0633b2fc2.parquet",
+      "snapshot_path": "D:\\Codex\\量化炒股\\outputs\\market\\training\\runs\\9ce640ac855132395f47\\data_snapshots\\SZSE_000338_30e5fd2563fae798.parquet"
+    },
+    {
+      "security_id": "SZSE:000400",
+      "path": "D:\\Codex\\量化炒股\\data\\market\\bars\\SZSE_000400.parquet",
+      "sha256": "8e5b91d42faea4f9a821afb4a7b47872b1a614ac8a0d038d76fdddc303f180b2",
+      "feature_rows": 1307,
+      "feature_cache": "D:\\Codex\\量化炒股\\data\\market\\features\\f59794684b0a0da5c369a387.parquet",
+      "snapshot_path": "D:\\Codex\\量化炒股\\outputs\\market\\training\\runs\\9ce640ac855132395f47\\data_snapshots\\SZSE_000400_8e5b91d42faea4f9.parquet"
+    },
+    {
+      "security_id": "SZSE:000401",
+      "path": "D:\\Codex\\量化炒股\\data\\market\\bars\\SZSE_000401.parquet",
+      "sha256": "af8007a70e6840482b77e7110eaf5d58dc6129cc3385a7c54762c568081484b0",
+      "feature_rows": 1275,
+      "feature_cache": "D:\\Codex\\量化炒股\\data\\market\\features\\cfc1438d71b7c42734d5a8bb.parquet",
+      "snapshot_path": "D:\\Codex\\量化炒股\\outputs\\market\\training\\runs\\9ce640ac855132395f47\\data_snapshots\\SZSE_000401_af8007a70e684048.parquet"
+    },
+    {
+      "security_id": "SZSE:000402",
+      "path": "D:\\Codex\\量化炒股\\data\\market\\bars\\SZSE_000402.parquet",
+      "sha256": "c92bb325a8d8359bd35c8e9ba50d012440124983bbe56a6a4fde962003d265fd",
+      "feature_rows": 1307,
+      "feature_cache": "D:\\Codex\\量化炒股\\data\\market\\features\\b120772021f73ee37517b3c7.parquet",
+      "snapshot_path": "D:\\Codex\\量化炒股\\outputs\\market\\training\\runs\\9ce640ac855132395f47\\data_snapshots\\SZSE_000402_c92bb325a8d8359b.parquet"
+    },
+    {
+      "security_id": "SZSE:000413",
+      "path": "D:\\Codex\\量化炒股\\data\\market\\bars\\SZSE_000413.parquet",
+      "sha256": "2628a1783c8912926b4756371dbf7e57235832fe781a022675063c6cdd5722d6",
+      "feature_rows": 714,
+      "feature_cache": "D:\\Codex\\量化炒股\\data\\market\\features\\54b67092f1219d6673226ba7.parquet",
+      "snapshot_path": "D:\\Codex\\量化炒股\\outputs\\market\\training\\runs\\9ce640ac855132395f47\\data_snapshots\\SZSE_000413_2628a1783c891292.parquet"
+    },
+    {
+      "security_id": "SZSE:000423",
+      "path": "D:\\Codex\\量化炒股\\data\\market\\bars\\SZSE_000423.parquet",
+      "sha256": "f67d03bcd3a34460d4937d92cc96ae8a6149c096359ba6b6c0068d49d6e5a53d",
+      "feature_rows": 1307,
+      "feature_cache": "D:\\Codex\\量化炒股\\data\\market\\features\\ef402c3df6db46052ec5b289.parquet",
+      "snapshot_path": "D:\\Codex\\量化炒股\\outputs\\market\\training\\runs\\9ce640ac855132395f47\\data_snapshots\\SZSE_000423_f67d03bcd3a34460.parquet"
+    },
+    {
+      "security_id": "SZSE:000425",
+      "path": "D:\\Codex\\量化炒股\\data\\market\\bars\\SZSE_000425.parquet",
+      "sha256": "8135a2ab6f06bd4fb37738dd850bf118448947f743f423be9863e57fba679971",
+      "feature_rows": 1256,
+      "feature_cache": "D:\\Codex\\量化炒股\\data\\market\\features\\0ecb1910cb3dd38df85e9cca.parquet",
+      "snapshot_path": "D:\\Codex\\量化炒股\\outputs\\market\\training\\runs\\9ce640ac855132395f47\\data_snapshots\\SZSE_000425_8135a2ab6f06bd4f.parquet"
+    },
+    {
+      "security_id": "SZSE:000503",
+      "path": "D:\\Codex\\量化炒股\\data\\market\\bars\\SZSE_000503.parquet",
+      "sha256": "0dd745fb2582e5b6eafa6667eadff25fbcd28d2a7a8280080dcb83fb374fadff",
+      "feature_rows": 1307,
+      "feature_cache": "D:\\Codex\\量化炒股\\data\\market\\features\\7b3ed747df6e984736d32b04.parquet",
+      "snapshot_path": "D:\\Codex\\量化炒股\\outputs\\market\\training\\runs\\9ce640ac855132395f47\\data_snapshots\\SZSE_000503_0dd745fb2582e5b6.parquet"
+    },
+    {
+      "security_id": "SZSE:000536",
+      "path": "D:\\Codex\\量化炒股\\data\\market\\bars\\SZSE_000536.parquet",
+      "sha256": "4298b057ce07aa797dd34d5aa3c36bc19df9acb1544f7640fcdcff24621011af",
+      "feature_rows": 1307,
+      "feature_cache": "D:\\Codex\\量化炒股\\data\\market\\features\\5910f6d48e7cb4a8e0fd1ac3.parquet",
+      "snapshot_path": "D:\\Codex\\量化炒股\\outputs\\market\\training\\runs\\9ce640ac855132395f47\\data_snapshots\\SZSE_000536_4298b057ce07aa79.parquet"
+    },
+    {
+      "security_id": "SZSE:000538",
+      "path": "D:\\Codex\\量化炒股\\data\\market\\bars\\SZSE_000538.parquet",
+      "sha256": "03dfe96426403b7b27dd5e0552e9674e148285553cfd427b0157f29e08d25025",
+      "feature_rows": 1307,
+      "feature_cache": "D:\\Codex\\量化炒股\\data\\market\\features\\ad247b03ac5a2adb861bc14e.parquet",
+      "snapshot_path": "D:\\Codex\\量化炒股\\outputs\\market\\training\\runs\\9ce640ac855132395f47\\data_snapshots\\SZSE_000538_03dfe96426403b7b.parquet"
+    },
+    {
+      "security_id": "SZSE:000559",
+      "path": "D:\\Codex\\量化炒股\\data\\market\\bars\\SZSE_000559.parquet",
+      "sha256": "0676bafb70c2c3134654f108c1863eba7f563a2de4d7a9e2c5aab6f0fc3559c3",
+      "feature_rows": 1278,
+      "feature_cache": "D:\\Codex\\量化炒股\\data\\market\\features\\0d0577470578f6d536b37880.parquet",
+      "snapshot_path": "D:\\Codex\\量化炒股\\outputs\\market\\training\\runs\\9ce640ac855132395f47\\data_snapshots\\SZSE_000559_0676bafb70c2c313.parquet"
+    },
+    {
+      "security_id": "SZSE:000568",
+      "path": "D:\\Codex\\量化炒股\\data\\market\\bars\\SZSE_000568.parquet",
+      "sha256": "1f9911d153c79cc004409d09027a33ec95c5450a486f07d73a7a8160f0ae1b9b",
+      "feature_rows": 1307,
+      "feature_cache": "D:\\Codex\\量化炒股\\data\\market\\features\\26b44ee8cb242fdfcdb2a5f1.parquet",
+      "snapshot_path": "D:\\Codex\\量化炒股\\outputs\\market\\training\\runs\\9ce640ac855132395f47\\data_snapshots\\SZSE_000568_1f9911d153c79cc0.parquet"
+    },
+    {
+      "security_id": "SZSE:000581",
+      "path": "D:\\Codex\\量化炒股\\data\\market\\bars\\SZSE_000581.parquet",
+      "sha256": "aca95f7d9d2e595d39718ea56fb3b5a42df3f0e06ac33f226cc8f0bee3872fca",
+      "feature_rows": 1307,
+      "feature_cache": "D:\\Codex\\量化炒股\\data\\market\\features\\8d154649a2f5e9b85bcb921c.parquet",
+      "snapshot_path": "D:\\Codex\\量化炒股\\outputs\\market\\training\\runs\\9ce640ac855132395f47\\data_snapshots\\SZSE_000581_aca95f7d9d2e595d.parquet"
+    },
+    {
+      "security_id": "SZSE:000598",
+      "path": "D:\\Codex\\量化炒股\\data\\market\\bars\\SZSE_000598.parquet",
+      "sha256": "6bfd1835fc8473c519adcfb300ecfda47cd1d025bdfbc6139d794e2eb775a311",
+      "feature_rows": 1307,
+      "feature_cache": "D:\\Codex\\量化炒股\\data\\market\\features\\8642913a69992ab4daeeaf06.parquet",
+      "snapshot_path": "D:\\Codex\\量化炒股\\outputs\\market\\training\\runs\\9ce640ac855132395f47\\data_snapshots\\SZSE_000598_6bfd1835fc8473c5.parquet"
+    },
+    {
+      "security_id": "SZSE:000623",
+      "path": "D:\\Codex\\量化炒股\\data\\market\\bars\\SZSE_000623.parquet",
+      "sha256": "a0a79935cfeab38f63ae4c9c902b38e9ae5fc1551744b3e30e974cc9f06f4140",
+      "feature_rows": 1307,
+      "feature_cache": "D:\\Codex\\量化炒股\\data\\market\\features\\8896e16c589cb5c6ed6334da.parquet",
+      "snapshot_path": "D:\\Codex\\量化炒股\\outputs\\market\\training\\runs\\9ce640ac855132395f47\\data_snapshots\\SZSE_000623_a0a79935cfeab38f.parquet"
+    },
+    {
+      "security_id": "SZSE:000625",
+      "path": "D:\\Codex\\量化炒股\\data\\market\\bars\\SZSE_000625.parquet",
+      "sha256": "f6845cd95226ee84fffaec3f9f87d1f698811eb3cc326541abf38f584be13970",
+      "feature_rows": 1307,
+      "feature_cache": "D:\\Codex\\量化炒股\\data\\market\\features\\e77d57e7bece74a3910b7871.parquet",
+      "snapshot_path": "D:\\Codex\\量化炒股\\outputs\\market\\training\\runs\\9ce640ac855132395f47\\data_snapshots\\SZSE_000625_f6845cd95226ee84.parquet"
+    },
+    {
+      "security_id": "SZSE:000629",
+      "path": "D:\\Codex\\量化炒股\\data\\market\\bars\\SZSE_000629.parquet",
+      "sha256": "5ba4b93e919a4acec317eef3aaaccc752a714f42cd399226ce2ed71fcf1e454f",
+      "feature_rows": 1307,
+      "feature_cache": "D:\\Codex\\量化炒股\\data\\market\\features\\c968879047f0955920ba9056.parquet",
+      "snapshot_path": "D:\\Codex\\量化炒股\\outputs\\market\\training\\runs\\9ce640ac855132395f47\\data_snapshots\\SZSE_000629_5ba4b93e919a4ace.parquet"
+    },
+    {
+      "security_id": "SZSE:000630",
+      "path": "D:\\Codex\\量化炒股\\data\\market\\bars\\SZSE_000630.parquet",
+      "sha256": "df5ef54b72fecb43f0d6ddf814a9ff7cf6768c985ce8dc07d382b9f4c25c9090",
+      "feature_rows": 1278,
+      "feature_cache": "D:\\Codex\\量化炒股\\data\\market\\features\\82ae471cc605188fea94a3a9.parquet",
+      "snapshot_path": "D:\\Codex\\量化炒股\\outputs\\market\\training\\runs\\9ce640ac855132395f47\\data_snapshots\\SZSE_000630_df5ef54b72fecb43.parquet"
+    },
+    {
+      "security_id": "SZSE:000651",
+      "path": "D:\\Codex\\量化炒股\\data\\market\\bars\\SZSE_000651.parquet",
+      "sha256": "62387e4be81b2f3c5bb29973b352fb7c402a5e96c124d54e2622dacdad8e8d5e",
+      "feature_rows": 1307,
+      "feature_cache": "D:\\Codex\\量化炒股\\data\\market\\features\\75c4bece802535ed26176316.parquet",
+      "snapshot_path": "D:\\Codex\\量化炒股\\outputs\\market\\training\\runs\\9ce640ac855132395f47\\data_snapshots\\SZSE_000651_62387e4be81b2f3c.parquet"
+    },
+    {
+      "security_id": "SZSE:000686",
+      "path": "D:\\Codex\\量化炒股\\data\\market\\bars\\SZSE_000686.parquet",
+      "sha256": "545cb5ce93c3dbf3ef839139d048b150eeff11e2ace253041db8dabb38e5cc94",
+      "feature_rows": 1307,
+      "feature_cache": "D:\\Codex\\量化炒股\\data\\market\\features\\cf0bdfc101d37cf3ffd434f7.parquet",
+      "snapshot_path": "D:\\Codex\\量化炒股\\outputs\\market\\training\\runs\\9ce640ac855132395f47\\data_snapshots\\SZSE_000686_545cb5ce93c3dbf3.parquet"
+    },
+    {
+      "security_id": "SZSE:000709",
+      "path": "D:\\Codex\\量化炒股\\data\\market\\bars\\SZSE_000709.parquet",
+      "sha256": "4e4b31fc799c246055a83541321688914913a39106f0211cf1cb8a5ea1788a9c",
+      "feature_rows": 1307,
+      "feature_cache": "D:\\Codex\\量化炒股\\data\\market\\features\\fa19ac3a02f482c3df213d22.parquet",
+      "snapshot_path": "D:\\Codex\\量化炒股\\outputs\\market\\training\\runs\\9ce640ac855132395f47\\data_snapshots\\SZSE_000709_4e4b31fc799c2460.parquet"
+    },
+    {
+      "security_id": "SZSE:000725",
+      "path": "D:\\Codex\\量化炒股\\data\\market\\bars\\SZSE_000725.parquet",
+      "sha256": "d0936735bf8daa6336e84f09f8db48c9cb0be873a21e51f8099dee6d227f476d",
+      "feature_rows": 1307,
+      "feature_cache": "D:\\Codex\\量化炒股\\data\\market\\features\\837c5e46daf2af3d657b2fc6.parquet",
+      "snapshot_path": "D:\\Codex\\量化炒股\\outputs\\market\\training\\runs\\9ce640ac855132395f47\\data_snapshots\\SZSE_000725_d0936735bf8daa63.parquet"
+    },
+    {
+      "security_id": "SZSE:000728",
+      "path": "D:\\Codex\\量化炒股\\data\\market\\bars\\SZSE_000728.parquet",
+      "sha256": "05e7e71c733deca086799f216c5f0d4cb48bd82040cba42478c16529f18f9ae2",
+      "feature_rows": 1307,
+      "feature_cache": "D:\\Codex\\量化炒股\\data\\market\\features\\6523d49229f0e5b8807b30ce.parquet",
+      "snapshot_path": "D:\\Codex\\量化炒股\\outputs\\market\\training\\runs\\9ce640ac855132395f47\\data_snapshots\\SZSE_000728_05e7e71c733deca0.parquet"
+    },
+    {
+      "security_id": "SZSE:000729",
+      "path": "D:\\Codex\\量化炒股\\data\\market\\bars\\SZSE_000729.parquet",
+      "sha256": "91e818edd8c99321e471cd74d4bc23626fbb8ddac60770b647391cf831658b39",
+      "feature_rows": 1307,
+      "feature_cache": "D:\\Codex\\量化炒股\\data\\market\\features\\1882c2be801d3e29a64b68cf.parquet",
+      "snapshot_path": "D:\\Codex\\量化炒股\\outputs\\market\\training\\runs\\9ce640ac855132395f47\\data_snapshots\\SZSE_000729_91e818edd8c99321.parquet"
+    },
+    {
+      "security_id": "SZSE:000750",
+      "path": "D:\\Codex\\量化炒股\\data\\market\\bars\\SZSE_000750.parquet",
+      "sha256": "55c2b477377331c33b298777b82f9fcc6b556b54b2a55f49e6fd4ab5348f77a2",
+      "feature_rows": 1307,
+      "feature_cache": "D:\\Codex\\量化炒股\\data\\market\\features\\3e4b9dc0c88fda7de858b2db.parquet",
+      "snapshot_path": "D:\\Codex\\量化炒股\\outputs\\market\\training\\runs\\9ce640ac855132395f47\\data_snapshots\\SZSE_000750_55c2b477377331c3.parquet"
+    },
+    {
+      "security_id": "SZSE:000768",
+      "path": "D:\\Codex\\量化炒股\\data\\market\\bars\\SZSE_000768.parquet",
+      "sha256": "c201b7c16ea6897ab058e0506810fa1c520bc1f014eb8343b1a37eb0b45e1f7b",
+      "feature_rows": 1307,
+      "feature_cache": "D:\\Codex\\量化炒股\\data\\market\\features\\a4e86020c5f2d70b76fecc5f.parquet",
+      "snapshot_path": "D:\\Codex\\量化炒股\\outputs\\market\\training\\runs\\9ce640ac855132395f47\\data_snapshots\\SZSE_000768_c201b7c16ea6897a.parquet"
+    },
+    {
+      "security_id": "SZSE:000776",
+      "path": "D:\\Codex\\量化炒股\\data\\market\\bars\\SZSE_000776.parquet",
+      "sha256": "929b23ace8b350bbd9c9123769401be506751a179d29ae05df77e8195e95eadf",
+      "feature_rows": 1307,
+      "feature_cache": "D:\\Codex\\量化炒股\\data\\market\\features\\acc2ee5ae253c5752e3e03a0.parquet",
+      "snapshot_path": "D:\\Codex\\量化炒股\\outputs\\market\\training\\runs\\9ce640ac855132395f47\\data_snapshots\\SZSE_000776_929b23ace8b350bb.parquet"
+    },
+    {
+      "security_id": "SZSE:000778",
+      "path": "D:\\Codex\\量化炒股\\data\\market\\bars\\SZSE_000778.parquet",
+      "sha256": "c38a08219cf7bcce4eb9cd654e0980fe76d7805dace1cb504854742062ee4b40",
+      "feature_rows": 1307,
+      "feature_cache": "D:\\Codex\\量化炒股\\data\\market\\features\\4dfaf05bf5c5c721b98a1476.parquet",
+      "snapshot_path": "D:\\Codex\\量化炒股\\outputs\\market\\training\\runs\\9ce640ac855132395f47\\data_snapshots\\SZSE_000778_c38a08219cf7bcce.parquet"
+    },
+    {
+      "security_id": "SZSE:000783",
+      "path": "D:\\Codex\\量化炒股\\data\\market\\bars\\SZSE_000783.parquet",
+      "sha256": "aa83d668d7fc065fd6f26e883e29437896fea0908ac65caa86313f1a11fbb6a2",
+      "feature_rows": 1307,
+      "feature_cache": "D:\\Codex\\量化炒股\\data\\market\\features\\d4fc8da53fc3848898644707.parquet",
+      "snapshot_path": "D:\\Codex\\量化炒股\\outputs\\market\\training\\runs\\9ce640ac855132395f47\\data_snapshots\\SZSE_000783_aa83d668d7fc065f.parquet"
+    },
+    {
+      "security_id": "SZSE:000792",
+      "path": "D:\\Codex\\量化炒股\\data\\market\\bars\\SZSE_000792.parquet",
+      "sha256": "bd33997e024dcce8cfda5a13b97951a3ba06e0e0968139bdfd0dbc0bc3f958df",
+      "feature_rows": 1255,
+      "feature_cache": "D:\\Codex\\量化炒股\\data\\market\\features\\887ac85a24df3db5ee008845.parquet",
+      "snapshot_path": "D:\\Codex\\量化炒股\\outputs\\market\\training\\runs\\9ce640ac855132395f47\\data_snapshots\\SZSE_000792_bd33997e024dcce8.parquet"
+    },
+    {
+      "security_id": "SZSE:000793",
+      "path": "D:\\Codex\\量化炒股\\data\\market\\bars\\SZSE_000793.parquet",
+      "sha256": "0f796316fce936865c0b64e65e70c6c091b54c639b8db88c34b934ce00164be4",
+      "feature_rows": 1227,
+      "feature_cache": "D:\\Codex\\量化炒股\\data\\market\\features\\36d3236adb54671842464155.parquet",
+      "snapshot_path": "D:\\Codex\\量化炒股\\outputs\\market\\training\\runs\\9ce640ac855132395f47\\data_snapshots\\SZSE_000793_0f796316fce93686.parquet"
+    },
+    {
+      "security_id": "SZSE:000800",
+      "path": "D:\\Codex\\量化炒股\\data\\market\\bars\\SZSE_000800.parquet",
+      "sha256": "f6408af262c651e5c91297e8a080d0b3174b4d21170c3529c0955b42aad23239",
+      "feature_rows": 1307,
+      "feature_cache": "D:\\Codex\\量化炒股\\data\\market\\features\\b6b7c74616f4f7d2eabdce88.parquet",
+      "snapshot_path": "D:\\Codex\\量化炒股\\outputs\\market\\training\\runs\\9ce640ac855132395f47\\data_snapshots\\SZSE_000800_f6408af262c651e5.parquet"
+    },
+    {
+      "security_id": "SZSE:000825",
+      "path": "D:\\Codex\\量化炒股\\data\\market\\bars\\SZSE_000825.parquet",
+      "sha256": "b928681699e6b96a7eec475897e4ece6bae7299f9365e3637fff255ff600cc0c",
+      "feature_rows": 1307,
+      "feature_cache": "D:\\Codex\\量化炒股\\data\\market\\features\\3872c4631b2c1600e54089ea.parquet",
+      "snapshot_path": "D:\\Codex\\量化炒股\\outputs\\market\\training\\runs\\9ce640ac855132395f47\\data_snapshots\\SZSE_000825_b928681699e6b96a.parquet"
+    },
+    {
+      "security_id": "SZSE:000826",
+      "path": "D:\\Codex\\量化炒股\\data\\market\\bars\\SZSE_000826.parquet",
+      "sha256": "4d2325bf1a292cf02dd43ab53a0f803d25e0c5f026c52e7a3d553593cf58752f",
+      "feature_rows": 1287,
+      "feature_cache": "D:\\Codex\\量化炒股\\data\\market\\features\\a78e476f3bac416e71e97930.parquet",
+      "snapshot_path": "D:\\Codex\\量化炒股\\outputs\\market\\training\\runs\\9ce640ac855132395f47\\data_snapshots\\SZSE_000826_4d2325bf1a292cf0.parquet"
+    },
+    {
+      "security_id": "SZSE:000831",
+      "path": "D:\\Codex\\量化炒股\\data\\market\\bars\\SZSE_000831.parquet",
+      "sha256": "1fb8c5b9b97cd2e4e89bd0a618cfbc57279ec9d506a40cc29af94717fde92c0b",
+      "feature_rows": 1307,
+      "feature_cache": "D:\\Codex\\量化炒股\\data\\market\\features\\a837c6559c65848eece9967a.parquet",
+      "snapshot_path": "D:\\Codex\\量化炒股\\outputs\\market\\training\\runs\\9ce640ac855132395f47\\data_snapshots\\SZSE_000831_1fb8c5b9b97cd2e4.parquet"
+    },
+    {
+      "security_id": "SZSE:000839",
+      "path": "D:\\Codex\\量化炒股\\data\\market\\bars\\SZSE_000839.parquet",
+      "sha256": "02eae6d8ca650d22e42f00999315b499d9ed428c5040b2694d3163be8d185619",
+      "feature_rows": 1267,
+      "feature_cache": "D:\\Codex\\量化炒股\\data\\market\\features\\e445b5b20a14ac5eaa52c643.parquet",
+      "snapshot_path": "D:\\Codex\\量化炒股\\outputs\\market\\training\\runs\\9ce640ac855132395f47\\data_snapshots\\SZSE_000839_02eae6d8ca650d22.parquet"
+    },
+    {
+      "security_id": "SZSE:000858",
+      "path": "D:\\Codex\\量化炒股\\data\\market\\bars\\SZSE_000858.parquet",
+      "sha256": "f2f5b252d94983a9a7339bb348063aebae5545a45dec05792386c3e0854a7b0f",
+      "feature_rows": 1307,
+      "feature_cache": "D:\\Codex\\量化炒股\\data\\market\\features\\8c3078207249ae8ab3f66670.parquet",
+      "snapshot_path": "D:\\Codex\\量化炒股\\outputs\\market\\training\\runs\\9ce640ac855132395f47\\data_snapshots\\SZSE_000858_f2f5b252d94983a9.parquet"
+    },
+    {
+      "security_id": "SZSE:000869",
+      "path": "D:\\Codex\\量化炒股\\data\\market\\bars\\SZSE_000869.parquet",
+      "sha256": "2c146e0ff46ad013ab3eb68ecd9d9baf762dec915b1484162928ace2d5415ca1",
+      "feature_rows": 1307,
+      "feature_cache": "D:\\Codex\\量化炒股\\data\\market\\features\\bd091b40ea5a84ae34fdcfed.parquet",
+      "snapshot_path": "D:\\Codex\\量化炒股\\outputs\\market\\training\\runs\\9ce640ac855132395f47\\data_snapshots\\SZSE_000869_2c146e0ff46ad013.parquet"
+    },
+    {
+      "security_id": "SZSE:000876",
+      "path": "D:\\Codex\\量化炒股\\data\\market\\bars\\SZSE_000876.parquet",
+      "sha256": "3ebed907688dc6d0054c6c0d071b79af4d712ca3990a796c92d276d407331776",
+      "feature_rows": 1307,
+      "feature_cache": "D:\\Codex\\量化炒股\\data\\market\\features\\758323955adf463996f440d5.parquet",
+      "snapshot_path": "D:\\Codex\\量化炒股\\outputs\\market\\training\\runs\\9ce640ac855132395f47\\data_snapshots\\SZSE_000876_3ebed907688dc6d0.parquet"
+    },
+    {
+      "security_id": "SZSE:000878",
+      "path": "D:\\Codex\\量化炒股\\data\\market\\bars\\SZSE_000878.parquet",
+      "sha256": "8767a689284ce05245ada635181fafe4747d94f044405946963d9edb42fe040b",
+      "feature_rows": 1279,
+      "feature_cache": "D:\\Codex\\量化炒股\\data\\market\\features\\e4e8b00ba21b580d0d3f7347.parquet",
+      "snapshot_path": "D:\\Codex\\量化炒股\\outputs\\market\\training\\runs\\9ce640ac855132395f47\\data_snapshots\\SZSE_000878_8767a689284ce052.parquet"
+    },
+    {
+      "security_id": "SZSE:000883",
+      "path": "D:\\Codex\\量化炒股\\data\\market\\bars\\SZSE_000883.parquet",
+      "sha256": "6dd86a1cbd7553d36a22b3fcc9735cb122e49f44c00279d141071c7e8dc764fc",
+      "feature_rows": 1307,
+      "feature_cache": "D:\\Codex\\量化炒股\\data\\market\\features\\35fff20eaacded1c68d1cc61.parquet",
+      "snapshot_path": "D:\\Codex\\量化炒股\\outputs\\market\\training\\runs\\9ce640ac855132395f47\\data_snapshots\\SZSE_000883_6dd86a1cbd7553d3.parquet"
+    },
+    {
+      "security_id": "SZSE:000895",
+      "path": "D:\\Codex\\量化炒股\\data\\market\\bars\\SZSE_000895.parquet",
+      "sha256": "0b1d667a9cf2b1b209e29fc4f37627d57fb91f137e1a86fe0a84ca387639484b",
+      "feature_rows": 1307,
+      "feature_cache": "D:\\Codex\\量化炒股\\data\\market\\features\\9c73ea0dd1cc0cee280f8de9.parquet",
+      "snapshot_path": "D:\\Codex\\量化炒股\\outputs\\market\\training\\runs\\9ce640ac855132395f47\\data_snapshots\\SZSE_000895_0b1d667a9cf2b1b2.parquet"
+    },
+    {
+      "security_id": "SZSE:000898",
+      "path": "D:\\Codex\\量化炒股\\data\\market\\bars\\SZSE_000898.parquet",
+      "sha256": "1d08b0120129c8ff23002a1b95b9e4a1cf2c6d46856708b1db26f599e0297b21",
+      "feature_rows": 1307,
+      "feature_cache": "D:\\Codex\\量化炒股\\data\\market\\features\\77d35299926425a11451d209.parquet",
+      "snapshot_path": "D:\\Codex\\量化炒股\\outputs\\market\\training\\runs\\9ce640ac855132395f47\\data_snapshots\\SZSE_000898_1d08b0120129c8ff.parquet"
+    },
+    {
+      "security_id": "SZSE:000917",
+      "path": "D:\\Codex\\量化炒股\\data\\market\\bars\\SZSE_000917.parquet",
+      "sha256": "cd2e6a98227afb1d613aaf3e69a83f725957d6f6b7d9f7846cdc20a5b756f228",
+      "feature_rows": 1307,
+      "feature_cache": "D:\\Codex\\量化炒股\\data\\market\\features\\5c233fedef148a62f225d88c.parquet",
+      "snapshot_path": "D:\\Codex\\量化炒股\\outputs\\market\\training\\runs\\9ce640ac855132395f47\\data_snapshots\\SZSE_000917_cd2e6a98227afb1d.parquet"
+    },
+    {
+      "security_id": "SZSE:000937",
+      "path": "D:\\Codex\\量化炒股\\data\\market\\bars\\SZSE_000937.parquet",
+      "sha256": "7548650f021630e95ad315403351f52b511722dd08aeb0519953d5c579628818",
+      "feature_rows": 1307,
+      "feature_cache": "D:\\Codex\\量化炒股\\data\\market\\features\\7b70a5d599b5a91a1cf066d3.parquet",
+      "snapshot_path": "D:\\Codex\\量化炒股\\outputs\\market\\training\\runs\\9ce640ac855132395f47\\data_snapshots\\SZSE_000937_7548650f021630e9.parquet"
+    },
+    {
+      "security_id": "SSE:600000",
+      "path": "D:\\Codex\\量化炒股\\data\\market\\bars\\SSE_600000.parquet",
+      "sha256": "d836497e034f1527a464ad50e2fa06105d47269a1d3657f4ac44adf6ccf2ddc1",
+      "feature_rows": 1307,
+      "feature_cache": "D:\\Codex\\量化炒股\\data\\market\\features\\a53b22d1ece8067c5ccfef2d.parquet",
+      "snapshot_path": "D:\\Codex\\量化炒股\\outputs\\market\\training\\runs\\9ce640ac855132395f47\\data_snapshots\\SSE_600000_d836497e034f1527.parquet"
+    },
+    {
+      "security_id": "SSE:688001",
+      "path": "D:\\Codex\\量化炒股\\data\\market\\bars\\SSE_688001.parquet",
+      "sha256": "1471f7b8491349e8a1cc36cbf477831fb35b157ce5122a9fdee2ff2cbb00b058",
+      "feature_rows": 1307,
+      "feature_cache": "D:\\Codex\\量化炒股\\data\\market\\features\\dbd50d3081be0b9f8673210b.parquet",
+      "snapshot_path": "D:\\Codex\\量化炒股\\outputs\\market\\training\\runs\\9ce640ac855132395f47\\data_snapshots\\SSE_688001_1471f7b8491349e8.parquet"
+    },
+    {
+      "security_id": "SZSE:300750",
+      "path": "D:\\Codex\\量化炒股\\data\\market\\bars\\SZSE_300750.parquet",
+      "sha256": "7cee0d390f4a1baec0534cc7811751c3d9c7715ad718ee55ec88099be865f082",
+      "feature_rows": 1307,
+      "feature_cache": "D:\\Codex\\量化炒股\\data\\market\\features\\0f3af5fed98477e58c1bd4e5.parquet",
+      "snapshot_path": "D:\\Codex\\量化炒股\\outputs\\market\\training\\runs\\9ce640ac855132395f47\\data_snapshots\\SZSE_300750_7cee0d390f4a1bae.parquet"
+    },
+    {
+      "security_id": "BSE:920002",
+      "path": "D:\\Codex\\量化炒股\\data\\market\\bars\\BSE_920002.parquet",
+      "sha256": "5f37dd84db0efb77ac7e59e82832278c1a8192c6924f3ab19466500e1e693408",
+      "feature_rows": 523,
+      "feature_cache": "D:\\Codex\\量化炒股\\data\\market\\features\\529cd5a2096df3cef236d528.parquet",
+      "snapshot_path": "D:\\Codex\\量化炒股\\outputs\\market\\training\\runs\\9ce640ac855132395f47\\data_snapshots\\BSE_920002_5f37dd84db0efb77.parquet"
+    }
+  ],
+  "rejected": [
+    {
+      "security_id": "SZSE:000024",
+      "reason": "ValueError: 研究窗口内无行情"
+    },
+    {
+      "security_id": "SZSE:000562",
+      "reason": "ValueError: 研究窗口内无行情"
+    }
+  ],
+  "estimated_prepared_bytes": 11671507,
+  "feature_ready_securities": 62,
+  "evaluation_start": "2025-10-01",
+  "window_start": "2021-03-05",
+  "signal_date": "2026-10-26",
+  "securities_sha256": "c14d71a8823e1aee507d57841357c6fa9bae565ad0914b93332bc5c70a4e6fc2"
+}

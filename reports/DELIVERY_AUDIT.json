@@ -1,0 +1,465 @@
+{
+  "status": "passed",
+  "checks": [
+    {
+      "name": "historical_cohort_files",
+      "passed": true,
+      "evidence": {
+        "selected_symbols": 60,
+        "available_symbols": 60,
+        "rows": 166109,
+        "missing_symbols": [],
+        "hash_mismatches": [],
+        "raw_price_missing_rows": 0,
+        "status_missing_rows": 0,
+        "start": "2015-01-05",
+        "end": "2026-10-26"
+      }
+    },
+    {
+      "name": "download_hashes_and_execution_fields",
+      "passed": true,
+      "evidence": {
+        "selected_symbols": 60,
+        "available_symbols": 60,
+        "rows": 166109,
+        "missing_symbols": [],
+        "hash_mismatches": [],
+        "raw_price_missing_rows": 0,
+        "status_missing_rows": 0,
+        "start": "2015-01-05",
+        "end": "2026-10-26"
+      }
+    },
+    {
+      "name": "historical_membership_snapshot",
+      "passed": true,
+      "evidence": "first 60 codes sorted ascending from historical HS300 snapshot; no current status filter"
+    },
+    {
+      "name": "current_data_and_code_match_artifacts",
+      "passed": true,
+      "evidence": "78c4d88774263c52"
+    },
+    {
+      "name": "experiment_budget",
+      "passed": true,
+      "evidence": {
+        "started": 15
+      }
+    },
+    {
+      "name": "twelve_real_experiments",
+      "passed": true,
+      "evidence": [
+        {
+          "experiment_id": "momentum_h5",
+          "status": "completed"
+        },
+        {
+          "experiment_id": "ridge_h5",
+          "status": "completed"
+        },
+        {
+          "experiment_id": "lightgbm15_h5",
+          "status": "completed"
+        },
+        {
+          "experiment_id": "lightgbm31_h5",
+          "status": "completed"
+        },
+        {
+          "experiment_id": "momentum_h10",
+          "status": "completed"
+        },
+        {
+          "experiment_id": "ridge_h10",
+          "status": "completed"
+        },
+        {
+          "experiment_id": "lightgbm15_h10",
+          "status": "completed"
+        },
+        {
+          "experiment_id": "lightgbm31_h10",
+          "status": "completed"
+        },
+        {
+          "experiment_id": "momentum_h20",
+          "status": "completed"
+        },
+        {
+          "experiment_id": "ridge_h20",
+          "status": "completed"
+        },
+        {
+          "experiment_id": "lightgbm15_h20",
+          "status": "completed"
+        },
+        {
+          "experiment_id": "lightgbm31_h20",
+          "status": "completed"
+        }
+      ]
+    },
+    {
+      "name": "purged_windows:momentum_h5",
+      "passed": true,
+      "evidence": {
+        "folds": 24
+      }
+    },
+    {
+      "name": "execution:momentum_h5",
+      "passed": true,
+      "evidence": {
+        "trades": 3560,
+        "daily_sessions": 1405,
+        "stale_valuations": 0,
+        "gate": "insufficient_data"
+      }
+    },
+    {
+      "name": "metrics:momentum_h5",
+      "passed": true,
+      "evidence": {
+        "recomputed_total_return": -0.6248282189360046
+      }
+    },
+    {
+      "name": "purged_windows:ridge_h5",
+      "passed": true,
+      "evidence": {
+        "folds": 24
+      }
+    },
+    {
+      "name": "execution:ridge_h5",
+      "passed": true,
+      "evidence": {
+        "trades": 4025,
+        "daily_sessions": 1405,
+        "stale_valuations": 0,
+        "gate": "insufficient_data"
+      }
+    },
+    {
+      "name": "metrics:ridge_h5",
+      "passed": true,
+      "evidence": {
+        "recomputed_total_return": -0.3242346132338353
+      }
+    },
+    {
+      "name": "purged_windows:lightgbm15_h5",
+      "passed": true,
+      "evidence": {
+        "folds": 24
+      }
+    },
+    {
+      "name": "execution:lightgbm15_h5",
+      "passed": true,
+      "evidence": {
+        "trades": 3911,
+        "daily_sessions": 1405,
+        "stale_valuations": 0,
+        "gate": "insufficient_data"
+      }
+    },
+    {
+      "name": "metrics:lightgbm15_h5",
+      "passed": true,
+      "evidence": {
+        "recomputed_total_return": -0.08074059294432123
+      }
+    },
+    {
+      "name": "purged_windows:lightgbm31_h5",
+      "passed": true,
+      "evidence": {
+        "folds": 24
+      }
+    },
+    {
+      "name": "execution:lightgbm31_h5",
+      "passed": true,
+      "evidence": {
+        "trades": 4008,
+        "daily_sessions": 1405,
+        "stale_valuations": 0,
+        "gate": "insufficient_data"
+      }
+    },
+    {
+      "name": "metrics:lightgbm31_h5",
+      "passed": true,
+      "evidence": {
+        "recomputed_total_return": 0.133914809111229
+      }
+    },
+    {
+      "name": "purged_windows:momentum_h10",
+      "passed": true,
+      "evidence": {
+        "folds": 24
+      }
+    },
+    {
+      "name": "execution:momentum_h10",
+      "passed": true,
+      "evidence": {
+        "trades": 2097,
+        "daily_sessions": 1405,
+        "stale_valuations": 0,
+        "gate": "insufficient_data"
+      }
+    },
+    {
+      "name": "metrics:momentum_h10",
+      "passed": true,
+      "evidence": {
+        "recomputed_total_return": -0.4856667346204715
+      }
+    },
+    {
+      "name": "purged_windows:ridge_h10",
+      "passed": true,
+      "evidence": {
+        "folds": 24
+      }
+    },
+    {
+      "name": "execution:ridge_h10",
+      "passed": true,
+      "evidence": {
+        "trades": 2175,
+        "daily_sessions": 1405,
+        "stale_valuations": 0,
+        "gate": "insufficient_data"
+      }
+    },
+    {
+      "name": "metrics:ridge_h10",
+      "passed": true,
+      "evidence": {
+        "recomputed_total_return": -0.08038847358432011
+      }
+    },
+    {
+      "name": "purged_windows:lightgbm15_h10",
+      "passed": true,
+      "evidence": {
+        "folds": 24
+      }
+    },
+    {
+      "name": "execution:lightgbm15_h10",
+      "passed": true,
+      "evidence": {
+        "trades": 2210,
+        "daily_sessions": 1405,
+        "stale_valuations": 0,
+        "gate": "insufficient_data"
+      }
+    },
+    {
+      "name": "metrics:lightgbm15_h10",
+      "passed": true,
+      "evidence": {
+        "recomputed_total_return": 0.3604251737234845
+      }
+    },
+    {
+      "name": "purged_windows:lightgbm31_h10",
+      "passed": true,
+      "evidence": {
+        "folds": 24
+      }
+    },
+    {
+      "name": "execution:lightgbm31_h10",
+      "passed": true,
+      "evidence": {
+        "trades": 2263,
+        "daily_sessions": 1405,
+        "stale_valuations": 0,
+        "gate": "insufficient_data"
+      }
+    },
+    {
+      "name": "metrics:lightgbm31_h10",
+      "passed": true,
+      "evidence": {
+        "recomputed_total_return": 0.07048596517281536
+      }
+    },
+    {
+      "name": "purged_windows:momentum_h20",
+      "passed": true,
+      "evidence": {
+        "folds": 24
+      }
+    },
+    {
+      "name": "execution:momentum_h20",
+      "passed": true,
+      "evidence": {
+        "trades": 1187,
+        "daily_sessions": 1405,
+        "stale_valuations": 0,
+        "gate": "insufficient_data"
+      }
+    },
+    {
+      "name": "metrics:momentum_h20",
+      "passed": true,
+      "evidence": {
+        "recomputed_total_return": -0.468758064527212
+      }
+    },
+    {
+      "name": "purged_windows:ridge_h20",
+      "passed": true,
+      "evidence": {
+        "folds": 24
+      }
+    },
+    {
+      "name": "execution:ridge_h20",
+      "passed": true,
+      "evidence": {
+        "trades": 1201,
+        "daily_sessions": 1405,
+        "stale_valuations": 494,
+        "gate": "insufficient_data"
+      }
+    },
+    {
+      "name": "metrics:ridge_h20",
+      "passed": true,
+      "evidence": {
+        "recomputed_total_return": -0.31673761501133746
+      }
+    },
+    {
+      "name": "purged_windows:lightgbm15_h20",
+      "passed": true,
+      "evidence": {
+        "folds": 24
+      }
+    },
+    {
+      "name": "execution:lightgbm15_h20",
+      "passed": true,
+      "evidence": {
+        "trades": 1153,
+        "daily_sessions": 1405,
+        "stale_valuations": 0,
+        "gate": "insufficient_data"
+      }
+    },
+    {
+      "name": "metrics:lightgbm15_h20",
+      "passed": true,
+      "evidence": {
+        "recomputed_total_return": -0.0626806368360674
+      }
+    },
+    {
+      "name": "purged_windows:lightgbm31_h20",
+      "passed": true,
+      "evidence": {
+        "folds": 24
+      }
+    },
+    {
+      "name": "execution:lightgbm31_h20",
+      "passed": true,
+      "evidence": {
+        "trades": 1159,
+        "daily_sessions": 1405,
+        "stale_valuations": 0,
+        "gate": "insufficient_data"
+      }
+    },
+    {
+      "name": "metrics:lightgbm31_h20",
+      "passed": true,
+      "evidence": {
+        "recomputed_total_return": -0.07842170645574253
+      }
+    },
+    {
+      "name": "latest_without_future_labels",
+      "passed": true,
+      "evidence": {
+        "rows": 171,
+        "signal_date": "2026-10-26",
+        "horizons": [
+          5,
+          10,
+          20
+        ]
+      }
+    },
+    {
+      "name": "candidate_conditions_present",
+      "passed": true,
+      "evidence": "entry_condition / invalidation_condition / risk_notes"
+    },
+    {
+      "name": "failed_research_is_not_buy_signal",
+      "passed": true,
+      "evidence": "{(5, '等待'): 57, (10, '等待'): 57, (20, '等待'): 57}"
+    },
+    {
+      "name": "saved_model:5",
+      "passed": true,
+      "evidence": {
+        "path": "D:\\Codex\\量化炒股\\outputs\\research\\models\\lightgbm31_h5_ab90ab164f08f6fea2e5.joblib",
+        "version": "ab90ab164f08f6fea2e5"
+      }
+    },
+    {
+      "name": "saved_model:10",
+      "passed": true,
+      "evidence": {
+        "path": "D:\\Codex\\量化炒股\\outputs\\research\\models\\lightgbm15_h10_58ae130f506e22aa0378.joblib",
+        "version": "58ae130f506e22aa0378"
+      }
+    },
+    {
+      "name": "saved_model:20",
+      "passed": true,
+      "evidence": {
+        "path": "D:\\Codex\\量化炒股\\outputs\\research\\models\\lightgbm15_h20_1391bcbc37523a68afff.joblib",
+        "version": "1391bcbc37523a68afff"
+      }
+    },
+    {
+      "name": "immutable_forecast_snapshot",
+      "passed": true,
+      "evidence": [
+        "D:\\Codex\\量化炒股\\outputs\\paper\\snapshots\\bece2df9cfeab983b626.json"
+      ]
+    },
+    {
+      "name": "forward_replay_exists",
+      "passed": true,
+      "evidence": {
+        "等待未来行情": 171
+      }
+    },
+    {
+      "name": "opening_checks_preserve_forecast",
+      "passed": true,
+      "evidence": {
+        "等待": 171
+      }
+    }
+  ],
+  "passed": 51,
+  "total": 51,
+  "note": "Artifact integrity and engineering acceptance; not proof of a profitable strategy or unseen forward returns."
+}

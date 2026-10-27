@@ -1,0 +1,88 @@
+{
+  "checked_at": "2026-10-27T08:39:18.762537+08:00",
+  "status": "completed_current_cohort_refit",
+  "scope": "Existing 60-stock historical cohort; not all-A-share training",
+  "commands": [
+    "python -m quant_stock doctor",
+    "python -m quant_stock daily",
+    "python scripts/verify_delivery.py"
+  ],
+  "daily_exit_code": 0,
+  "data_through": "2026-10-26",
+  "new_market_data_added": false,
+  "same_frozen_data_and_parameters": true,
+  "existing_model_versions_reused": true,
+  "data_fingerprint": "78c4d88774263c52",
+  "data_quality_status": "ready",
+  "models": [
+    {
+      "horizon": 5,
+      "experiment": "lightgbm31_h5",
+      "model_version": "ab90ab164f08f6fea2e5",
+      "artifact": "D:\\Codex\\量化炒股\\outputs\\research\\models\\lightgbm31_h5_ab90ab164f08f6fea2e5.joblib",
+      "exists": true,
+      "prediction_rows": 57,
+      "gate": "insufficient_data"
+    },
+    {
+      "horizon": 10,
+      "experiment": "lightgbm15_h10",
+      "model_version": "58ae130f506e22aa0378",
+      "artifact": "D:\\Codex\\量化炒股\\outputs\\research\\models\\lightgbm15_h10_58ae130f506e22aa0378.joblib",
+      "exists": true,
+      "prediction_rows": 57,
+      "gate": "insufficient_data"
+    },
+    {
+      "horizon": 20,
+      "experiment": "lightgbm15_h20",
+      "model_version": "1391bcbc37523a68afff",
+      "artifact": "D:\\Codex\\量化炒股\\outputs\\research\\models\\lightgbm15_h20_1391bcbc37523a68afff.joblib",
+      "exists": true,
+      "prediction_rows": 57,
+      "gate": "insufficient_data"
+    }
+  ],
+  "prediction_statuses": {
+    "等待": 171
+  },
+  "full_research_trials_started_total": 12,
+  "new_full_research_trials_started": 0,
+  "full_a_training_started": false,
+  "ai_events_in_training": false,
+  "artifact_audit": {
+    "passed": 51,
+    "total": 51
+  },
+  "note": "Refitting identical samples verifies the operational path; it does not demonstrate improved accuracy or newly matured forward results. Full-market inventory is a separate preparation task.",
+  "full_market_preparation": {
+    "report": "D:\\Codex\\量化炒股\\reports\\MARKET_INVENTORY.json",
+    "source_status": "cached_master",
+    "candidate_records": 5563,
+    "by_exchange": [
+      {
+        "exchange": "SSE",
+        "candidate_securities": 2467,
+        "source_delisted_securities": 149,
+        "local_daily_files_present": 4,
+        "coverage_verified": false
+      },
+      {
+        "exchange": "SZSE",
+        "candidate_securities": 3096,
+        "source_delisted_securities": 191,
+        "local_daily_files_present": 62,
+        "coverage_verified": false
+      },
+      {
+        "exchange": "BSE",
+        "candidate_securities": 0,
+        "source_delisted_securities": 0,
+        "local_daily_files_present": 0,
+        "coverage_verified": false
+      }
+    ],
+    "complete_coverage_verified": false,
+    "new_inventory_tests_passed": 3
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "status": "passed",
+  "checked_at": "2026-10-27T07:48:11.794580+08:00",
+  "method": "Streamlit AppTest with actual local research and paper artifacts",
+  "dashboard_sha256": "d23f7346749f00561aa374924c9e489188e5fbd8e6b34af3b9320d595eb2a62c",
+  "source_artifacts": {
+    "summary.json": "b35c57f5ffc2193d7ab259efa63ce7f42bde771e1dec858fe71ae067df5a88ea",
+    "experiments.csv": "7fbd19313682212c30ee56afd8d7b9d2ca862e1b70e492d70196d96d00d40a38",
+    "latest_candidates.csv": "bece2df9cfeab983b626d10d5628c51882d2ce54627156bec911f06b0d7f982c",
+    "entry_checks.csv": "e49d3bba42c68b167f6c89da96d9c7eb28338b105dfdc868382848d4d9575c16"
+  },
+  "pages": {
+    "最新候选": {
+      "exceptions": 0,
+      "horizons": [
+        5,
+        10,
+        20
+      ],
+      "rows": 171,
+      "rows_per_horizon": {
+        "5": 57,
+        "10": 57,
+        "20": 57
+      },
+      "gate": "insufficient_data",
+      "displayed_rankings_match": true,
+      "failed_gate_keeps_waiting": true,
+      "conditions_context_and_risk_visible": true,
+      "separate_opening_check_table": true
+    },
+    "组合回测": {
+      "exceptions": 0,
+      "experiment_count": 12,
+      "metrics_match_source": true,
+      "benchmark_stale_counts": {
+        "momentum_h5": 494,
+        "ridge_h5": 494,
+        "lightgbm15_h5": 494,
+        "lightgbm31_h5": 494,
+        "momentum_h10": 494,
+        "ridge_h10": 494,
+        "lightgbm15_h10": 494,
+        "lightgbm31_h10": 494,
+        "momentum_h20": 494,
+        "ridge_h20": 494,
+        "lightgbm15_h20": 494,
+        "lightgbm31_h20": 494
+      },
+      "incomplete_valuation_warning_visible": true
+    },
+    "实验与分期": {
+      "exceptions": 0,
+      "tables": 3,
+      "experiment_rows": 12
+    },
+    "信号检验": {
+      "exceptions": 0,
+      "tables": 3,
+      "all_experiment_quantiles_match": [
+        "momentum_h5",
+        "ridge_h5",
+        "lightgbm15_h5",
+        "lightgbm31_h5",
+        "momentum_h10",
+        "ridge_h10",
+        "lightgbm15_h10",
+        "lightgbm31_h10",
+        "momentum_h20",
+        "ridge_h20",
+        "lightgbm15_h20",
+        "lightgbm31_h20"
+      ]
+    },
+    "行情与数据": {
+      "exceptions": 0,
+      "tables": 1,
+      "local_file_symbols": 66,
+      "historical_cohort_symbols": 60,
+      "historical_cohort_coverage_visible": true
+    },
+    "前瞻记录": {
+      "exceptions": 0,
+      "tables": 2,
+      "immutable_snapshots_and_pending_replay_visible": true
+    }
+  },
+  "return_checks": {
+    "momentum_h5": "-62.5%",
+    "ridge_h5": "-32.4%",
+    "lightgbm15_h5": "-8.1%",
+    "lightgbm31_h5": "13.4%",
+    "momentum_h10": "-48.6%",
+    "ridge_h10": "-8.0%",
+    "lightgbm15_h10": "36.0%",
+    "lightgbm31_h10": "7.0%",
+    "momentum_h20": "-46.9%",
+    "ridge_h20": "-31.7%",
+    "lightgbm15_h20": "-6.3%",
+    "lightgbm31_h20": "-7.8%"
+  },
+  "exceptions": 0,
+  "dashboard_modified": false,
+  "scope": "Page execution and data contracts; browser visual inspection is separate. No claim of profitability."
+}
