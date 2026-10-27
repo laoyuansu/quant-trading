@@ -1,0 +1,256 @@
+"""One trading day's research routine, recorded so a silent run is detectable.
+
+The routine itself is short — fetch, predict, then settle yesterday's orders or
+record today's, depending on whether the rebalance cadence says so. What makes
+this worth a script rather than a shell one-liner is the record it leaves.
+
+A command that succeeds silently and a command that silently did nothing look
+identical from the outside. `fetch` printed nothing on this machine for two runs
+before anyone noticed it had actually worked; the reverse — printing nothing
+because it did nothing — would have gone unnoticed for weeks, and the paper
+ledger would simply have stopped accumulating without any signal. So every run
+appends one JSON line saying what each stage did, and a stage that changes
+nothing says so explicitly.
+"""
+from __future__ import annotations
+
+import json
+from datetime import datetime
+from pathlib import Path
+import traceback
+
+import pandas as pd
+import tomllib
+
+from quant_stock.data import DEFAULT_RAW_DIR, PROJECT_ROOT, download_many
+from quant_stock.paper import ORDERS, FILLS, record_orders, settle_orders
+from quant_stock.research import generate_latest, get_universe, now, research_panel
+
+CONFIG_PATH = PROJECT_ROOT / "config.toml"
+RUN_LOG = PROJECT_ROOT / "outputs" / "paper" / "daily_runs.jsonl"
+
+
+def _load_config() -> dict:
+    with CONFIG_PATH.open("rb") as stream:
+        return tomllib.load(stream)
+
+
+def _panel_latest(panel: pd.DataFrame) -> str:
+    return str(pd.Timestamp(panel["date"].max()).date())
+
+
+def _ledger_state() -> dict:
+    """Counts that make "nothing changed" distinguishable from "did not run"."""
+    state = {"orders": 0, "fills": 0, "settled": 0, "pending": 0}
+    if ORDERS.exists():
+        orders = pd.read_csv(ORDERS, dtype={"symbol": str})
+        state["orders"] = int(len(orders))
+    if FILLS.exists():
+        fills = pd.read_csv(FILLS, dtype={"symbol": str})
+        state["fills"] = int(len(fills))
+        if "status" in fills:
+            settled = fills["status"].astype(str).str.contains("已回填", na=False)
+            state["settled"] = int(settled.sum())
+            state["pending"] = int((~settled).sum())
+    return state
+
+
+def step_fetch(config: dict) -> dict:
+    """Download, then report which symbols are *actually* stale.
+
+    A failed request is not the same as stale data: the write happens after the
+    request, so a symbol can fail on the last page and still carry the newest
+    session from an earlier run. What matters for the pipeline is not how many
+    requests failed but whether every inactive symbol has a bar for the newest
+    session — that is the condition the cross-section needs, and it is measured
+    from the files rather than inferred from the failure list.
+    """
+    symbols, _ = get_universe(config)
+    paths, failures = download_many(
+        symbols=symbols,
+        start_date=str(config.get("start_date", "20150101")),
+        end_date=str(config.get("end_date", "today")),
+        adjust=str(config.get("adjust", "qfq")),
+        provider=str(config.get("provider", "baostock")),
+        output_dir=DEFAULT_RAW_DIR,
+    )
+    stale = _stale_symbols(symbols)
+    # Split what needs attention from what is simply finished. Only the first
+    # list reaches the run summary; both stay in the record.
+    live_stale = [item for item in stale if not item["delisted"]]
+    return {"saved": len(paths), "failed": len(failures),
+            "failed_symbols": [str(item[0]) for item in failures[:10]],
+            "failure_reasons": {str(item[0]): str(item[1])[:80] for item in failures[:10]},
+            "stale": stale, "stale_count": len(stale),
+            "stale_live": live_stale, "stale_live_count": len(live_stale)}
+
+
+#: How far behind the cohort a symbol must fall before it is called stale. A
+#: single missing session is already caught by the cross-section coverage check
+#: in ``step_predict``; this window is for the case that check cannot see — a
+#: name that stopped updating weeks ago and therefore looks self-consistent.
+STALE_SESSIONS = 5
+
+
+def _delisted_symbols() -> set[str]:
+    """Symbols the market inventory records as having ended their listing.
+
+    The inventory report names its outputs as file paths, so the listing state
+    has to be read from the securities table rather than from the report's own
+    JSON — an earlier version looked for a list where a path was stored and
+    silently returned an empty set, which made every delisted name look like a
+    stalled feed.
+    """
+    report_path = PROJECT_ROOT / "reports" / "MARKET_INVENTORY.json"
+    if not report_path.exists():
+        return set()
+    try:
+        report = json.loads(report_path.read_text(encoding="utf-8"))
+    except (json.JSONDecodeError, OSError):
+        return set()
+    outputs = report.get("outputs") or {}
+    table = outputs.get("securities")
+    if isinstance(table, str):
+        table = PROJECT_ROOT / "data" / "market_inventory" / "securities.csv"
+        if not Path(table).exists():
+            return set()
+    else:
+        return set()
+    try:
+        frame = pd.read_csv(table, dtype=str)
+    except (OSError, pd.errors.ParserError):
+        return set()
+    if "listing_interval_state" not in frame:
+        return set()
+    ended = frame.loc[frame["listing_interval_state"].astype(str).str.contains("delisted", na=False)]
+    return {str(code).split(".")[-1].zfill(6) for code in ended.get("symbol", [])}
+
+
+def _stale_symbols(symbols: list[str]) -> list[dict]:
+    """Symbols whose newest bar predates the cohort's newest session.
+
+    Delisted names are expected to stop and are excluded: reporting them every
+    morning would bury the one line that matters. What remains is split by
+    ``lag_sessions`` — a name one or two sessions behind is caught by the
+    coverage check inside ``step_predict`` anyway, while a name weeks behind
+    passes that check because it is consistent with itself.
+    """
+    paths = {path.stem.replace("_daily", ""): path
+             for path in DEFAULT_RAW_DIR.glob("*_daily.parquet")}
+    newest_by_symbol: dict[str, pd.Timestamp] = {}
+    for symbol in symbols:
+        path = paths.get(str(symbol).zfill(6))
+        if path is None:
+            continue
+        dates = pd.to_datetime(pd.read_parquet(path, columns=["date"])["date"], errors="coerce")
+        if len(dates):
+            newest_by_symbol[str(symbol).zfill(6)] = dates.max()
+    if not newest_by_symbol:
+        return []
+    cohort_latest = max(newest_by_symbol.values())
+    ended = _delisted_symbols()
+    stale = []
+    for symbol, newest in sorted(newest_by_symbol.items()):
+        if newest >= cohort_latest:
+            continue
+        lag = int(len(pd.bdate_range(newest, cohort_latest)) - 1)
+        if lag < STALE_SESSIONS:
+            # Recent enough that the cross-section check covers it.
+            continue
+        stale.append({"symbol": symbol, "newest": str(newest.date()),
+                      "lag_sessions": lag, "delisted": symbol in ended})
+    return stale
+
+
+def step_predict(config: dict) -> dict:
+    panel, universe = research_panel(config)
+    latest = _panel_latest(panel)
+    # The cross-section on the newest session must include every name that
+    # traded the session before. A partial download is not a smaller universe,
+    # it is a different strategy, so it stops the run rather than shrinking it.
+    from quant_stock.cli import _coverage_gaps
+    gaps = _coverage_gaps(panel, config)
+    if gaps:
+        raise RuntimeError(f"最新交易日 {latest} 缺少 {len(gaps)} 只证券的行情：{gaps[:8]}"
+                           f"；拒绝在半截数据上生成横截面预测。")
+    generate_latest(config)
+    candidates = pd.read_csv(PROJECT_ROOT / "outputs" / "research" / "latest_candidates.csv",
+                             dtype={"symbol": str})
+    return {"panel_latest": latest, "rows": int(len(candidates)),
+            "signal_date": str(candidates["signal_date"].iloc[0]) if len(candidates) else None,
+            "gate": sorted(candidates["research_gate"].astype(str).unique().tolist())
+            if "research_gate" in candidates else []}
+
+
+def step_settle(config: dict) -> dict:
+    before = _ledger_state()
+    settle_orders(config)
+    after = _ledger_state()
+    return {"settled_before": before["settled"], "settled_after": after["settled"],
+            "pending_after": after["pending"],
+            "newly_settled": after["settled"] - before["settled"]}
+
+
+def step_orders(config: dict) -> dict:
+    before = _ledger_state()
+    frame = record_orders(config)
+    after = _ledger_state()
+    return {"orders_before": before["orders"], "orders_after": after["orders"],
+            "recorded_now": after["orders"] > before["orders"],
+            "rows_returned": int(len(frame)) if frame is not None else 0}
+
+
+def main() -> int:
+    started = now()
+    record: dict = {"started_at": started.isoformat(), "stages": {}, "ok": True, "error": None}
+    try:
+        config = _load_config()
+        record["stages"]["fetch"] = step_fetch(config)
+        # A symbol that stopped updating but still has rows silently shrinks the
+        # cross-section. That is the failure the coverage check inside
+        # ``step_predict`` cannot see — it compares the newest session against
+        # the one before it, so a name stuck for weeks looks consistent. Stale
+        # names are reported here and do not block: a delisted name is supposed
+        # to stop, and only the caller knows which is which.
+        record["stages"]["predict"] = step_predict(config)
+        # Settling looks backwards (yesterday's entry), recording looks forwards.
+        # Both are attempted; each reports whether it changed anything, and the
+        # rebalance cadence decides whether ordering is due at all.
+        record["stages"]["settle"] = step_settle(config)
+        record["stages"]["orders"] = step_orders(config)
+    except Exception as exc:  # noqa: BLE001 - the record is the deliverable
+        record["ok"] = False
+        record["error"] = f"{type(exc).__name__}: {exc}"
+        record["traceback"] = traceback.format_exc()
+    record["finished_at"] = now().isoformat()
+    record["ledger"] = _ledger_state()
+
+    RUN_LOG.parent.mkdir(parents=True, exist_ok=True)
+    with RUN_LOG.open("a", encoding="utf-8") as stream:
+        stream.write(json.dumps(record, ensure_ascii=False, default=str) + "\n")
+
+    fetch = record["stages"].get("fetch", {})
+    summary = {
+        "ok": record["ok"],
+        "error": record["error"],
+        "signal_date": record["stages"].get("predict", {}).get("signal_date"),
+        "newly_settled": record["stages"].get("settle", {}).get("newly_settled"),
+        "recorded_now": record["stages"].get("orders", {}).get("recorded_now"),
+        "fetch_failed": fetch.get("failed"),
+        "fetch_stale": fetch.get("stale_count"),
+        "fetch_stale_live": fetch.get("stale_live_count"),
+        "ledger": record["ledger"],
+    }
+    if fetch.get("stale_live"):
+        # Printed, not just logged: a still-listed name that stopped updating is
+        # the one condition that degrades quietly, so it must reach the reader
+        # of the run rather than sitting in a JSONL nobody opens. Delisted names
+        # are excluded — they are supposed to stop, and saying so every morning
+        # would train the reader to ignore this line.
+        summary["stale_live_detail"] = fetch["stale_live"]
+    print(json.dumps(summary, ensure_ascii=False, indent=2), flush=True)
+    return 0 if record["ok"] else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
