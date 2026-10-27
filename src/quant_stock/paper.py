@@ -151,23 +151,34 @@ def rebalance_due(signal_date, horizon: int, previous_signal=None) -> bool:
 
 
 def _selected_horizon() -> int:
-    """The horizon of the experiment the summary names as primary.
+    """The horizon whose strategy the ledger shadows, chosen by net excess.
 
     Read from the research summary rather than from ``config.toml`` on purpose:
     ``config.toml`` is hashed into every experiment cache key, so adding a key
     there would invalidate all 12 cached runs and burn the remaining budget on a
-    re-train that proves nothing. The summary already records which experiment is
-    primary, and that is the strategy the ledger is meant to shadow.
+    re-train that proves nothing.
+
+    ``summary["metrics"]`` is NOT used: ``run_research`` hardcodes
+    ``main = selected.get("5", ...)``, so that field always names the 5-day
+    experiment regardless of which horizon performed best. Following it made the
+    ledger record 5-day names while every downstream reading assumes 10-day.
+    Instead the best horizon is taken from ``selected_by_horizon`` by the same
+    net excess the research plan ranks on.
     """
     path = PROJECT_ROOT / "outputs" / "research" / "summary.json"
     if path.exists():
         summary = json.loads(path.read_text(encoding="utf-8"))
-        horizon = (summary.get("metrics") or {}).get("horizon")
-        if horizon is not None:
+        by_horizon = summary.get("selected_by_horizon") or {}
+        scored = []
+        for key, choice in by_horizon.items():
             try:
-                return int(horizon)
+                value = float(choice.get("excess_total_return", float("-inf")))
             except (TypeError, ValueError):
-                pass
+                continue
+            if np.isfinite(value):
+                scored.append((value, int(key)))
+        if scored:
+            return max(scored)[1]
     return 10
 
 

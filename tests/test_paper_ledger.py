@@ -1,7 +1,11 @@
 from __future__ import annotations
 
+import json
+import shutil
+import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 import numpy as np
 import pandas as pd
@@ -133,6 +137,49 @@ class PositionLogTests(unittest.TestCase):
             path.unlink(missing_ok=True)
         self.assertIn("000001", held)
         self.assertEqual(str(held["000001"]["entry_date"].date()), "2026-02-02")
+
+
+class HorizonSelectionTests(unittest.TestCase):
+    """The ledger must shadow the best horizon, not whatever the summary calls main."""
+
+    def _summary(self, payload: dict) -> Path:
+        root = paper.PROJECT_ROOT / ".tmp"
+        root.mkdir(exist_ok=True)
+        directory = Path(tempfile.mkdtemp(dir=root))
+        self.addCleanup(shutil.rmtree, directory, True)
+        (directory / "summary.json").write_text(json.dumps(payload), encoding="utf-8")
+        return directory
+
+    def test_best_net_excess_wins_over_the_primary_label(self):
+        # run_research hardcodes main to the 5-day experiment, so summary.metrics
+        # says 5 even when the 10-day strategy is far better. Following that
+        # field is what made the ledger record 5-day names.
+        directory = self._summary({
+            "selected_experiment": "lightgbm31_h5",
+            "metrics": {"experiment_id": "lightgbm31_h5", "horizon": 5},
+            "selected_by_horizon": {
+                "5": {"experiment_id": "lightgbm31_h5", "horizon": 5, "excess_total_return": 0.0168},
+                "10": {"experiment_id": "lightgbm15_h10", "horizon": 10, "excess_total_return": 0.2479},
+                "20": {"experiment_id": "lightgbm15_h20", "horizon": 20, "excess_total_return": -0.1831},
+            },
+        })
+        with patch.object(paper, "PROJECT_ROOT", directory):
+            self.assertEqual(paper._selected_horizon(), 10)
+
+    def test_missing_summary_falls_back_to_ten(self):
+        directory = self._summary({})
+        with patch.object(paper, "PROJECT_ROOT", directory):
+            self.assertEqual(paper._selected_horizon(), 10)
+
+    def test_null_excess_is_skipped_not_compared(self):
+        directory = self._summary({
+            "selected_by_horizon": {
+                "5": {"horizon": 5, "excess_total_return": None},
+                "10": {"horizon": 10, "excess_total_return": -0.5},
+            },
+        })
+        with patch.object(paper, "PROJECT_ROOT", directory):
+            self.assertEqual(paper._selected_horizon(), 10)
 
 
 class RebalanceCadenceTests(unittest.TestCase):
