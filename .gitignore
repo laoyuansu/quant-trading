@@ -20,6 +20,10 @@ data/market/sources/
 data/snapshots/
 data/events/documents/
 data/market_inventory/sources/
+# ETF 是独立轨道，行情与快照同样不入库，只留 manifest 里的哈希与范围。
+data/etf/raw/*
+data/etf/snapshots/
+!data/etf/raw/.gitkeep
 
 # --- 运行期锁与进程文件 -----------------------------------------------------
 data/market/download.lock

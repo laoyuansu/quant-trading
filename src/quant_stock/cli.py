@@ -151,6 +151,30 @@ def command_paper_slippage(args: argparse.Namespace) -> None:
     print(json.dumps(summarise(), ensure_ascii=False, indent=2, default=str))
 
 
+def command_etf_fetch(args: argparse.Namespace) -> None:
+    from .etf import KNOWN_FUNDS, download
+    symbols = ([item.strip() for item in args.symbols.split(',') if item.strip()]
+               if args.symbols else list(KNOWN_FUNDS))
+    reports, failures = [], []
+    for symbol in symbols:
+        try:
+            reports.append(download(symbol, start_date=args.start_date, end_date=args.end_date))
+            report = reports[-1]
+            print(f"{symbol} {report['name']}: {report['rows']} 行 "
+                  f"{report['start']}→{report['end']}，折算 {len(report['corporate_actions'])} 处，"
+                  f"残留断裂 {report['remaining_breaks']}", flush=True)
+        except Exception as exc:  # noqa: BLE001 - one fund must not sink the batch
+            failures.append((symbol, str(exc)))
+            print(f"{symbol} 失败：{exc}", flush=True)
+    print(json.dumps({"saved": len(reports), "failed": len(failures),
+                      "failures": failures[:5]}, ensure_ascii=False))
+
+
+def command_etf_show(args: argparse.Namespace) -> None:
+    from .etf import summary
+    print(json.dumps(summary(args.symbol), ensure_ascii=False, indent=2))
+
+
 def command_daily(args: argparse.Namespace) -> None:
     if args.fetch:
         command_fetch(argparse.Namespace(config=args.config, symbols=None, start_date=None, end_date=None, adjust=None, provider=None))
@@ -199,6 +223,14 @@ def build_parser() -> argparse.ArgumentParser:
     ):
         sub = commands.add_parser(name, help=help_text)
         sub.set_defaults(handler=handler)
+    etf_fetch = commands.add_parser('etf-fetch', help='下载并修复 ETF 日线（独立轨道，不进入股票横截面）')
+    etf_fetch.add_argument('--symbols', help='逗号分隔的基金代码；默认全部已知基金')
+    etf_fetch.add_argument('--start-date', default='20200101')
+    etf_fetch.add_argument('--end-date', default='today')
+    etf_fetch.set_defaults(handler=command_etf_fetch)
+    etf_show = commands.add_parser('etf-show', help='查看单只 ETF 的描述性统计，不含任何预测')
+    etf_show.add_argument('symbol')
+    etf_show.set_defaults(handler=command_etf_show)
     daily = commands.add_parser('daily', help='最新推理、前瞻记录及回放；--fetch先更新行情')
     daily.add_argument('--fetch', action='store_true')
     daily.set_defaults(handler=command_daily)

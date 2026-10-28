@@ -182,6 +182,32 @@ def step_predict(config: dict) -> dict:
             if "research_gate" in candidates else []}
 
 
+def step_etf(config: dict) -> dict:
+    """Refresh the fund track and report the newest date per fund.
+
+    Separate from ``fetch`` because it answers a different question. The stock
+    fetch feeds a cross-section and its failure mode is a silently shrunken
+    universe; a fund has no peers, so what matters is only whether its own
+    series reached the newest session and whether the repair still holds.
+    """
+    from quant_stock.etf import KNOWN_FUNDS, download, load
+    reports = {}
+    for symbol in KNOWN_FUNDS:
+        try:
+            result = download(symbol, start_date="20200101")
+            frame = load(symbol)
+            reports[symbol] = {"name": result["name"], "rows": result["rows"],
+                               "newest": str(pd.Timestamp(frame["date"].max()).date()),
+                               "corporate_actions": len(result["corporate_actions"]),
+                               "remaining_breaks": result["remaining_breaks"],
+                               "is_st_overridden": result["risk_warning_override"]["raw_nonzero_rows"]}
+        except Exception as exc:  # noqa: BLE001 - one fund must not sink the run
+            reports[symbol] = {"error": f"{type(exc).__name__}: {exc}"}
+    ok = [item for item in reports.values() if "error" not in item]
+    return {"funds": reports, "ok": len(ok), "failed": len(reports) - len(ok),
+            "newest": max((item["newest"] for item in ok), default=None)}
+
+
 def step_settle(config: dict) -> dict:
     before = _ledger_state()
     settle_orders(config)
@@ -218,6 +244,14 @@ def main() -> int:
         # rebalance cadence decides whether ordering is due at all.
         record["stages"]["settle"] = step_settle(config)
         record["stages"]["orders"] = step_orders(config)
+        # The fund track is independent of the stock pipeline, so a failure
+        # here must not mark the whole run failed — the research cross-section
+        # and the paper ledger are still valid without it. It is attempted last
+        # and reported separately for the same reason.
+        try:
+            record["stages"]["etf"] = step_etf(config)
+        except Exception as exc:  # noqa: BLE001 - see above
+            record["stages"]["etf"] = {"error": f"{type(exc).__name__}: {exc}"}
     except Exception as exc:  # noqa: BLE001 - the record is the deliverable
         record["ok"] = False
         record["error"] = f"{type(exc).__name__}: {exc}"
@@ -239,6 +273,8 @@ def main() -> int:
         "fetch_failed": fetch.get("failed"),
         "fetch_stale": fetch.get("stale_count"),
         "fetch_stale_live": fetch.get("stale_live_count"),
+        "etf_ok": record["stages"].get("etf", {}).get("ok"),
+        "etf_newest": record["stages"].get("etf", {}).get("newest"),
         "ledger": record["ledger"],
     }
     if fetch.get("stale_live"):
