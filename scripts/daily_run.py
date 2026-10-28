@@ -208,6 +208,31 @@ def step_etf(config: dict) -> dict:
             "newest": max((item["newest"] for item in ok), default=None)}
 
 
+def step_etf_signal(config: dict) -> dict:
+    """Score the newest session on the fund track, beside the stock signal.
+
+    Reported with the same "what did this change" discipline as every other
+    stage. The stance is a direction for one instrument and carries no
+    cross-sectional meaning; when the gate has not passed it is surfaced as
+    unvalidated rather than presented as actionable.
+    """
+    from quant_stock.etf_research import latest_signal
+    result = {}
+    for symbol in ("513770",):
+        try:
+            record = latest_signal(symbol)
+            result[symbol] = {"signal_date": record["signal_date"],
+                              "score": round(record["score"], 6),
+                              "stance": record["stance"],
+                              "gate": record["gate"],
+                              "validated": record["gate"] == "passed"}
+        except FileNotFoundError:
+            result[symbol] = {"skipped": "尚未运行 etf-research"}
+        except Exception as exc:  # noqa: BLE001 - one fund must not sink the run
+            result[symbol] = {"error": f"{type(exc).__name__}: {exc}"}
+    return result
+
+
 def step_settle(config: dict) -> dict:
     before = _ledger_state()
     settle_orders(config)
@@ -250,6 +275,7 @@ def main() -> int:
         # and reported separately for the same reason.
         try:
             record["stages"]["etf"] = step_etf(config)
+            record["stages"]["etf_signal"] = step_etf_signal(config)
         except Exception as exc:  # noqa: BLE001 - see above
             record["stages"]["etf"] = {"error": f"{type(exc).__name__}: {exc}"}
     except Exception as exc:  # noqa: BLE001 - the record is the deliverable
@@ -275,6 +301,7 @@ def main() -> int:
         "fetch_stale_live": fetch.get("stale_live_count"),
         "etf_ok": record["stages"].get("etf", {}).get("ok"),
         "etf_newest": record["stages"].get("etf", {}).get("newest"),
+        "etf_signal": record["stages"].get("etf_signal"),
         "ledger": record["ledger"],
     }
     if fetch.get("stale_live"):

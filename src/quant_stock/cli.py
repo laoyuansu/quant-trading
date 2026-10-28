@@ -175,6 +175,27 @@ def command_etf_show(args: argparse.Namespace) -> None:
     print(json.dumps(summary(args.symbol), ensure_ascii=False, indent=2))
 
 
+def command_etf_research(args: argparse.Namespace) -> None:
+    from .etf_research import run
+    symbols = ([item.strip() for item in args.symbols.split(',') if item.strip()]
+               if args.symbols else ["513770"])
+    for symbol in symbols:
+        summary = run(symbol)
+        best = summary["metrics"]
+        print(json.dumps({
+            "symbol": summary["symbol"], "selected": summary["selected_experiment"],
+            "gate": summary["gate"]["status"], "reasons": summary["gate"]["reasons"],
+            "excess": best.get("excess_total_return"),
+            "sharpe": best.get("strategy_sharpe_no_risk_free"),
+            "compounded_excess_quarterly": best.get("compounded_excess"),
+        }, ensure_ascii=False, indent=2))
+
+
+def command_etf_signal(args: argparse.Namespace) -> None:
+    from .etf_research import latest_signal
+    print(json.dumps(latest_signal(args.symbol), ensure_ascii=False, indent=2))
+
+
 def command_daily(args: argparse.Namespace) -> None:
     if args.fetch:
         command_fetch(argparse.Namespace(config=args.config, symbols=None, start_date=None, end_date=None, adjust=None, provider=None))
@@ -231,6 +252,12 @@ def build_parser() -> argparse.ArgumentParser:
     etf_show = commands.add_parser('etf-show', help='查看单只 ETF 的描述性统计，不含任何预测')
     etf_show.add_argument('symbol')
     etf_show.set_defaults(handler=command_etf_show)
+    etf_research = commands.add_parser('etf-research', help='单标的时序研究（独立预算，不与股票横截面共用）')
+    etf_research.add_argument('--symbols', help='逗号分隔；默认 513770')
+    etf_research.set_defaults(handler=command_etf_research)
+    etf_signal = commands.add_parser('etf-signal', help='用选中的 ETF 实验给最新交易日打分')
+    etf_signal.add_argument('symbol', nargs='?', default='513770')
+    etf_signal.set_defaults(handler=command_etf_signal)
     daily = commands.add_parser('daily', help='最新推理、前瞻记录及回放；--fetch先更新行情')
     daily.add_argument('--fetch', action='store_true')
     daily.set_defaults(handler=command_daily)

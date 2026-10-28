@@ -257,6 +257,14 @@ def download(symbol: str, start_date: str = "20200101", end_date: str = "today",
         if column in frame:
             frame[column] = pd.to_numeric(frame[column], errors="coerce")
     frame["symbol"] = code
+    # Keep the provider's own prices before the repair. ``execution`` needs an
+    # uncleaned opening price and preclose to judge limit moves, and it uses
+    # the ratio adjusted/raw as a share-count factor — which is exactly what a
+    # split is. Storing only the corrected series would make a 1:2 split look
+    # like a -50% overnight crash to the simulator.
+    for column in _PRICE_COLUMNS:
+        if column in frame:
+            frame[f"raw_{column}"] = pd.to_numeric(frame[column], errors="coerce")
     frame, events = correct_corporate_actions(frame)
     # ``attrs`` does not survive every downstream pandas operation, so take the
     # factor now rather than trusting it to still be on the frame at save time.

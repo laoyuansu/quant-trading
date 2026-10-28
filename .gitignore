@@ -49,4 +49,9 @@ outputs/feature_study/*/predictions.csv
 outputs/feature_study/*/experiments/*/*/predictions.csv
 outputs/feature_study/*/experiments/*/*/last_fold_model.joblib
 outputs/feature_study/*/models/*.joblib
+# ETF 时序研究同此口径：结论与季度明细要留，逐行预测和模型不入库。
+outputs/etf/*/experiments/*/*/predictions.csv
+outputs/etf/*/experiments/*/*/daily_returns.csv
+outputs/etf/*/experiments/*/*/trades.csv
+outputs/etf/*/experiments/*/*/last_fold_model.joblib
 !outputs/.gitkeep
