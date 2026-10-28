@@ -1,0 +1,453 @@
+{
+  "done": [
+    {
+      "symbol": "512100",
+      "name": null,
+      "status": "completed",
+      "selected": "etf_ridge_h5",
+      "gate": "passed",
+      "rows": null
+    },
+    {
+      "symbol": "512880",
+      "name": null,
+      "status": "completed",
+      "selected": "etf_lightgbm15_h10",
+      "gate": "passed",
+      "rows": null
+    },
+    {
+      "symbol": "513050",
+      "name": "易方达中证海外中国互联网50(QDII-ETF)",
+      "status": "completed",
+      "selected": "etf_ridge_h10",
+      "gate": "failed",
+      "rows": null
+    },
+    {
+      "symbol": "510300",
+      "name": "华泰柏瑞沪深300ETF",
+      "status": "completed",
+      "selected": "etf_ridge_h5",
+      "gate": "failed",
+      "rows": null
+    },
+    {
+      "symbol": "510500",
+      "name": null,
+      "status": "completed",
+      "selected": "etf_lightgbm15_h10",
+      "gate": "passed",
+      "rows": null
+    },
+    {
+      "symbol": "510050",
+      "name": null,
+      "status": "completed",
+      "selected": "etf_lightgbm15_h10",
+      "gate": "failed",
+      "rows": null
+    },
+    {
+      "symbol": "159949",
+      "name": null,
+      "status": "completed",
+      "selected": "etf_momentum_h10",
+      "gate": "passed",
+      "rows": null
+    },
+    {
+      "symbol": "511030",
+      "name": null,
+      "status": "completed",
+      "selected": "etf_momentum_h10",
+      "gate": "failed",
+      "rows": null
+    },
+    {
+      "symbol": "511260",
+      "name": null,
+      "status": "completed",
+      "selected": "etf_lightgbm15_h5",
+      "gate": "failed",
+      "rows": null
+    },
+    {
+      "symbol": "512480",
+      "name": null,
+      "status": "completed",
+      "selected": "etf_lightgbm15_h5",
+      "gate": "failed",
+      "rows": null
+    },
+    {
+      "symbol": "159941",
+      "name": null,
+      "status": "completed",
+      "selected": "etf_ridge_h5",
+      "gate": "failed",
+      "rows": null
+    },
+    {
+      "symbol": "513100",
+      "name": null,
+      "status": "completed",
+      "selected": "etf_ridge_h5",
+      "gate": "failed",
+      "rows": null
+    },
+    {
+      "symbol": "511270",
+      "name": null,
+      "status": "completed",
+      "selected": "etf_lightgbm15_h10",
+      "gate": "failed",
+      "rows": null
+    },
+    {
+      "symbol": "511220",
+      "name": null,
+      "status": "completed",
+      "selected": "etf_lightgbm15_h10",
+      "gate": "failed",
+      "rows": null
+    },
+    {
+      "symbol": "512170",
+      "name": null,
+      "status": "completed",
+      "selected": "etf_ridge_h5",
+      "gate": "passed",
+      "rows": null
+    },
+    {
+      "symbol": "512010",
+      "name": null,
+      "status": "completed",
+      "selected": "etf_ridge_h5",
+      "gate": "failed",
+      "rows": null
+    },
+    {
+      "symbol": "512690",
+      "name": null,
+      "status": "completed",
+      "selected": "etf_lightgbm15_h5",
+      "gate": "passed",
+      "rows": null
+    },
+    {
+      "symbol": "511010",
+      "name": null,
+      "status": "completed",
+      "selected": "etf_lightgbm15_h10",
+      "gate": "failed",
+      "rows": null
+    },
+    {
+      "symbol": "512890",
+      "name": null,
+      "status": "completed",
+      "selected": "etf_lightgbm15_h10",
+      "gate": "failed",
+      "rows": null
+    },
+    {
+      "symbol": "510880",
+      "name": null,
+      "status": "completed",
+      "selected": "etf_ridge_h10",
+      "gate": "failed",
+      "rows": null
+    },
+    {
+      "symbol": "515880",
+      "name": null,
+      "status": "completed",
+      "selected": "etf_momentum_h10",
+      "gate": "failed",
+      "rows": null
+    },
+    {
+      "symbol": "511020",
+      "name": null,
+      "status": "completed",
+      "selected": "etf_lightgbm15_h10",
+      "gate": "failed",
+      "rows": null
+    },
+    {
+      "symbol": "512660",
+      "name": null,
+      "status": "completed",
+      "selected": "etf_ridge_h5",
+      "gate": "passed",
+      "rows": null
+    },
+    {
+      "symbol": "512760",
+      "name": null,
+      "status": "completed",
+      "selected": "etf_lightgbm15_h5",
+      "gate": "failed",
+      "rows": null
+    },
+    {
+      "symbol": "510900",
+      "name": null,
+      "status": "completed",
+      "selected": "etf_lightgbm15_h10",
+      "gate": "failed",
+      "rows": null
+    },
+    {
+      "symbol": "512710",
+      "name": null,
+      "status": "completed",
+      "selected": "etf_lightgbm15_h10",
+      "gate": "failed",
+      "rows": null
+    },
+    {
+      "symbol": "510210",
+      "name": null,
+      "status": "completed",
+      "selected": "etf_lightgbm15_h10",
+      "gate": "failed",
+      "rows": null
+    },
+    {
+      "symbol": "513500",
+      "name": null,
+      "status": "completed",
+      "selected": "etf_ridge_h5",
+      "gate": "failed",
+      "rows": null
+    },
+    {
+      "symbol": "512400",
+      "name": null,
+      "status": "completed",
+      "selected": "etf_lightgbm15_h5",
+      "gate": "passed",
+      "rows": null
+    },
+    {
+      "symbol": "512070",
+      "name": null,
+      "status": "completed",
+      "selected": "etf_momentum_h5",
+      "gate": "failed",
+      "rows": null
+    },
+    {
+      "symbol": "159928",
+      "name": null,
+      "status": "completed",
+      "selected": "etf_lightgbm15_h10",
+      "gate": "failed",
+      "rows": null
+    },
+    {
+      "symbol": "512980",
+      "name": null,
+      "status": "completed",
+      "selected": "etf_momentum_h10",
+      "gate": "failed",
+      "rows": null
+    },
+    {
+      "symbol": "512200",
+      "name": null,
+      "status": "completed",
+      "selected": "etf_lightgbm15_h10",
+      "gate": "failed",
+      "rows": null
+    },
+    {
+      "symbol": "159967",
+      "name": null,
+      "status": "completed",
+      "selected": "etf_ridge_h10",
+      "gate": "passed",
+      "rows": null
+    },
+    {
+      "symbol": "159901",
+      "name": null,
+      "status": "completed",
+      "selected": "etf_ridge_h5",
+      "gate": "passed",
+      "rows": null
+    },
+    {
+      "symbol": "513600",
+      "name": null,
+      "status": "completed",
+      "selected": "etf_ridge_h10",
+      "gate": "passed",
+      "rows": null
+    },
+    {
+      "symbol": "513880",
+      "name": null,
+      "status": "completed",
+      "selected": "etf_ridge_h5",
+      "gate": "failed",
+      "rows": null
+    },
+    {
+      "symbol": "512700",
+      "name": null,
+      "status": "completed",
+      "selected": "etf_lightgbm15_h10",
+      "gate": "failed",
+      "rows": null
+    },
+    {
+      "symbol": "512670",
+      "name": null,
+      "status": "completed",
+      "selected": "etf_lightgbm15_h10",
+      "gate": "failed",
+      "rows": null
+    },
+    {
+      "symbol": "512930",
+      "name": null,
+      "status": "completed",
+      "selected": "etf_momentum_h5",
+      "gate": "failed",
+      "rows": null
+    },
+    {
+      "symbol": "515000",
+      "name": null,
+      "status": "completed",
+      "selected": "etf_ridge_h10",
+      "gate": "passed",
+      "rows": null
+    },
+    {
+      "symbol": "512290",
+      "name": null,
+      "status": "completed",
+      "selected": "etf_ridge_h10",
+      "gate": "failed",
+      "rows": null
+    },
+    {
+      "symbol": "510180",
+      "name": null,
+      "status": "completed",
+      "selected": "etf_lightgbm15_h10",
+      "gate": "passed",
+      "rows": null
+    },
+    {
+      "symbol": "159929",
+      "name": null,
+      "status": "completed",
+      "selected": "etf_ridge_h10",
+      "gate": "passed",
+      "rows": null
+    },
+    {
+      "symbol": "512040",
+      "name": null,
+      "status": "completed",
+      "selected": "etf_lightgbm15_h10",
+      "gate": "failed",
+      "rows": null
+    },
+    {
+      "symbol": "510230",
+      "name": null,
+      "status": "completed",
+      "selected": "etf_ridge_h10",
+      "gate": "passed",
+      "rows": null
+    },
+    {
+      "symbol": "512720",
+      "name": null,
+      "status": "completed",
+      "selected": "etf_momentum_h5",
+      "gate": "failed",
+      "rows": null
+    },
+    {
+      "symbol": "159905",
+      "name": null,
+      "status": "completed",
+      "selected": "etf_lightgbm15_h5",
+      "gate": "failed",
+      "rows": null
+    },
+    {
+      "symbol": "513800",
+      "name": null,
+      "status": "completed",
+      "selected": "etf_lightgbm15_h5",
+      "gate": "failed",
+      "rows": null
+    },
+    {
+      "symbol": "510150",
+      "name": null,
+      "status": "completed",
+      "selected": "etf_ridge_h10",
+      "gate": "passed",
+      "rows": null
+    },
+    {
+      "symbol": "159938",
+      "name": null,
+      "status": "completed",
+      "selected": "etf_ridge_h10",
+      "gate": "passed",
+      "rows": null
+    },
+    {
+      "symbol": "159930",
+      "name": null,
+      "status": "completed",
+      "selected": "etf_lightgbm15_h5",
+      "gate": "failed",
+      "rows": null
+    },
+    {
+      "symbol": "159939",
+      "name": null,
+      "status": "completed",
+      "selected": "etf_ridge_h10",
+      "gate": "failed",
+      "rows": null
+    },
+    {
+      "symbol": "159903",
+      "name": null,
+      "status": "completed",
+      "selected": "etf_ridge_h10",
+      "gate": "passed",
+      "rows": null
+    },
+    {
+      "symbol": "510630",
+      "name": null,
+      "status": "completed",
+      "selected": "etf_ridge_h5",
+      "gate": "passed",
+      "rows": null
+    },
+    {
+      "symbol": "159908",
+      "name": null,
+      "status": "completed",
+      "selected": "etf_lightgbm15_h5",
+      "gate": "failed",
+      "rows": null
+    }
+  ],
+  "failed": []
+}

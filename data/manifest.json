@@ -3,10 +3,10 @@
   "files": {
     "000001": {
       "path": "raw\\000001_daily.parquet",
-      "sha256": "e1114629ed37e54382a577cc35fe129bda30eaaed689a18a2745d804090d2edf",
+      "sha256": "0a395c241bb46c873e5e38af9e17a6e8e0523e132d2abc451b8e28ed6c3868c9",
       "provider": "baostock",
       "adjust": "qfq",
-      "downloaded_at": "2026-10-27T16:14:57.391511+00:00",
+      "downloaded_at": "2026-10-28T00:39:34.636164+00:00",
       "request_start": "20150101",
       "request_end": "today",
       "rows": 2869,
@@ -15,7 +15,7 @@
       "raw_price_rows": 2869,
       "status_rows": 2869,
       "invalid_ohlc_rows": 0,
-      "previous_snapshot": "snapshots\\3c647355c7391dd6d7d1acb29467983d17a56f029dffd14a511fc1afbb8ba6db\\000001_daily.parquet"
+      "previous_snapshot": "snapshots\\e1114629ed37e54382a577cc35fe129bda30eaaed689a18a2745d804090d2edf\\000001_daily.parquet"
     },
     "000002": {
       "path": "raw\\000002_daily.parquet",
@@ -35,10 +35,10 @@
     },
     "000009": {
       "path": "raw\\000009_daily.parquet",
-      "sha256": "2fc754ba609408a801a2c8109b9cbe28cb48fc33bef619d77575eefa25fd9ac0",
+      "sha256": "4056557ccb5b0d88ce869ad836137487769e3e4ff7a74a2b7575e2653f4e9b9f",
       "provider": "baostock",
       "adjust": "qfq",
-      "downloaded_at": "2026-10-27T16:16:11.618832+00:00",
+      "downloaded_at": "2026-10-28T00:41:04.178021+00:00",
       "request_start": "20150101",
       "request_end": "today",
       "rows": 2869,
@@ -47,14 +47,14 @@
       "raw_price_rows": 2869,
       "status_rows": 2869,
       "invalid_ohlc_rows": 0,
-      "previous_snapshot": "snapshots\\489fd6e4306dbfd6762ab9b1d6c763b136bab0df18c636a0ca10225df05ae625\\000009_daily.parquet"
+      "previous_snapshot": "snapshots\\2fc754ba609408a801a2c8109b9cbe28cb48fc33bef619d77575eefa25fd9ac0\\000009_daily.parquet"
     },
     "000024": {
       "path": "raw\\000024_daily.parquet",
-      "sha256": "a9ca27c47f3038dd2f9ba78fff10db20ca9983a2d7b5c03aa0d8583b0838894c",
+      "sha256": "ab8a01e676d611e37339c9b8fca281256fa32fa36efd6adf24cb75277cda5d07",
       "provider": "baostock",
       "adjust": "qfq",
-      "downloaded_at": "2026-10-27T16:16:12.385558+00:00",
+      "downloaded_at": "2026-10-28T00:41:07.082884+00:00",
       "request_start": "20150101",
       "request_end": "today",
       "rows": 243,
@@ -63,14 +63,14 @@
       "raw_price_rows": 243,
       "status_rows": 243,
       "invalid_ohlc_rows": 0,
-      "previous_snapshot": "snapshots\\a6adc9f47e2e96773828be3fa0133ef4fdff85d7a4dc88feb2c615de83c09fd3\\000024_daily.parquet"
+      "previous_snapshot": "snapshots\\a9ca27c47f3038dd2f9ba78fff10db20ca9983a2d7b5c03aa0d8583b0838894c\\000024_daily.parquet"
     },
     "000027": {
       "path": "raw\\000027_daily.parquet",
-      "sha256": "6559fcaa7c34e0647df3321bbef3406278d30ed2e1adbf39391cd5b3ac4b1580",
+      "sha256": "87ef3e179849cc3659b017deddfff5fe1f175a868b912fe510c1263e0dff7d92",
       "provider": "baostock",
       "adjust": "qfq",
-      "downloaded_at": "2026-10-27T16:16:29.095679+00:00",
+      "downloaded_at": "2026-10-28T00:41:27.539644+00:00",
       "request_start": "20150101",
       "request_end": "today",
       "rows": 2869,
@@ -79,30 +79,30 @@
       "raw_price_rows": 2869,
       "status_rows": 2869,
       "invalid_ohlc_rows": 0,
-      "previous_snapshot": "snapshots\\19232d74699aaff4d0a81007abc79d12b839590bc22f16ad78b0e7d7b980e41d\\000027_daily.parquet"
+      "previous_snapshot": "snapshots\\6559fcaa7c34e0647df3321bbef3406278d30ed2e1adbf39391cd5b3ac4b1580\\000027_daily.parquet"
     },
     "000039": {
       "path": "raw\\000039_daily.parquet",
-      "sha256": "b540f652e804220cba52dcd9a1bdd2934f8de4d9519e159c7b1155ba17926de4",
+      "sha256": "0da20b9dc8f57901128db5e6d49b086065f89e489e0bfa63f40822557e9f6083",
       "provider": "baostock",
       "adjust": "qfq",
-      "downloaded_at": "2026-10-27T13:25:57.281168+00:00",
+      "downloaded_at": "2026-10-28T00:41:57.690820+00:00",
       "request_start": "20150101",
-      "request_end": "20261027",
+      "request_end": "today",
       "rows": 2869,
       "start": "2015-01-05",
       "end": "2026-10-27",
       "raw_price_rows": 2869,
       "status_rows": 2869,
       "invalid_ohlc_rows": 0,
-      "previous_snapshot": "snapshots\\6a529445057dee02a43b70df61d249cae53c5739233f0fe4713e7b38dcece404\\000039_daily.parquet"
+      "previous_snapshot": "snapshots\\b540f652e804220cba52dcd9a1bdd2934f8de4d9519e159c7b1155ba17926de4\\000039_daily.parquet"
     },
     "000060": {
       "path": "raw\\000060_daily.parquet",
-      "sha256": "7148fddbb65a7fea547647ed92a450f32fce50b20e469359d71bc6f7025ec51e",
+      "sha256": "9ccbfab2e439e42a82a496e6c4025497fd34fc07e988bb68bdee35ab979f6158",
       "provider": "baostock",
       "adjust": "qfq",
-      "downloaded_at": "2026-10-27T16:18:01.050733+00:00",
+      "downloaded_at": "2026-10-28T00:42:20.191480+00:00",
       "request_start": "20150101",
       "request_end": "today",
       "rows": 2869,
@@ -111,14 +111,14 @@
       "raw_price_rows": 2869,
       "status_rows": 2869,
       "invalid_ohlc_rows": 0,
-      "previous_snapshot": "snapshots\\aa23ec28d763ce9f582160b36897b28b03b5bd56904d7a48404a1171a17158e8\\000060_daily.parquet"
+      "previous_snapshot": "snapshots\\7148fddbb65a7fea547647ed92a450f32fce50b20e469359d71bc6f7025ec51e\\000060_daily.parquet"
     },
     "000061": {
       "path": "raw\\000061_daily.parquet",
-      "sha256": "20317bd9ef5db7db32b14c359b99697a54acaa662d4ce433d540aa05eb18c3a1",
+      "sha256": "91ae2b4b642efd769ee6aa165bd1bb46aae863ac8a07b41afec204a34071b7c8",
       "provider": "baostock",
       "adjust": "qfq",
-      "downloaded_at": "2026-10-27T16:18:30.987599+00:00",
+      "downloaded_at": "2026-10-28T00:42:44.750016+00:00",
       "request_start": "20150101",
       "request_end": "today",
       "rows": 2869,
@@ -127,14 +127,14 @@
       "raw_price_rows": 2869,
       "status_rows": 2869,
       "invalid_ohlc_rows": 0,
-      "previous_snapshot": "snapshots\\ab1e08a3228baa0a9e8d46b14a77adf195f02b35dae5368ace4e8750a0a46d55\\000061_daily.parquet"
+      "previous_snapshot": "snapshots\\20317bd9ef5db7db32b14c359b99697a54acaa662d4ce433d540aa05eb18c3a1\\000061_daily.parquet"
     },
     "000063": {
       "path": "raw\\000063_daily.parquet",
-      "sha256": "f3c6bad55005602dd86e2ee7bfaeaac2b716b760ddf2742e2ada7ff661156b24",
+      "sha256": "8c705af6cde71a274638e23cad5b1c0d2f8c9ec89fca3cc64e2a6e3f8669a9bd",
       "provider": "baostock",
       "adjust": "qfq",
-      "downloaded_at": "2026-10-27T16:19:13.511818+00:00",
+      "downloaded_at": "2026-10-28T00:43:12.763920+00:00",
       "request_start": "20150101",
       "request_end": "today",
       "rows": 2869,
@@ -143,14 +143,14 @@
       "raw_price_rows": 2869,
       "status_rows": 2869,
       "invalid_ohlc_rows": 0,
-      "previous_snapshot": "snapshots\\2271166477c11bf98a1a812fac433a4470ef58a56e20c8f7257ad695eb2ba383\\000063_daily.parquet"
+      "previous_snapshot": "snapshots\\f3c6bad55005602dd86e2ee7bfaeaac2b716b760ddf2742e2ada7ff661156b24\\000063_daily.parquet"
     },
     "000069": {
       "path": "raw\\000069_daily.parquet",
-      "sha256": "b17bcdd34003da2bd0e10b30e824162352701913e7599bc548c0723bf2d69196",
+      "sha256": "156017524c27b7c0f6eb42a6ec2bec4c19096fcb8c6b510e7d5876d23f809d47",
       "provider": "baostock",
       "adjust": "qfq",
-      "downloaded_at": "2026-10-27T16:19:31.147492+00:00",
+      "downloaded_at": "2026-10-28T00:43:31.414323+00:00",
       "request_start": "20150101",
       "request_end": "today",
       "rows": 2869,
@@ -159,14 +159,14 @@
       "raw_price_rows": 2869,
       "status_rows": 2869,
       "invalid_ohlc_rows": 0,
-      "previous_snapshot": "snapshots\\2eae4c1a8210a72bd2628add6695b5ede35448475c7228771f3e084dcb62e79a\\000069_daily.parquet"
+      "previous_snapshot": "snapshots\\b17bcdd34003da2bd0e10b30e824162352701913e7599bc548c0723bf2d69196\\000069_daily.parquet"
     },
     "000100": {
       "path": "raw\\000100_daily.parquet",
-      "sha256": "faa1a235e2ebc1d2839df90cf5a8bf1d2c58e4af424eed1e77de639442e16e3a",
+      "sha256": "eb1d2ab3757a3b4dc4d6a44d7aef9aecaba0fbbfa2b7e3e95061f40ebde16571",
       "provider": "baostock",
       "adjust": "qfq",
-      "downloaded_at": "2026-10-27T16:20:03.254273+00:00",
+      "downloaded_at": "2026-10-28T00:43:48.375739+00:00",
       "request_start": "20150101",
       "request_end": "today",
       "rows": 2869,
@@ -175,30 +175,30 @@
       "raw_price_rows": 2869,
       "status_rows": 2869,
       "invalid_ohlc_rows": 0,
-      "previous_snapshot": "snapshots\\0dfc69f62e1d37babeccb4ff7a09212fdaa3781aec168268f075e6c8988d99ab\\000100_daily.parquet"
+      "previous_snapshot": "snapshots\\faa1a235e2ebc1d2839df90cf5a8bf1d2c58e4af424eed1e77de639442e16e3a\\000100_daily.parquet"
     },
     "000156": {
       "path": "raw\\000156_daily.parquet",
-      "sha256": "3ca9dc4db9c8716ae8dee83f100778a6779c4d2c29d07385577b58466adbcd1d",
+      "sha256": "7a1208361b7eb328dda9f29a01839ae0a80b0981ad12ec36417eae09ab978734",
       "provider": "baostock",
       "adjust": "qfq",
-      "downloaded_at": "2026-10-27T13:29:48.869183+00:00",
+      "downloaded_at": "2026-10-28T00:44:05.806179+00:00",
       "request_start": "20150101",
-      "request_end": "20261027",
+      "request_end": "today",
       "rows": 2869,
       "start": "2015-01-05",
       "end": "2026-10-27",
       "raw_price_rows": 2869,
       "status_rows": 2869,
       "invalid_ohlc_rows": 0,
-      "previous_snapshot": "snapshots\\dedd9559a8586a73241ad9be7d61cb8f3e06b244cede94eebf32309b5544f119\\000156_daily.parquet"
+      "previous_snapshot": "snapshots\\3ca9dc4db9c8716ae8dee83f100778a6779c4d2c29d07385577b58466adbcd1d\\000156_daily.parquet"
     },
     "000157": {
       "path": "raw\\000157_daily.parquet",
-      "sha256": "5cbe975fec70e275c328ce64fa2f88cf0c592d2fd7e84abd382828052ba5251a",
+      "sha256": "8e33d61259dd29df4e938df6b54eaf7708834f37accf8807b8db79d4216fb744",
       "provider": "baostock",
       "adjust": "qfq",
-      "downloaded_at": "2026-10-27T16:21:29.405394+00:00",
+      "downloaded_at": "2026-10-28T00:44:38.293526+00:00",
       "request_start": "20150101",
       "request_end": "today",
       "rows": 2869,
@@ -207,14 +207,14 @@
       "raw_price_rows": 2869,
       "status_rows": 2869,
       "invalid_ohlc_rows": 0,
-      "previous_snapshot": "snapshots\\184ec41c35387c26c8f40740fa25877faccda502a51823bb52175b0473a87165\\000157_daily.parquet"
+      "previous_snapshot": "snapshots\\5cbe975fec70e275c328ce64fa2f88cf0c592d2fd7e84abd382828052ba5251a\\000157_daily.parquet"
     },
     "000333": {
       "path": "raw\\000333_daily.parquet",
-      "sha256": "bc68e279c6ad81a74378b5c48a465a293b8d9776665ac69934b6c5d227de6f24",
+      "sha256": "c25a7681f10b5b08a72d4dbcda24b1a705f421a4c123fe8035c8de12cb60cbeb",
       "provider": "baostock",
       "adjust": "qfq",
-      "downloaded_at": "2026-10-27T16:21:44.350842+00:00",
+      "downloaded_at": "2026-10-28T00:45:04.492634+00:00",
       "request_start": "20150101",
       "request_end": "today",
       "rows": 2869,
@@ -223,14 +223,14 @@
       "raw_price_rows": 2869,
       "status_rows": 2869,
       "invalid_ohlc_rows": 0,
-      "previous_snapshot": "snapshots\\7083b4ee48e818d376f58051becd868f346473f3b4585826f66055027020c7b5\\000333_daily.parquet"
+      "previous_snapshot": "snapshots\\bc68e279c6ad81a74378b5c48a465a293b8d9776665ac69934b6c5d227de6f24\\000333_daily.parquet"
     },
     "000400": {
       "path": "raw\\000400_daily.parquet",
-      "sha256": "66f45766a13929c0da62a5dc3147967c77f959fe8358fbba714a505fe4b5949a",
+      "sha256": "69a0bd3c9157e2f4b5577e48ee0f8c66ce42e2c77ca7b5692fd195e895fcd140",
       "provider": "baostock",
       "adjust": "qfq",
-      "downloaded_at": "2026-10-27T16:22:36.335355+00:00",
+      "downloaded_at": "2026-10-28T00:46:29.050269+00:00",
       "request_start": "20150101",
       "request_end": "today",
       "rows": 2869,
@@ -239,14 +239,14 @@
       "raw_price_rows": 2869,
       "status_rows": 2869,
       "invalid_ohlc_rows": 0,
-      "previous_snapshot": "snapshots\\b2d193417a2b871ba31c6ac59a56991dddfb34e790789a9eac633d7f2bddc830\\000400_daily.parquet"
+      "previous_snapshot": "snapshots\\66f45766a13929c0da62a5dc3147967c77f959fe8358fbba714a505fe4b5949a\\000400_daily.parquet"
     },
     "000338": {
       "path": "raw\\000338_daily.parquet",
-      "sha256": "786071a95f692a05d48be83b7293f3ceb1317318f06a4e86a58e2a10f23d9871",
+      "sha256": "13775520955bab20856074a0ca6de74152d8a9b82f545d81eca205d37dbdc096",
       "provider": "baostock",
       "adjust": "qfq",
-      "downloaded_at": "2026-10-27T16:22:04.128829+00:00",
+      "downloaded_at": "2026-10-28T00:45:50.785601+00:00",
       "request_start": "20150101",
       "request_end": "today",
       "rows": 2869,
@@ -255,14 +255,14 @@
       "raw_price_rows": 2869,
       "status_rows": 2869,
       "invalid_ohlc_rows": 0,
-      "previous_snapshot": "snapshots\\b7a57cd9cb716781294065af063ef75bcc94b52bf4f255d9551abdfc5449fe5d\\000338_daily.parquet"
+      "previous_snapshot": "snapshots\\786071a95f692a05d48be83b7293f3ceb1317318f06a4e86a58e2a10f23d9871\\000338_daily.parquet"
     },
     "000402": {
       "path": "raw\\000402_daily.parquet",
-      "sha256": "5e19d0dccc7505954de01e7fe5b1dfa8875e88844ea0c4016bf5cfce00db8401",
+      "sha256": "0db599e8a911ba8fa727dbcd8c93fa5596e0043b8fa92e05ad1cba1544d0e815",
       "provider": "baostock",
       "adjust": "qfq",
-      "downloaded_at": "2026-10-27T16:23:21.327399+00:00",
+      "downloaded_at": "2026-10-28T00:47:06.101238+00:00",
       "request_start": "20150101",
       "request_end": "today",
       "rows": 2869,
@@ -271,14 +271,14 @@
       "raw_price_rows": 2869,
       "status_rows": 2869,
       "invalid_ohlc_rows": 0,
-      "previous_snapshot": "snapshots\\f116110e49f2ddf6f6b0ddc6777e5388cebc1a3762fd1a96b5c5588020e8cea7\\000402_daily.parquet"
+      "previous_snapshot": "snapshots\\5e19d0dccc7505954de01e7fe5b1dfa8875e88844ea0c4016bf5cfce00db8401\\000402_daily.parquet"
     },
     "000401": {
       "path": "raw\\000401_daily.parquet",
-      "sha256": "a6bfe5fce4e59e58df7ad4d5b08c988a5c52a3bbe68efe2bc5c9346e7d986daf",
+      "sha256": "dd476916e6f3131dfaa3de2bcc479c6ec4671659da11a00234db20f2c4c0afa2",
       "provider": "baostock",
       "adjust": "qfq",
-      "downloaded_at": "2026-10-27T16:23:01.738311+00:00",
+      "downloaded_at": "2026-10-28T00:46:51.284263+00:00",
       "request_start": "20150101",
       "request_end": "today",
       "rows": 2869,
@@ -287,14 +287,14 @@
       "raw_price_rows": 2869,
       "status_rows": 2869,
       "invalid_ohlc_rows": 0,
-      "previous_snapshot": "snapshots\\1769f159804149206a8a0965cb9e5e558339299230a62dbb80d298a31b6f237d\\000401_daily.parquet"
+      "previous_snapshot": "snapshots\\a6bfe5fce4e59e58df7ad4d5b08c988a5c52a3bbe68efe2bc5c9346e7d986daf\\000401_daily.parquet"
     },
     "000423": {
       "path": "raw\\000423_daily.parquet",
-      "sha256": "547ece2b4bd15b073b5b312fc18824c4b1e523f04e2e58d91014e8882ec17064",
+      "sha256": "63f9f9e188e18580989af1cc46febcea55d216d9b0d414b07d30b376dfc91149",
       "provider": "baostock",
       "adjust": "qfq",
-      "downloaded_at": "2026-10-27T16:24:21.461795+00:00",
+      "downloaded_at": "2026-10-28T00:47:39.867715+00:00",
       "request_start": "20150101",
       "request_end": "today",
       "rows": 2869,
@@ -303,14 +303,14 @@
       "raw_price_rows": 2869,
       "status_rows": 2869,
       "invalid_ohlc_rows": 0,
-      "previous_snapshot": "snapshots\\2eb602a102c87a3cc01be418580c872aef47d40f4a3866bbc1b4dbbfe21bb311\\000423_daily.parquet"
+      "previous_snapshot": "snapshots\\547ece2b4bd15b073b5b312fc18824c4b1e523f04e2e58d91014e8882ec17064\\000423_daily.parquet"
     },
     "000413": {
       "path": "raw\\000413_daily.parquet",
-      "sha256": "6b463fd5cd0531a96205b82e032be99d53db701894b413a2748bb4ca207722cb",
+      "sha256": "200588c5756a94e19444a6562ef657ff3a7a5bbf9beae745a421c4857dca3c6f",
       "provider": "baostock",
       "adjust": "qfq",
-      "downloaded_at": "2026-10-27T16:23:34.372385+00:00",
+      "downloaded_at": "2026-10-28T00:47:21.540324+00:00",
       "request_start": "20150101",
       "request_end": "today",
       "rows": 2374,
@@ -319,14 +319,14 @@
       "raw_price_rows": 2374,
       "status_rows": 2374,
       "invalid_ohlc_rows": 0,
-      "previous_snapshot": "snapshots\\957fb54718144f87cc29ab5710c82bdec1396a123786b3ae972ee5aa6b6860f0\\000413_daily.parquet"
+      "previous_snapshot": "snapshots\\6b463fd5cd0531a96205b82e032be99d53db701894b413a2748bb4ca207722cb\\000413_daily.parquet"
     },
     "000425": {
       "path": "raw\\000425_daily.parquet",
-      "sha256": "2b51005944ce1c9efaffab9ae88a20f3d95882204bd13b5961e29ab1bf2f9229",
+      "sha256": "4f29173cb0630278a503d6237eaeaafc1ec4793db879c3b63c83ed20c455a2ae",
       "provider": "baostock",
       "adjust": "qfq",
-      "downloaded_at": "2026-10-27T16:25:09.853062+00:00",
+      "downloaded_at": "2026-10-28T00:47:49.496153+00:00",
       "request_start": "20150101",
       "request_end": "today",
       "rows": 2869,
@@ -335,14 +335,14 @@
       "raw_price_rows": 2869,
       "status_rows": 2869,
       "invalid_ohlc_rows": 0,
-      "previous_snapshot": "snapshots\\dbf76bc9fd205069a8ad0a5c9b2578489aa0ff49049ea2d293215047856c0ac0\\000425_daily.parquet"
+      "previous_snapshot": "snapshots\\2b51005944ce1c9efaffab9ae88a20f3d95882204bd13b5961e29ab1bf2f9229\\000425_daily.parquet"
     },
     "000536": {
       "path": "raw\\000536_daily.parquet",
-      "sha256": "6b189131415c0d4867ede77cfc4201895a77eba088c5f217e6178a46b42fecce",
+      "sha256": "230c7f5fb831ed46b56f31bcf1077325cb24674046f6fc4b8148bee1897febd9",
       "provider": "baostock",
       "adjust": "qfq",
-      "downloaded_at": "2026-10-27T16:26:37.854751+00:00",
+      "downloaded_at": "2026-10-28T00:48:34.385583+00:00",
       "request_start": "20150101",
       "request_end": "today",
       "rows": 2869,
@@ -351,14 +351,14 @@
       "raw_price_rows": 2869,
       "status_rows": 2869,
       "invalid_ohlc_rows": 0,
-      "previous_snapshot": "snapshots\\0b40fc1243f57b23cb47c292d283f670a7e2af3606dbd4581f9a8b1bd14e169d\\000536_daily.parquet"
+      "previous_snapshot": "snapshots\\6b189131415c0d4867ede77cfc4201895a77eba088c5f217e6178a46b42fecce\\000536_daily.parquet"
     },
     "000503": {
       "path": "raw\\000503_daily.parquet",
-      "sha256": "5819b24a9bdcd372f582d16a5d2fbf9c1f04b057920ceee84bcb79b67e116f40",
+      "sha256": "c82855d06e8ce0460839f1cf93efc76a6ac1af183864f1a0961ec17b61571aad",
       "provider": "baostock",
       "adjust": "qfq",
-      "downloaded_at": "2026-10-27T16:25:56.333604+00:00",
+      "downloaded_at": "2026-10-28T00:48:07.859920+00:00",
       "request_start": "20150101",
       "request_end": "today",
       "rows": 2869,
@@ -367,14 +367,14 @@
       "raw_price_rows": 2869,
       "status_rows": 2869,
       "invalid_ohlc_rows": 0,
-      "previous_snapshot": "snapshots\\fa43ac33475b3e19d876ad94b7c3094c6e6a387d900e1bcd5fd35aa93574ff5b\\000503_daily.parquet"
+      "previous_snapshot": "snapshots\\5819b24a9bdcd372f582d16a5d2fbf9c1f04b057920ceee84bcb79b67e116f40\\000503_daily.parquet"
     },
     "000559": {
       "path": "raw\\000559_daily.parquet",
-      "sha256": "871225f38905aa24152fcc04968f96e8036a5ec5c54e71f262e68292bd4abc03",
+      "sha256": "ca9fdefc164ab51915541be007472f689b752e3d6c171bf63093b00e1ca40c83",
       "provider": "baostock",
       "adjust": "qfq",
-      "downloaded_at": "2026-10-27T16:27:25.377918+00:00",
+      "downloaded_at": "2026-10-28T00:49:17.748905+00:00",
       "request_start": "20150101",
       "request_end": "today",
       "rows": 2869,
@@ -383,14 +383,14 @@
       "raw_price_rows": 2869,
       "status_rows": 2869,
       "invalid_ohlc_rows": 0,
-      "previous_snapshot": "snapshots\\7de0e571a6094abbd9853ed0a5a00c58b8931a23a136d36226478ad8e42d3399\\000559_daily.parquet"
+      "previous_snapshot": "snapshots\\871225f38905aa24152fcc04968f96e8036a5ec5c54e71f262e68292bd4abc03\\000559_daily.parquet"
     },
     "000562": {
       "path": "raw\\000562_daily.parquet",
-      "sha256": "a5ff117f41edf043f575641e8f7e71f95fb92735f3097e6493991fa07f51afaa",
+      "sha256": "566878a9d90f7d52c8e922ce5533de9449b967af72d2bdc00f192bda6904d2a4",
       "provider": "baostock",
       "adjust": "qfq",
-      "downloaded_at": "2026-10-27T16:27:25.953307+00:00",
+      "downloaded_at": "2026-10-28T00:49:19.823509+00:00",
       "request_start": "20150101",
       "request_end": "today",
       "rows": 16,
@@ -399,14 +399,14 @@
       "raw_price_rows": 16,
       "status_rows": 16,
       "invalid_ohlc_rows": 0,
-      "previous_snapshot": "snapshots\\c5677a5e656fcb286ce0d9723e74215dcae6d6492f8f85e27d871fe708e1674f\\000562_daily.parquet"
+      "previous_snapshot": "snapshots\\a5ff117f41edf043f575641e8f7e71f95fb92735f3097e6493991fa07f51afaa\\000562_daily.parquet"
     },
     "000538": {
       "path": "raw\\000538_daily.parquet",
-      "sha256": "0db7e3f41a635b095e3847c393fe60ab4a3f4597a5d930964ef79e8985281ba7",
+      "sha256": "0981c19f2420482f9e368874abe1bfe644f5c5e54b978a21e2b0b616da81a624",
       "provider": "baostock",
       "adjust": "qfq",
-      "downloaded_at": "2026-10-27T16:27:05.056868+00:00",
+      "downloaded_at": "2026-10-28T00:49:00.540736+00:00",
       "request_start": "20150101",
       "request_end": "today",
       "rows": 2869,
@@ -415,14 +415,14 @@
       "raw_price_rows": 2869,
       "status_rows": 2869,
       "invalid_ohlc_rows": 0,
-      "previous_snapshot": "snapshots\\acc5a78698ad0e914614e9fad4a36e4c555eacd5976f1cec21ed78fd66f11e69\\000538_daily.parquet"
+      "previous_snapshot": "snapshots\\0db7e3f41a635b095e3847c393fe60ab4a3f4597a5d930964ef79e8985281ba7\\000538_daily.parquet"
     },
     "000581": {
       "path": "raw\\000581_daily.parquet",
-      "sha256": "58869321baed8e8be79ac393ae8059163500aadf51c23da5eb04c5d47f98b88a",
+      "sha256": "620bdce1b8512d9ef6aacd672363ea284459715cd84d2f7fef6d24d4defffd6f",
       "provider": "baostock",
       "adjust": "qfq",
-      "downloaded_at": "2026-10-27T16:28:07.014779+00:00",
+      "downloaded_at": "2026-10-28T00:49:53.101391+00:00",
       "request_start": "20150101",
       "request_end": "today",
       "rows": 2869,
@@ -431,14 +431,14 @@
       "raw_price_rows": 2869,
       "status_rows": 2869,
       "invalid_ohlc_rows": 0,
-      "previous_snapshot": "snapshots\\4830534df676b61d5cb74ae3d13f7ca09e97c533711d3766072f93a8b6ce5e26\\000581_daily.parquet"
+      "previous_snapshot": "snapshots\\58869321baed8e8be79ac393ae8059163500aadf51c23da5eb04c5d47f98b88a\\000581_daily.parquet"
     },
     "000598": {
       "path": "raw\\000598_daily.parquet",
-      "sha256": "66a7489c15211f22f9d93d58bcd7fdb36cfa5e102dfaf0184c63bcae7a0fcd5a",
+      "sha256": "45f586905b44e9ac483b6ed5d35c21392e1efb59ab54eacbc50784f9cd25075f",
       "provider": "baostock",
       "adjust": "qfq",
-      "downloaded_at": "2026-10-27T16:28:27.855156+00:00",
+      "downloaded_at": "2026-10-28T00:50:15.489140+00:00",
       "request_start": "20150101",
       "request_end": "today",
       "rows": 2869,
@@ -447,14 +447,14 @@
       "raw_price_rows": 2869,
       "status_rows": 2869,
       "invalid_ohlc_rows": 0,
-      "previous_snapshot": "snapshots\\83435d81261e4d84ca58107f23b645dfd2f88c0646a8a4cd3064903b7626fab4\\000598_daily.parquet"
+      "previous_snapshot": "snapshots\\66a7489c15211f22f9d93d58bcd7fdb36cfa5e102dfaf0184c63bcae7a0fcd5a\\000598_daily.parquet"
     },
     "000568": {
       "path": "raw\\000568_daily.parquet",
-      "sha256": "7c131bc229378bf146b544309cc461b6da3bea38010b03731669f88d15e24ebc",
+      "sha256": "614304070d9a17328e34ed9f39dfefd3286ac71138cba5f9f56bd547c9417971",
       "provider": "baostock",
       "adjust": "qfq",
-      "downloaded_at": "2026-10-27T16:27:49.715983+00:00",
+      "downloaded_at": "2026-10-28T00:49:39.855683+00:00",
       "request_start": "20150101",
       "request_end": "today",
       "rows": 2869,
@@ -463,14 +463,14 @@
       "raw_price_rows": 2869,
       "status_rows": 2869,
       "invalid_ohlc_rows": 0,
-      "previous_snapshot": "snapshots\\3ffece3f53ab85ac96bcc963346500b29d117a6e46bbd5ae75b3d3c874e075aa\\000568_daily.parquet"
+      "previous_snapshot": "snapshots\\7c131bc229378bf146b544309cc461b6da3bea38010b03731669f88d15e24ebc\\000568_daily.parquet"
     },
     "000623": {
       "path": "raw\\000623_daily.parquet",
-      "sha256": "f41ec4fdebc1e7faf12718ea5190b348f9560457d8664ab413f4aba366bdbe76",
+      "sha256": "c62f8c9beccbf33e323919d3693ac983092566810de9092ae9ad97ffe941ca45",
       "provider": "baostock",
       "adjust": "qfq",
-      "downloaded_at": "2026-10-27T16:29:16.258926+00:00",
+      "downloaded_at": "2026-10-28T00:50:42.321353+00:00",
       "request_start": "20150101",
       "request_end": "today",
       "rows": 2869,
@@ -479,14 +479,14 @@
       "raw_price_rows": 2869,
       "status_rows": 2869,
       "invalid_ohlc_rows": 0,
-      "previous_snapshot": "snapshots\\032b9c949043981abfd1782c7a34135aeed89cd14c71b995850a1b50dfa48b9b\\000623_daily.parquet"
+      "previous_snapshot": "snapshots\\f41ec4fdebc1e7faf12718ea5190b348f9560457d8664ab413f4aba366bdbe76\\000623_daily.parquet"
     },
     "000629": {
       "path": "raw\\000629_daily.parquet",
-      "sha256": "5a8f1d928f090e4a8433726ad43ce4b757445c7a5554e9a059c8adadb2690a8e",
+      "sha256": "a56d15155f2f21fdac3acb31f11925ee54d2a2d7ea1edab42f478056bccd12b1",
       "provider": "baostock",
       "adjust": "qfq",
-      "downloaded_at": "2026-10-27T16:30:22.840952+00:00",
+      "downloaded_at": "2026-10-28T00:51:43.291829+00:00",
       "request_start": "20150101",
       "request_end": "today",
       "rows": 2869,
@@ -495,7 +495,7 @@
       "raw_price_rows": 2869,
       "status_rows": 2869,
       "invalid_ohlc_rows": 0,
-      "previous_snapshot": "snapshots\\b07aa1c39f8f0a44c8e7091f3b1d2dde5ddf4db2672f0722d61e08e20644e3fe\\000629_daily.parquet"
+      "previous_snapshot": "snapshots\\5a8f1d928f090e4a8433726ad43ce4b757445c7a5554e9a059c8adadb2690a8e\\000629_daily.parquet"
     },
     "000630": {
       "path": "raw\\000630_daily.parquet",
@@ -515,26 +515,10 @@
     },
     "000651": {
       "path": "raw\\000651_daily.parquet",
-      "sha256": "c25a8c5629d7675a340b4a4262db7b5c1684d83e262e6ff9fe073b6baa7cb4aa",
+      "sha256": "d1897f600dfafdf862d061992f4f06d5f39a8538e4256a01ff0967a9cf613482",
       "provider": "baostock",
       "adjust": "qfq",
-      "downloaded_at": "2026-10-27T13:15:02.217937+00:00",
-      "request_start": "20150101",
-      "request_end": "20261027",
-      "rows": 2869,
-      "start": "2015-01-05",
-      "end": "2026-10-27",
-      "raw_price_rows": 2869,
-      "status_rows": 2869,
-      "invalid_ohlc_rows": 0,
-      "previous_snapshot": "snapshots\\634c5bf71b7610ef50c4a4000d3f068d029411c2880a9ab4bcae361f39cc34bc\\000651_daily.parquet"
-    },
-    "000686": {
-      "path": "raw\\000686_daily.parquet",
-      "sha256": "281422df55d600d52cd2791704dd1e2aaf7fc28ca64ebc6ab5955c7ffde352fa",
-      "provider": "baostock",
-      "adjust": "qfq",
-      "downloaded_at": "2026-10-27T23:44:53.584435+00:00",
+      "downloaded_at": "2026-10-28T00:52:05.066192+00:00",
       "request_start": "20150101",
       "request_end": "today",
       "rows": 2869,
@@ -543,7 +527,23 @@
       "raw_price_rows": 2869,
       "status_rows": 2869,
       "invalid_ohlc_rows": 0,
-      "previous_snapshot": "snapshots\\9c080473e6f6e75cf8d8924266fb598238f39342eeeab1880ae146b5ec2dacce\\000686_daily.parquet"
+      "previous_snapshot": "snapshots\\c25a8c5629d7675a340b4a4262db7b5c1684d83e262e6ff9fe073b6baa7cb4aa\\000651_daily.parquet"
+    },
+    "000686": {
+      "path": "raw\\000686_daily.parquet",
+      "sha256": "42e44c4e94ce44b0152cc67804468072a8cb907e853dfa7f9721c21f23bf6f39",
+      "provider": "baostock",
+      "adjust": "qfq",
+      "downloaded_at": "2026-10-28T00:52:21.302892+00:00",
+      "request_start": "20150101",
+      "request_end": "today",
+      "rows": 2869,
+      "start": "2015-01-05",
+      "end": "2026-10-27",
+      "raw_price_rows": 2869,
+      "status_rows": 2869,
+      "invalid_ohlc_rows": 0,
+      "previous_snapshot": "snapshots\\281422df55d600d52cd2791704dd1e2aaf7fc28ca64ebc6ab5955c7ffde352fa\\000686_daily.parquet"
     },
     "000709": {
       "path": "raw\\000709_daily.parquet",
@@ -563,10 +563,10 @@
     },
     "000725": {
       "path": "raw\\000725_daily.parquet",
-      "sha256": "8f698e35cc0daff17df7c8ad432d461ade11cee8552cf6227bfb71bcbfd7a432",
+      "sha256": "34286e6246575582c5280e2065e2bfd3f9f754f0f107c0f90ec9c3fdae52550c",
       "provider": "baostock",
       "adjust": "qfq",
-      "downloaded_at": "2026-10-27T23:45:14.909757+00:00",
+      "downloaded_at": "2026-10-28T00:52:39.391777+00:00",
       "request_start": "20150101",
       "request_end": "today",
       "rows": 2869,
@@ -575,7 +575,7 @@
       "raw_price_rows": 2869,
       "status_rows": 2869,
       "invalid_ohlc_rows": 0,
-      "previous_snapshot": "snapshots\\aed70e14ee9c14a30193b9c9f2d133309417a2cd743caa74237e83dd4d4af35a\\000725_daily.parquet"
+      "previous_snapshot": "snapshots\\8f698e35cc0daff17df7c8ad432d461ade11cee8552cf6227bfb71bcbfd7a432\\000725_daily.parquet"
     },
     "000728": {
       "path": "raw\\000728_daily.parquet",
@@ -595,10 +595,10 @@
     },
     "000729": {
       "path": "raw\\000729_daily.parquet",
-      "sha256": "9167d6b0da63daa642ada246e7f13a96b06cc2cedefe0e12e2c4483dc06d82cc",
+      "sha256": "83e916a243860726899726f478e19039b21eab862dc4ea1a7656bc547af67908",
       "provider": "baostock",
       "adjust": "qfq",
-      "downloaded_at": "2026-10-27T23:45:43.634147+00:00",
+      "downloaded_at": "2026-10-28T00:53:02.505327+00:00",
       "request_start": "20150101",
       "request_end": "today",
       "rows": 2869,
@@ -607,7 +607,7 @@
       "raw_price_rows": 2869,
       "status_rows": 2869,
       "invalid_ohlc_rows": 0,
-      "previous_snapshot": "snapshots\\3e9f9a0be623ba8294eefb603260c50c93cbfc0abf317966e0aa610bab0ef121\\000729_daily.parquet"
+      "previous_snapshot": "snapshots\\9167d6b0da63daa642ada246e7f13a96b06cc2cedefe0e12e2c4483dc06d82cc\\000729_daily.parquet"
     },
     "000750": {
       "path": "raw\\000750_daily.parquet",
@@ -627,10 +627,10 @@
     },
     "000768": {
       "path": "raw\\000768_daily.parquet",
-      "sha256": "d63fd2c2366d0594dc5033d7c51b7d2f0736fa51a8c109977af5b9a8b0cc165e",
+      "sha256": "93dc419aac051a268adac0d5abda83641f3fa6991602f2dc641f14c05d9bb61b",
       "provider": "baostock",
       "adjust": "qfq",
-      "downloaded_at": "2026-10-27T23:46:18.775650+00:00",
+      "downloaded_at": "2026-10-28T00:53:35.294123+00:00",
       "request_start": "20150101",
       "request_end": "today",
       "rows": 2869,
@@ -639,7 +639,7 @@
       "raw_price_rows": 2869,
       "status_rows": 2869,
       "invalid_ohlc_rows": 0,
-      "previous_snapshot": "snapshots\\e0e394e09e485377e5959b1270900696ced7708deed6732455d805a05c7bc8d0\\000768_daily.parquet"
+      "previous_snapshot": "snapshots\\d63fd2c2366d0594dc5033d7c51b7d2f0736fa51a8c109977af5b9a8b0cc165e\\000768_daily.parquet"
     },
     "000776": {
       "path": "raw\\000776_daily.parquet",
@@ -739,10 +739,10 @@
     },
     "000625": {
       "path": "raw\\000625_daily.parquet",
-      "sha256": "a90471c9c9f8377da49c5cb2e8588cd17c53d346ad88556a1d8eebdd3eb921c6",
+      "sha256": "c0cb0fe6a7f90a8d3bc6984896645f2dbbc951c43c59291010b0095268b6c8a3",
       "provider": "baostock",
       "adjust": "qfq",
-      "downloaded_at": "2026-10-27T16:29:37.286773+00:00",
+      "downloaded_at": "2026-10-28T00:51:00.415939+00:00",
       "request_start": "20150101",
       "request_end": "today",
       "rows": 2869,
@@ -751,7 +751,7 @@
       "raw_price_rows": 2869,
       "status_rows": 2869,
       "invalid_ohlc_rows": 0,
-      "previous_snapshot": "snapshots\\f8a17d1667372a3682bb2cf0cb66b92343132c0197976b1d73c5928c8a2c9b3c\\000625_daily.parquet"
+      "previous_snapshot": "snapshots\\a90471c9c9f8377da49c5cb2e8588cd17c53d346ad88556a1d8eebdd3eb921c6\\000625_daily.parquet"
     },
     "000825": {
       "path": "raw\\000825_daily.parquet",
@@ -976,7 +976,7 @@
       "error": "BaoStock pagination stopped at a full page; response completeness is unknown"
     }
   ],
-  "updated_at": "2026-10-27T23:50:28.984697+00:00",
+  "updated_at": "2026-10-28T00:53:35.330249+00:00",
   "pricing_note": "OHLC are adjusted feature prices; raw_* are unadjusted execution/display prices.",
   "last_fetch": {
     "symbols": [

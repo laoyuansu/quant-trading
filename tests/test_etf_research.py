@@ -136,6 +136,111 @@ class GateTests(unittest.TestCase):
         self.assertEqual(_gate(row, pd.DataFrame())["status"], "failed")
 
 
+class StoppingRuleTests(unittest.TestCase):
+    """The stopping rule is only worth writing down if it can say no.
+
+    These pin the arithmetic of ``scripts/etf_pool_study.py::judge`` against the
+    exact shapes it must classify, including the one that matters most: a pool
+    that looks wide but is really two correlated trades has to come back as
+    "no verdict" rather than as either success or failure.
+    """
+
+    def _table(self, pairs):
+        import pandas as pd
+        return pd.DataFrame([{"symbol": s, "experiment_id": f"e{i}",
+                              "strategy_sharpe_no_risk_free": sh,
+                              "compounded_excess": ex, "fold_count": 15, "rank_ic": 0.02}
+                             for i, (s, sh, ex) in enumerate(pairs)])
+
+    _UNSET = object()
+
+    def _judge(self, table, effective, passers=_UNSET):
+        import importlib.util
+        from pathlib import Path
+        path = Path(__file__).resolve().parents[1] / "scripts" / "etf_pool_study.py"
+        spec = importlib.util.spec_from_file_location("etf_pool_study", path)
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        # ``passers`` defaults to the pool's own width so the older tests read
+        # as "clusters are not the obstacle here". An explicit None must stay
+        # None — that is the fail-safe path under test.
+        if passers is self._UNSET:
+            passers = {"instruments": 8, "effective": effective}
+        return module.judge(table, {"instruments": 56, "effective": effective}, passers)
+
+    def test_too_few_clusters_is_no_verdict_not_failure(self):
+        """A wide pool of near-duplicates has not tested the hypothesis."""
+        table = self._table([(f"s{i}", 0.5, 0.2) for i in range(20)])
+        verdict = self._judge(table, effective=1.6)
+        self.assertEqual(verdict["verdict"], "C_no_verdict")
+        self.assertIn("有效独立簇", verdict["reason"])
+
+    def test_all_negative_is_a_failure(self):
+        table = self._table([(f"s{i}", -0.3, -0.1) for i in range(30)])
+        self.assertEqual(self._judge(table, effective=8)["verdict"], "B_failed")
+
+    def test_a_handful_of_winners_in_a_large_pool_is_not_success(self):
+        """Three of thirty is 10% only by accident of the denominator."""
+        table = self._table([(f"s{i}", -0.2, -0.1) for i in range(27)]
+                            + [(f"w{i}", 0.4, 0.05) for i in range(3)])
+        verdict = self._judge(table, effective=8)
+        self.assertEqual(verdict["verdict"], "B_failed")
+
+    def test_exactly_ten_percent_does_not_pass(self):
+        """3 of 30 is exactly 10.0%; a ≥ test would pass on the nose.
+
+        The boundary is not a real distinction at this denominator, so the rule
+        requires a clear margin. This is the case that forced the rule to say
+        "strictly greater" rather than "at least".
+        """
+        table = self._table([(f"s{i}", -0.2, -0.1) for i in range(27)]
+                            + [(f"w{i}", 0.4, 0.05) for i in range(3)])
+        self.assertEqual(self._judge(table, effective=8)["verdict"], "B_failed")
+
+    def test_a_clear_margin_with_enough_clusters_is_success(self):
+        """2 of 20 is 10.0% too, so use 3 of 20 (15%) for the passing case."""
+        table = self._table([(f"s{i}", -0.2, -0.1) for i in range(17)]
+                            + [(f"w{i}", 0.4, 0.05) for i in range(3)])
+        self.assertEqual(self._judge(table, effective=8)["verdict"], "A_success")
+
+    def test_positive_sharpe_alone_never_passes(self):
+        """The 588000 lesson: Sharpe 0.229 with -58% compounded excess."""
+        table = self._table([(f"s{i}", 0.3, -0.5) for i in range(30)])
+        verdict = self._judge(table, effective=8)
+        self.assertEqual(verdict["verdict"], "B_failed")
+        self.assertEqual(verdict["count_both_positive"], 0)
+
+    def test_narrow_passers_do_not_count_as_success(self):
+        """The first real pool run: 11.9% passed, but only 2.31 clusters wide.
+
+        Condition A was written with two halves and the code only implemented
+        the first. Forty passers spread over twenty-two funds still resolved to
+        2.3 independent directions — a pool that hands back several views of one
+        or two trades has not tested the hypothesis, so it cannot be success.
+        """
+        table = self._table([(f"s{i}", -0.2, -0.1) for i in range(25)]
+                            + [(f"w{i}", 0.4, 0.05) for i in range(5)])
+        verdict = self._judge(table, effective=8, passers={"effective": 2.31})
+        self.assertEqual(verdict["verdict"], "C_no_verdict")
+        self.assertIn("有效独立簇", verdict["reason"])
+        self.assertIn("2.31", verdict["reason"])
+
+    def test_wide_passers_are_still_success(self):
+        """The same share with genuinely independent passers must still pass."""
+        table = self._table([(f"s{i}", -0.2, -0.1) for i in range(25)]
+                            + [(f"w{i}", 0.4, 0.05) for i in range(5)])
+        verdict = self._judge(table, effective=8, passers={"effective": 4.2})
+        self.assertEqual(verdict["verdict"], "A_success")
+
+    def test_a_missing_passer_count_never_grants_success(self):
+        """Fail safe: an uncomputed half must not read as a satisfied half."""
+        table = self._table([(f"s{i}", -0.2, -0.1) for i in range(25)]
+                            + [(f"w{i}", 0.4, 0.05) for i in range(5)])
+        verdict = self._judge(table, effective=8, passers=None)
+        self.assertEqual(verdict["verdict"], "C_no_verdict")
+        self.assertIn("无法核实", verdict["reason"])
+
+
 class SignalMetricTests(unittest.TestCase):
     def test_a_constant_score_yields_no_correlation(self):
         frame = pd.DataFrame({"score": [1.0] * 20, "next_return": np.linspace(-.1, .1, 20)})

@@ -1,0 +1,96 @@
+{
+  "generated_at": "2026-10-28T09:15:46.736765+08:00",
+  "symbol": "159929",
+  "name": null,
+  "selected_experiment": "etf_ridge_h10",
+  "dataset": "b10bac1799164caa",
+  "completed_experiments": 6,
+  "failed_experiments": 0,
+  "experiment_budget": 8,
+  "gate": {
+    "status": "passed",
+    "reasons": [
+      "通过预设历史研究筛选；单标的样本有限，仍需前瞻验证"
+    ],
+    "criteria": {
+      "扣费累计收益未超过买入持有": true,
+      "分数与未来收益的时序相关未为正": true,
+      "扣费夏普未为正": true,
+      "最大回撤超过预设研究筛选上限40%": true,
+      "提高成本后的累计收益未超过买入持有": true,
+      "不超过一半季度取得正超额收益": true,
+      "评估季度少于8个，样本不足以下结论": true
+    },
+    "note": "40%回撤是本轨道的筛选值，不是风险预算；单标的时序模型不能与股票横截面的 Rank IC 直接比较。"
+  },
+  "metrics": {
+    "experiment_id": "etf_ridge_h10",
+    "model_name": "ridge",
+    "model_kind": "ridge",
+    "horizon": 10,
+    "params": {
+      "alpha": 10.0
+    },
+    "rebalance_every": 10,
+    "status": "completed",
+    "key": "048c6a0aa1d12591",
+    "dataset": "b10bac1799164caa",
+    "fold_count": 16,
+    "rank_ic": 0.0221319927707514,
+    "artifact_dir": "D:\\Codex\\量化炒股\\outputs\\etf\\pool\\159929\\experiments\\etf_ridge_h10\\048c6a0aa1d12591",
+    "completed_at": "2026-10-28T09:15:42.228181+08:00",
+    "out_of_sample_sessions": 921,
+    "strategy_total_return_net": 0.006447295882887616,
+    "strategy_annualized_return_net": 0.0017599654319375713,
+    "strategy_max_drawdown_net": -0.19704959993608773,
+    "strategy_sharpe_no_risk_free": 0.07934861503511877,
+    "benchmark_total_return_net": -0.22842444746830426,
+    "excess_total_return_net": 0.30440537233266407,
+    "information_ratio": 0.2828200413862758,
+    "mean_daily_turnover": 0.023863506224010636,
+    "mean_daily_trading_cost": 1.9090805416728423e-05,
+    "stale_valuation_count": 0,
+    "unsettled_valuation_count": 0,
+    "corporate_action_adjustments": 0,
+    "delisted_settlements": 0,
+    "delisting_haircut": 0.0,
+    "delisting_haircut_total": 0.0,
+    "pending_settlement_positions": 0,
+    "hold_buffer": 0,
+    "trade_step": 1.0,
+    "partial_moves": 0,
+    "buffer_retained_orders": 0,
+    "ending_holdings": {},
+    "benchmark_stale_valuation_count": 0,
+    "benchmark_unsettled_valuation_count": 0,
+    "benchmark_pending_settlement_positions": 0,
+    "benchmark_delisted_settlements": 0,
+    "execution_data_complete": true,
+    "execution_assumptions": "次日开盘、保守涨跌停限制、现金与整手；固定综合费率和滑点；公司行动按复权因子近似再投资；连续 60 个交易日无行情视为退市，按最后价格扣减 0% 后结算为现金；排名缓冲 0 位；退市实际回收现金、换股比例与特殊规则仍未完整建模。",
+    "excess_total_return": 0.23487174335119188,
+    "stress_excess_total_return": 0.2179134933643596,
+    "positive_quarters": 0.6875,
+    "quarter_count": 16,
+    "compounded_excess": 0.1186535104985944,
+    "worst_quarter_excess": -0.26293683950993263,
+    "selection_score": 0.23487174335119188,
+    "gate": {
+      "status": "passed",
+      "reasons": [
+        "通过预设历史研究筛选；单标的样本有限，仍需前瞻验证"
+      ],
+      "criteria": {
+        "扣费累计收益未超过买入持有": true,
+        "分数与未来收益的时序相关未为正": true,
+        "扣费夏普未为正": true,
+        "最大回撤超过预设研究筛选上限40%": true,
+        "提高成本后的累计收益未超过买入持有": true,
+        "不超过一半季度取得正超额收益": true,
+        "评估季度少于8个，样本不足以下结论": true
+      },
+      "note": "40%回撤是本轨道的筛选值，不是风险预算；单标的时序模型不能与股票横截面的 Rank IC 直接比较。"
+    }
+  },
+  "comparison_period": "已用于模型选择的历史滚动评估，非最终未见测试",
+  "note": "单标的时序轨道；不与股票横截面的 Rank IC 或超额收益直接比较。"
+}

@@ -1,0 +1,73 @@
+{
+  "experiment_id": "etf_ridge_h10",
+  "model_name": "ridge",
+  "model_kind": "ridge",
+  "horizon": 10,
+  "params": {
+    "alpha": 10.0
+  },
+  "rebalance_every": 10,
+  "status": "completed",
+  "key": "e9a8e8c6b77c81e8",
+  "dataset": "9b057311333ca05b",
+  "fold_count": 16,
+  "rank_ic": 0.006654925834035318,
+  "artifact_dir": "D:\\Codex\\量化炒股\\outputs\\etf\\pool\\515880\\experiments\\etf_ridge_h10\\e9a8e8c6b77c81e8",
+  "completed_at": "2026-10-28T09:13:55.240312+08:00",
+  "out_of_sample_sessions": 921,
+  "strategy_total_return_net": 0.4781077262303184,
+  "strategy_annualized_return_net": 0.11284387242343108,
+  "strategy_max_drawdown_net": -0.5038005934809576,
+  "strategy_sharpe_no_risk_free": 0.5046191981184617,
+  "benchmark_total_return_net": 2.371016443230098,
+  "excess_total_return_net": -0.5615246169449117,
+  "information_ratio": -0.8941111294978115,
+  "mean_daily_turnover": 0.02057450034637813,
+  "mean_daily_trading_cost": 1.646529021242995e-05,
+  "stale_valuation_count": 0,
+  "unsettled_valuation_count": 0,
+  "corporate_action_adjustments": 2,
+  "delisted_settlements": 0,
+  "delisting_haircut": 0.0,
+  "delisting_haircut_total": 0.0,
+  "pending_settlement_positions": 0,
+  "hold_buffer": 0,
+  "trade_step": 1.0,
+  "partial_moves": 0,
+  "buffer_retained_orders": 0,
+  "ending_holdings": {
+    "515880": 3098700.0
+  },
+  "benchmark_stale_valuation_count": 0,
+  "benchmark_unsettled_valuation_count": 0,
+  "benchmark_pending_settlement_positions": 0,
+  "benchmark_delisted_settlements": 0,
+  "execution_data_complete": true,
+  "execution_assumptions": "次日开盘、保守涨跌停限制、现金与整手；固定综合费率和滑点；公司行动按复权因子近似再投资；连续 60 个交易日无行情视为退市，按最后价格扣减 0% 后结算为现金；排名缓冲 0 位；退市实际回收现金、换股比例与特殊规则仍未完整建模。",
+  "excess_total_return": -1.8929087169997796,
+  "stress_excess_total_return": -1.9125797467398167,
+  "positive_quarters": 0.3125,
+  "quarter_count": 16,
+  "compounded_excess": -0.8872893325369734,
+  "worst_quarter_excess": -0.8403975054274264,
+  "selection_score": -1.8929087169997796,
+  "gate": {
+    "status": "failed",
+    "reasons": [
+      "扣费累计收益未超过买入持有",
+      "最大回撤超过预设研究筛选上限40%",
+      "提高成本后的累计收益未超过买入持有",
+      "不超过一半季度取得正超额收益"
+    ],
+    "criteria": {
+      "扣费累计收益未超过买入持有": false,
+      "分数与未来收益的时序相关未为正": true,
+      "扣费夏普未为正": true,
+      "最大回撤超过预设研究筛选上限40%": false,
+      "提高成本后的累计收益未超过买入持有": false,
+      "不超过一半季度取得正超额收益": false,
+      "评估季度少于8个，样本不足以下结论": true
+    },
+    "note": "40%回撤是本轨道的筛选值，不是风险预算；单标的时序模型不能与股票横截面的 Rank IC 直接比较。"
+  }
+}

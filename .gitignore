@@ -50,8 +50,11 @@ outputs/feature_study/*/experiments/*/*/predictions.csv
 outputs/feature_study/*/experiments/*/*/last_fold_model.joblib
 outputs/feature_study/*/models/*.joblib
 # ETF 时序研究同此口径：结论与季度明细要留，逐行预测和模型不入库。
-outputs/etf/*/experiments/*/*/predictions.csv
-outputs/etf/*/experiments/*/*/daily_returns.csv
-outputs/etf/*/experiments/*/*/trades.csv
-outputs/etf/*/experiments/*/*/last_fold_model.joblib
+# 逐行预测与日收益是模型的中间产物，可由 experiments.csv 之外的过程重新生成，
+# 体积占 ETF 产物的九成。pool 比单标的轨道多一层 <symbol>/，每段用 ** 匹配，
+# 这样两处实验目录共用同一组规则，不会因为多一层目录就悄悄把 89M 提交进去。
+**/experiments/*/*/predictions.csv
+**/experiments/*/*/daily_returns.csv
+**/experiments/*/*/trades.csv
+**/experiments/*/*/last_fold_model.joblib
 !outputs/.gitkeep

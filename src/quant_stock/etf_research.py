@@ -246,8 +246,22 @@ def _gate(row: dict, folds: pd.DataFrame) -> dict:
 
 
 def run(symbol: str, output_dir: Path = OUTPUT, evaluation_start: str = "20230101",
-        train_sessions: int = 252, valid_sessions: int = 63) -> dict:
-    """Train the planned fund experiments and gate the winner."""
+        train_sessions: int = 252, valid_sessions: int = 63,
+        enforce_track_limits: bool = True) -> dict:
+    """Train the planned fund experiments and gate the winner.
+
+    ``enforce_track_limits`` exists because two different questions get run
+    through this function. The six-fund track asks "does this rule work on a few
+    names" and needs a cap that stops it growing quietly. The pool study asks
+    "does the rule work across a wide cross-section" and needs its own budget,
+    fixed in ``reports/ETF_POOL_STOP_CRITERIA.md`` before it ran — a cap of eight
+    instruments there would prevent the experiment from being run at all.
+
+    The pool study therefore runs with ``enforce_track_limits=False`` and is
+    bounded by its own pre-registered rule instead. This is not a relaxation of
+    the six-fund cap: that track's ledger and limits are untouched, and the two
+    write to different directories.
+    """
     code = normalize_symbol(symbol)
     frame = load(code, ETF_RAW_DIR)
     panel = frame.copy()
@@ -280,7 +294,7 @@ def run(symbol: str, output_dir: Path = OUTPUT, evaluation_start: str = "2023010
                if r.get("event") == "started" and (r.get("settings") or {}).get("symbol") == code}
     instruments = {str((r.get("settings") or {}).get("symbol")) for r in ledger
                    if r.get("event") == "started" and (r.get("settings") or {}).get("symbol")}
-    if code not in instruments and len(instruments) >= ETF_INSTRUMENT_LIMIT:
+    if enforce_track_limits and code not in instruments and len(instruments) >= ETF_INSTRUMENT_LIMIT:
         raise RuntimeError(f"ETF 轨道已达 {ETF_INSTRUMENT_LIMIT} 个标的的上限，拒绝新增。")
     results = []
     for spec in planned:
@@ -291,7 +305,7 @@ def run(symbol: str, output_dir: Path = OUTPUT, evaluation_start: str = "2023010
             print(f"[cache] {spec['experiment_id']}", flush=True)
             results.append(read_json(result_path))
             continue
-        if key not in started and len(started) >= ETF_EXPERIMENT_LIMIT:
+        if enforce_track_limits and key not in started and len(started) >= ETF_EXPERIMENT_LIMIT:
             raise RuntimeError(f"{code} 的实验预算 {ETF_EXPERIMENT_LIMIT} 已用尽，拒绝开始新训练。")
         if key not in started:
             _append({"event": "started", "key": key, "spec": spec, "settings": settings, "at": now()})

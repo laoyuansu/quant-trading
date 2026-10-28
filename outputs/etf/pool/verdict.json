@@ -1,0 +1,40 @@
+{
+  "experiments": 336,
+  "instruments": 56,
+  "share_both_positive": 0.11904761904761904,
+  "share_excess_positive": 0.21726190476190477,
+  "count_both_positive": 40,
+  "passing_instruments": 22,
+  "median_compounded_excess_of_passers": 0.13710593509310764,
+  "median_sharpe_all": 0.2701972181017923,
+  "clusters": {
+    "instruments": 56,
+    "effective": 3.9359822527123582,
+    "top_eigenvalues": [
+      26.9695,
+      5.2958,
+      3.6242,
+      3.1886,
+      2.6076,
+      1.5708,
+      1.2758,
+      1.1219
+    ]
+  },
+  "passer_clusters": {
+    "instruments": 22,
+    "effective": 2.3056980886354723,
+    "top_eigenvalues": [
+      14.1706,
+      2.2418,
+      1.3697,
+      0.8913,
+      0.664,
+      0.6217,
+      0.5218,
+      0.393
+    ]
+  },
+  "verdict": "C_no_verdict",
+  "reason": "占比 11.9% 超过 10%，但通过者只来自 2.31 个有效独立簇（< 3），不是互相独立的证据"
+}

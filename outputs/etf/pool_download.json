@@ -1,0 +1,965 @@
+{
+  "ok": [
+    {
+      "symbol": "510050",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "actions": 6,
+      "breaks": 0
+    },
+    {
+      "symbol": "159901",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "actions": 2,
+      "breaks": 0
+    },
+    {
+      "symbol": "510180",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "actions": 10,
+      "breaks": 4
+    },
+    {
+      "symbol": "159902",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "actions": 0,
+      "breaks": 0
+    },
+    {
+      "symbol": "510880",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "actions": 7,
+      "breaks": 0
+    },
+    {
+      "symbol": "510060",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "actions": 0,
+      "breaks": 0
+    },
+    {
+      "symbol": "510010",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "actions": 0,
+      "breaks": 0
+    },
+    {
+      "symbol": "159903",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "actions": 0,
+      "breaks": 0
+    },
+    {
+      "symbol": "510020",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "actions": 0,
+      "breaks": 0
+    },
+    {
+      "symbol": "510030",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "actions": 1,
+      "breaks": 0
+    },
+    {
+      "symbol": "510130",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "actions": 0,
+      "breaks": 0
+    },
+    {
+      "symbol": "510090",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "actions": 0,
+      "breaks": 0
+    },
+    {
+      "symbol": "510160",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "actions": 0,
+      "breaks": 0
+    },
+    {
+      "symbol": "159905",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "actions": 4,
+      "breaks": 0
+    },
+    {
+      "symbol": "510170",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "actions": 1,
+      "breaks": 0
+    },
+    {
+      "symbol": "159906",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "actions": 0,
+      "breaks": 0
+    },
+    {
+      "symbol": "510150",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "actions": 1,
+      "breaks": 0
+    },
+    {
+      "symbol": "510210",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "actions": 4,
+      "breaks": 0
+    },
+    {
+      "symbol": "510230",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "actions": 2,
+      "breaks": 0
+    },
+    {
+      "symbol": "159908",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "actions": 0,
+      "breaks": 0
+    },
+    {
+      "symbol": "159907",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "actions": 1,
+      "breaks": 0
+    },
+    {
+      "symbol": "510270",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "actions": 0,
+      "breaks": 0
+    },
+    {
+      "symbol": "159909",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "actions": 1,
+      "breaks": 0
+    },
+    {
+      "symbol": "159910",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "actions": 0,
+      "breaks": 0
+    },
+    {
+      "symbol": "159916",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "actions": 0,
+      "breaks": 0
+    },
+    {
+      "symbol": "159913",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "actions": 0,
+      "breaks": 0
+    },
+    {
+      "symbol": "510290",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "actions": 0,
+      "breaks": 0
+    },
+    {
+      "symbol": "159912",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "actions": 0,
+      "breaks": 0
+    },
+    {
+      "symbol": "159918",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "actions": 0,
+      "breaks": 0
+    },
+    {
+      "symbol": "510410",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "actions": 0,
+      "breaks": 0
+    },
+    {
+      "symbol": "510300",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "actions": 6,
+      "breaks": 0
+    },
+    {
+      "symbol": "510900",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "actions": 0,
+      "breaks": 0
+    },
+    {
+      "symbol": "511990",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "actions": 0,
+      "breaks": 0
+    },
+    {
+      "symbol": "159923",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "actions": 0,
+      "breaks": 0
+    },
+    {
+      "symbol": "510500",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "actions": 5,
+      "breaks": 1
+    },
+    {
+      "symbol": "511010",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "actions": 5,
+      "breaks": 4
+    },
+    {
+      "symbol": "511880",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "actions": 6,
+      "breaks": 0
+    },
+    {
+      "symbol": "510630",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "actions": 1,
+      "breaks": 0
+    },
+    {
+      "symbol": "510660",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "actions": 0,
+      "breaks": 0
+    },
+    {
+      "symbol": "510650",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "actions": 0,
+      "breaks": 0
+    },
+    {
+      "symbol": "513100",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "actions": 1,
+      "breaks": 0
+    },
+    {
+      "symbol": "159929",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "actions": 0,
+      "breaks": 0
+    },
+    {
+      "symbol": "159928",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "actions": 1,
+      "breaks": 0
+    },
+    {
+      "symbol": "159931",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "actions": 0,
+      "breaks": 0
+    },
+    {
+      "symbol": "159930",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "actions": 0,
+      "breaks": 0
+    },
+    {
+      "symbol": "159933",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "actions": 0,
+      "breaks": 0
+    },
+    {
+      "symbol": "512010",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "actions": 1,
+      "breaks": 0
+    },
+    {
+      "symbol": "512120",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "actions": 1,
+      "breaks": 0
+    },
+    {
+      "symbol": "513500",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "actions": 1,
+      "breaks": 0
+    },
+    {
+      "symbol": "159936",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "actions": 0,
+      "breaks": 0
+    },
+    {
+      "symbol": "512070",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "actions": 1,
+      "breaks": 0
+    },
+    {
+      "symbol": "512220",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "actions": 0,
+      "breaks": 0
+    },
+    {
+      "symbol": "159003",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "actions": 0,
+      "breaks": 0
+    },
+    {
+      "symbol": "159001",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "actions": 0,
+      "breaks": 0
+    },
+    {
+      "symbol": "511800",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "actions": 0,
+      "breaks": 0
+    },
+    {
+      "symbol": "511860",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "actions": 0,
+      "breaks": 0
+    },
+    {
+      "symbol": "511220",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "actions": 19,
+      "breaks": 10
+    },
+    {
+      "symbol": "511810",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "actions": 0,
+      "breaks": 0
+    },
+    {
+      "symbol": "159938",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "actions": 1,
+      "breaks": 0
+    },
+    {
+      "symbol": "513600",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "actions": 2,
+      "breaks": 0
+    },
+    {
+      "symbol": "159939",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "actions": 1,
+      "breaks": 0
+    },
+    {
+      "symbol": "512990",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "actions": 0,
+      "breaks": 0
+    },
+    {
+      "symbol": "159940",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "actions": 0,
+      "breaks": 0
+    },
+    {
+      "symbol": "159944",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "actions": 0,
+      "breaks": 0
+    },
+    {
+      "symbol": "159945",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "actions": 0,
+      "breaks": 0
+    },
+    {
+      "symbol": "159941",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "actions": 1,
+      "breaks": 0
+    },
+    {
+      "symbol": "512330",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "actions": 0,
+      "breaks": 0
+    },
+    {
+      "symbol": "511930",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "actions": 0,
+      "breaks": 0
+    },
+    {
+      "symbol": "511820",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "actions": 0,
+      "breaks": 0
+    },
+    {
+      "symbol": "159949",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "actions": 0,
+      "breaks": 0
+    },
+    {
+      "symbol": "512660",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "actions": 0,
+      "breaks": 0
+    },
+    {
+      "symbol": "512880",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "actions": 0,
+      "breaks": 0
+    },
+    {
+      "symbol": "510810",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "actions": 3,
+      "breaks": 0
+    },
+    {
+      "symbol": "511700",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "actions": 0,
+      "breaks": 0
+    },
+    {
+      "symbol": "512100",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "actions": 3,
+      "breaks": 0
+    },
+    {
+      "symbol": "511650",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "actions": 0,
+      "breaks": 0
+    },
+    {
+      "symbol": "513050",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "actions": 0,
+      "breaks": 0
+    },
+    {
+      "symbol": "512580",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "actions": 0,
+      "breaks": 0
+    },
+    {
+      "symbol": "512700",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "actions": 6,
+      "breaks": 0
+    },
+    {
+      "symbol": "512550",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "actions": 0,
+      "breaks": 0
+    },
+    {
+      "symbol": "511260",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "actions": 5,
+      "breaks": 4
+    },
+    {
+      "symbol": "512400",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "actions": 3,
+      "breaks": 1
+    },
+    {
+      "symbol": "512200",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "actions": 1,
+      "breaks": 0
+    },
+    {
+      "symbol": "512980",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "actions": 0,
+      "breaks": 0
+    },
+    {
+      "symbol": "159954",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "actions": 0,
+      "breaks": 0
+    },
+    {
+      "symbol": "513900",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "actions": 0,
+      "breaks": 0
+    },
+    {
+      "symbol": "512390",
+      "rows": 1621,
+      "start": "2020-01-02",
+      "end": "2026-09-08",
+      "actions": 2,
+      "breaks": 0
+    },
+    {
+      "symbol": "512360",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "actions": 0,
+      "breaks": 0
+    },
+    {
+      "symbol": "512770",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "actions": 0,
+      "breaks": 0
+    },
+    {
+      "symbol": "159960",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "actions": 2,
+      "breaks": 0
+    },
+    {
+      "symbol": "511270",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "actions": 24,
+      "breaks": 24
+    },
+    {
+      "symbol": "512040",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "actions": 2,
+      "breaks": 0
+    },
+    {
+      "symbol": "512260",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "actions": 0,
+      "breaks": 0
+    },
+    {
+      "symbol": "159959",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "actions": 0,
+      "breaks": 0
+    },
+    {
+      "symbol": "512960",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "actions": 1,
+      "breaks": 0
+    },
+    {
+      "symbol": "512890",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "actions": 1,
+      "breaks": 0
+    },
+    {
+      "symbol": "512950",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "actions": 0,
+      "breaks": 0
+    },
+    {
+      "symbol": "512870",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "actions": 0,
+      "breaks": 0
+    },
+    {
+      "symbol": "511020",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "actions": 3,
+      "breaks": 0
+    },
+    {
+      "symbol": "511030",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "actions": 9,
+      "breaks": 4
+    },
+    {
+      "symbol": "159965",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "actions": 0,
+      "breaks": 0
+    },
+    {
+      "symbol": "512380",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "actions": 0,
+      "breaks": 0
+    },
+    {
+      "symbol": "512690",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "actions": 2,
+      "breaks": 0
+    },
+    {
+      "symbol": "512290",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "actions": 0,
+      "breaks": 0
+    },
+    {
+      "symbol": "512480",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "actions": 2,
+      "breaks": 0
+    },
+    {
+      "symbol": "512760",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "actions": 2,
+      "breaks": 0
+    },
+    {
+      "symbol": "512170",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "actions": 1,
+      "breaks": 0
+    },
+    {
+      "symbol": "513800",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "actions": 1,
+      "breaks": 0
+    },
+    {
+      "symbol": "513880",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "actions": 0,
+      "breaks": 0
+    },
+    {
+      "symbol": "512750",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "actions": 0,
+      "breaks": 0
+    },
+    {
+      "symbol": "159966",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "actions": 1,
+      "breaks": 0
+    },
+    {
+      "symbol": "159967",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "actions": 1,
+      "breaks": 0
+    },
+    {
+      "symbol": "512670",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "actions": 1,
+      "breaks": 0
+    },
+    {
+      "symbol": "159973",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "actions": 0,
+      "breaks": 0
+    },
+    {
+      "symbol": "512720",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "actions": 2,
+      "breaks": 0
+    },
+    {
+      "symbol": "515000",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "actions": 1,
+      "breaks": 0
+    },
+    {
+      "symbol": "512930",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "actions": 3,
+      "breaks": 0
+    },
+    {
+      "symbol": "512710",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "actions": 1,
+      "breaks": 0
+    },
+    {
+      "symbol": "515880",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "actions": 2,
+      "breaks": 0
+    },
+    {
+      "symbol": "512190",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "actions": 0,
+      "breaks": 0
+    }
+  ],
+  "fail": []
+}
