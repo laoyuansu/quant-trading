@@ -313,5 +313,53 @@ class OrderReplaceTests(unittest.TestCase):
         self.assertEqual(len(merged), 2)
 
 
+class AtomicWriteTests(unittest.TestCase):
+    """An interrupted write must not be able to truncate the ledger.
+
+    The ledger is append-only evidence and cannot be reconstructed: it is the
+    only record of what the strategy committed to on a given signal date. The
+    original implementation called ``frame.to_csv(path)``, which truncates
+    before writing, so a crash or a full disk between those two moments would
+    have destroyed it. These tests pin the ordering that makes that impossible.
+    """
+
+    def test_the_old_ledger_survives_a_write_that_dies_midway(self):
+        """The failure mode is truncate-then-die, not refuse-to-start.
+
+        ``to_csv`` opens the target with mode "w", so a crash after that point
+        leaves zero or half a file. The fake here reproduces that exactly —
+        truncate whatever path it is handed, then raise — because a mock that
+        simply raises would leave the original untouched and pass even against
+        the non-atomic implementation, testing nothing.
+        """
+
+        def truncate_then_die(self, path_or_buf, *args, **kwargs):
+            Path(path_or_buf).write_text("", encoding="utf-8")
+            raise OSError("磁盘满")
+
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "fills.csv"
+            paper._append_unique(path, pd.DataFrame([{"order_id": "a"}]), ["order_id"])
+            before = path.read_bytes()
+            with patch.object(paper.pd.DataFrame, "to_csv", truncate_then_die):
+                with self.assertRaises(OSError):
+                    paper._append_unique(path, pd.DataFrame([{"order_id": "b"}]), ["order_id"])
+            self.assertEqual(path.read_bytes(), before, "写入失败不得损坏已有台账")
+
+    def test_no_temporary_file_is_left_behind(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "fills.csv"
+            paper._append_unique(path, pd.DataFrame([{"order_id": "a"}]), ["order_id"])
+            self.assertEqual([p.name for p in Path(folder).iterdir()], ["fills.csv"])
+
+    def test_an_atomic_write_leaves_the_complete_merged_frame(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "fills.csv"
+            paper._append_unique(path, pd.DataFrame([{"order_id": "a"}]), ["order_id"])
+            paper._append_unique(path, pd.DataFrame([{"order_id": "b"}]), ["order_id"])
+            stored = pd.read_csv(path)
+            self.assertEqual(list(stored["order_id"]), ["a", "b"])
+
+
 if __name__ == "__main__":
     unittest.main()

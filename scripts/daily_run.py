@@ -253,36 +253,77 @@ def step_orders(config: dict) -> dict:
 
 def main() -> int:
     started = now()
-    record: dict = {"started_at": started.isoformat(), "stages": {}, "ok": True, "error": None}
+    record: dict = {"started_at": started.isoformat(), "stages": {}, "ok": True, "error": None,
+                    "errors": []}
+
+    def attempt(stage: str, function, config: dict) -> dict:
+        """Run one stage, record its failure, and let the next stage still run.
+
+        Until 2026-10-28 this was a single try block around all five stages, so
+        a cross-section gap raised by ``predict`` also skipped ``settle`` and
+        the ledger stopped accumulating for the day. That coupling was wrong:
+        settlement reads the *entry* session's quote, which has nothing to do
+        with whether today's cross-section is complete. A gap in today's data
+        means the signal cannot be produced; it does not mean yesterday's fill
+        cannot be priced.
+
+        Each failure is still recorded, and any failure still makes ``ok``
+        false — the run is not called successful because the parts that ran
+        happened to work.
+        """
+        try:
+            return function(config)
+        except Exception as exc:  # noqa: BLE001 - the record is the deliverable
+            record["ok"] = False
+            record["errors"].append({"stage": stage, "error": f"{type(exc).__name__}: {exc}"})
+            if record["error"] is None:
+                record["error"] = f"{stage}: {type(exc).__name__}: {exc}"
+                record["traceback"] = traceback.format_exc()
+            return {"error": f"{type(exc).__name__}: {exc}"}
+
     try:
         config = _load_config()
-        record["stages"]["fetch"] = step_fetch(config)
+        record["stages"]["fetch"] = attempt("fetch", step_fetch, config)
+        # Settlement looks backwards at yesterday's entry and is attempted
+        # before prediction for that reason: it must not depend on today's
+        # cross-section being complete (see ``attempt``).
+        record["stages"]["settle"] = attempt("settle", step_settle, config)
         # A symbol that stopped updating but still has rows silently shrinks the
         # cross-section. That is the failure the coverage check inside
         # ``step_predict`` cannot see — it compares the newest session against
         # the one before it, so a name stuck for weeks looks consistent. Stale
         # names are reported here and do not block: a delisted name is supposed
         # to stop, and only the caller knows which is which.
-        record["stages"]["predict"] = step_predict(config)
-        # Settling looks backwards (yesterday's entry), recording looks forwards.
-        # Both are attempted; each reports whether it changed anything, and the
-        # rebalance cadence decides whether ordering is due at all.
-        record["stages"]["settle"] = step_settle(config)
-        record["stages"]["orders"] = step_orders(config)
+        record["stages"]["predict"] = attempt("predict", step_predict, config)
+        # Ordering reads ``latest_candidates.csv``, so it genuinely depends on
+        # prediction. A failed predict therefore skips it explicitly rather
+        # than attempting it against a stale file and recording yesterday's
+        # names as if they were new.
+        if record["stages"]["predict"].get("error"):
+            record["stages"]["orders"] = {"skipped": "predict 未产出候选，不记录新委托"}
+        else:
+            record["stages"]["orders"] = attempt("orders", step_orders, config)
         # The fund track is independent of the stock pipeline, so a failure
         # here must not mark the whole run failed — the research cross-section
-        # and the paper ledger are still valid without it. It is attempted last
-        # and reported separately for the same reason.
+        # and the paper ledger are still valid without it. That is also why the
+        # two fund stages are attempted separately: sharing one ``try`` meant a
+        # throw in ``step_etf_signal`` erased the download report that had just
+        # succeeded, which is the same coupling this run was refactored to
+        # remove for the stock stages.
         try:
             record["stages"]["etf"] = step_etf(config)
-            record["stages"]["etf_signal"] = step_etf_signal(config)
         except Exception as exc:  # noqa: BLE001 - see above
             record["stages"]["etf"] = {"error": f"{type(exc).__name__}: {exc}"}
+        try:
+            record["stages"]["etf_signal"] = step_etf_signal(config)
+        except Exception as exc:  # noqa: BLE001 - see above
+            record["stages"]["etf_signal"] = {"error": f"{type(exc).__name__}: {exc}"}
     except Exception as exc:  # noqa: BLE001 - the record is the deliverable
         record["ok"] = False
         record["error"] = f"{type(exc).__name__}: {exc}"
         record["traceback"] = traceback.format_exc()
     record["finished_at"] = now().isoformat()
+    record["failed_stages"] = [item["stage"] for item in record["errors"]]
     record["ledger"] = _ledger_state()
 
     RUN_LOG.parent.mkdir(parents=True, exist_ok=True)
@@ -293,6 +334,7 @@ def main() -> int:
     summary = {
         "ok": record["ok"],
         "error": record["error"],
+        "failed_stages": record["failed_stages"],
         "signal_date": record["stages"].get("predict", {}).get("signal_date"),
         "newly_settled": record["stages"].get("settle", {}).get("newly_settled"),
         "recorded_now": record["stages"].get("orders", {}).get("recorded_now"),

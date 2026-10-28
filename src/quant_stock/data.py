@@ -118,6 +118,24 @@ def normalize_daily_frame(frame: pd.DataFrame, symbol: str) -> pd.DataFrame:
 
 
 def _baostock_code(symbol: str) -> str:
+    """BaoStock provider code (``sh.``/``sz.``/``bj.``) for an A-share symbol.
+
+    History: an earlier version routed every leading 9 to Shanghai, which sent
+    the Beijing exchange's 920xxx family (the segment that replaced the old
+    8xxxxx BSE codes) to ``sh.920001``. The correct prefix would be ``bj``,
+    but BaoStock has no Beijing exchange at all: every ``bj.*`` request,
+    8xxxxx included, comes back as ``10004011 股票代码未识别sh或sz``. Routing
+    920 to ``sh`` turned a definitive "this provider cannot serve this code"
+    into what looks like a transient network error, so it now raises here
+    instead of issuing a request that can never succeed. ``900xxx`` (Shanghai
+    B shares) is a genuine ``sh`` code and is unaffected.
+    """
+    if symbol.startswith("920"):
+        raise NotImplementedError(
+            f"baostock 不支持北交所代码 {symbol}：920 是北交所代码族（原 8 开头代码的迁移段），"
+            "而 baostock 只识别 sh/sz 前缀，对 bj.* 一律返回 10004011 股票代码未识别sh或sz。"
+            "北交所行情需要换用支持该市场的数据源。"
+        )
     if symbol.startswith(("5", "6", "9")):
         exchange = "sh"
     elif symbol.startswith(("0", "1", "2", "3")):
@@ -236,10 +254,31 @@ def download_daily(symbol: str, start_date: str, end_date: str, adjust: str = "q
 
 
 def download_many(symbols: Iterable[str], start_date: str, end_date: str, adjust: str = "qfq", provider: str = "baostock", output_dir: Path = DEFAULT_RAW_DIR) -> tuple[list[Path], list[tuple[str, str]]]:
+    """Download each symbol, retrying a symbol once after a dropped BaoStock login.
+
+    BaoStock answers a request made on an expired session with ``10001001
+    用户未登录`` — a failure of the session, not of the symbol. Without a retry
+    one network blip leaves that symbol without a bar for the session, and the
+    downstream coverage check then refuses to publish the whole cross-section.
+    So each symbol gets exactly one retry, and only after a fresh ``bs.login()``
+    succeeds; if that re-login fails, the run stops (``break``) as before. A
+    symbol that only succeeded on the retry is not reported in ``failures``;
+    its log line reads ``retried after re-login: saved ...`` instead of
+    ``saved ...`` so the two paths stay distinguishable.
+    """
     paths, failures, output_dir = [], [], Path(output_dir)
     symbols = list(dict.fromkeys(normalize_symbol(s) for s in symbols))
     if not symbols:
         raise ValueError("No symbols configured. Add codes to config.toml or pass --symbols.")
+
+    def attempt(symbol: str) -> tuple[Path | None, Exception | None]:
+        try:
+            if provider == "baostock":
+                return _download_daily_logged(symbol, start_date, end_date, adjust, output_dir), None
+            return download_daily(symbol, start_date, end_date, adjust, provider, output_dir), None
+        except Exception as exc:
+            return None, exc
+
     if provider == "baostock":
         login = bs.login()
         if login.error_code != "0":
@@ -248,19 +287,29 @@ def download_many(symbols: Iterable[str], start_date: str, end_date: str, adjust
     try:
         for index, symbol in enumerate(symbols, 1):
             print(f"[{index}/{len(symbols)}] Downloading {symbol} ...", flush=True)
-            try:
-                path = _download_daily_logged(symbol, start_date, end_date, adjust, output_dir) if provider == "baostock" else download_daily(symbol, start_date, end_date, adjust, provider, output_dir)
+            path, error = attempt(symbol)
+            if error is not None:
+                print(f"  failed: {error}", flush=True)
+            retried = False
+            if error is not None and provider == "baostock":
+                _close_baostock_session()
+                login = bs.login()
+                if login.error_code != "0":
+                    failures.append((symbol, str(error)))
+                    break
+                _configure_socket_timeout()
+                print(f"  re-login ok; retrying {symbol} once", flush=True)
+                path, retry_error = attempt(symbol)
+                if retry_error is None:
+                    retried, error = True, None
+                else:
+                    print(f"  retry failed: {retry_error}", flush=True)
+                    error = RuntimeError(f"{error} (retry after re-login failed too: {retry_error})")
+            if error is not None:
+                failures.append((symbol, str(error)))
+            else:
                 paths.append(path)
-                print(f"  saved {path.name}", flush=True)
-            except Exception as exc:
-                failures.append((symbol, str(exc)))
-                print(f"  failed: {exc}", flush=True)
-                if provider == "baostock":
-                    _close_baostock_session()
-                    login = bs.login()
-                    if login.error_code != "0":
-                        break
-                    _configure_socket_timeout()
+                print(f"  {'retried after re-login: saved' if retried else 'saved'} {path.name}", flush=True)
             time.sleep(0.1)
     finally:
         if provider == "baostock":

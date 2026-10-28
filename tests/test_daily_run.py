@@ -8,6 +8,7 @@ answer is nothing.
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import unittest
 from pathlib import Path
@@ -23,8 +24,55 @@ SPEC = importlib.util.spec_from_file_location("daily_run", WORKSPACE / "scripts"
 daily_run = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(daily_run)
 
+#: The real paper ledger. Tests must leave every file here byte-identical.
+REAL_LEDGER = WORKSPACE / "outputs" / "paper" / "execution"
 
-class LedgerStateTests(unittest.TestCase):
+
+def _ledger_fingerprint(ledger: Path | None = None) -> dict[str, str]:
+    """Name → content hash for every file in the paper ledger directory.
+
+    A file that appears between the two snapshots changes the key set, so a
+    test that *creates* ``positions.csv`` trips the guard just as one that
+    rewrites ``fills.csv`` does. Everything is kept, directories included, so
+    no kind of change can slip past by not being hashed.
+    """
+    ledger = REAL_LEDGER if ledger is None else ledger
+    if not ledger.exists():
+        return {}
+    return {
+        path.name: hashlib.sha256(path.read_bytes()).hexdigest() if path.is_file() else "<dir>"
+        for path in sorted(ledger.iterdir())
+    }
+
+
+class LedgerSafeTestCase(unittest.TestCase):
+    """Base class that fails the test which touched the real paper ledger.
+
+    On 2026-10-28 a test wrote ``fills.csv`` and ``positions.csv`` here. The
+    values were correct, which is what made it dangerous: the run looked like
+    pipeline output and would have been committed as such. Every test in this
+    module therefore runs inside a before/after hash comparison, so the damage
+    is attributed to the test that caused it instead of being noticed later —
+    or not at all.
+    """
+
+    def setUp(self):
+        self._ledger_before = _ledger_fingerprint()
+
+    def tearDown(self):
+        after = _ledger_fingerprint()
+        if after == self._ledger_before:
+            return
+        changed = sorted(
+            set(self._ledger_before) ^ set(after)
+            | {name for name in set(after) & set(self._ledger_before)
+               if self._ledger_before[name] != after[name]}
+        )
+        self.fail(f"测试改写了真实模拟盘台账：{changed}。所有 stage 都必须被 stub，"
+                  f"或改写到临时目录。")
+
+
+class LedgerStateTests(LedgerSafeTestCase):
     def test_missing_ledger_reports_zeros_not_an_error(self):
         """A first run has no ledger; that is a state, not a failure."""
         with TemporaryDirectory() as folder:
@@ -50,7 +98,7 @@ class LedgerStateTests(unittest.TestCase):
             self.assertEqual(state["pending"], 1)
 
 
-class StageReportTests(unittest.TestCase):
+class StageReportTests(LedgerSafeTestCase):
     def test_settle_reports_zero_when_nothing_was_ready(self):
         """The "行情还没到" day must say so, not report silent success."""
         before = {"orders": 10, "fills": 10, "settled": 0, "pending": 10}
@@ -88,18 +136,30 @@ class StageReportTests(unittest.TestCase):
         self.assertEqual(report["rows_returned"], 10)
 
 
-class FailureRecordingTests(unittest.TestCase):
+class FailureRecordingTests(LedgerSafeTestCase):
     def test_a_failed_stage_is_written_with_the_error(self):
+        clean = {"orders": 0, "fills": 0, "settled": 0, "pending": 0}
         with TemporaryDirectory() as folder:
             log = Path(folder) / "runs.jsonl"
+            # Every stage is stubbed. Before the stages were isolated, patching
+            # only ``fetch`` was enough because the first exception ended the
+            # run; now a failure no longer short-circuits the next stage, so an
+            # unstubbed one would reach the real ledgers and the network.
             with patch.object(daily_run, "RUN_LOG", log), \
                  patch.object(daily_run, "_load_config", lambda: {}), \
-                 patch.object(daily_run, "step_fetch", side_effect=RuntimeError("源站超时")):
+                 patch.object(daily_run, "_ledger_state", lambda: clean), \
+                 patch.object(daily_run, "step_fetch", side_effect=RuntimeError("源站超时")), \
+                 patch.object(daily_run, "step_settle", lambda config: {"newly_settled": 0}), \
+                 patch.object(daily_run, "step_predict", lambda config: {"signal_date": "2026-10-27"}), \
+                 patch.object(daily_run, "step_orders", lambda config: {"recorded_now": False}), \
+                 patch.object(daily_run, "step_etf", lambda config: {"ok": 6, "failed": 0}), \
+                 patch.object(daily_run, "step_etf_signal", lambda config: {}):
                 code = daily_run.main()
             self.assertEqual(code, 1)
             record = json.loads(log.read_text(encoding="utf-8").splitlines()[0])
             self.assertFalse(record["ok"])
             self.assertIn("源站超时", record["error"])
+            self.assertEqual(record["failed_stages"], ["fetch"])
 
     def test_a_successful_run_appends_one_line_per_run(self):
         with TemporaryDirectory() as folder:
@@ -111,7 +171,9 @@ class FailureRecordingTests(unittest.TestCase):
                  patch.object(daily_run, "step_fetch", lambda config: {"saved": 57, "failed": 0}), \
                  patch.object(daily_run, "step_predict", lambda config: {"signal_date": "2026-10-27"}), \
                  patch.object(daily_run, "step_settle", lambda config: {"newly_settled": 0}), \
-                 patch.object(daily_run, "step_orders", lambda config: {"recorded_now": False}):
+                 patch.object(daily_run, "step_orders", lambda config: {"recorded_now": False}), \
+                 patch.object(daily_run, "step_etf", lambda config: {"ok": 6, "failed": 0}), \
+                 patch.object(daily_run, "step_etf_signal", lambda config: {}):
                 self.assertEqual(daily_run.main(), 0)
                 self.assertEqual(daily_run.main(), 0)
             lines = log.read_text(encoding="utf-8").splitlines()
@@ -123,7 +185,135 @@ class FailureRecordingTests(unittest.TestCase):
             self.assertIn("finished_at", record)
 
 
-class StaleSymbolTests(unittest.TestCase):
+class NoRealLedgerWrites(unittest.TestCase):
+    """The ledger guard must actually fire, not merely exist.
+
+    They did, on 2026-10-28. Isolating the stages meant a failure in ``fetch``
+    no longer ended the run, so a test that stubbed ``fetch`` and let the rest
+    through reached ``settle_orders`` — which has no injected seam and wrote
+    ``outputs/paper/execution/fills.csv`` and ``positions.csv`` with test
+    timestamps. The values happened to be correct, which is exactly what makes
+    this dangerous: a wrong test would have been noticed, a right one would
+    have been committed as if the pipeline produced it.
+
+    ``LedgerSafeTestCase`` is the repair. A guard nobody has seen fire is a
+    guard nobody knows works, so this class points the fingerprint at a
+    temporary directory and proves that both rewriting and creating a file are
+    caught.
+    """
+
+    def test_a_rewrite_is_caught(self):
+        with TemporaryDirectory() as folder:
+            ledger = Path(folder)
+            (ledger / "fills.csv").write_text("original", encoding="utf-8")
+            before = _ledger_fingerprint(ledger)
+            (ledger / "fills.csv").write_text("rewritten", encoding="utf-8")
+            self.assertNotEqual(before, _ledger_fingerprint(ledger))
+
+    def test_creating_a_new_ledger_file_is_caught(self):
+        """``positions.csv`` did not exist before the incident; it was created."""
+        with TemporaryDirectory() as folder:
+            ledger = Path(folder)
+            (ledger / "fills.csv").write_text("original", encoding="utf-8")
+            before = _ledger_fingerprint(ledger)
+            (ledger / "positions.csv").write_text("new", encoding="utf-8")
+            self.assertNotEqual(before, _ledger_fingerprint(ledger))
+
+    def test_an_untouched_ledger_matches(self):
+        with TemporaryDirectory() as folder:
+            ledger = Path(folder)
+            (ledger / "fills.csv").write_text("original", encoding="utf-8")
+            self.assertEqual(_ledger_fingerprint(ledger), _ledger_fingerprint(ledger))
+
+
+class StageIsolationTests(LedgerSafeTestCase):
+    """One stage's data gap must not starve the stages that do not share it.
+
+    On 2026-10-28 a two-symbol download gap made ``predict`` refuse to build a
+    cross-section, and because all five stages sat in one try block, ``settle``
+    was skipped as well — the ledger stopped accumulating for a reason that had
+    nothing to do with yesterday's fills. These tests pin the decoupling in both
+    directions: settlement still runs when prediction fails, and ordering is
+    still skipped when prediction fails because it would otherwise book stale
+    names as if they were today's.
+    """
+
+    def _run(self, predict, settle, orders, etf_signal=None):
+        folder = Path(self._tmp.name)
+        log = folder / "runs.jsonl"
+        with patch.object(daily_run, "RUN_LOG", log), \
+             patch.object(daily_run, "_load_config", lambda: {}), \
+             patch.object(daily_run, "_ledger_state",
+                          lambda: {"orders": 0, "fills": 0, "settled": 0, "pending": 0}), \
+             patch.object(daily_run, "step_fetch", lambda config: {"saved": 1}), \
+             patch.object(daily_run, "step_predict", predict), \
+             patch.object(daily_run, "step_settle", settle), \
+             patch.object(daily_run, "step_orders", orders), \
+             patch.object(daily_run, "step_etf", lambda config: {"ok": 6, "failed": 0}), \
+             patch.object(daily_run, "step_etf_signal",
+                          etf_signal or (lambda config: {})):
+            code = daily_run.main()
+        return code, json.loads(log.read_text(encoding="utf-8").splitlines()[-1])
+
+    def setUp(self):
+        self._tmp = TemporaryDirectory()
+
+    def tearDown(self):
+        self._tmp.cleanup()
+
+    def test_settlement_runs_even_when_prediction_refuses(self):
+        def refuse(config):
+            raise RuntimeError("最新交易日缺少 2 只证券的行情")
+        code, record = self._run(refuse, lambda config: {"newly_settled": 3},
+                                 lambda config: {"recorded_now": True})
+        self.assertEqual(code, 1, "a failed stage must still fail the run")
+        self.assertIn("error", record["stages"]["predict"])
+        self.assertEqual(record["stages"]["settle"]["newly_settled"], 3)
+        self.assertEqual(record["failed_stages"], ["predict"])
+
+    def test_ordering_is_skipped_not_run_against_a_stale_candidate_file(self):
+        def refuse(config):
+            raise RuntimeError("最新交易日缺少 2 只证券的行情")
+        called = []
+        code, record = self._run(refuse, lambda config: {"newly_settled": 0},
+                                 lambda config: called.append(True) or {"recorded_now": True})
+        self.assertEqual(called, [], "orders must not run on a stale candidate list")
+        self.assertFalse(record["stages"]["orders"].get("recorded_now", False))
+        self.assertIn("skipped", record["stages"]["orders"])
+        self.assertEqual(code, 1)
+
+    def test_every_failed_stage_is_named_not_just_the_first(self):
+        def refuse(config):
+            raise RuntimeError("boom")
+        code, record = self._run(refuse, refuse, lambda config: {"recorded_now": False})
+        self.assertEqual(code, 1)
+        self.assertEqual(sorted(record["failed_stages"]), ["predict", "settle"])
+        # The first failure keeps the headline error; later ones must not erase it.
+        self.assertIn("settle", record["error"], "the headline error is the first stage that failed")
+        self.assertIn("predict", [e["stage"] for e in record["errors"]])
+
+    def test_a_failing_fund_signal_does_not_erase_the_fund_download_report(self):
+        """The two fund stages shared one try block, so one erased the other.
+
+        ``step_etf`` downloads six funds and is the only evidence they are
+        current; ``step_etf_signal`` then reads the archive. With one handler
+        around both, a throw in the second replaced the first stage's report
+        with its own error — the download succeeded and the record said nothing
+        about it. That is the same coupling the stock stages were separated to
+        remove, so it is pinned here as well.
+        """
+        def boom(config):
+            raise RuntimeError("信号计算炸了")
+        code, record = self._run(lambda config: {"signal_date": "2026-10-28"},
+                                 lambda config: {"newly_settled": 0},
+                                 lambda config: {"recorded_now": False},
+                                 etf_signal=boom)
+        self.assertEqual(record["stages"]["etf"]["ok"], 6,
+                         "the successful download report must survive")
+        self.assertIn("信号计算炸了", record["stages"]["etf_signal"]["error"])
+
+
+class StaleSymbolTests(LedgerSafeTestCase):
     """A name that stopped updating looks healthy to a session-to-session check."""
 
     def _write(self, folder: Path, symbol: str, dates: list[str]):
@@ -189,7 +379,7 @@ class StaleSymbolTests(unittest.TestCase):
             self.assertEqual(stale, [])
 
 
-class CoverageGuardTests(unittest.TestCase):
+class CoverageGuardTests(LedgerSafeTestCase):
     def test_predict_refuses_a_partial_cross_section(self):
         """Half a download is a different strategy, so the run must stop."""
         panel = pd.DataFrame({

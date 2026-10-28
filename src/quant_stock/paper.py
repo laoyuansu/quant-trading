@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 from pathlib import Path
 
 import numpy as np
@@ -78,8 +79,27 @@ def _append_unique(path: Path, rows: pd.DataFrame, key: list[str],
     else:
         merged = rows
     frame = merged.copy()
-    frame.to_csv(path, index=False, encoding="utf-8-sig")
+    _write_atomically(path, frame)
     return frame
+
+
+def _write_atomically(path: Path, frame: pd.DataFrame) -> None:
+    """Replace the ledger only once the new contents are fully on disk.
+
+    ``frame.to_csv(path)`` truncates the file before writing, so a crash, a
+    full disk or a killed process between those two moments leaves a truncated
+    ledger — and the ledger is append-only evidence that cannot be rebuilt: it
+    is the only record of what the strategy committed to on a given signal
+    date. Writing to a sibling temp file and renaming over the original makes
+    the replacement atomic on every platform this runs on, so the file is
+    always either the old complete ledger or the new complete one.
+
+    ``os.replace`` rather than ``Path.replace`` for the same reason the rename
+    matters: it is atomic on Windows too, where a plain copy-over is not.
+    """
+    temp = path.with_name(path.name + ".tmp")
+    frame.to_csv(temp, index=False, encoding="utf-8-sig")
+    os.replace(temp, path)
 
 
 def current_positions(positions_path: Path | None = None) -> dict[str, dict]:
