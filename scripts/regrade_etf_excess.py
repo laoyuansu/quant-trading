@@ -123,14 +123,27 @@ def gate_on(table: pd.DataFrame) -> pd.Series:
             & (table["fold_count"] >= 8))
 
 
-def clusters(symbols: list[str]) -> dict:
+def clusters(symbols: list[str], as_of: str | None = None) -> dict:
+    """Effective independent directions among these funds' daily returns.
+
+    ``as_of`` truncates every series to the same last session before aligning.
+    Without it the alignment silently deletes whole funds: one fund gaining a
+    fresh bar (a data refresh touches only the names that report first) leaves
+    every other fund with a NaN on that date, and ``dropna(axis=1, how="any")``
+    then removes them entirely. That is not a hypothetical — on 2026-10-28 the
+    BSE/ETF refresh extended 510300 and 513050 by one bar, the 26 passing funds
+    collapsed to 2, and the reported 2.303 became 1.465. Truncating first keeps
+    the instrument set the analysis was defined on.
+    """
     prices = {}
     for symbol in symbols:
         path = ETF_RAW_DIR / f"{symbol}_daily.parquet"
         if path.exists():
             frame = pd.read_parquet(path)
-            prices[symbol] = pd.to_numeric(frame.set_index("date")["close"],
-                                           errors="coerce").pct_change()
+            series = pd.to_numeric(frame.set_index("date")["close"], errors="coerce")
+            if as_of is not None:
+                series = series.loc[:pd.Timestamp(as_of)]
+            prices[symbol] = series.pct_change()
     matrix = pd.DataFrame(prices).dropna(how="all").dropna(axis=1, how="any")
     if matrix.shape[1] < 2:
         return {"instruments": int(matrix.shape[1]),
@@ -139,6 +152,33 @@ def clusters(symbols: list[str]) -> dict:
     values = values[values > 0]
     return {"instruments": int(matrix.shape[1]),
             "effective": float(values.sum() ** 2 / (values ** 2).sum())}
+
+
+def artifact_as_of(rows: pd.DataFrame | None = None) -> pd.Timestamp | None:
+    """The last session every stored experiment actually covers.
+
+    The analyses below compare funds against each other, so they need one common
+    last session. Deriving it from the *artifacts* — not from whatever the
+    downloader appended today — is what makes the published numbers stable: the
+    raw files gain a bar for whichever funds report first, and read on an
+    untruncated window that would silently demote yesterday's answer to noise.
+
+    All 366 stored ``daily_returns.csv`` end on 2026-10-27; the raw ETF files are
+    mixed (117 funds on 10-27, six on 10-28). The minimum of the artifact maxima
+    is the honest cut-off: it is a fact about the record, not about the clock.
+    """
+    if rows is not None and "data_as_of" in rows.columns:
+        value = pd.to_datetime(rows["data_as_of"], errors="coerce").min()
+        if pd.notna(value):
+            return value
+    latest = []
+    for path in artifacts():
+        daily = path / "daily_returns.csv"
+        if daily.exists():
+            frame = pd.read_csv(daily, encoding="utf-8-sig", usecols=["date"])
+            latest.append(pd.to_datetime(frame["date"], errors="coerce").max())
+    latest = [item for item in latest if pd.notna(item)]
+    return min(latest) if latest else None
 
 
 def failed_experiments() -> int:
@@ -165,16 +205,37 @@ def pool_verdict(pool: pd.DataFrame, draws: int = 2000, seed: int = 0) -> dict:
                 & (pool["rank_ic"] > 0)]
     excess_only = pool[pool["corrected_compounded_excess"] > 0]
     passer_symbols = sorted(both["symbol"].unique())
-    full = clusters(sorted(pool["symbol"].unique()))
-    passer_clusters = clusters(passer_symbols) if len(passer_symbols) >= 2 else {
+    # Every cluster figure and the null share one cut-off, or they are not
+    # comparable: the null matrix and the observed matrix must be built from the
+    # same dates, which is exactly what the 2026-10-28 refresh broke.
+    cut_off = artifact_as_of(pool)
+    full = clusters(sorted(pool["symbol"].unique()), as_of=cut_off)
+    passer_clusters = clusters(passer_symbols, as_of=cut_off) if len(passer_symbols) >= 2 else {
         "instruments": len(passer_symbols), "effective": float(len(passer_symbols))}
 
     # Null: how concentrated is a random draw of the same number of instruments?
     universe = sorted(pool["symbol"].unique())
-    prices = {s: pd.to_numeric(pd.read_parquet(ETF_RAW_DIR / f"{s}_daily.parquet")
-                               .set_index("date")["close"], errors="coerce").pct_change()
-              for s in universe if (ETF_RAW_DIR / f"{s}_daily.parquet").exists()}
+    prices = {}
+    for symbol in universe:
+        path = ETF_RAW_DIR / f"{symbol}_daily.parquet"
+        if not path.exists():
+            continue
+        series = pd.to_numeric(pd.read_parquet(path).set_index("date")["close"],
+                               errors="coerce")
+        if cut_off is not None:
+            series = series.loc[:cut_off]
+        prices[symbol] = series.pct_change()
     matrix = pd.DataFrame(prices).dropna(how="all").dropna(axis=1, how="any")
+    if matrix.shape[1] < len(passer_symbols):
+        # Without the cut-off this is what a refresh produces: every fund that
+        # did not report today gets deleted by the alignment, the universe
+        # collapses below the sample size, and ``rng.choice`` would raise a bare
+        # numpy ValueError. Name the cause instead of leaking the symptom.
+        raise RuntimeError(
+            f"对齐后只剩 {matrix.shape[1]} 只基金，少于通过者的 "
+            f"{len(passer_symbols)} 只；analysis_as_of="
+            f"{None if cut_off is None else pd.Timestamp(cut_off).date()}，"
+            "检查原始行情是否覆盖到该日期")
     rng = np.random.default_rng(seed)
     null = []
     for _ in range(draws):
@@ -220,6 +281,7 @@ def pool_verdict(pool: pd.DataFrame, draws: int = 2000, seed: int = 0) -> dict:
         "passing_instruments": passer_symbols,
         "passer_clusters": passer_clusters,
         "pool_clusters": full,
+        "analysis_as_of": None if cut_off is None else str(pd.Timestamp(cut_off).date()),
         "null_draws": draws,
         "null_median": float(np.median(null)),
         "null_p05": float(np.percentile(null, 5)),
@@ -263,6 +325,7 @@ def main() -> int:
     verdict = pool_verdict(pool)
     (OUT / "pool_verdict_corrected.json").write_text(
         json.dumps(verdict, ensure_ascii=False, indent=2, default=str), encoding="utf-8")
+    print(f"\n判定所用数据截止日：{verdict.get('analysis_as_of')}", flush=True)
     print("\n扩池判定（修正口径）：", flush=True)
     print(json.dumps(verdict, ensure_ascii=False, indent=2, default=str), flush=True)
     return 0
