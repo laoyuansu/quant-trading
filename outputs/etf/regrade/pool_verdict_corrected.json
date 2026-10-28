@@ -47,6 +47,7 @@
     "instruments": 56,
     "effective": 3.9359822527123582
   },
+  "analysis_as_of": "2026-10-27",
   "null_draws": 2000,
   "null_median": 3.7381572088754593,
   "null_p05": 3.065832997484731,

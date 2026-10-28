@@ -4,17 +4,37 @@
 
 ## 它做什么
 
-`scripts/daily_run.py` 依次执行四个阶段，每个阶段报告**自己改变了什么**，包括"什么也没改变"：
+`scripts/daily_run.py` 依次执行下列阶段，每个阶段报告**自己改变了什么**，包括"什么也没改变"：
 
-| 阶段 | 内容 | 拒绝条件 |
-|---|---|---|
-| `fetch` | 更新 60 只历史队列行情 | 无（失败只记录，不中断） |
-| `predict` | 生成最新信号 | 横截面有缺口时**拒绝运行** |
-| `settle` | 回填昨日委托的入场价与开盘/VWAP 偏离 | 无（行情未到就报 0 笔） |
-| `orders` | 距上次满 10 个交易日则记录新委托 | 未到调仓日则报 `recorded_now: false` |
-| `etf` | 刷新 ETF 独立轨道（见 `reports/ETF_TRACK.md`） | 无（失败只记录，不影响整次运行） |
+| 顺序 | 阶段 | 内容 | 拒绝条件 |
+|---:|---|---|---|
+| 1 | `fetch` | 更新 60 只历史队列行情 | 无（失败只记录，不中断） |
+| 2 | `settle` | 回填昨日委托的入场价与开盘/VWAP 偏离 | 无（行情未到就报 0 笔） |
+| 3 | `predict` | 生成最新信号 | 横截面有缺口时**拒绝运行** |
+| 4 | `orders` | 距上次满 10 个交易日则记录新委托 | 未到调仓日报 `recorded_now: false`；`predict` 失败则整段跳过 |
+| 5 | `etf` / `etf_signal` | 刷新 ETF 独立轨道（见 `reports/ETF_TRACK.md`） | 无（失败只记录，不影响整次运行） |
 
-结果追加写入 `outputs/paper/daily_runs.jsonl`，每次一行。
+结果追加写入 `outputs/paper/daily_runs.jsonl`，每次一行，含 `failed_stages` 列出所有失败阶段而不只是第一个。
+
+## 阶段隔离：一个阶段的缺口不该饿死别的阶段
+
+2026-10-28 之前，五个阶段包在同一个 `try` 里。那天 `predict` 因为两只证券缺行情而拒绝生成横截面，结果 `settle` 和 `orders` 被一起跳过——10 笔待回填的委托当天没有结算，原因却和它们毫无关系。
+
+这是错的。**回填看的是入场日的行情，和今天的横截面完不完整没有关系。** 今天数据有缺口意味着信号产不出来，不意味着昨天的成交不能定价。所以现在：
+
+- 每个阶段独立 `attempt()`，失败记录进 `errors`，下一个阶段照常跑
+- `settle` 挪到 `predict` **之前**，作为这一步顺序调整的直接依据：回填读的是**入场日**的行情，与今天的横截面是否完整无关
+- `etf` 与 `etf_signal` 也拆成两个独立 `try`——原先共用一个，`etf_signal` 抛错会把刚刚成功的下载报告整个替换掉
+- `orders` 仍然依赖 `predict`：它读 `latest_candidates.csv`，`predict` 失败时对着旧文件下单等于把昨天的名字记成今天的，所以显式跳过并在记录里写明
+- 任何阶段失败仍然让整次运行的 `ok` 为 false、退出码为 1——**能跑的部分跑了，不等于整次成功**
+
+## 测试不许碰真实台账
+
+同一天还发生了一件事：测试进程写进了 `outputs/paper/execution/fills.csv`，并创建了 `positions.csv`。根因正是上面的阶段隔离——一个只 stub 了 `fetch` 的测试原先靠"第一个异常终止整次运行"保护，隔离后它一路走到了真实的 `settle_orders`。
+
+数值恰好是对的，而那正是危险之处：错的测试会被发现，对的测试会被当成流水线产出提交上去。
+
+现在 `tests/test_daily_run.py` 里所有测试都继承 `LedgerSafeTestCase`，在 `setUp` / `tearDown` 对真实台账目录做逐文件 sha256 快照比对，任何改写或新增都会让**肇事的那条测试**失败，而不是留到以后才被发现。`NoRealLedgerWrites` 另有三条测试证明这个守卫确实会响（改写、新建、未改动三种情况）。
 
 ## 为什么需要一个脚本，而不是两行命令
 
@@ -35,8 +55,12 @@
 ## 调度
 
 - **触发**：工作日 15:17（收盘后 17 分钟，留出数据源更新行情的余量）
-- **方式**：`CronCreate`，已持久化到 `.claude/scheduled_tasks.json`
+- **方式**：`CronCreate` + `durable: true`，已持久化到 `.claude/scheduled_tasks.json`（任务 id `ce22c7d3`）
 - **7 天自动过期**：这是 `CronCreate` 的硬限制，到期需重新建立
+
+**重建时必须带 `durable: true`。** 2026-10-28 重建时漏了这个参数，落成了会话级任务——应用一退出就没了，而且从 `CronList` 上看不出来区别。判断依据只有 `.claude/scheduled_tasks.json` 里有没有这个 id。
+
+**任务提示词要按阶段隔离来写。** 旧提示词说"若 ok 为 false 说明失败原因"，在新语义下会误报：`predict` 失败时 `settle`、`orders` 往往照常成功，说成"整次运行失败"是错的。提示词现在要求逐条列出 `failed_stages`，并区分两类失败——**数据缺口**（覆盖检查拒绝，正确行为，不许绕过）和**登录掉线**（`10001001 用户未登录`，数据源会话问题，重跑可以补上）。这两类混为一谈会导致要么该重跑的不跑，要么该等的不等就绕过覆盖检查。
 
 ## 已知限制
 
@@ -57,7 +81,7 @@ PYTHONIOENCODING=utf-8 PYTHONUTF8=1 PYTHONPATH=src .venv/Scripts/python.exe scri
 ## 相关文件
 
 - `scripts/daily_run.py` — 流水线本体
-- `tests/test_daily_run.py` — 8 项测试，锁住"必须留下证据"这个契约
+- `tests/test_daily_run.py` — 锁住"必须留下证据""阶段互不牵连""测试不碰真实台账"三个契约
 - `outputs/paper/daily_runs.jsonl` — 运行记录，只追加
 - `outputs/paper/execution/` — 委托与回填台账
 - `reports/PAPER_SLIPPAGE_PLAN.md` — 判读规则
