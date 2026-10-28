@@ -49,8 +49,9 @@ import numpy as np
 import pandas as pd
 
 from .data import (
-    PROJECT_ROOT, _close_baostock_session, _configure_socket_timeout,
-    _utc_now, normalize_symbol, result_frame, _write_json,
+    PROJECT_ROOT, _archive_if_changed, _close_baostock_session,
+    _configure_socket_timeout, _utc_now, normalize_symbol, result_frame,
+    _write_json,
 )
 
 SHANGHAI = timezone(timedelta(hours=8))
@@ -286,15 +287,7 @@ def download(symbol: str, start_date: str = "20200101", end_date: str = "today",
     output_dir = Path(output_dir)
     output_dir.mkdir(parents=True, exist_ok=True)
     path = output_dir / f"{code}_daily.parquet"
-    previous_snapshot = None
-    if path.exists():
-        old_hash = hashlib.sha256(path.read_bytes()).hexdigest()
-        archive = output_dir.parent / "snapshots" / old_hash / path.name
-        archive.parent.mkdir(parents=True, exist_ok=True)
-        if not archive.exists():
-            import shutil
-            shutil.copy2(path, archive)
-        previous_snapshot = str(archive.relative_to(output_dir.parent))
+    previous_snapshot = _archive_if_changed(path, frame)
     temporary = output_dir / f".{code}_daily.tmp.parquet"
     frame.to_parquet(temporary, index=False)
     temporary.replace(path)

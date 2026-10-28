@@ -29,6 +29,68 @@ def _utc_now() -> str:
     return datetime.now(timezone.utc).isoformat()
 
 
+#: Columns written for provenance that say *when we fetched*, not *what we got*.
+#: They belong in the file — ``research.step_entry_checks`` reads
+#: ``downloaded_at`` as the quote's ``available_at`` and refuses a quote that
+#: became available after the check, which is a fail-open guard against reading
+#: the future — but they must not decide content identity. A snapshot keyed on
+#: them archives every download, because no two runs share a timestamp.
+_PROVENANCE_COLUMNS = ("downloaded_at",)
+
+
+def _content_digest(frame: pd.DataFrame) -> str:
+    """Hash of the observable data in ``frame``, excluding provenance stamps.
+
+    ``_fingerprint`` in ``research`` already sets the same precedent by ignoring
+    ``downloaded_at`` when deciding whether the data changed. The snapshot
+    archive needs it for a harder reason: ``_save_daily`` archived
+    unconditionally, so re-requesting the same range produced a new directory
+    every time. At 66 files that reached 109 MiB — 5.7 copies each — and a
+    full-market daily refresh would add ~1.4 GiB a day against a plan that
+    forbids deleting old snapshots to reclaim space.
+
+    Arrow's own serialisation is used so the digest is stable across process
+    runs; ``hash()`` and pickle are not.
+    """
+    import pyarrow as pa
+    table = pa.Table.from_pandas(frame.drop(columns=list(_PROVENANCE_COLUMNS), errors="ignore"),
+                                 preserve_index=False)
+    sink = pa.BufferOutputStream()
+    with pa.ipc.new_stream(sink, table.schema) as writer:
+        writer.write_table(table)
+    return hashlib.sha256(sink.getvalue().to_pybytes()).hexdigest()
+
+
+def _archive_if_changed(path: Path, frame: pd.DataFrame) -> str | None:
+    """Copy the file at ``path`` to the snapshot store unless it is unchanged.
+
+    Returns the archived relative path, or ``None`` when ``frame`` carries the
+    same data the stored file already has. The archive directory keeps its
+    file-hash name: that name is what ``manifest.json`` records as
+    ``previous_snapshot`` and what the replacement test reads back, so changing
+    the key would break both.
+
+    The comparison is against ``frame`` rather than against the file's own
+    bytes on purpose. Downstream reads the parquet, not a normalised view of
+    it, so a file whose data matches but whose dtype or column order drifted is
+    a change worth keeping. Only the provenance stamp is forgiven.
+    """
+    if not path.exists():
+        return None
+    try:
+        existing = pd.read_parquet(path)
+    except Exception:  # noqa: BLE001 - an unreadable file is not "unchanged"
+        existing = None
+    if existing is not None and _content_digest(existing) == _content_digest(frame):
+        return None
+    digest = hashlib.sha256(path.read_bytes()).hexdigest()
+    archive = path.parent.parent / "snapshots" / digest / path.name
+    archive.parent.mkdir(parents=True, exist_ok=True)
+    if not archive.exists():
+        shutil.copy2(path, archive)
+    return str(archive.relative_to(path.parent.parent))
+
+
 class _GuardedSocket:
     """Bound each SDK request and detect EOF that the SDK's receive loop misses."""
     def __init__(self, connection, seconds: float):
@@ -201,14 +263,7 @@ def _save_daily(frame: pd.DataFrame, symbol: str, provider: str, adjust: str, ou
     path = output_dir / f"{symbol}_daily.parquet"
     downloaded_at = _utc_now()
     frame["provider"], frame["adjust"], frame["downloaded_at"] = provider, adjust or "none", downloaded_at
-    previous_snapshot = None
-    if path.exists():
-        old_hash = hashlib.sha256(path.read_bytes()).hexdigest()
-        archive = output_dir.parent / "snapshots" / old_hash / path.name
-        archive.parent.mkdir(parents=True, exist_ok=True)
-        if not archive.exists():
-            shutil.copy2(path, archive)
-        previous_snapshot = str(archive.relative_to(output_dir.parent))
+    previous_snapshot = _archive_if_changed(path, frame)
     temporary = output_dir / f".{symbol}_daily.tmp.parquet"
     frame.to_parquet(temporary, index=False)
     temporary.replace(path)
