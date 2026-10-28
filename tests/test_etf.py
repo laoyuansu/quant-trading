@@ -98,6 +98,21 @@ class CorporateActionTests(unittest.TestCase):
         continuity = (corrected["preclose"] / corrected["close"].shift(1) - 1).abs()
         self.assertEqual(int(continuity.iloc[1:].gt(1e-9).sum()), 0)
 
+    def test_integer_volume_survives_a_fractional_share_ratio(self):
+        """510300 shipped integer volume and died on the assignment.
+
+        A share-count change scales volume by a non-integer factor, so an int64
+        column cannot hold the result. 513770 happened to arrive float, which is
+        why this went unnoticed until a second fund was downloaded.
+        """
+        frame = _frame(closes=[2.0, 2.0, 1.0], precloses=[2.0, 2.0, 1.0])
+        frame["volume"] = pd.Series([1000, 1000, 1000], dtype="int64")
+        corrected, events = correct_corporate_actions(frame)
+        self.assertTrue(events)
+        self.assertTrue(pd.api.types.is_float_dtype(corrected["volume"]))
+        # The pre-event volume must be scaled by the inverse of the 0.5 ratio.
+        self.assertAlmostEqual(float(corrected["volume"].iloc[1]), 2000.0, places=6)
+
     def test_threshold_is_documented_and_not_subverted(self):
         self.assertLess(SPLIT_THRESHOLD, 0.5)
         self.assertGreater(SPLIT_THRESHOLD, 0)

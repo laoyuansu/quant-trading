@@ -159,6 +159,12 @@ def correct_corporate_actions(frame: pd.DataFrame, threshold: float = SPLIT_THRE
     for column in (*_PRICE_COLUMNS, "volume"):
         if column in data:
             data[column] = pd.to_numeric(data[column], errors="coerce")
+    # Some funds arrive with volume as an integer column. A share-count change
+    # scales volume by a non-integer factor, so the column must be float before
+    # any adjustment; otherwise pandas raises on the assignment. 510300 failed
+    # this way while 513770 happened to arrive already float.
+    if "volume" in data and pd.api.types.is_integer_dtype(data["volume"]):
+        data["volume"] = data["volume"].astype(float)
     prior = data["close"].shift(1)
     ratio = data["preclose"] / prior
     # The first row has no prior close, and a suspension resumption can leave a

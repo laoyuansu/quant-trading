@@ -46,10 +46,25 @@ from .research import frame_csv, now, read_json, write_json
 OUTPUT = PROJECT_ROOT / "outputs" / "etf"
 LEDGER = OUTPUT / "experiment_ledger.jsonl"
 
-#: This track's own ceiling. Kept separate from the stock budget on purpose: a
-#: shared counter would let fund experiments consume units reserved for the
-#: cross-section, which is the one budget rule the project has held throughout.
+#: This track's own ceiling, **per instrument**. Kept separate from the stock
+#: budget on purpose: a shared counter would let fund experiments consume units
+#: reserved for the cross-section, which is the one budget rule the project has
+#: held throughout.
+#:
+#: Per-instrument rather than track-wide because the honest unit of new
+#: information here is a *different price series*, not a different model. Running
+#: the same six fixed experiments on a second fund is a replication, not a search
+#: — the models, horizons and thresholds are frozen before either run. Counting
+#: it as new search would make the budget punish exactly the thing that most
+#: needs doing, and would push a reader toward a single-fund conclusion drawn
+#: from one time series. A track-wide cap also could not express the real risk,
+#: which is tuning on many funds until one passes.
 ETF_EXPERIMENT_LIMIT = 8
+
+#: How many instruments the frozen plan may be replicated on. Fixed in advance:
+#: a fund added after seeing results would be another search step, and the whole
+#: point of the cap is that the reader can count the replications.
+ETF_INSTRUMENT_LIMIT = 8
 
 #: A fund trades without stamp duty and without a transfer fee, so its round
 #: trip is materially cheaper than a stock's 10.2bp. 万2.5 commission plus a
@@ -258,7 +273,15 @@ def run(symbol: str, output_dir: Path = OUTPUT, evaluation_start: str = "2023010
     planned = plan_experiments()
     write_json(output_dir / "plan.json", {"frozen_at": now(), "max_experiments": ETF_EXPERIMENT_LIMIT,
                                           "settings": settings, "experiments": planned, "gate": GATE})
-    started = {r.get("key") for r in _ledger_rows() if r.get("event") == "started"}
+    ledger = _ledger_rows()
+    # The cap counts this instrument's own started keys, not the whole track's:
+    # replicating a frozen plan on another fund is a replication, not a search.
+    started = {r.get("key") for r in ledger
+               if r.get("event") == "started" and (r.get("settings") or {}).get("symbol") == code}
+    instruments = {str((r.get("settings") or {}).get("symbol")) for r in ledger
+                   if r.get("event") == "started" and (r.get("settings") or {}).get("symbol")}
+    if code not in instruments and len(instruments) >= ETF_INSTRUMENT_LIMIT:
+        raise RuntimeError(f"ETF 轨道已达 {ETF_INSTRUMENT_LIMIT} 个标的的上限，拒绝新增。")
     results = []
     for spec in planned:
         key = hashlib.sha256(json.dumps({**spec, **settings}, sort_keys=True, default=str).encode()).hexdigest()[:16]
@@ -269,7 +292,7 @@ def run(symbol: str, output_dir: Path = OUTPUT, evaluation_start: str = "2023010
             results.append(read_json(result_path))
             continue
         if key not in started and len(started) >= ETF_EXPERIMENT_LIMIT:
-            raise RuntimeError(f"ETF 轨道实验预算 {ETF_EXPERIMENT_LIMIT} 已用尽，拒绝开始新训练。")
+            raise RuntimeError(f"{code} 的实验预算 {ETF_EXPERIMENT_LIMIT} 已用尽，拒绝开始新训练。")
         if key not in started:
             _append({"event": "started", "key": key, "spec": spec, "settings": settings, "at": now()})
             started.add(key)
