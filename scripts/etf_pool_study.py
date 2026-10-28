@@ -65,6 +65,15 @@ def collect() -> pd.DataFrame:
                    "positive_quarters", "fold_count"):
         if column in data:
             data[column] = pd.to_numeric(data[column], errors="coerce")
+    # Derive the geometric excess from the two total-return columns rather than
+    # trusting the stored ``compounded_excess``. That stored figure was computed
+    # by compounding quarterly *differences*, which is not a return and flipped
+    # its sign on 44 of 366 artifacts; the totals were never wrong. Judging from
+    # the derived column means the verdict cannot silently reuse a derived
+    # number whose definition has since been corrected.
+    if {"strategy_total_return_net", "benchmark_total_return_net"}.issubset(data.columns):
+        data["excess_geometric"] = ((1 + data["strategy_total_return_net"])
+                                    / (1 + data["benchmark_total_return_net"]) - 1)
     return data
 
 
@@ -86,6 +95,19 @@ def effective_clusters(returns: pd.DataFrame) -> dict:
             "top_eigenvalues": [round(float(v), 4) for v in values[:8]]}
 
 
+def excess_column(table: pd.DataFrame) -> str:
+    """The compounded-excess column to judge on.
+
+    ``excess_geometric`` (derived from the totals) when present, else the stored
+    ``compounded_excess``. Tests and stored tables built before the definition
+    was corrected carry only the stored column, so this keeps them readable
+    while every fresh pool run uses the derived one.
+    """
+    if "excess_geometric" in table.columns:
+        return "excess_geometric"
+    return "compounded_excess"
+
+
 def judge(table: pd.DataFrame, clusters: dict, passers: dict | None = None) -> dict:
     """Apply the stopping rule exactly as written, in that file's own terms.
 
@@ -99,14 +121,15 @@ def judge(table: pd.DataFrame, clusters: dict, passers: dict | None = None) -> d
     """
     if table.empty:
         return {"verdict": "no_data", "reason": "没有任何实验产物"}
+    column = excess_column(table)
     both = table[(table["strategy_sharpe_no_risk_free"] > 0)
-                 & (table["compounded_excess"] > 0)
+                 & (table[column] > 0)
                  & (table["fold_count"] >= 12)
                  & (table["rank_ic"] > 0)]
-    excess_only = table[table["compounded_excess"] > 0]
+    excess_only = table[table[column] > 0]
     share_both = len(both) / len(table)
     share_excess = len(excess_only) / len(table)
-    median_both = float(both["compounded_excess"].median()) if len(both) else float("nan")
+    median_both = float(both[column].median()) if len(both) else float("nan")
     verdict = {
         "experiments": int(len(table)), "instruments": int(table["symbol"].nunique()),
         "share_both_positive": share_both, "share_excess_positive": share_excess,
@@ -191,8 +214,9 @@ def main() -> int:
     matrix = pd.DataFrame(prices)
     clusters = effective_clusters(matrix) if prices else {"effective": 0}
 
+    column = excess_column(table)
     both = table[(table["strategy_sharpe_no_risk_free"] > 0)
-                 & (table["compounded_excess"] > 0)
+                 & (table[column] > 0)
                  & (table["fold_count"] >= 12) & (table["rank_ic"] > 0)]
     passer_symbols = [s for s in sorted(both["symbol"].unique()) if s in matrix]
     passers = (effective_clusters(matrix[passer_symbols])

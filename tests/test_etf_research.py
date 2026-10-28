@@ -103,6 +103,57 @@ class BudgetIsolationTests(unittest.TestCase):
         self.assertLess(ETF_COST_BPS, 10.2)
 
 
+class CompoundedExcessTests(unittest.TestCase):
+    """Compounding quarterly *differences* is not a return, and the difference
+    is not small enough to ignore.
+
+    This is pinned with the shape that exposed it: a strategy that sits flat
+    while its benchmark gains 29.7% in a single quarter. The account finished
+    22.9% behind the benchmark's end value; an earlier implementation reported
+    -29.7%, and compounding that error across sixteen quarters flipped the sign
+    of 44 of 366 stored artifacts.
+    """
+
+    def _quarters(self, strategy, benchmark):
+        return pd.DataFrame({"strategy": strategy, "benchmark": benchmark,
+                             "excess": np.array(strategy) - np.array(benchmark)})
+
+    def test_a_flat_strategy_against_a_rising_benchmark(self):
+        from quant_stock.etf_research import compounded_excess
+        quarters = self._quarters([0.0] * 3 + [0.0], [0.10, -0.05, 0.297, -0.02])
+        expected = 1.0 / (1.10 * 0.95 * 1.297 * 0.98) - 1
+        self.assertAlmostEqual(compounded_excess(quarters), expected, places=12)
+        # The old definition is not merely imprecise, it has the wrong magnitude.
+        legacy = float(np.prod(1 + quarters["excess"]) - 1)
+        self.assertLess(legacy, expected)
+        self.assertGreater(abs(legacy - expected), 0.02)
+
+    def test_it_telescopes_to_the_ratio_of_totals(self):
+        """Two independent routes to the same number must agree."""
+        from quant_stock.etf_research import compounded_excess
+        rng = np.random.default_rng(3)
+        strategy = rng.normal(0.01, 0.08, 16)
+        benchmark = rng.normal(0.004, 0.07, 16)
+        quarters = self._quarters(list(strategy), list(benchmark))
+        by_quarters = compounded_excess(quarters)
+        by_totals = ((1 + strategy).prod() / (1 + benchmark).prod() - 1)
+        self.assertAlmostEqual(by_quarters, by_totals, places=12)
+
+    def test_an_empty_table_yields_nothing_rather_than_zero(self):
+        from quant_stock.etf_research import compounded_excess
+        self.assertIsNone(compounded_excess(pd.DataFrame()))
+
+    def test_it_never_turns_a_positive_excess_negative(self):
+        """The bug was one-sided: compounding a difference always drifts down.
+
+        A strategy that beats its benchmark in every quarter must come out
+        positive, whatever the benchmark's own growth.
+        """
+        from quant_stock.etf_research import compounded_excess
+        quarters = self._quarters([0.05] * 8, [0.30, -0.25, 0.40, -0.30, 0.20, -0.15, 0.35, -0.20])
+        self.assertGreater(compounded_excess(quarters), 0)
+
+
 class GateTests(unittest.TestCase):
     """Thresholds are fixed before training; moving one after seeing a result
     turns a test into a rationalisation."""
@@ -204,7 +255,11 @@ class StoppingRuleTests(unittest.TestCase):
         self.assertEqual(self._judge(table, effective=8)["verdict"], "A_success")
 
     def test_positive_sharpe_alone_never_passes(self):
-        """The 588000 lesson: Sharpe 0.229 with -58% compounded excess."""
+        """The 588000 lesson: Sharpe 0.229 with -14.4% compounded excess.
+
+        The figure was -58.4% before the excess definition was corrected; the
+        lesson survives the correction with a smaller but still decisive gap.
+        """
         table = self._table([(f"s{i}", 0.3, -0.5) for i in range(30)])
         verdict = self._judge(table, effective=8)
         self.assertEqual(verdict["verdict"], "B_failed")
@@ -239,6 +294,31 @@ class StoppingRuleTests(unittest.TestCase):
         verdict = self._judge(table, effective=8, passers=None)
         self.assertEqual(verdict["verdict"], "C_no_verdict")
         self.assertIn("无法核实", verdict["reason"])
+
+    def test_the_derived_excess_wins_over_the_stored_one(self):
+        """A table carrying both columns must be judged on the derived one.
+
+        The stored ``compounded_excess`` was computed by compounding quarterly
+        *differences*, which is not a return. ``collect`` now derives
+        ``excess_geometric`` from the two total-return columns, which were never
+        wrong. If both are present and the stored one wins, every re-run of the
+        pool study silently reuses a figure computed by a definition that has
+        since been corrected. This table is the shape that exposed it: same
+        Sharpe, opposite sign on the two columns — the verdict has to follow
+        ``excess_geometric``.
+        """
+        table = self._table([(f"s{i}", -0.2, -0.5) for i in range(17)]
+                            + [(f"w{i}", 0.4, -0.5) for i in range(3)])
+        table["excess_geometric"] = [-0.5] * 17 + [0.05] * 3
+        verdict = self._judge(table, effective=8)
+        self.assertEqual(verdict["count_both_positive"], 3)
+        self.assertEqual(verdict["verdict"], "A_success")
+
+    def test_without_the_derived_column_it_falls_back_to_the_stored_one(self):
+        """Old tests and stored tables carry only ``compounded_excess``."""
+        table = self._table([(f"s{i}", -0.2, -0.1) for i in range(30)])
+        self.assertNotIn("excess_geometric", table.columns)
+        self.assertEqual(self._judge(table, effective=8)["verdict"], "B_failed")
 
 
 class SignalMetricTests(unittest.TestCase):

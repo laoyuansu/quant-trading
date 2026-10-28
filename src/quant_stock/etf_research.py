@@ -212,6 +212,37 @@ def walk_forward_ts(panel: pd.DataFrame, horizon: int, model_kind: str, params: 
     return pd.concat(predictions, ignore_index=True), pd.DataFrame(fold_rows), latest
 
 
+def compounded_excess(quarters: pd.DataFrame) -> float | None:
+    """What the account gained over the benchmark, as a ratio of growth factors.
+
+    ``(1 + strategy) / (1 + benchmark) - 1`` over the whole period, computed from
+    the quarterly legs. Two things this is *not*:
+
+    * not the sum of quarterly differences — that flatters a volatile rule,
+      which is why the project reports a compounded figure at all;
+    * not the product of quarterly differences either. An earlier version
+      compounded ``strategy_q - benchmark_q``, and that is not a return: a flat
+      strategy in a quarter where the benchmark rose 29.7% reported -29.7% when
+      the account had actually fallen behind by 22.9% of the benchmark's end
+      value. Compounding a difference drifts from the ratio by roughly the
+      benchmark's own growth, so the error is one-sided — it understates every
+      positive and exaggerates every negative. On the stored artifacts it
+      flipped the sign of 44 of 366.
+
+    The ratio telescopes: the product of quarterly growth-factor ratios equals
+    the ratio of the totals, so this equals ``excess_total_return_net`` in
+    ``performance_metrics`` computed by a completely different route. A test
+    pins that agreement, because two independent computations disagreeing is
+    how this bug would have been caught earlier.
+    """
+    if quarters is None or quarters.empty:
+        return None
+    if not {"strategy", "benchmark"}.issubset(quarters.columns):
+        return None
+    growth = float((1 + quarters["strategy"]).prod() / (1 + quarters["benchmark"]).prod() - 1)
+    return growth
+
+
 def time_series_ic(predictions: pd.DataFrame) -> float:
     """Correlation between score and the return that followed it, over time.
 
@@ -350,12 +381,9 @@ def run(symbol: str, output_dir: Path = OUTPUT, evaluation_start: str = "2023010
                                                  - float(stress.metrics.get("benchmark_total_return_net", 0)))
             row["positive_quarters"] = float((quarters["excess"] > 0).mean()) if len(quarters) else 0.0
             row["quarter_count"] = int(len(quarters))
-            # Summing quarterly excesses flatters a volatile rule: a single bad
-            # quarter can wipe out many good ones. The compounded figure is the
-            # one that matches what an account would have experienced, so it is
-            # reported next to the count and used as the headline.
-            row["compounded_excess"] = (float((1 + quarters["excess"]).prod() - 1)
-                                        if len(quarters) else None)
+            # Compounded excess is the ratio of the two growth factors, not the
+            # product of quarterly *differences*. See ``compounded_excess``.
+            row["compounded_excess"] = compounded_excess(quarters)
             row["worst_quarter_excess"] = float(quarters["excess"].min()) if len(quarters) else None
             row["selection_score"] = row["excess_total_return"]
             row["gate"] = _gate(row, folds)
