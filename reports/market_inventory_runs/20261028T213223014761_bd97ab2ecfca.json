@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "checked_at": "2026-10-28T21:32:23.014761+08:00",
+  "as_of": "2026-10-28",
+  "status": "inventory_prepared_coverage_incomplete",
+  "source_status": "cached_master",
+  "source_provider": "baostock",
+  "source_snapshot": "D:\\Codex\\量化炒股\\data\\market_inventory\\sources\\stock_basic_bd97ab2ecfca48d942abdeb6bb393683e4efcaf7dca30d021dcbebbfa7f20676.csv",
+  "source_sha256": "bd97ab2ecfca48d942abdeb6bb393683e4efcaf7dca30d021dcbebbfa7f20676",
+  "cached_master_mtime": "2026-10-26T23:47:38.052305+08:00",
+  "refresh_error": null,
+  "source_rows": 9022,
+  "candidate_a_share_securities": 5917,
+  "excluded_rows": 3458,
+  "exchanges": [
+    {
+      "exchange": "SSE",
+      "candidate_securities": 2467,
+      "source_delisted_securities": 149,
+      "local_daily_files_present": 4,
+      "coverage_verified": false
+    },
+    {
+      "exchange": "SZSE",
+      "candidate_securities": 3097,
+      "source_delisted_securities": 191,
+      "local_daily_files_present": 62,
+      "coverage_verified": false
+    },
+    {
+      "exchange": "BSE",
+      "candidate_securities": 353,
+      "source_delisted_securities": 0,
+      "local_daily_files_present": 1,
+      "coverage_verified": false,
+      "source_captured": true,
+      "source_status_reported_by_provider": false,
+      "historical_daily_rows_verified": false
+    }
+  ],
+  "bse_source": {
+    "snapshot": "D:\\Codex\\量化炒股\\data\\market_inventory\\sources\\bse_stock_info_09dc76c6006b65a2f95b8b50e8e2b7286b52fe9151284cf1ca36cd2f0d4da4f8.csv",
+    "sha256": "09dc76c6006b65a2f95b8b50e8e2b7286b52fe9151284cf1ca36cd2f0d4da4f8",
+    "status": "cached_snapshot",
+    "provider": "akshare.stock_info_bj_name_code",
+    "source_rows": 353,
+    "error": null,
+    "rows": 353
+  },
+  "merge": {
+    "roster_rows": 5564,
+    "prior_rows": 5917,
+    "prior_sse_szse_rows": 5564,
+    "prior_bse_rows": 353,
+    "retained_prior_rows_not_in_current_source": 0,
+    "retained_prior_keys": [],
+    "bse_rows_added": 0,
+    "bse_rows_refreshed": 353,
+    "merged_rows": 5917,
+    "previous_securities_file": "D:\\Codex\\量化炒股\\data\\market_inventory\\securities.csv",
+    "previous_securities_archived_to": "D:\\Codex\\量化炒股\\data\\market_inventory\\snapshots\\metadata\\428ff7f795d9c4c746dfbc9c2eb45f3409acce83fbfb5b3f27c143d532acf037\\securities.csv",
+    "previous_sse_szse_rows": 5564
+  },
+  "listing_interval_states": {
+    "within_reported_listing_interval": 5224,
+    "within_reported_interval_status_unreported": 353,
+    "delisted_by_date": 340
+  },
+  "outputs": {
+    "securities": "D:\\Codex\\量化炒股\\data\\market_inventory\\securities.csv",
+    "excluded": "D:\\Codex\\量化炒股\\data\\market_inventory\\excluded.csv"
+  },
+  "complete_all_a_coverage_verified": false,
+  "full_market_training_started": false,
+  "limitations": [
+    "Candidate inventory from one BaoStock master plus one BSE exchange listing snapshot, not independently reconciled with all exchange listings.",
+    "Listing intervals are source metadata, not reconstructed daily membership or trading eligibility.",
+    "Current status is retained for audit and does not exclude delisted securities from the inventory.",
+    "Exchange and code keys are not stable issuer IDs across code migration; historical mapping is unverified.",
+    "Local daily file presence does not establish identity, date coverage, execution fields, or model eligibility.",
+    "Terminal delisting cash/merger settlement and BSE historical data coverage are unverified.",
+    "Cached source modification time is filesystem metadata, not proof of original publication or availability.",
+    "The BSE listing endpoint reports current companies only: it provides no delisting status, so BSE source_status is 'not_reported' and out_date stays empty.",
+    "北交所行情历史在 baostock 与东方财富两个来源下均未获取成功，因此北交所证券只进入主表，不进入任何训练候选。",
+    "BSE:920002 alone has a local bar file (583 rows, 2024-05-30..2026-10-26, Eastmoney, captured 2026-10-27 before the proxy failure). It has no tradestatus/is_st/raw_preclose field, so it yields zero usable labels, is absent from every fitted and evaluated training set, and appears only as a same-day score row in latest_predictions. The remaining 352 BSE securities have no local quote file at all.",
+    "BaoStock rejects every bj.* code with 10004011, and Eastmoney now fails from this machine for SSE/SZSE symbols too, so the BSE quote gap cannot currently be re-tested or closed from this environment.",
+    "All 353 BSE rows returned on 2026-10-28 are 920-prefixed; the 4xx/8xx BSE families are recognized by the classifier but this source returned none, so whether they still exist and how an old 4xx/8xx code maps to its 920 code is unverified."
+  ]
+}
