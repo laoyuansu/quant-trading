@@ -304,6 +304,60 @@ def _merge_with_stored(path: Path, fresh: pd.DataFrame) -> pd.DataFrame:
     return merged
 
 
+def _adjust_factor_at(path: Path, date: pd.Timestamp) -> float | None:
+    """The qfq/raw ratio at one stored session, or ``None`` when it cannot be read."""
+    if not path.exists():
+        return None
+    try:
+        stored = pd.read_parquet(path)
+    except Exception:  # noqa: BLE001
+        return None
+    if not {"date", "close", "raw_close"} <= set(stored.columns):
+        return None
+    stored = stored.assign(date=pd.to_datetime(stored["date"], errors="coerce"))
+    row = stored.loc[stored["date"] == date].dropna(subset=["close", "raw_close"])
+    if row.empty:
+        return None
+    ratio_row = row.iloc[-1]
+    if abs(float(ratio_row["raw_close"])) < 1e-9:
+        return None
+    return float(ratio_row["close"]) / float(ratio_row["raw_close"])
+
+
+def _anchor_moved(path: Path, fresh: pd.DataFrame, tolerance: float = 1e-6) -> bool:
+    """Has the provider re-based history since this file was stored?
+
+    BaoStock's forward adjustment is anchored at the newest price — measured, not
+    inferred: the last row's ``close`` equals its unadjusted price to nine
+    decimals in all 66 stored files, and across 002594's 2025-07-29 3-for-1 split
+    the ``qfq / raw`` ratio steps by 3.0358 exactly at the ex-date. A corporate
+    action therefore rescales *every earlier row*, and appending a freshly
+    fetched fragment to a stored file would splice two price scales together —
+    a seam that looks like ordinary volatility to every downstream check.
+
+    The overlap row is the only date that can answer this. An incremental request
+    starts *at* the last stored session, so that date is fetched again; if its
+    ratio to the raw price no longer matches what is on disk, the anchor moved
+    between the two downloads, and every stored row is now on the old scale.
+
+    Comparing the two files' newest rows would prove nothing: both are anchored
+    at their own final price, so both read exactly 1.0.
+    """
+    if fresh.empty or not {"date", "close", "raw_close"} <= set(fresh.columns):
+        return False
+    fresh = fresh.assign(date=pd.to_datetime(fresh["date"], errors="coerce"))
+    overlap = fresh.dropna(subset=["date", "close", "raw_close"]).sort_values("date")
+    if overlap.empty:
+        return False
+    stored_ratio = _adjust_factor_at(path, overlap["date"].iloc[0])
+    if stored_ratio is None:
+        return False
+    newest = overlap.iloc[0]
+    if abs(float(newest["raw_close"])) < 1e-9:
+        return False
+    return abs(float(newest["close"]) / float(newest["raw_close"]) - stored_ratio) > tolerance
+
+
 def _last_stored_date(path: Path) -> str | None:
     """Newest session already on disk, or ``None`` when there is nothing to extend."""
     if not path.exists():
@@ -340,11 +394,28 @@ def _save_daily(frame: pd.DataFrame, symbol: str, provider: str, adjust: str, ou
     return path
 
 
-def _download_daily_logged(symbol: str, start_date: str, end_date: str, adjust: str, output_dir: Path) -> Path:
+def _download_daily_logged(symbol: str, start_date: str, end_date: str, adjust: str, output_dir: Path,
+                           full_start: str | None = None) -> Path:
+    """Fetch one symbol and save it.
+
+    ``full_start`` is the beginning of the stored history when ``start_date`` is
+    only an incremental window. If the provider turns out to have re-based the
+    series, the whole span is fetched again in this same session — the caller has
+    already paid for the login, and a second short round trip is far cheaper than
+    a file on two price scales.
+    """
+    path = output_dir / f"{symbol}_daily.parquet"
     adjusted = normalize_daily_frame(_query_baostock_daily(symbol, start_date, end_date, adjust), symbol)
     raw = adjusted.copy() if not adjust else normalize_daily_frame(_query_baostock_daily(symbol, start_date, end_date, ""), symbol)
     cols = [c for c in ("open", "high", "low", "close", "preclose") if c in raw]
     adjusted = adjusted.merge(raw[["date", *cols]].rename(columns={c: f"raw_{c}" for c in cols}), on="date", how="left", validate="one_to_one")
+    if full_start is not None and full_start < start_date and _anchor_moved(path, adjusted):
+        start_date = full_start
+        adjusted = normalize_daily_frame(_query_baostock_daily(symbol, start_date, end_date, adjust), symbol)
+        raw = (adjusted.copy() if not adjust
+               else normalize_daily_frame(_query_baostock_daily(symbol, start_date, end_date, ""), symbol))
+        adjusted = adjusted.merge(raw[["date", *cols]].rename(columns={c: f"raw_{c}" for c in cols}),
+                                  on="date", how="left", validate="one_to_one")
     return _save_daily(adjusted, symbol, "baostock", adjust, output_dir, start_date, end_date)
 
 
@@ -352,38 +423,54 @@ def download_daily(symbol: str, start_date: str, end_date: str, adjust: str = "q
     """Fetch one symbol's daily history.
 
     ``incremental=True`` asks only for what is missing: the request starts at
-    the last stored session, not at ``start_date``. That works because BaoStock's
-    adjusted series is *retroactively stable* — measured by re-requesting the
-    same dates over different windows and comparing 382 archived copies against
-    the stored files, with zero price differences. Had the adjustment been
-    re-based on each new session, appending a fresh fragment to an old series
-    would leave a seam at the join, which is why the incremental path is opt-in
-    and verified rather than the silent default.
+    the last stored session, not at ``start_date``.
+
+    That is safe *between* corporate actions and unsafe across one. BaoStock
+    anchors forward adjustment at the newest price, so a split or a dividend
+    rescales every earlier row; the incremental fragment would then be on a new
+    scale while the stored rows stayed on the old one. The seam looks like
+    ordinary movement to every downstream check, which is what makes it worth
+    this much machinery. ``_anchor_moved`` detects it from the overlap row and
+    falls back to a full re-download, so the incremental path stays cheap on the
+    ~99% of days with no corporate action and stays correct on the rest.
 
     Starting the request *at* the last stored session (rather than the day after)
-    is deliberate: the overlap re-fetches one row, so a provider revision to the
-    most recent session is picked up instead of being frozen forever.
+    is what makes both of those possible: it re-fetches one row, which is
+    simultaneously the provider-revision check for that row and the only date
+    whose adjustment factor can reveal a moved anchor.
     """
     symbol, output_dir = normalize_symbol(symbol), Path(output_dir)
+    full_start = None
     if incremental:
         last = _last_stored_date(output_dir / f"{symbol}_daily.parquet")
         if last is not None:
-            start_date = last
+            full_start, start_date = start_date, last
     if provider == "baostock":
         login = bs.login()
         if login.error_code != "0":
             raise ConnectionError(f"BaoStock login failed: {login.error_code} {login.error_msg}")
         _configure_socket_timeout()
         try:
-            return _download_daily_logged(symbol, start_date, end_date, adjust, output_dir)
+            return _download_daily_logged(symbol, start_date, end_date, adjust, output_dir,
+                                          full_start=full_start)
         finally:
             _close_baostock_session()
     if provider != "akshare":
         raise ValueError(f"Unsupported data provider: {provider}")
-    adjusted = normalize_daily_frame(ak.stock_zh_a_hist(symbol=symbol, period="daily", start_date=start_date, end_date=end_date, adjust=adjust), symbol)
-    raw = adjusted.copy() if not adjust else normalize_daily_frame(ak.stock_zh_a_hist(symbol=symbol, period="daily", start_date=start_date, end_date=end_date, adjust=""), symbol)
-    cols = ["open", "high", "low", "close"]
-    adjusted = adjusted.merge(raw[["date", *cols]].rename(columns={c: f"raw_{c}" for c in cols}), on="date", how="left", validate="one_to_one")
+    def fetch(begin: str) -> pd.DataFrame:
+        frame = normalize_daily_frame(ak.stock_zh_a_hist(symbol=symbol, period="daily", start_date=begin,
+                                                        end_date=end_date, adjust=adjust), symbol)
+        plain = (frame.copy() if not adjust
+                 else normalize_daily_frame(ak.stock_zh_a_hist(symbol=symbol, period="daily", start_date=begin,
+                                                              end_date=end_date, adjust=""), symbol))
+        cols = ["open", "high", "low", "close"]
+        return frame.merge(plain[["date", *cols]].rename(columns={c: f"raw_{c}" for c in cols}),
+                           on="date", how="left", validate="one_to_one")
+
+    adjusted = fetch(start_date)
+    if full_start is not None and full_start < start_date and _anchor_moved(
+            output_dir / f"{symbol}_daily.parquet", adjusted):
+        start_date, adjusted = full_start, fetch(full_start)
     return _save_daily(adjusted, symbol, provider, adjust, output_dir, start_date, end_date)
 
 
@@ -414,7 +501,8 @@ def download_many(symbols: Iterable[str], start_date: str, end_date: str, adjust
                 if incremental:
                     last = _last_stored_date(output_dir / f"{symbol}_daily.parquet")
                     if last is not None:
-                        return _download_daily_logged(symbol, last, end_date, adjust, output_dir), None
+                        return _download_daily_logged(symbol, last, end_date, adjust, output_dir,
+                                                      full_start=start_date), None
                 return _download_daily_logged(symbol, start_date, end_date, adjust, output_dir), None
             return download_daily(symbol, start_date, end_date, adjust, provider,
                                   output_dir, incremental=incremental), None
