@@ -4,7 +4,7 @@
       "symbol": "513770",
       "name": "华宝中证港股通互联网ETF",
       "path": "D:\\Codex\\量化炒股\\data\\etf\\raw\\513770_daily.parquet",
-      "sha256": "ab3c7aedeeb8ba90fac8b094b986e3dcc433d9ed0e9dac33390566931b6521a3",
+      "sha256": "db30f3fa0f3209adae2a9c6aef682756430e1df6a08dfe8f6c40292e8fe9d1cb",
       "rows": 1136,
       "start": "2022-02-18",
       "end": "2026-10-27",
@@ -27,14 +27,14 @@
         "first_raw_nonzero": "2026-01-05",
         "note": "基金不存在风险警示；此字段为数据源填充缺陷，按 0 处理，原值保留在 is_st_raw。"
       },
-      "previous_snapshot": "snapshots\\0c992dd1757b2df51ff402a1596a680d49579bd7aa9c5437f508c7cb47550689\\513770_daily.parquet",
-      "downloaded_at": "2026-10-28T01:24:33.297756+00:00"
+      "previous_snapshot": "snapshots\\a736bccd259cb28e8231e7fe5d1f3f7089338b608b13a1d0ac61313c345a9ec7\\513770_daily.parquet",
+      "downloaded_at": "2026-10-28T03:37:32.382827+00:00"
     },
     "513330": {
       "symbol": "513330",
       "name": "华夏恒生互联网科技业ETF(QDII)",
       "path": "D:\\Codex\\量化炒股\\data\\etf\\raw\\513330_daily.parquet",
-      "sha256": "2eb5c9b0d4262a686bfa33f86a549221c3a0e929d9daec10332e1a91fbd2702d",
+      "sha256": "3eb5402360388beec91441e798dbedec08c1f52af97b6aec9e8b42b45b644e5b",
       "rows": 1382,
       "start": "2021-02-08",
       "end": "2026-10-27",
@@ -48,14 +48,14 @@
         "first_raw_nonzero": "2026-01-05",
         "note": "基金不存在风险警示；此字段为数据源填充缺陷，按 0 处理，原值保留在 is_st_raw。"
       },
-      "previous_snapshot": "snapshots\\966c789111522be11b6dbeab13fb59359a74b42b047f64ba78dbee994e388653\\513330_daily.parquet",
-      "downloaded_at": "2026-10-28T01:24:38.609558+00:00"
+      "previous_snapshot": "snapshots\\c8888b6673930c8750e21bc2a0b4af7428f603f23597b0e9cce3a6193fc82d55\\513330_daily.parquet",
+      "downloaded_at": "2026-10-28T03:37:37.024923+00:00"
     },
     "159792": {
       "symbol": "159792",
       "name": "富国中证港股通互联网ETF",
       "path": "D:\\Codex\\量化炒股\\data\\etf\\raw\\159792_daily.parquet",
-      "sha256": "00a54a1bcbea5bc7f33b9e39b6af3fbadf1533e11cfd4ec4e2f5b1ab17c4c517",
+      "sha256": "3a6281f4bda98066e3bd5a4dd69b17432e756d56d249c3b81187eb774905c5d6",
       "rows": 1228,
       "start": "2021-09-28",
       "end": "2026-10-27",
@@ -69,14 +69,14 @@
         "first_raw_nonzero": "2026-01-05",
         "note": "基金不存在风险警示；此字段为数据源填充缺陷，按 0 处理，原值保留在 is_st_raw。"
       },
-      "previous_snapshot": "snapshots\\dc1a8ea27bc42682a2cc249cd7d6287f33540c3868abb6b00be531eb2c44899f\\159792_daily.parquet",
-      "downloaded_at": "2026-10-28T01:24:40.964217+00:00"
+      "previous_snapshot": "snapshots\\1ccfb77f594dec85bc8b84d329cd246067d26172ed650c66cdc49ffb90099117\\159792_daily.parquet",
+      "downloaded_at": "2026-10-28T03:37:39.153954+00:00"
     },
     "513050": {
       "symbol": "513050",
       "name": "易方达中证海外中国互联网50(QDII-ETF)",
       "path": "D:\\Codex\\量化炒股\\data\\etf\\raw\\513050_daily.parquet",
-      "sha256": "c5bf2dd22ef1cdcfafbc47d2b3b0e7e055271e02004dd0e36fb925ffa4110d23",
+      "sha256": "e3fb9470e6375f71c726a1429ecf35f0307a97f8673659bd2da2f9b3ec398939",
       "rows": 1650,
       "start": "2020-01-02",
       "end": "2026-10-27",
@@ -90,14 +90,14 @@
         "first_raw_nonzero": "2026-01-05",
         "note": "基金不存在风险警示；此字段为数据源填充缺陷，按 0 处理，原值保留在 is_st_raw。"
       },
-      "previous_snapshot": "snapshots\\4f6e7a27562e2a64bae5ebc2e47d60a967c92f3665785a75701863f52d848a2e\\513050_daily.parquet",
-      "downloaded_at": "2026-10-28T01:24:42.252474+00:00"
+      "previous_snapshot": "snapshots\\62f59f2b20deb7df6f22b4a2f24741e4878f89b021e3c0f184f0dcbfaa855aab\\513050_daily.parquet",
+      "downloaded_at": "2026-10-28T03:37:16.199301+00:00"
     },
     "588000": {
       "symbol": "588000",
       "name": "华夏上证科创板50ETF",
       "path": "D:\\Codex\\量化炒股\\data\\etf\\raw\\588000_daily.parquet",
-      "sha256": "6ad370f295a0be103a640fd0c15cd747bd5e54cf24a19347725079f49ec43543",
+      "sha256": "5f248ea43387392bd758e03e52e74bc33ae111e9448651f2fce5842077afe28e",
       "rows": 1441,
       "start": "2020-11-16",
       "end": "2026-10-27",
@@ -111,14 +111,14 @@
         "first_raw_nonzero": "2026-01-05",
         "note": "基金不存在风险警示；此字段为数据源填充缺陷，按 0 处理，原值保留在 is_st_raw。"
       },
-      "previous_snapshot": "snapshots\\6a0eae3164d46f5a2918976f0045802334900437e0b277816373958eb553a207\\588000_daily.parquet",
-      "downloaded_at": "2026-10-28T01:24:47.268294+00:00"
+      "previous_snapshot": "snapshots\\80041187cdf1246e82c8fc475d1f666b7e38f2bad66ef219eda5d65d5fdca1bb\\588000_daily.parquet",
+      "downloaded_at": "2026-10-28T03:38:38.039990+00:00"
     },
     "510300": {
       "symbol": "510300",
       "name": "华泰柏瑞沪深300ETF",
       "path": "D:\\Codex\\量化炒股\\data\\etf\\raw\\510300_daily.parquet",
-      "sha256": "82d1c57c860b3d73d653297ea051243667224ab55f0214172b60a8812dc57f76",
+      "sha256": "f734555e05708e9259dbc60f699a969a10ef86cb38ea5f40a64ebfaa1a7eefa4",
       "rows": 1650,
       "start": "2020-01-02",
       "end": "2026-10-27",
@@ -181,8 +181,8 @@
         "first_raw_nonzero": "2026-01-05",
         "note": "基金不存在风险警示；此字段为数据源填充缺陷，按 0 处理，原值保留在 is_st_raw。"
       },
-      "previous_snapshot": "snapshots\\cc0fbd499c69fe5d8ae276015f32e24e17e957ae119cf0284846f1f4b529fec9\\510300_daily.parquet",
-      "downloaded_at": "2026-10-28T01:24:44.593258+00:00"
+      "previous_snapshot": "snapshots\\b0499ca456f26345a727f5918b1ddce76dcf41261a6265239c27eeadb4b15153\\510300_daily.parquet",
+      "downloaded_at": "2026-10-28T03:38:33.668651+00:00"
     },
     "510050": {
       "symbol": "510050",
@@ -4093,5 +4093,5 @@
       "downloaded_at": "2026-10-28T01:08:40.747467+00:00"
     }
   },
-  "updated_at": "2026-10-28T01:24:47.286838+00:00"
+  "updated_at": "2026-10-28T03:38:38.059588+00:00"
 }
