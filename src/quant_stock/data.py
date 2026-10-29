@@ -3,6 +3,7 @@ from __future__ import annotations
 import hashlib
 import json
 import shutil
+import socket
 import time
 from datetime import datetime, timezone
 from pathlib import Path
@@ -193,9 +194,49 @@ def baostock_credentials() -> dict:
     return {"user_id": user, "password": password}
 
 
+#: How long ``bs.login`` may spend before the attempt is called a dead source.
+#: BaoStock's own ``socketutil.connect`` calls ``socket.connect(addr)`` with no
+#: timeout, so it waits out the operating system's SYN retries — minutes, not
+#: seconds — and the caller never reaches the error-code check in
+#: :func:`_login_or_raise` that knows the account is blacklisted. Measured
+#: 2026-10-29: a daily run sat 23 minutes on a blacklisted account with no
+#: output and no data written, which from the outside is indistinguishable from
+#: a slow download.
+LOGIN_TIMEOUT_SECONDS = 20.0
+
+
+def _default_socket():
+    """BaoStock's module-level socket once a login attempt has created it."""
+    return getattr(bs_context, "default_socket", None)
+
+
 def baostock_login():
-    """Log in with the configured account, falling back to the anonymous one."""
-    return bs.login(**baostock_credentials())
+    """Log in with the configured account, falling back to the anonymous one.
+
+    The whole attempt runs under a socket default timeout. BaoStock's
+    ``socketutil.connect`` calls ``socket.connect(addr)`` with no timeout and
+    swallows the failure with a bare ``print``, so an unreachable or
+    blacklisting endpoint leaves the caller on a dead socket instead of
+    returning the error code that names the cause. Measured 2026-10-29: a daily
+    run sat 23 minutes on a blacklisted account, wrote nothing, and printed
+    nothing — indistinguishable from a slow download.
+
+    Restoring the previous default afterwards matters: this is process-wide
+    state, and leaving a 20s cap in place would silently shorten every later
+    read.
+    """
+    previous = socket.getdefaulttimeout()
+    socket.setdefaulttimeout(LOGIN_TIMEOUT_SECONDS)
+    try:
+        return bs.login(**baostock_credentials())
+    except OSError as error:
+        # A timed-out connect surfaces here as a plain OSError; naming the
+        # cause keeps it distinguishable from a wrong password.
+        raise ConnectionError(
+            f"BaoStock 登录在 {LOGIN_TIMEOUT_SECONDS:.0f}s 内没有响应（连接超时，不是账号被拒）：{error}"
+        ) from error
+    finally:
+        socket.setdefaulttimeout(previous)
 
 
 def _login_or_raise(login) -> None:

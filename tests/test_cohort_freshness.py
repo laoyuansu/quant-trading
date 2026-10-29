@@ -90,6 +90,33 @@ class CohortFreshnessTest(unittest.TestCase):
         result = daily_run._cohort_freshness(["000001"], pd.Timestamp("2026-10-29").to_pydatetime())
         self.assertIsNotNone(result["lag_sessions"], "a datetime argument crashed the check")
 
+    def test_a_timezone_aware_today_still_compares_against_a_naive_calendar(self):
+        """``research.now()`` is Shanghai-aware; the calendar is naive.
+
+        ``pd.Timestamp(tz_aware).normalize()`` keeps its ``+08:00`` offset, and
+        comparing that to ``calendar_dates()`` raises "Invalid comparison
+        between dtype=datetime64[us] and Timestamp" instead of counting
+        sessions. This is the shape ``main()`` actually passes — every test
+        above hands in a naive Timestamp, which is why all of them passed while
+        the live run recorded a TypeError in ``cohort_freshness`` and the
+        stalled-feed warning was therefore never evaluated.
+        """
+        _write_bars(self.raw, "000001", "2026-10-28")
+        aware = pd.Timestamp("2026-10-29", tz="Asia/Shanghai")
+        result = daily_run._cohort_freshness(["000001"], aware)
+        self.assertEqual(result["newest"], "2026-10-28")
+        self.assertEqual(result["lag_sessions"], 1,
+                         "a tz-aware today broke the comparison instead of counting sessions")
+        self.assertFalse(result["stale"])
+
+    def test_a_timezone_aware_today_still_detects_a_frozen_cohort(self):
+        """The same coercion must not swallow the signal it exists to report."""
+        for symbol in ("000001", "000002"):
+            _write_bars(self.raw, symbol, "2026-10-01")
+        result = daily_run._cohort_freshness(["000001", "000002"],
+                                             pd.Timestamp("2026-10-29", tz="Asia/Shanghai"))
+        self.assertTrue(result["stale"], "a frozen cohort reported fresh under a tz-aware today")
+
 
 if __name__ == "__main__":
     unittest.main()

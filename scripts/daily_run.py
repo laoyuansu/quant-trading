@@ -189,9 +189,23 @@ def _calendar_lag(newest, today) -> int:
     holiday week does not read as a stalled feed. Both arguments are coerced:
     ``now()`` returns a plain ``datetime`` and ``dates.max()`` a ``Timestamp``,
     and only the latter has ``.normalize()``.
+
+    The timezone is dropped first. ``research.now()`` is a Shanghai-aware
+    datetime, so ``pd.Timestamp(...).normalize()`` keeps a ``+08:00`` offset
+    while ``calendar_dates()`` is naive — comparing the two raises "Invalid
+    comparison between dtype=datetime64[us] and Timestamp" rather than
+    returning a count. Measured 2026-10-29: ``cohort_freshness`` recorded that
+    TypeError instead of a freshness verdict, so the one check that notices a
+    fully stopped feed reported nothing at all. The local trading day is what
+    this measures, so converting rather than discarding the offset is the
+    correct reading.
     """
-    newest = pd.Timestamp(newest).normalize()
-    today = pd.Timestamp(today).normalize()
+    def local(value) -> pd.Timestamp:
+        stamp = pd.Timestamp(value)
+        return stamp.tz_localize(None) if stamp.tzinfo is not None else stamp
+
+    newest = local(newest).normalize()
+    today = local(today).normalize()
     from quant_stock.research import calendar_dates
     calendar = calendar_dates()
     if len(calendar):
@@ -226,8 +240,15 @@ def _cohort_freshness(symbols: list[str], today: pd.Timestamp) -> dict:
             newest.append(dates.max())
     if not newest:
         return {"newest": None, "lag_sessions": None, "readable": False}
-    latest = max(newest)
-    lag = _calendar_lag(latest, today)
+    # Normalise every element before reducing. ``dates.max()`` on a
+    # ``datetime64[us]`` column returns a numpy-backed scalar whose comparisons
+    # against a pandas ``Timestamp`` raise "Invalid comparison between
+    # dtype=datetime64[us] and Timestamp" — measured on this machine, where the
+    # whole diagnostic collapsed to a TypeError and reported nothing at all.
+    # The failure is silent in the worst way: the one check that notices a
+    # completely stopped feed is the one that breaks.
+    latest = pd.Timestamp(max(pd.Timestamp(value) for value in newest))
+    lag = _calendar_lag(latest, pd.Timestamp(today))
     return {"newest": str(latest.date()), "lag_sessions": lag, "readable": True,
             "stale": lag >= COHORT_LAG_LIMIT}
 
