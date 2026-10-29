@@ -65,6 +65,21 @@ class FactorLookupTest(unittest.TestCase):
         result = sina.apply_factors(frame, table)
         self.assertEqual(result["factor"].tolist(), [1.08, 1.08])
 
+    def test_an_empty_factor_table_means_no_corporate_action_ever(self):
+        """A real answer, not a parse failure.
+
+        ``sh689009`` returns ``{"total":0,"data":[]}`` while its bar series is
+        perfectly normal — a listing that has never distributed anything. A
+        factor of 1.0 through history is the correct model, and raising instead
+        produced the single failure in a 5,535-symbol backfill.
+        """
+        table = factors(("1900-01-01", 1.0))
+        frame = bars(("2026-10-27", 10, 10, 10, 10, 1), ("2026-10-28", 11, 11, 11, 11, 1))
+        result = sina.apply_factors(frame, table)
+        self.assertEqual(result["factor"].tolist(), [1.0, 1.0])
+        pd.testing.assert_series_equal(result["adj_close"], frame["close"],
+                                       check_names=False, check_dtype=False)
+
     def test_adjusted_price_divides_by_the_factor(self):
         """The newest factor is 1.0 and older ones are larger, so history moves down."""
         table = factors(("2015-01-01", 2.0), ("2026-07-16", 1.0))
@@ -151,6 +166,45 @@ class CoverageTest(unittest.TestCase):
     def test_an_unknown_exchange_is_an_error_not_a_guess(self):
         with self.assertRaises(ValueError):
             sina.provider_code("600000")
+
+
+def load_backfill_module():
+    import importlib.util
+    from pathlib import Path
+    spec = importlib.util.spec_from_file_location(
+        "backfill_sina", Path(__file__).resolve().parents[1] / "scripts" / "backfill_sina.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+class CurrentRiskStatusTest(unittest.TestCase):
+    """``is_st`` is a current-state label; only the newest row may carry it."""
+
+    def frame(self):
+        return pd.DataFrame({"date": pd.to_datetime(["2015-01-05", "2026-10-27", "2026-10-28"]),
+                             "is_st": [np.nan, np.nan, np.nan]})
+
+    def test_a_risk_warned_name_labels_only_the_newest_session(self):
+        """History stays unknown because today's name is not a history.
+
+        600003 is still recorded as "ST东北高" although it delisted in 2010;
+        applying that name backwards would flag its every 2015 bar as risk-warned.
+        """
+        result = load_backfill_module().label_current_risk_status(self.frame(), "*ST九鼎")
+        self.assertTrue(np.isnan(result.loc[0, "is_st"]), "history must not be labelled")
+        self.assertTrue(np.isnan(result.loc[1, "is_st"]))
+        self.assertEqual(result.loc[2, "is_st"], 1.0)
+
+    def test_a_clean_name_labels_the_newest_session_zero_not_blank(self):
+        """"Known clean" and "unknown" are different states for the candidate filter."""
+        result = load_backfill_module().label_current_risk_status(self.frame(), "浦发银行")
+        self.assertEqual(result.loc[2, "is_st"], 0.0)
+
+    def test_a_missing_name_leaves_the_newest_row_unknown(self):
+        """No name is no evidence; do not silently mark a security as clean."""
+        result = load_backfill_module().label_current_risk_status(self.frame(), None)
+        self.assertTrue(np.isnan(result.loc[2, "is_st"]))
 
 
 class SessionTest(unittest.TestCase):

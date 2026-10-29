@@ -417,11 +417,12 @@ def _fetch_pair(security_id: str, start: str, end: str, provider: str, delay: fl
                                               "adj_close", "volume"]]
                                          .rename(columns={f"adj_{c}": c for c in PRICES}), symbol)
         adjusted["preclose"] = raw["preclose"].values if len(raw) == len(adjusted) else np.nan
-        # The kline endpoint publishes no ST flag, so it stays NaN. Suspension is
-        # recoverable — measured over 62 symbols, every session Sina omitted was
-        # a halted day, 4095 of 4095 — but the fill happens after normalisation
-        # in :func:`fetch_market`, because ``normalize_daily_frame`` drops rows
-        # with no close and a halt has no close by definition.
+        # The kline endpoint publishes no ST flag at all, and a current name
+        # cannot stand in for a history: 600003 is still recorded as "ST东北高"
+        # although it delisted in 2010. This function has no inventory to read a
+        # name from anyway, so ``is_st`` stays unknown here and
+        # ``scripts/backfill_sina.py`` — which does — labels the newest session
+        # only, the row ``research._candidate_scores`` actually reads.
         adjusted["is_st"] = np.nan
         adjusted["tradestatus"] = 1.0
     else:

@@ -150,7 +150,13 @@ def fetch_factors(symbol: str, kind: str = "qfq", session: requests.Session | No
         raise ValueError(f"Sina factor file for {symbol} is not a JSON assignment")
     entries = json.loads(match.group(1)).get("data") or []
     if not entries:
-        raise ValueError(f"Sina returned an empty {kind} factor table for {symbol}")
+        # An empty table is a real answer, not a failure: it means no
+        # corporate action has ever moved this price, so adjusted equals
+        # unadjusted. ``sh689009`` (the STAR-market CDR) returns
+        # ``{"total":0,"data":[]}`` while its kline data is perfectly normal,
+        # and treating that as an error cost the one failure in a 5,535-symbol
+        # backfill. A factor of 1.0 through history is the correct model.
+        return pd.DataFrame({"date": [pd.Timestamp("1900-01-01")], "factor": [1.0]})
     return pd.DataFrame([(pd.Timestamp(entry["d"]), float(entry["f"])) for entry in entries],
                         columns=["date", "factor"]).sort_values("date").reset_index(drop=True)
 

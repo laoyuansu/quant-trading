@@ -68,12 +68,43 @@ def fetch_one(row: dict, start: str, end: str, calendar) -> dict:
         frame = sina.restore_suspended_days(frame, calendar,
                                             ipo_date=row["ipo_date"] or None,
                                             out_date=row["out_date"] or None)
+        frame = label_current_risk_status(frame, row.get("name"))
         return {"security_id": security_id, "status": "fetched", "frame": frame}
     except sina.SeriesUnavailable as error:
         return {"security_id": security_id, "status": "unsupported", "error": str(error)}
     except Exception as error:                                    # noqa: BLE001 - reported, not raised
         return {"security_id": security_id, "status": "failed",
                 "error": f"{type(error).__name__}: {error}"}
+
+
+def label_current_risk_status(frame: pd.DataFrame, name) -> pd.DataFrame:
+    """Mark ``is_st`` on the newest session only, from the inventory's name.
+
+    Deliberately not filled backwards. The name in the inventory is today's
+    snapshot, and it is stale for delisted codes: ``600003`` still reads
+    "ST东北高" although it left the exchange in 2010, so a name applied to
+    history would flag every 2015 bar of a dead company as risk-warned and
+    assert something false about days nobody observed.
+
+    The newest row is the one that matters. ``research._candidate_scores`` reads
+    ``is_st`` there and nowhere else — "风险警示证券不进入当前新买入候选" — so
+    labelling it is the whole purpose of the field, and leaving history unknown
+    costs the model nothing.
+
+    A name without "ST" becomes ``0.0``, not blank: "known clean" and "unknown"
+    are different states and the candidate filter must not confuse them.
+    """
+    frame = frame.copy()
+    if frame.empty:
+        return frame
+    # No name is no evidence: leave the newest row unknown rather than calling
+    # it clean, because the candidate filter treats 0 as "safe to buy".
+    text = str(name or "").strip()
+    if not text:
+        return frame
+    newest = frame["date"].max()
+    frame.loc[frame["date"] == newest, "is_st"] = 1.0 if "ST" in text else 0.0
+    return frame
 
 
 def build_queue(root: Path, start: str, end: str, symbols: list[str] | None,
