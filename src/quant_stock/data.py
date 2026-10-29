@@ -560,6 +560,110 @@ def _save_daily(frame: pd.DataFrame, symbol: str, provider: str, adjust: str, ou
     return path
 
 
+def _sina_daily(symbol: str, start_date: str, end_date: str, adjust: str) -> pd.DataFrame:
+    """One symbol's daily bars from Sina, shaped like the BaoStock frame.
+
+    Sina splits the job in two: ``getKLineData`` returns unadjusted OHLCV, and a
+    separate ``qfq.js`` companion holds the adjustment factors. Adjusted price
+    is ``raw / factor`` — see :mod:`quant_stock.sina` for the measurements that
+    establish that direction and the step-function lookup.
+
+    Three fields the BaoStock path fills cannot be produced here, and they are
+    left absent rather than invented:
+
+    * ``amount`` and ``turnover`` — Sina publishes neither for this endpoint.
+      ``features`` falls back to ``close * volume`` and ``volume_ratio_20``
+      respectively, which is a documented degradation, not a silent zero.
+    * ``pct_change_reported`` — derivable from ``preclose``, but the vendor's
+      own reported figure is what downstream code compares against, so writing
+      a computed one under that name would misrepresent its provenance.
+    * ``adjustflag`` — BaoStock's enumeration for the adjustment mode; Sina has
+      no equivalent, and ``adjust`` already records the mode as a string.
+
+    ``tradestatus`` is rebuilt from the trading calendar: Sina returns only
+    sessions that traded, so a missing session inside the listing window is a
+    halt. Measured across 62 symbols and 4095 missing sessions, every one was a
+    halted day.
+    """
+    from . import sina
+    from .research import calendar_dates
+
+    if not sina.supports(sina.exchange_of(symbol)):
+        raise NotImplementedError(
+            f"新浪不支持北交所代码 {symbol}：bj 序列实测停在 2025-09-30，"
+            "把 13 个月的缺口当成最新数据写进文件，比明确失败更糟。")
+
+    provider_symbol = sina.provider_code(symbol, sina.exchange_of(symbol))
+    pair = sina.fetch_pair(provider_symbol)
+    # Derive the reference price *before* trimming to the requested window.
+    # ``derive_reference_price`` is a shift over the frame, so it needs the
+    # session before the window's first row. An incremental request starts at
+    # the last stored session, which makes the window one row long — carrying
+    # the previous close would find nothing to carry and every refreshed row
+    # would silently lose ``raw_preclose``. Measured on 000002: the newest
+    # session was written with NaN there although Sina reports it fine.
+    pair = sina.derive_reference_price(pair)
+    pair = pair[(pair["date"] >= pd.Timestamp(start_date))
+                & (pair["date"] <= pd.Timestamp(end_date))].copy()
+    if pair.empty:
+        # Not a failure. An incremental request starts at the last stored
+        # session; for a security that has since delisted, that leaves a window
+        # running from its final trade to today, which is empty by definition.
+        # Measured 2026-10-29: 000024 (delisted 2015-12-30), 000413 (2024-10-11)
+        # and 000562 (2015-01-26) each raised here, and a 60-symbol run reported
+        # them as three failures when the stored file was already complete to
+        # the exact delisting date.
+        #
+        # ``NotImplementedError`` makes ``market_data.is_symbol_level_failure``
+        # and ``download_many``'s caller treat it as "this source has nothing
+        # for this code" rather than spending the run's failure budget.
+        raise NotImplementedError(
+            f"新浪在 {start_date}–{end_date} 区间内没有 {symbol} 的行情"
+            f"（该代码在此区间未交易；若已退市，则本地文件通常已完整）")
+    pair["tradestatus"] = 1.0
+
+    frame = pd.DataFrame({
+        "symbol": normalize_symbol(symbol),
+        "date": pair["date"].values,
+        "open": pair["adj_open"].values, "high": pair["adj_high"].values,
+        "low": pair["adj_low"].values, "close": pair["adj_close"].values,
+        "volume": pair["volume"].values,
+        "preclose": pair["preclose"].values,
+        "raw_open": pair["open"].values, "raw_high": pair["high"].values,
+        "raw_low": pair["low"].values, "raw_close": pair["close"].values,
+        "raw_preclose": pair["preclose"].values,
+        "tradestatus": 1.0,
+    })
+    if not adjust:
+        # Requested unadjusted: the adjusted columns are the raw ones, which is
+        # what the BaoStock path does when ``adjust`` is empty.
+        for column in ("open", "high", "low", "close"):
+            frame[column] = frame[f"raw_{column}"]
+
+    before = len(frame)
+    frame = sina.restore_suspended_days(frame, calendar_dates())
+    if len(frame) > before:
+        # ``restore_suspended_days`` builds its halted rows from a fixed set of
+        # Sina working columns and knows nothing about ``symbol`` or ``raw_*``.
+        # Left alone, those rows carry NaN in ``symbol``, and ``_merge_with_stored``
+        # sorts by ``["symbol", "date"]`` — pandas puts NaN last, so every
+        # suspended session lands after the newest real bar and the file is no
+        # longer in date order. Measured on 600000: 32 halted rows, all of them
+        # ordered after 2026-10-28.
+        #
+        # A halted session has no trade, so its raw prices are genuinely absent;
+        # only the identity columns must be filled.
+        frame["symbol"] = normalize_symbol(symbol)
+        frame["date"] = pd.to_datetime(frame["date"])
+    # ``restore_suspended_days`` also carries Sina's working columns (``factor``,
+    # ``adj_*``) because it was written for the market-data path. They are a
+    # schema no other provider writes, so they cannot reach ``_save_daily``.
+    keep = ["symbol", "date", "open", "high", "low", "close", "volume", "preclose",
+            "raw_open", "raw_high", "raw_low", "raw_close", "raw_preclose", "tradestatus"]
+    return (frame[[column for column in keep if column in frame]]
+            .sort_values(["symbol", "date"]).reset_index(drop=True))
+
+
 def _download_daily_logged(symbol: str, start_date: str, end_date: str, adjust: str, output_dir: Path,
                            full_start: str | None = None) -> Path:
     """Fetch one symbol and save it.
@@ -624,6 +728,22 @@ def download_daily(symbol: str, start_date: str, end_date: str, adjust: str = "q
                                           full_start=full_start)
         finally:
             _close_baostock_session()
+    if provider == "sina":
+        # Sina needs no login and no shared session, so the incremental anchor
+        # check runs the same way it does for akshare: fetch the last stored
+        # session again and let ``_anchor_moved`` compare its adjusted/raw ratio
+        # against what is on disk. The ratio is a step function in Sina's factor
+        # table too, so a corporate action moves it exactly where BaoStock's
+        # anchor would have.
+        mode = "incremental" if full_start is not None else "full"
+        requested_start = start_date
+        adjusted = _sina_daily(symbol, requested_start, end_date, adjust)
+        path = output_dir / f"{symbol}_daily.parquet"
+        if full_start is not None and full_start < start_date and _anchor_moved(path, adjusted):
+            requested_start, adjusted, mode = full_start, _sina_daily(
+                symbol, full_start, end_date, adjust), "anchor_reset"
+        return _save_daily(adjusted, symbol, "sina", adjust, output_dir, requested_start, end_date,
+                           logical_start=full_start or requested_start, fetch_mode=mode)
     if provider != "akshare":
         raise ValueError(f"Unsupported data provider: {provider}")
     def fetch(begin: str) -> pd.DataFrame:
@@ -660,6 +780,7 @@ def download_many(symbols: Iterable[str], start_date: str, end_date: str, adjust
     ``saved ...`` so the two paths stay distinguishable.
     """
     paths, failures, output_dir = [], [], Path(output_dir)
+    skipped: list[tuple[str, str]] = []
     symbols = list(dict.fromkeys(normalize_symbol(s) for s in symbols))
     if not symbols:
         raise ValueError("No symbols configured. Add codes to config.toml or pass --symbols.")
@@ -711,7 +832,10 @@ def download_many(symbols: Iterable[str], start_date: str, end_date: str, adjust
                 else:
                     print(f"  retry failed: {retry_error}", flush=True)
                     error = RuntimeError(f"{error} (retry after re-login failed too: {retry_error})")
-            if error is not None:
+            if isinstance(error, NotImplementedError):
+                skipped.append((symbol, str(error)))
+                print(f"  unsupported: {str(error)[:100]}", flush=True)
+            elif error is not None:
                 failures.append((symbol, str(error)))
             else:
                 paths.append(path)
@@ -722,10 +846,16 @@ def download_many(symbols: Iterable[str], start_date: str, end_date: str, adjust
             _close_baostock_session()
     manifest_path = output_dir.parent / "manifest.json"
     manifest = json.loads(manifest_path.read_text(encoding="utf-8")) if manifest_path.exists() else {"schema_version": 2, "files": {}}
-    manifest["last_fetch"] = {"symbols": symbols, "start": str(start_date), "end": str(end_date), "success_count": len(paths), "downloaded_at": _utc_now()}
+    manifest["last_fetch"] = {"symbols": symbols, "start": str(start_date), "end": str(end_date),
+                              "success_count": len(paths), "skipped_count": len(skipped),
+                              "downloaded_at": _utc_now()}
     manifest["failures"] = [{"symbol": s, "error": error} for s, error in failures]
+    # Kept apart from ``failures``: a delisted security whose stored file is
+    # already complete to its final session is not a broken download, and
+    # mixing the two makes a clean run read as if three names were missing.
+    manifest["skipped"] = [{"symbol": s, "reason": error} for s, error in skipped]
     _write_json(manifest_path, manifest)
-    if not paths:
+    if not paths and not skipped:
         raise RuntimeError("No data downloaded. " + "; ".join(f"{s}: {e}" for s, e in failures))
     return paths, failures
 

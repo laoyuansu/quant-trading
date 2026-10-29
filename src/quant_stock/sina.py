@@ -101,6 +101,28 @@ def provider_code(security_id: str, exchange: str | None = None) -> str:
     return f"{prefix}{symbol}"
 
 
+def exchange_of(symbol: str) -> str:
+    """``600000`` -> ``SSE``. The inverse of :func:`provider_code`.
+
+    ``data.download_daily`` takes bare six-digit symbols, but Sina's URL needs
+    the exchange prefix and :func:`supports` needs the exchange name, so the
+    inference has to exist somewhere. It is kept here, next to the prefix table
+    it mirrors, rather than duplicated in the caller.
+
+    The ranges match ``data._baostock_code`` except at 920: those are Beijing
+    codes and must map to ``BSE`` so :func:`supports` rejects them, not to
+    ``SSE`` where they would be requested and come back empty.
+    """
+    value = str(symbol).strip().split(".")[-1].zfill(6)
+    if value.startswith("920") or value.startswith(("4", "8")):
+        return "BSE"
+    if value.startswith(("5", "6", "9")):
+        return "SSE"
+    if value.startswith(("0", "1", "2", "3")):
+        return "SZSE"
+    raise ValueError(f"Cannot infer exchange for symbol {symbol!r}")
+
+
 def supports(exchange: str) -> bool:
     """BSE is excluded on evidence, not on principle.
 

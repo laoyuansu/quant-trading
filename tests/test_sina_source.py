@@ -152,6 +152,63 @@ class StoredSchemaTest(unittest.TestCase):
         self.assertIn("close", frame.columns)
 
 
+class DataRawBuilderTest(unittest.TestCase):
+    """``data._sina_daily`` writes into ``data/raw``, which has its own rules.
+
+    Three defects were found there on 2026-10-29 and each one is silent: the
+    file still opens, still has the right row count, and still carries the
+    right prices. Only a reader that depends on the specific property notices.
+    """
+
+    def build(self, start="2026-10-26", end="2026-10-28", adjust="qfq"):
+        from quant_stock.data import _sina_daily
+        return _sina_daily("000002", start, end, adjust)
+
+    def test_the_reference_price_survives_a_one_row_window(self):
+        """An incremental request starts at the last stored session.
+
+        ``derive_reference_price`` shifts the frame, so trimming to the window
+        before deriving leaves the window's only row with nothing to carry from
+        and writes NaN. Measured on 000002: the newest session lost
+        ``raw_preclose`` while Sina reports it fine. The shift must therefore
+        run on the full series, and the trim afterwards.
+        """
+        frame = self.build(start="2026-10-28", end="2026-10-28")
+        self.assertEqual(len(frame), 1)
+        self.assertTrue(pd.notna(frame.loc[0, "raw_preclose"]),
+                        "a one-row window lost the reference price")
+
+    def test_halted_sessions_keep_the_symbol_and_stay_in_date_order(self):
+        """``restore_suspended_days`` builds its halted rows from Sina's own columns.
+
+        It knows nothing about ``symbol`` or ``raw_*``, so those rows arrive with
+        NaN identity. ``_merge_with_stored`` sorts by ``["symbol", "date"]`` and
+        pandas puts NaN last — every suspended session then lands after the
+        newest real bar and the file is no longer in date order. Measured on
+        600000: 32 halted rows, all ordered after 2026-10-28.
+        """
+        frame = self.build(start="2015-01-01", end="2026-10-28")
+        self.assertTrue(frame["date"].is_monotonic_increasing, "file is not in date order")
+        self.assertEqual(int(frame["symbol"].isna().sum()), 0,
+                         "halted rows were written without a symbol")
+        self.assertGreater(int((frame["tradestatus"] == 0).sum()), 0,
+                           "the fixture must contain halted sessions to be meaningful")
+
+    def test_working_columns_do_not_reach_the_stored_file(self):
+        """``factor``/``adj_*`` are Sina's working state, not a storage schema."""
+        frame = self.build(start="2026-10-20", end="2026-10-28")
+        forbidden = {"factor", "adj_open", "adj_high", "adj_low", "adj_close"}
+        self.assertFalse(forbidden & set(frame.columns),
+                         f"working columns leaked: {forbidden & set(frame.columns)}")
+
+    def test_a_requested_unadjusted_series_equals_the_raw_columns(self):
+        """``adjust=""`` must not silently return adjusted prices."""
+        frame = self.build(start="2026-10-20", end="2026-10-28", adjust="")
+        for column in ("open", "high", "low", "close"):
+            pd.testing.assert_series_equal(frame[column], frame[f"raw_{column}"],
+                                           check_names=False, check_dtype=False)
+
+
 class CoverageTest(unittest.TestCase):
     def test_bse_is_not_supported(self):
         self.assertFalse(sina.supports("BSE"))
