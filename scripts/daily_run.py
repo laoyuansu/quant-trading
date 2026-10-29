@@ -64,6 +64,19 @@ def step_fetch(config: dict) -> dict:
     requests failed but whether every inactive symbol has a bar for the newest
     session — that is the condition the cross-section needs, and it is measured
     from the files rather than inferred from the failure list.
+
+    ``incremental=True`` asks each symbol only for what it is missing, starting
+    at its own last stored session. The full-history request was the single
+    largest cost in the daily run (~51 min for 66 symbols, see
+    ``reports/PHASE2_32_RESOURCE_MEASUREMENT.md``); this makes a normal day a
+    few seconds per symbol instead.
+
+    It is safe because of two things measured rather than assumed. The provider's
+    adjusted series is stable between corporate actions, so an appended fragment
+    lines up with what is stored. And when that is *not* true — a split or a
+    dividend re-bases the whole history onto the new price — the overlap row
+    exposes it and ``data`` falls back to a full re-download of that symbol, so
+    a corporate action costs one symbol its full history, not the run its speed.
     """
     symbols, _ = get_universe(config)
     paths, failures = download_many(
@@ -73,6 +86,7 @@ def step_fetch(config: dict) -> dict:
         adjust=str(config.get("adjust", "qfq")),
         provider=str(config.get("provider", "baostock")),
         output_dir=DEFAULT_RAW_DIR,
+        incremental=True,
     )
     stale = _stale_symbols(symbols)
     # Split what needs attention from what is simply finished. Only the first

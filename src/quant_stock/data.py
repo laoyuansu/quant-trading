@@ -370,7 +370,47 @@ def _last_stored_date(path: Path) -> str | None:
     return None if dates.empty else str(dates.max().date())
 
 
-def _save_daily(frame: pd.DataFrame, symbol: str, provider: str, adjust: str, output_dir: Path, start_date: str, end_date: str, merge: bool = True) -> Path:
+#: Words that name a span rather than a date. They are recorded as written:
+#: rewriting ``today`` into the day it ran would make two runs' manifests
+#: disagree about what was asked for, when they asked for the same thing.
+_RELATIVE_SPANS = {"today", "now"}
+
+
+def _iso_date(value: str, keep_non_date: bool = False) -> str:
+    """Render a date the same way whichever caller supplied it.
+
+    ``config.toml`` writes ``20150101``; ``_download_daily_logged`` passes
+    ``2015-01-01`` after normalizing through pandas. Recording both spellings in
+    one manifest field means a consumer parsing ``request_start`` as a date has
+    to try two formats, and comparing two files' spans can silently fail to
+    match.
+    """
+    text = str(value).strip()
+    if text.lower() in _RELATIVE_SPANS:
+        return text if keep_non_date else pd.Timestamp.today().strftime("%Y-%m-%d")
+    stamped = pd.to_datetime(text, errors="coerce")
+    if pd.isna(stamped):
+        if keep_non_date:
+            return text
+        raise ValueError(f"not a date: {value!r}")
+    return stamped.strftime("%Y-%m-%d")
+
+
+def _save_daily(frame: pd.DataFrame, symbol: str, provider: str, adjust: str, output_dir: Path, start_date: str, end_date: str,
+                merge: bool = True, logical_start: str | None = None, fetch_mode: str = "full") -> Path:
+    """Persist one symbol and record how the file came to hold what it holds.
+
+    ``start_date`` is what the request asked for; ``logical_start`` is the span
+    the *file* is meant to cover. They differ under an incremental refresh,
+    which asks for a few days while the file still reaches back years.
+
+    The manifest keeps ``request_start`` as the logical span, following the
+    convention ``market_data.sync`` already uses, so it keeps answering "how far
+    back does this file go?" rather than "how much did the last request fetch?".
+    The actual window goes in ``requested_window_start`` and ``fetch_mode`` says
+    which path wrote the file: ``full``, ``incremental``, or ``anchor_reset``
+    when the adjustment anchor had moved and the whole span was re-fetched.
+    """
     output_dir.mkdir(parents=True, exist_ok=True)
     path = output_dir / f"{symbol}_daily.parquet"
     downloaded_at = _utc_now()
@@ -385,7 +425,14 @@ def _save_daily(frame: pd.DataFrame, symbol: str, provider: str, adjust: str, ou
     _register_file(path, {
         "path": str(path.relative_to(output_dir.parent)), "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
         "provider": provider, "adjust": adjust or "none", "downloaded_at": downloaded_at,
-        "request_start": str(start_date), "request_end": str(end_date), "rows": len(frame),
+        # Normalized to ISO so the same field cannot appear as both ``20150101``
+        # and ``2015-01-01`` depending on which path wrote the file; a reader
+        # parsing these as dates would otherwise have to try two formats.
+        "request_start": _iso_date(logical_start or start_date),
+        "request_end": _iso_date(end_date, keep_non_date=True),
+        "requested_window_start": _iso_date(start_date),
+        "fetch_mode": fetch_mode,
+        "rows": len(frame),
         "start": frame["date"].min().strftime("%Y-%m-%d"), "end": frame["date"].max().strftime("%Y-%m-%d"),
         "raw_price_rows": int(frame["raw_close"].notna().sum()) if "raw_close" in frame else 0,
         "status_rows": int(frame["tradestatus"].notna().sum()) if "tradestatus" in frame else 0,
@@ -405,18 +452,23 @@ def _download_daily_logged(symbol: str, start_date: str, end_date: str, adjust: 
     a file on two price scales.
     """
     path = output_dir / f"{symbol}_daily.parquet"
-    adjusted = normalize_daily_frame(_query_baostock_daily(symbol, start_date, end_date, adjust), symbol)
-    raw = adjusted.copy() if not adjust else normalize_daily_frame(_query_baostock_daily(symbol, start_date, end_date, ""), symbol)
-    cols = [c for c in ("open", "high", "low", "close", "preclose") if c in raw]
-    adjusted = adjusted.merge(raw[["date", *cols]].rename(columns={c: f"raw_{c}" for c in cols}), on="date", how="left", validate="one_to_one")
+    cols = ["open", "high", "low", "close", "preclose"]
+
+    def fetch(begin: str) -> pd.DataFrame:
+        frame = normalize_daily_frame(_query_baostock_daily(symbol, begin, end_date, adjust), symbol)
+        plain = (frame.copy() if not adjust
+                 else normalize_daily_frame(_query_baostock_daily(symbol, begin, end_date, ""), symbol))
+        present = [c for c in cols if c in plain]
+        return frame.merge(plain[["date", *present]].rename(columns={c: f"raw_{c}" for c in present}),
+                           on="date", how="left", validate="one_to_one")
+
+    mode = "incremental" if full_start is not None else "full"
+    requested_start = start_date
+    adjusted = fetch(requested_start)
     if full_start is not None and full_start < start_date and _anchor_moved(path, adjusted):
-        start_date = full_start
-        adjusted = normalize_daily_frame(_query_baostock_daily(symbol, start_date, end_date, adjust), symbol)
-        raw = (adjusted.copy() if not adjust
-               else normalize_daily_frame(_query_baostock_daily(symbol, start_date, end_date, ""), symbol))
-        adjusted = adjusted.merge(raw[["date", *cols]].rename(columns={c: f"raw_{c}" for c in cols}),
-                                  on="date", how="left", validate="one_to_one")
-    return _save_daily(adjusted, symbol, "baostock", adjust, output_dir, start_date, end_date)
+        requested_start, adjusted, mode = full_start, fetch(full_start), "anchor_reset"
+    return _save_daily(adjusted, symbol, "baostock", adjust, output_dir, requested_start, end_date,
+                       logical_start=full_start or requested_start, fetch_mode=mode)
 
 
 def download_daily(symbol: str, start_date: str, end_date: str, adjust: str = "qfq", provider: str = "baostock", output_dir: Path = DEFAULT_RAW_DIR, incremental: bool = False) -> Path:
@@ -467,11 +519,14 @@ def download_daily(symbol: str, start_date: str, end_date: str, adjust: str = "q
         return frame.merge(plain[["date", *cols]].rename(columns={c: f"raw_{c}" for c in cols}),
                            on="date", how="left", validate="one_to_one")
 
-    adjusted = fetch(start_date)
+    mode = "incremental" if full_start is not None else "full"
+    requested_start = start_date
+    adjusted = fetch(requested_start)
     if full_start is not None and full_start < start_date and _anchor_moved(
             output_dir / f"{symbol}_daily.parquet", adjusted):
-        start_date, adjusted = full_start, fetch(full_start)
-    return _save_daily(adjusted, symbol, provider, adjust, output_dir, start_date, end_date)
+        requested_start, adjusted, mode = full_start, fetch(full_start), "anchor_reset"
+    return _save_daily(adjusted, symbol, provider, adjust, output_dir, requested_start, end_date,
+                       logical_start=full_start or requested_start, fetch_mode=mode)
 
 
 def download_many(symbols: Iterable[str], start_date: str, end_date: str, adjust: str = "qfq", provider: str = "baostock", output_dir: Path = DEFAULT_RAW_DIR, incremental: bool = False) -> tuple[list[Path], list[tuple[str, str]]]:

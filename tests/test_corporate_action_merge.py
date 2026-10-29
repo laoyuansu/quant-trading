@@ -119,6 +119,14 @@ class CorporateActionMergeTest(unittest.TestCase):
         right = full[columns].reset_index(drop=True)
         pd.testing.assert_frame_equal(left, right, check_dtype=False)
 
+        # The fallback must be visible in the manifest, not silent. A run where
+        # every symbol quietly took the expensive path would still be correct —
+        # and would still have lost the speedup that is the point of incrementing.
+        entry = data.json.loads((self.root / "manifest.json").read_text(encoding="utf-8"))["files"]["600000"]
+        self.assertEqual(entry["fetch_mode"], "anchor_reset")
+        self.assertEqual(entry["request_start"], "2024-01-01", (
+            "the manifest must still describe the full span the file covers"))
+
     def test_the_whole_series_moves_onto_the_new_anchor(self):
         """Not just the newly fetched rows: the stored ones must be re-based too."""
         self._download(self.phase_one_end, [], incremental=False)
@@ -136,9 +144,10 @@ class CorporateActionMergeTest(unittest.TestCase):
         """A normal day must not trigger a full re-download."""
         self._download(self.phase_one_end, [], incremental=False)
         self._download(self.final, [], incremental=True)
-        manifest = data.json.loads((self.root / "manifest.json").read_text(encoding="utf-8"))
-        self.assertEqual(manifest["files"]["600000"]["request_start"], self.phase_one_end, (
+        entry = data.json.loads((self.root / "manifest.json").read_text(encoding="utf-8"))["files"]["600000"]
+        self.assertEqual(entry["fetch_mode"], "incremental", (
             "a quiet day re-downloaded the whole history instead of extending it"))
+        self.assertEqual(entry["requested_window_start"], self.phase_one_end)
 
 
 if __name__ == "__main__":

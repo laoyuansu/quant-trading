@@ -103,15 +103,25 @@ class IncrementalDownloadTest(unittest.TestCase):
         pd.testing.assert_frame_equal(left, right, check_dtype=False)
 
     def test_incremental_starts_from_the_last_stored_session(self):
-        """The request itself must shrink; otherwise nothing is being saved."""
+        """The request itself must shrink; otherwise nothing is being saved.
+
+        ``requested_window_start`` is the field that shows this. ``request_start``
+        deliberately keeps the *logical* span the file covers — narrowing it to
+        the last few days would make a complete file indistinguishable from a
+        truncated one.
+        """
         full = _history("2024-01-01", 40)
         with self.serve(full):
             self.download("2024-01-01", "2024-02-16")
             self.download("2024-01-01", "2024-02-23", incremental=True)
 
         manifest = data.json.loads((self.root / "manifest.json").read_text(encoding="utf-8"))
-        self.assertEqual(manifest["files"]["600000"]["request_start"], "2024-02-16", (
+        entry = manifest["files"]["600000"]
+        self.assertEqual(entry["requested_window_start"], "2024-02-16", (
             "incremental did not narrow the request; it re-downloaded the whole range"))
+        self.assertEqual(entry["request_start"], "2024-01-01", (
+            "the manifest now claims the file starts later than it does"))
+        self.assertEqual(entry["fetch_mode"], "incremental")
 
     def test_overlap_takes_the_fresh_value(self):
         """A revised last session must be picked up, not frozen by the merge."""
@@ -145,6 +155,37 @@ class IncrementalDownloadTest(unittest.TestCase):
         self.assertEqual(stored["adjust"].unique().tolist(), ["hfq"], (
             "rows priced under two adjustment modes were merged into one series"))
         self.assertEqual(len(stored), 4)
+
+    def test_the_same_span_is_recorded_the_same_way_on_both_paths(self):
+        """``request_start`` must not be ``20150101`` on one path, ``2015-01-01`` on the other.
+
+        The daily pipeline passes ``config.toml``'s ``20150101`` while
+        ``_download_daily_logged`` normalizes to ISO. Without normalizing at the
+        manifest, the same logical span is written two ways depending on which
+        code path happened to run, and any consumer comparing spans as strings
+        silently sees them differ.
+        """
+        full = _history("2024-01-01", 20)
+        with self.serve(full):
+            data.download_daily("600000", "20240101", "2024-01-26", provider="baostock",
+                                output_dir=self.raw)
+            first = data.json.loads((self.root / "manifest.json").read_text(encoding="utf-8"))
+            data.download_daily("600000", "20240101", "2024-01-26", provider="baostock",
+                                output_dir=self.raw, incremental=True)
+            second = data.json.loads((self.root / "manifest.json").read_text(encoding="utf-8"))
+
+        self.assertEqual(first["files"]["600000"]["request_start"], "2024-01-01")
+        self.assertEqual(second["files"]["600000"]["request_start"], "2024-01-01", (
+            "the span changed spelling after an incremental refresh"))
+
+    def test_a_relative_end_date_survives_the_manifest(self):
+        """``today`` is a span, not a date; rewriting it would misreport the request."""
+        full = _history("2024-01-01", 10)
+        with self.serve(full):
+            data.download_daily("600000", "2024-01-01", "2024-01-12", provider="baostock",
+                                output_dir=self.raw)
+        self.assertEqual(data._iso_date("today", keep_non_date=True), "today")
+        self.assertEqual(data._iso_date("20240101"), "2024-01-01")
 
     def test_old_rows_keep_their_own_provenance(self):
         """``available_at`` must not claim the old rows were fetched today."""
