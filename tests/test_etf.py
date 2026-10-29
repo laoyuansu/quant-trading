@@ -192,12 +192,26 @@ class SinaSourceTests(unittest.TestCase):
         self.assertIn("preclose", frame)
         self.assertIn("close", frame)
         self.assertIn("tradestatus", frame)
-        # The first row of the window has nothing before it to carry.
-        self.assertTrue(pd.isna(frame["preclose"].iloc[0]))
-        self.assertTrue(frame["preclose"].iloc[1:].notna().all())
-        # And the carried value really is the previous close.
+        # ``preclose`` is derived over the whole series before trimming, so even
+        # the window's first row carries one. Deriving after trimming blanked it
+        # and, worse, hid a split that landed on that row.
+        self.assertTrue(frame["preclose"].notna().all())
         self.assertAlmostEqual(float(frame["preclose"].iloc[-1]),
                                float(frame["close"].iloc[-2]), places=9)
+
+    def test_a_split_is_visible_through_the_share_count_column(self):
+        """Sina reports a fund split only in the factor table's share count.
+
+        ``factor`` (field ``f``) is 1.0 across 513770's 1:2 split; the share
+        count (field ``s``) runs 2.0 before and 1.0 after. Defining ``preclose``
+        as ``close.shift(1)`` — which the migration originally did — makes the
+        detected ratio identically 1, so the -49% day passed through untouched.
+        This pins the reconstruction against BaoStock's own published preclose.
+        """
+        from quant_stock.etf import _query_raw_sina
+        frame = _query_raw_sina("513770", "2025-08-25", "2025-09-05")
+        row = frame.loc[frame["date"].eq(pd.Timestamp("2025-09-01"))].iloc[0]
+        self.assertAlmostEqual(float(row["preclose"]), 0.589, places=9)
 
     def test_a_stock_code_is_refused_without_a_provider_round_trip(self):
         """The type check must survive the loss of the metadata endpoint."""

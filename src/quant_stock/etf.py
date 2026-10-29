@@ -243,24 +243,49 @@ def _query_raw_sina(symbol: str, start_date: str, end_date: str) -> pd.DataFrame
     endpoint. ``tradestatus`` is rebuilt the same way :mod:`quant_stock.data`
     does it: Sina returns only sessions that traded, so a missing session
     inside the stored window is a halt.
+
+    ``preclose`` is the one field that must be reconstructed carefully rather
+    than copied from the previous row's close. A split restates the reference
+    price: 513770 closed at 1.178 on 2025-08-29 and its 2025-09-01 preclose was
+    0.589, because the share count doubled overnight. :func:`correct_corporate_actions`
+    detects a split by exactly that ratio, so defining ``preclose`` as
+    ``close.shift(1)`` makes the ratio identically 1 and the detector can never
+    fire — which is how a -49% day reached the stored series during the 2026-10
+    migration to Sina. Sina's factor table carries the missing piece in its
+    ``share`` column (``s`` in the raw JSON), so the reference price is the
+    previous close scaled by the share-count step:
+
+        preclose[t] = close[t-1] * (share[t] / share[t-1])
+
+    ``share`` is normalised to the *newest* date, so it runs 2.0 before 513770's
+    1:2 split and 1.0 after; the ratio at the event is 0.5, and 1.178 * 0.5 is
+    the 0.589 BaoStock published as that day's preclose to the cent.
+
+    The step is computed over the whole series *before* trimming to the request
+    window. Trimming first would blank the window's first row and, worse, hide a
+    split that fell on that row, since there would be no earlier row to shift.
     """
     from . import sina as sina_source
 
-    bars = sina_source.fetch_raw(_sina_code(symbol))
+    pair = sina_source.fetch_pair(_sina_code(symbol)).sort_values("date").reset_index(drop=True)
+    share = pair["share"] if "share" in pair else pd.Series(1.0, index=pair.index)
+    step = share / share.shift(1)
+    bars = pair.copy()
+    bars["preclose"] = bars["close"].shift(1) * step
     bars = bars[(bars["date"] >= pd.Timestamp(start_date))
                 & (bars["date"] <= pd.Timestamp(end_date))].copy()
     if bars.empty:
         raise ETFError(f"新浪没有返回 {symbol} 在 {start_date} 至 {end_date} 的日线。")
     bars = bars.sort_values("date").reset_index(drop=True)
-    # ``preclose`` is the previous close, which is the definition a fund needs
-    # here: the split detector compares it against today's close, and it is the
-    # value a limit check reads. Sina does not ship it, so it is derived — with
-    # the first row of the window left blank because there is nothing before it
-    # in this frame.
-    bars["preclose"] = bars["close"].shift(1)
     bars["tradestatus"] = 1.0
     bars["symbol"] = normalize_symbol(symbol)
-    return bars
+    # ``fetch_pair`` also carries the adjusted prices and the working columns
+    # the factor lookup needs. They are not part of a fund's stored schema and
+    # ``download`` writes the frame as-is, so drop them here rather than
+    # trusting every later step to ignore them.
+    keep = ["date", "open", "high", "low", "close", "volume", "preclose",
+            "tradestatus", "symbol"]
+    return bars[keep]
 
 
 def _query_raw(symbol: str, start_date: str, end_date: str) -> pd.DataFrame:

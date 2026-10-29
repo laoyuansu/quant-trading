@@ -1,8 +1,8 @@
 {
   "symbol": "513770",
   "name": "华宝中证港股通互联网ETF",
-  "signal_date": "2026-10-28",
-  "score": -0.04767801857585141,
+  "signal_date": "2026-10-29",
+  "score": -0.08301044968885773,
   "horizon": 10,
   "model": "momentum",
   "experiment": "etf_momentum_h10",

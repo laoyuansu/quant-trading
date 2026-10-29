@@ -157,12 +157,21 @@ def fetch_raw(symbol: str, rows: int = MAX_ROWS, session: requests.Session | Non
 
 def fetch_factors(symbol: str, kind: str = "qfq", session: requests.Session | None = None,
                   timeout: float = 20) -> pd.DataFrame:
-    """The adjustment-factor table, oldest first, columns ``date factor``.
+    """The adjustment-factor table, oldest first, columns ``date factor share``.
 
     One row per corporate-action date. A bar belongs to the most recent factor
     date at or before it, which is *not* linear interpolation: interpolating
     across two factor dates invents intermediate values and turned a 1e-7 gap
     into 0.3 during development.
+
+    ``share`` is the share-count multiplier from the same JSON entry (field
+    ``s``), and it answers a different question than ``factor``. For a fund,
+    Sina's ``factor`` is 1.0 throughout even across a real split: it adjusts the
+    price series for distributions, not for share-count changes. ``share`` does
+    move — 513770's 2025-09-01 entry carries ``s = 2.0``, which is exactly the
+    1:2 split that halved its quoted price. Without this column a fund's split
+    is invisible to :mod:`quant_stock.etf`, which is how a -49% day reached the
+    stored series during the 2026-10 migration.
     """
     session = session or _session()
     response = session.get(FACTOR_URL.format(symbol=symbol, kind=kind), timeout=timeout)
@@ -178,9 +187,12 @@ def fetch_factors(symbol: str, kind: str = "qfq", session: requests.Session | No
         # ``{"total":0,"data":[]}`` while its kline data is perfectly normal,
         # and treating that as an error cost the one failure in a 5,535-symbol
         # backfill. A factor of 1.0 through history is the correct model.
-        return pd.DataFrame({"date": [pd.Timestamp("1900-01-01")], "factor": [1.0]})
-    return pd.DataFrame([(pd.Timestamp(entry["d"]), float(entry["f"])) for entry in entries],
-                        columns=["date", "factor"]).sort_values("date").reset_index(drop=True)
+        return pd.DataFrame({"date": [pd.Timestamp("1900-01-01")], "factor": [1.0],
+                             "share": [1.0]})
+    return pd.DataFrame([(pd.Timestamp(entry["d"]), float(entry["f"]),
+                          float(entry.get("s") or 1.0)) for entry in entries],
+                        columns=["date", "factor", "share"]
+                        ).sort_values("date").reset_index(drop=True)
 
 
 def apply_factors(bars: pd.DataFrame, factors: pd.DataFrame) -> pd.DataFrame:
@@ -194,12 +206,17 @@ def apply_factors(bars: pd.DataFrame, factors: pd.DataFrame) -> pd.DataFrame:
     if factors.empty:
         raise ValueError("empty factor table")
     dates = factors["date"].values
-    index = np.searchsorted(dates, bars["date"].values, side="right") - 1
-    factor = factors["factor"].values[np.clip(index, 0, None)]
+    index = np.clip(np.searchsorted(dates, bars["date"].values, side="right") - 1, 0, None)
+    factor = factors["factor"].values[index]
     result = bars.copy()
     result["factor"] = factor
     for column in ("open", "high", "low", "close"):
         result[f"adj_{column}"] = result[column] / result["factor"]
+    if "share" in factors:
+        # Carried through, not applied: the share count is what a fund needs to
+        # tell a split from a distribution, and dividing prices by it here would
+        # double-count the adjustment the fund track performs itself.
+        result["share"] = factors["share"].values[index]
     return result
 
 
