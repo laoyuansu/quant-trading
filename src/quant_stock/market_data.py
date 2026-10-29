@@ -21,7 +21,8 @@ import pandas as pd
 import requests
 
 from .data import (PROJECT_ROOT, normalize_daily_frame, result_frame, _configure_socket_timeout,
-                   _close_baostock_session, _login_or_raise, ProviderBlocked)
+                   _close_baostock_session, _login_or_raise, ProviderBlocked,
+                   baostock_login)
 
 SHANGHAI = timezone(timedelta(hours=8))
 EXECUTION_FIELDS = ["raw_open", "raw_close", "raw_preclose", "tradestatus", "is_st"]
@@ -453,12 +454,11 @@ def fetch_market(root: Path = PROJECT_ROOT, *, symbols: list[str] | None = None,
                 "provider": provider, "start": start, "end": end, "downloaded": 0}
     disk_guard(root)
     results, failures, unsupported, source_error = [], [], [], None
-    import baostock as bs
     with download_lock(root):
         logged = False
         try:
             if provider == "baostock" and queue:
-                _login_or_raise(bs.login())
+                _login_or_raise(baostock_login())
                 logged = True
                 _configure_socket_timeout(20)
             for index, row in enumerate(queue, 1):
@@ -513,7 +513,7 @@ def fetch_market(root: Path = PROJECT_ROOT, *, symbols: list[str] | None = None,
                                 _close_baostock_session()
                                 logged = False
                                 time.sleep(delay)
-                                _login_or_raise(bs.login())
+                                _login_or_raise(baostock_login())
                                 logged = True
                                 _configure_socket_timeout(20)
                             time.sleep(delay)

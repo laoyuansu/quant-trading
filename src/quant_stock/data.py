@@ -157,6 +157,47 @@ class ProviderBlocked(ConnectionError):
     """
 
 
+#: Where a registered BaoStock account is read from, when one is configured.
+#:
+#: ``bs.login()`` defaults to ``user_id="anonymous"``, which is shared by every
+#: caller of the free endpoint. A blacklist applied to that account therefore
+#: hits everyone: measured 2026-10-29, the anonymous account was blacklisted and
+#: stayed blocked from both a domestic and an overseas exit IP, because the
+#: provider bans the *account*, not the address.
+#:
+#: The file is read instead of an environment variable so the credential stays
+#: on this machine and out of shell history, process listings and command
+#: echoes. It lives under ``_tmp/`` which is git-ignored along with the rest of
+#: the scratch directory.
+ACCOUNT_FILE = PROJECT_ROOT / "_tmp" / "baostock_account.txt"
+
+
+def baostock_credentials() -> dict:
+    """Keyword arguments for ``bs.login()``, from the account file if present.
+
+    An absent or incomplete file means "use the SDK default", so an unconfigured
+    checkout keeps working exactly as before this existed.
+    """
+    if not ACCOUNT_FILE.exists():
+        return {}
+    values = {}
+    for line in ACCOUNT_FILE.read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        key, _, value = line.partition("=")
+        values[key.strip()] = value.strip()
+    user, password = values.get("user_id"), values.get("password")
+    if not user or not password:
+        return {}
+    return {"user_id": user, "password": password}
+
+
+def baostock_login():
+    """Log in with the configured account, falling back to the anonymous one."""
+    return bs.login(**baostock_credentials())
+
+
 def _login_or_raise(login) -> None:
     if login.error_code == "0":
         return
@@ -164,7 +205,7 @@ def _login_or_raise(login) -> None:
     if reason is not None:
         raise ProviderBlocked(
             f"BaoStock 拒绝登录（{login.error_code} {reason}）。这不是网络抖动，重试不会恢复；"
-            f"需要换网络出口或换数据源后再跑。服务商原文：{login.error_msg}")
+            f"需要换账号或换数据源后再跑。服务商原文：{login.error_msg}")
     raise ConnectionError(f"BaoStock login failed: {login.error_code} {login.error_msg}")
 
 
@@ -278,7 +319,7 @@ def _query_baostock_daily(symbol: str, start_date: str, end_date: str, adjust: s
 
 
 def _baostock_daily_frame(symbol: str, start_date: str, end_date: str, adjust: str) -> pd.DataFrame:
-    _login_or_raise(bs.login())
+    _login_or_raise(baostock_login())
     _configure_socket_timeout()
     try:
         return _query_baostock_daily(symbol, start_date, end_date, adjust)
@@ -535,7 +576,7 @@ def download_daily(symbol: str, start_date: str, end_date: str, adjust: str = "q
         if last is not None:
             full_start, start_date = start_date, last
     if provider == "baostock":
-        _login_or_raise(bs.login())
+        _login_or_raise(baostock_login())
         _configure_socket_timeout()
         try:
             return _download_daily_logged(symbol, start_date, end_date, adjust, output_dir,
@@ -600,7 +641,7 @@ def download_many(symbols: Iterable[str], start_date: str, end_date: str, adjust
             return None, exc
 
     if provider == "baostock":
-        _login_or_raise(bs.login())
+        _login_or_raise(baostock_login())
         _configure_socket_timeout()
     try:
         for index, symbol in enumerate(symbols, 1):
@@ -612,7 +653,7 @@ def download_many(symbols: Iterable[str], start_date: str, end_date: str, adjust
             if error is not None and provider == "baostock":
                 _close_baostock_session()
                 try:
-                    _login_or_raise(bs.login())
+                    _login_or_raise(baostock_login())
                 except ProviderBlocked:
                     # A blocked account will refuse every remaining symbol too.
                     # Recording one failure per symbol would bury the real cause
