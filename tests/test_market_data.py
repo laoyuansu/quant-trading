@@ -1,6 +1,7 @@
 from pathlib import Path
 import json
 import tempfile
+from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
@@ -109,6 +110,60 @@ class MarketDataTests(unittest.TestCase):
             report = market.import_legacy(root)
             self.assertEqual(report["available_count"], 0)
             self.assertFalse(market.security_path("SSE:600000", root).exists())
+
+    def test_unsupported_symbols_do_not_consume_the_failure_budget(self):
+        """A market the provider does not serve must not stop a run that can work.
+
+        Measured before the fix: the queue was alphabetical by exchange, so all
+        353 BSE names came first, BaoStock rejected three of them with 10004011,
+        ``max_failures`` tripped, and the run completed **zero** symbols out of
+        six — including the SSE and SZSE names behind them that would have
+        worked.
+        """
+        with self.temp_root() as folder:
+            root = Path(folder)
+            path = root / "data" / "market_inventory" / "securities.csv"
+            path.parent.mkdir(parents=True)
+            pd.DataFrame([
+                {"security_key": f"BSE:92000{i}", "exchange": "BSE", "symbol": f"92000{i}",
+                 "name": "BSE", "ipo_date": "2020-01-01", "out_date": "",
+                 "source_status": "not_reported", "board": "BSE"} for i in range(3)
+            ] + [{"security_key": "SSE:600000", "exchange": "SSE", "symbol": "600000",
+                  "name": "Served", "ipo_date": "1999-01-01", "out_date": "",
+                  "source_status": "1", "board": "MAIN"}]).to_csv(path, index=False)
+            market.build_master(root)
+
+            def fake(security_id, start, end, provider, delay):
+                if security_id.startswith("BSE:"):
+                    raise RuntimeError("BaoStock query failed: 10004011 股票代码未标识sh或sz")
+                return prices()
+
+            with patch.object(market, "_fetch_pair", side_effect=fake), \
+                 patch("baostock.login", return_value=SimpleNamespace(error_code="0", error_msg="")), \
+                 patch("baostock.logout"):
+                report = market.fetch_market(root, max_symbols=4, retries=0)
+            run = report["last_fetch"]
+            self.assertEqual(run["failed"], 0, "an unserved symbol was counted as a run failure")
+            self.assertEqual(run["unsupported"], 3)
+            self.assertEqual(run["completed"], 1, "the served symbol behind the BSE block never ran")
+
+    def test_served_exchanges_are_queued_before_unserved_ones(self):
+        """``max_symbols`` must not be spent on symbols that can never succeed."""
+        with self.temp_root() as folder:
+            root = Path(folder)
+            path = root / "data" / "market_inventory" / "securities.csv"
+            path.parent.mkdir(parents=True)
+            rows = [{"security_key": f"BSE:92000{i}", "exchange": "BSE", "symbol": f"92000{i}",
+                     "name": "BSE", "ipo_date": "2020-01-01", "out_date": "",
+                     "source_status": "not_reported", "board": "BSE"} for i in range(5)]
+            rows.append({"security_key": "SSE:600000", "exchange": "SSE", "symbol": "600000",
+                         "name": "Served", "ipo_date": "1999-01-01", "out_date": "",
+                         "source_status": "1", "board": "MAIN"})
+            pd.DataFrame(rows).to_csv(path, index=False)
+            market.build_master(root)
+            report = market.fetch_market(root, dry_run=True, max_symbols=2)
+            self.assertEqual(report["security_ids"], ["SSE:600000", "BSE:920000"], (
+                "the batch budget was spent on BSE names ahead of an exchange that works"))
 
     def test_provider_restriction_stops_before_retry_or_next_security(self):
         with self.temp_root() as folder:

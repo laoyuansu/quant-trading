@@ -21,12 +21,30 @@ from __future__ import annotations
 
 import tempfile
 import unittest
+from contextlib import ExitStack
 from pathlib import Path
+from types import SimpleNamespace
 from unittest.mock import patch
 
 import pandas as pd
 
 from quant_stock import data
+
+
+class _AllOf:
+    """Patch several attributes and enter them as one context manager."""
+
+    def __init__(self, *patches):
+        self.patches = patches
+        self.stack = ExitStack()
+
+    def __enter__(self):
+        for item in self.patches:
+            self.stack.enter_context(item)
+        return self
+
+    def __exit__(self, *exc):
+        return self.stack.__exit__(*exc)
 
 
 def _history(start: str, periods: int) -> pd.DataFrame:
@@ -50,7 +68,15 @@ class IncrementalDownloadTest(unittest.TestCase):
         self.raw = self.root / "raw"
 
     def serve(self, full: pd.DataFrame):
-        """Patch the provider so a request returns the slice it asked for."""
+        """Patch the provider so a request returns the slice it asked for.
+
+        The login is patched too. These tests are about the merge rule, and an
+        unpatched ``bs.login()`` made them depend on a live BaoStock account:
+        when the provider rate-limited this machine on 2026-10-29, eleven tests
+        about merge semantics failed with a login error, which says nothing
+        about the merge. A unit test that needs the network is a test that
+        cannot tell a regression from an outage.
+        """
 
         def query(symbol, start_date, end_date, adjust):
             start = pd.Timestamp(start_date)
@@ -61,7 +87,11 @@ class IncrementalDownloadTest(unittest.TestCase):
                 raise ValueError(f"BaoStock returned no daily rows for {symbol}")
             return window.reset_index(drop=True)
 
-        return patch.object(data, "_query_baostock_daily", side_effect=query)
+        login = patch.object(data.bs, "login",
+                             return_value=SimpleNamespace(error_code="0", error_msg=""))
+        return _AllOf(patch.object(data, "_query_baostock_daily", side_effect=query),
+                      login,
+                      patch.object(data, "_close_baostock_session"))
 
     def download(self, start: str, end: str, incremental: bool = False) -> Path:
         return data.download_daily("600000", start, end, provider="baostock",

@@ -3,3 +3,9 @@
 {"at": "2026-10-27T08:56:47.810970+08:00", "security_id": "SZSE:300750", "status": "completed", "rows": 2031, "mode": "initial_full"}
 {"at": "2026-10-27T08:58:17.345144+08:00", "security_id": "BSE:920002", "status": "failed", "attempt": 1, "provider": "baostock", "error": "RuntimeError: BaoStock query failed: 10004011 股票代码未标识sh或sz"}
 {"at": "2026-10-27T08:58:31.533456+08:00", "security_id": "BSE:920002", "status": "completed", "rows": 583, "mode": "initial_full"}
+{"at": "2026-10-29T13:21:47.969706+08:00", "security_id": "BSE:920000", "status": "failed", "attempt": 1, "provider": "baostock", "error": "RuntimeError: BaoStock query failed: 10004011 股票代码未标识sh或sz"}
+{"at": "2026-10-29T13:21:48.750327+08:00", "security_id": "BSE:920000", "status": "failed", "attempt": 2, "provider": "baostock", "error": "RuntimeError: BaoStock query failed: 10004011 股票代码未标识sh或sz"}
+{"at": "2026-10-29T13:21:49.036772+08:00", "security_id": "BSE:920001", "status": "failed", "attempt": 1, "provider": "baostock", "error": "RuntimeError: BaoStock query failed: 10004011 股票代码未标识sh或sz"}
+{"at": "2026-10-29T13:21:49.590288+08:00", "security_id": "BSE:920001", "status": "failed", "attempt": 2, "provider": "baostock", "error": "RuntimeError: BaoStock query failed: 10004011 股票代码未标识sh或sz"}
+{"at": "2026-10-29T13:21:50.302776+08:00", "security_id": "BSE:920002", "status": "failed", "attempt": 1, "provider": "baostock", "error": "RuntimeError: BaoStock query failed: 10004011 股票代码未标识sh或sz"}
+{"at": "2026-10-29T13:21:52.521143+08:00", "security_id": "BSE:920002", "status": "failed", "attempt": 2, "provider": "baostock", "error": "RuntimeError: BaoStock query failed: 10004011 股票代码未标识sh或sz"}

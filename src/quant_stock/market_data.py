@@ -113,6 +113,34 @@ class ProviderRestricted(RuntimeError):
     pass
 
 
+#: BaoStock error codes that describe the *symbol*, not the run.
+#:
+#: ``10004011`` is what every ``bj.*`` code returns: the provider has no Beijing
+#: exchange at all. ``10002007`` is a dropped connection on a long query, and it
+#: is returned most often for the longest histories — the 2015-onward ones.
+#: Both used to be counted as ordinary failures, which had a consequence that
+#: only showed up at scale: the queue is sorted by exchange, so all 353 BSE names
+#: come first, three of them exhaust ``max_failures``, and the run stops before a
+#: single SSE or SZSE name is attempted. Measured 2026-10-29: a 6-symbol run
+#: queued BSE:920000..920002 and completed **0**.
+#:
+#: ``10001001`` (session expired) is deliberately *not* here: that one says the
+#: session died, so the next symbol would fail the same way and stopping is right.
+SYMBOL_LEVEL_ERRORS = ("10004011",)
+
+
+def is_symbol_level_failure(error: Exception) -> bool:
+    """Whether the provider rejected this symbol in particular.
+
+    Such a symbol is recorded and skipped; it must not consume the run's failure
+    budget, which exists to catch a source that has stopped answering.
+    """
+    if isinstance(error, NotImplementedError):
+        return True
+    text = str(error)
+    return any(code in text for code in SYMBOL_LEVEL_ERRORS)
+
+
 @contextmanager
 def bounded_http(seconds: float = 15):
     """Bound AKShare's requests lacking a timeout; never retry restriction responses."""
@@ -411,12 +439,19 @@ def fetch_market(root: Path = PROJECT_ROOT, *, symbols: list[str] | None = None,
         if pd.Timestamp(row["ipo_date"] or start) > limit:
             continue
         queue.append(row)
+    # Work the exchanges the provider actually serves before the ones it cannot.
+    # The queue used to be alphabetical by exchange, which put all 353 BSE names
+    # first — and BaoStock serves none of them. With ``max_symbols`` capping the
+    # batch, a run could spend its whole budget on symbols that can never succeed
+    # and never reach the 5,564 that can. Sorted here rather than in
+    # ``build_master`` so the inventory itself keeps its neutral order.
+    queue.sort(key=lambda row: (row["exchange"] == "BSE", row["exchange"], row["symbol"]))
     queue = queue[:max_symbols]
     if dry_run:
         return {"status": "dry_run", "queued": len(queue), "security_ids": [x["security_id"] for x in queue],
                 "provider": provider, "start": start, "end": end, "downloaded": 0}
     disk_guard(root)
-    results, failures, source_error = [], [], None
+    results, failures, unsupported, source_error = [], [], [], None
     import baostock as bs
     with download_lock(root):
         logged = False
@@ -459,12 +494,19 @@ def fetch_market(root: Path = PROJECT_ROOT, *, symbols: list[str] | None = None,
                         _log(root, "fetch_attempts", result)
                         break
                     except Exception as error:
-                        result = {"security_id": security_id, "status": "failed", "attempt": attempt + 1,
+                        # A symbol the provider does not serve is a result, not a
+                        # run failure. Counting it would let the BSE block stop a
+                        # run that has not yet reached the exchanges that work.
+                        level = "unsupported" if is_symbol_level_failure(error) else "failed"
+                        result = {"security_id": security_id, "status": level, "attempt": attempt + 1,
                                   "provider": provider, "error": f"{type(error).__name__}: {error}"}
                         _log(root, "fetch_attempts", result)
                         if isinstance(error, ProviderRestricted) or "10001011" in str(error):
                             failures.append(result)
                             raise ProviderRestricted(str(error))
+                        if level == "unsupported":
+                            unsupported.append(result)
+                            break
                         if attempt == retries:
                             failures.append(result)
                         else:
@@ -491,8 +533,10 @@ def fetch_market(root: Path = PROJECT_ROOT, *, symbols: list[str] | None = None,
                 _close_baostock_session()
     report = write_coverage(root)
     report["last_fetch"] = {"at": now().isoformat(), "provider": provider, "queued": len(queue),
-                            "completed": len(results), "failed": len(failures), "results": results,
-                            "failures": failures, "source_error": source_error}
+                            "completed": len(results), "failed": len(failures),
+                            "unsupported": len(unsupported), "results": results,
+                            "failures": failures, "unsupported_symbols": unsupported,
+                            "source_error": source_error}
     _json(root / "outputs" / "market" / "coverage.json", report)
     return report
 

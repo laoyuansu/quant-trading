@@ -19,7 +19,9 @@ from __future__ import annotations
 
 import tempfile
 import unittest
+from contextlib import ExitStack
 from pathlib import Path
+from types import SimpleNamespace
 from unittest.mock import patch
 
 import pandas as pd
@@ -88,8 +90,15 @@ class CorporateActionMergeTest(unittest.TestCase):
 
     def _download(self, end: str, events: list[tuple[str, float]],
                   incremental: bool, output_dir: Path | None = None) -> Path:
-        with patch.object(data, "_query_baostock_daily",
-                          side_effect=_provider(self.frame, events)):
+        # The login is patched as well: this test is about a price scale, and an
+        # unpatched ``bs.login()`` would make it fail on a provider outage while
+        # saying nothing about corporate actions.
+        with ExitStack() as stack:
+            stack.enter_context(patch.object(data, "_query_baostock_daily",
+                                             side_effect=_provider(self.frame, events)))
+            stack.enter_context(patch.object(data.bs, "login",
+                                             return_value=SimpleNamespace(error_code="0", error_msg="")))
+            stack.enter_context(patch.object(data, "_close_baostock_session"))
             return data.download_daily("600000", "2024-01-01", end,
                                        provider="baostock",
                                        output_dir=output_dir or self.raw_dir,
