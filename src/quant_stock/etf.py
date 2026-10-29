@@ -225,6 +225,44 @@ def sanitize_risk_warning(frame: pd.DataFrame) -> tuple[pd.DataFrame, dict]:
     return data, report
 
 
+def _sina_code(symbol: str) -> str:
+    """``513770`` -> ``sh513770``. Sina uses the same exchange split as BaoStock."""
+    return _provider_code(symbol).replace(".", "")
+
+
+def _query_raw_sina(symbol: str, start_date: str, end_date: str) -> pd.DataFrame:
+    """Sina's unadjusted bars for a fund, in the shape ``_query_raw`` returns.
+
+    No adjustment is requested, matching the BaoStock path: a fund's split has
+    to stay visible in the series for :func:`correct_corporate_actions` to find
+    it. Asking Sina for a forward-adjusted series would hide the very step that
+    repair exists to detect.
+
+    Three fields BaoStock supplies are absent and stay absent — ``amount``,
+    ``turnover`` and ``pctChg`` — because Sina does not publish them for this
+    endpoint. ``tradestatus`` is rebuilt the same way :mod:`quant_stock.data`
+    does it: Sina returns only sessions that traded, so a missing session
+    inside the stored window is a halt.
+    """
+    from . import sina as sina_source
+
+    bars = sina_source.fetch_raw(_sina_code(symbol))
+    bars = bars[(bars["date"] >= pd.Timestamp(start_date))
+                & (bars["date"] <= pd.Timestamp(end_date))].copy()
+    if bars.empty:
+        raise ETFError(f"新浪没有返回 {symbol} 在 {start_date} 至 {end_date} 的日线。")
+    bars = bars.sort_values("date").reset_index(drop=True)
+    # ``preclose`` is the previous close, which is the definition a fund needs
+    # here: the split detector compares it against today's close, and it is the
+    # value a limit check reads. Sina does not ship it, so it is derived — with
+    # the first row of the window left blank because there is nothing before it
+    # in this frame.
+    bars["preclose"] = bars["close"].shift(1)
+    bars["tradestatus"] = 1.0
+    bars["symbol"] = normalize_symbol(symbol)
+    return bars
+
+
 def _query_raw(symbol: str, start_date: str, end_date: str) -> pd.DataFrame:
     code = _provider_code(symbol)
     start = pd.to_datetime(start_date).strftime("%Y-%m-%d")
@@ -240,23 +278,47 @@ def _query_raw(symbol: str, start_date: str, end_date: str) -> pd.DataFrame:
 
 
 def download(symbol: str, start_date: str = "20200101", end_date: str = "today",
-             output_dir: Path = ETF_RAW_DIR) -> dict:
-    """Fetch one fund, repair both provider defects, and store the result."""
+             output_dir: Path = ETF_RAW_DIR, provider: str = "baostock") -> dict:
+    """Fetch one fund, repair both provider defects, and store the result.
+
+    ``provider="sina"`` exists because BaoStock's free endpoint was blacklisted
+    on 2026-10-29 and answers every login with ``10001011``. Sina carries all
+    six funds in :data:`KNOWN_FUNDS` through the current session.
+
+    The two repairs are provider-independent, which is why the Sina path is not
+    a separate code path below them: both read only ``close``, ``preclose`` and
+    ``is_st`` from the frame. Sina supplies no ``is_st`` at all, so
+    :func:`sanitize_risk_warning` finds nothing non-zero and correctly reports
+    zero overrides — a fund has no risk-warning state to correct.
+    """
     code = normalize_symbol(symbol)
     if end_date.lower() == "today":
         end_date = datetime.now(SHANGHAI).strftime("%Y%m%d")
-    login = bs.login()
-    if login.error_code != "0":
-        raise ConnectionError(f"BaoStock login failed: {login.error_code} {login.error_msg}")
-    _configure_socket_timeout()
-    try:
-        meta = _describe_fund_logged(code)
-        if not meta["is_fund"]:
-            raise ETFError(f"{code} 在数据源中的类型是 {meta['provider_type']}，不是基金；"
+    if provider == "sina":
+        # The type check BaoStock answers over the network is a static fact for
+        # a fund family, and ``KNOWN_FUNDS`` is the list this module already
+        # treats as authoritative for names. Refusing an unknown code here keeps
+        # the "a stock must not enter the fund track" guarantee without a round
+        # trip to a provider that no longer answers.
+        if not is_fund(code):
+            raise ETFError(f"{code} 不属于基金代码段（15/16/50/51/56/58 开头），"
                            f"股票请走研究队列，不要放进 ETF 轨道。")
-        raw = _query_raw(code, start_date, end_date)
-    finally:
-        _close_baostock_session()
+        raw = _query_raw_sina(code, start_date, end_date)
+        meta = {"code": code, "name": KNOWN_FUNDS.get(code), "ipo_date": None,
+                "out_date": None, "provider_type": "5", "is_fund": True}
+    else:
+        login = bs.login()
+        if login.error_code != "0":
+            raise ConnectionError(f"BaoStock login failed: {login.error_code} {login.error_msg}")
+        _configure_socket_timeout()
+        try:
+            meta = _describe_fund_logged(code)
+            if not meta["is_fund"]:
+                raise ETFError(f"{code} 在数据源中的类型是 {meta['provider_type']}，不是基金；"
+                               f"股票请走研究队列，不要放进 ETF 轨道。")
+            raw = _query_raw(code, start_date, end_date)
+        finally:
+            _close_baostock_session()
     frame = raw.rename(columns={"turn": "turnover", "pctChg": "pct_change_reported",
                                 "isST": "is_st"}).copy()
     frame["date"] = pd.to_datetime(frame["date"], errors="coerce")
@@ -264,6 +326,12 @@ def download(symbol: str, start_date: str = "20200101", end_date: str = "today",
         if column in frame:
             frame[column] = pd.to_numeric(frame[column], errors="coerce")
     frame["symbol"] = code
+    if "is_st" not in frame:
+        # Sina publishes no risk-warning field. Absent is not zero, so the
+        # column is added as NaN and ``sanitize_risk_warning`` overrides it to
+        # 0 — the correct state for a fund, and it records that nothing was
+        # actually present to correct.
+        frame["is_st"] = np.nan
     # Keep the provider's own prices before the repair. ``execution`` needs an
     # uncleaned opening price and preclose to judge limit moves, and it uses
     # the ratio adjusted/raw as a share-count factor — which is exactly what a
@@ -277,7 +345,7 @@ def download(symbol: str, start_date: str = "20200101", end_date: str = "today",
     # factor now rather than trusting it to still be on the frame at save time.
     adjustment = float(frame.attrs.get("cumulative_adjustment", 1.0))
     frame, risk = sanitize_risk_warning(frame)
-    frame["provider"] = "baostock"
+    frame["provider"] = provider
     # No adjusted column exists for a fund; say so explicitly rather than
     # writing a copy of the raw price under an `open` name that implies
     # otherwise. The corrected series is what a backtest should read.
@@ -298,7 +366,16 @@ def download(symbol: str, start_date: str = "20200101", end_date: str = "today",
     # repair is `remaining_breaks`: after adjustment, preclose must equal the
     # previous corrected close on every row but the first.
     computed = (frame["close"] / frame["preclose"] - 1) * 100
-    discrepancy = (computed - pd.to_numeric(frame["pct_change_reported"], errors="coerce")).abs()
+    # This comparison only means something when the vendor reports its own
+    # change figure: it catches arithmetic that broke while the frames were
+    # being rebuilt. Sina publishes no such column, and computing one from the
+    # same close/preclose pair and then comparing it to itself would be a check
+    # that cannot fail — worse than reporting that it was not run.
+    if "pct_change_reported" in frame:
+        discrepancy = (computed - pd.to_numeric(frame["pct_change_reported"], errors="coerce")).abs()
+        max_discrepancy = float(discrepancy.max() * 100) if len(discrepancy) else 0.0
+    else:
+        max_discrepancy = None
     continuity = (frame["preclose"] / frame["close"].shift(1) - 1).abs()
     remaining_breaks = int(continuity.iloc[1:].gt(1e-9).sum())
     report = {
@@ -310,7 +387,7 @@ def download(symbol: str, start_date: str = "20200101", end_date: str = "today",
         "corporate_actions": events,
         "cumulative_adjustment": adjustment,
         "remaining_breaks": remaining_breaks,
-        "max_pct_discrepancy_bp": float(discrepancy.max() * 100) if len(discrepancy) else 0.0,
+        "max_pct_discrepancy_bp": max_discrepancy,
         "risk_warning_override": risk, "previous_snapshot": previous_snapshot,
         "downloaded_at": frame["downloaded_at"].iloc[0],
     }

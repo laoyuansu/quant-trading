@@ -285,7 +285,10 @@ def step_etf(config: dict) -> dict:
     reports = {}
     for symbol in KNOWN_FUNDS:
         try:
-            result = download(symbol, start_date="20200101")
+            # Same source as the stock fetch: BaoStock's free endpoint was
+            # blacklisted on 2026-10-29 and no longer answers a login at all.
+            result = download(symbol, start_date="20200101",
+                              provider=str(config.get("provider", "sina")))
             frame = load(symbol)
             reports[symbol] = {"name": result["name"], "rows": result["rows"],
                                "newest": str(pd.Timestamp(frame["date"].max()).date()),

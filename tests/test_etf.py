@@ -166,6 +166,46 @@ class ExchangeMappingTests(unittest.TestCase):
         self.assertFalse(is_fund("000001"))
 
 
+class SinaSourceTests(unittest.TestCase):
+    """The Sina path, added when BaoStock's free endpoint was blacklisted.
+
+    Only the provider-specific parts are exercised here; the two repairs above
+    them are provider-independent and covered by their own tests.
+    """
+
+    def test_sina_code_joins_prefix_and_symbol(self):
+        from quant_stock.etf import _sina_code
+        self.assertEqual(_sina_code("510300"), "sh510300")
+        self.assertEqual(_sina_code("159792"), "sz159792")
+
+    def test_the_sina_frame_carries_the_fields_the_repairs_read(self):
+        """``preclose`` is derived because Sina does not publish it.
+
+        ``correct_corporate_actions`` compares ``preclose`` with the previous
+        close to find a split, and ``sanitize_risk_warning`` reads ``is_st``.
+        Sina supplies neither, so both are built in ``_query_raw_sina`` and in
+        ``download``; if either were dropped the repairs would silently do
+        nothing while still reporting success.
+        """
+        from quant_stock.etf import _query_raw_sina
+        frame = _query_raw_sina("510300", "2026-10-20", "2026-10-29")
+        self.assertIn("preclose", frame)
+        self.assertIn("close", frame)
+        self.assertIn("tradestatus", frame)
+        # The first row of the window has nothing before it to carry.
+        self.assertTrue(pd.isna(frame["preclose"].iloc[0]))
+        self.assertTrue(frame["preclose"].iloc[1:].notna().all())
+        # And the carried value really is the previous close.
+        self.assertAlmostEqual(float(frame["preclose"].iloc[-1]),
+                               float(frame["close"].iloc[-2]), places=9)
+
+    def test_a_stock_code_is_refused_without_a_provider_round_trip(self):
+        """The type check must survive the loss of the metadata endpoint."""
+        from quant_stock.etf import download
+        with self.assertRaises(Exception):
+            download("600519", provider="sina")
+
+
 class SeparationTests(unittest.TestCase):
     """A fund inside the stock cross-section is a different strategy, not a wider one."""
 
