@@ -107,6 +107,23 @@ def label_current_risk_status(frame: pd.DataFrame, name) -> pd.DataFrame:
     return frame
 
 
+def _already_current(meta: dict | None, last: pd.Timestamp) -> bool:
+    """Whether a stored symbol needs no refetch.
+
+    "Already current" is not the same as "already correct". The end date says a
+    row exists for the newest session; it says nothing about whether that row
+    carries its execution fields. Two symbols reached 2026-10-29 with a blank
+    ``preclose`` because the reference-price derivation skipped ex-dates, and
+    the queue skipped them on the strength of their end date alone — so the
+    repair could not be applied by re-running the backfill at all.
+    """
+    if not meta:
+        return False
+    if bool(meta.get("missing_execution_fields_at_latest")):
+        return False                                  # current but incomplete
+    return pd.Timestamp(meta["end_date"]) >= last
+
+
 def build_queue(root: Path, start: str, end: str, symbols: list[str] | None,
                 limit: int | None) -> list[dict]:
     inventory = market_data.load_inventory(root)
@@ -120,8 +137,8 @@ def build_queue(root: Path, start: str, end: str, symbols: list[str] | None,
             continue                                  # BSE has no Sina series; reported separately
         last = min(pd.Timestamp(end), pd.Timestamp(row["out_date"])) if row.get("out_date") else pd.Timestamp(end)
         meta = manifest.get(row["security_id"])
-        if meta and pd.Timestamp(meta["end_date"]) >= last:
-            continue                                  # already current
+        if _already_current(meta, last):
+            continue
         if pd.Timestamp(row["ipo_date"] or start) > last:
             continue                                  # listed after the window closes
         queue.append(row)

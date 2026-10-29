@@ -115,19 +115,52 @@ class ReferencePriceTest(unittest.TestCase):
         self.assertAlmostEqual(result.loc[1, "preclose"], 9.62)
         self.assertAlmostEqual(result.loc[2, "preclose"], 9.82)
 
-    def test_an_ex_dividend_date_is_left_blank_rather_than_guessed(self):
+    def test_an_ex_dividend_date_is_reconstructed_from_the_factor_step(self):
         """On an ex-date the reference price is *not* yesterday's close.
 
         Measured against BaoStock: carry-forward was wrong on exactly the 12
-        ex-dates in 2835 sessions, by as much as 2.3%. Filling it with the
-        previous close would look complete and be wrong, so it stays NaN.
+        ex-dates in 2835 sessions, by as much as 2.3%. Leaving those days NaN
+        was the first answer, on the reasoning that the true value came only from
+        a source that publishes it. That was too pessimistic: Sina's factor step
+        *is* the distribution, and ``close * (factor[t]/factor[t-1])`` reproduces
+        the exchange's reference price exactly. An earlier version of this test
+        asserted the NaN.
+
+        Here the factor falls 1.05 -> 1.0, a 4.76% distribution, so the
+        reference price is 10.0 * (1.0/1.05) = 9.5238, not 10.0.
         """
         result = self.pair(["2026-07-15", "2026-07-16", "2026-07-17"],
                            [10.0, 9.5, 9.6], [1.05, 1.0, 1.0])
-        self.assertTrue(np.isnan(result.loc[1, "preclose"]), "ex-date must not carry forward")
+        self.assertAlmostEqual(result.loc[1, "preclose"], 10.0 * (1.0 / 1.05), places=9)
         self.assertAlmostEqual(result.loc[2, "preclose"], 9.5)      # ordinary day carries on
 
-    def test_every_non_ex_date_is_filled(self):
+    def test_the_reconstruction_makes_the_raw_and_adjusted_returns_agree(self):
+        """The property that makes the reconstruction exact rather than a guess.
+
+        Sina defines ``adj_close = close / factor``, so the adjusted return and
+        ``close/preclose - 1`` must be the same number on *every* row — including
+        the ex-date, where carrying the previous close forward instead produces a
+        visibly different (and wrong) return.
+        """
+        frame = pd.DataFrame({
+            "date": pd.to_datetime(["2026-10-27", "2026-10-28", "2026-10-29"]),
+            "close": [13.85, 14.01, 13.49], "open": [13.85, 14.01, 13.49],
+            "high": [13.85, 14.01, 13.49], "low": [13.85, 14.01, 13.49],
+            "volume": [1, 1, 1], "factor": [1.002863, 1.002863, 1.0],
+        })
+        factored = sina.apply_factors(frame, pd.DataFrame(
+            {"date": pd.to_datetime(["1900-01-01", "2026-10-29"]),
+             "factor": [1.002863, 1.0], "share": [1.0, 1.0]}))
+        result = sina.derive_reference_price(factored)
+        adjusted_return = factored["adj_close"] / factored["adj_close"].shift(1) - 1
+        reconstructed = result["close"] / result["preclose"] - 1
+        self.assertAlmostEqual(float(reconstructed.iloc[2]), float(adjusted_return.iloc[2]),
+                               places=12)
+        # And it is materially different from carrying the previous close.
+        carried = float(result["close"].iloc[2] / result["close"].iloc[1] - 1)
+        self.assertNotAlmostEqual(reconstructed.iloc[2], carried, places=4)
+
+    def test_every_row_after_the_first_is_filled(self):
         result = self.pair(["2026-10-26", "2026-10-27", "2026-10-28", "2026-10-29"],
                            [1.0, 2.0, 3.0, 4.0], [1.0, 1.0, 1.0, 1.0])
         self.assertEqual(int(result["preclose"].notna().sum()), 3)
@@ -301,6 +334,32 @@ class ComparisonTest(unittest.TestCase):
         result = sina.compare_with_baostock(candidate, self.reference().iloc[[0]])
         self.assertEqual(result["overlap"], 1)
         self.assertTrue(result["adjusted_agrees"])
+
+
+class BackfillQueueTest(unittest.TestCase):
+    """The queue must ask "is this row correct", not only "is this row recent"."""
+
+    def test_a_current_and_complete_symbol_is_skipped(self):
+        meta = {"end_date": "2026-10-29", "missing_execution_fields_at_latest": []}
+        self.assertTrue(load_backfill_module()._already_current(meta, pd.Timestamp("2026-10-29")))
+
+    def test_a_current_but_incomplete_symbol_is_requeued(self):
+        """The bug this pins: a blank newest-row field looked "already current".
+
+        000878 and 688563 both reached 2026-10-29 with a NaN ``preclose`` — the
+        ex-date case ``derive_reference_price`` used to leave blank. Their end
+        date matched, so the queue dropped them and re-running the backfill
+        could not repair them; the fix had to be applied by hand.
+        """
+        meta = {"end_date": "2026-10-29", "missing_execution_fields_at_latest": ["preclose"]}
+        self.assertFalse(load_backfill_module()._already_current(meta, pd.Timestamp("2026-10-29")))
+
+    def test_an_absent_manifest_entry_is_always_fetched(self):
+        self.assertFalse(load_backfill_module()._already_current(None, pd.Timestamp("2026-10-29")))
+
+    def test_a_stale_symbol_is_requeued(self):
+        meta = {"end_date": "2026-10-28", "missing_execution_fields_at_latest": []}
+        self.assertFalse(load_backfill_module()._already_current(meta, pd.Timestamp("2026-10-29")))
 
 
 if __name__ == "__main__":

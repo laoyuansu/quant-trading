@@ -1422,28 +1422,26 @@
       "exchange": "SZSE",
       "symbol": "000878",
       "path": "D:\\Codex\\量化炒股\\data\\market\\bars\\SZSE_000878.parquet",
-      "sha256": "30d7c5fe4e0879ccfa08d74c9d6d0e114e1c46003aabba1dfa01bf753a980482",
+      "sha256": "def26e211a6f49f49258806af2ff8b842593c0e00a66a57b62209d75f5cee4a2",
       "rows": 2871,
       "start_date": "2015-01-05",
       "end_date": "2026-10-29",
       "execution_fields_complete": false,
-      "execution_fields_complete_at_latest": false,
+      "execution_fields_complete_at_latest": true,
       "missing_execution_fields": [
         "raw_open",
         "raw_close",
         "raw_preclose",
         "is_st"
       ],
-      "missing_execution_fields_at_latest": [
-        "raw_preclose"
-      ],
-      "updated_at": "2026-10-29T19:59:36.653384+08:00",
+      "missing_execution_fields_at_latest": [],
+      "updated_at": "2026-10-29T23:14:51.001229+08:00",
       "source": {
         "provider": "sina",
         "mode": "full_refresh",
         "request_start": "2015-01-01",
         "request_end": "2026-10-29",
-        "downloaded_at": "2026-10-29T19:59:36.553109+08:00"
+        "downloaded_at": "2026-10-29T23:14:50.914089+08:00"
       }
     },
     "SZSE:000883": {
@@ -59978,26 +59976,24 @@
       "exchange": "SSE",
       "symbol": "688563",
       "path": "D:\\Codex\\量化炒股\\data\\market\\bars\\SSE_688563.parquet",
-      "sha256": "ad174c358175193c50d99df1a24575485f416af4c5dea9dbb68bee449e7b8286",
+      "sha256": "1a2038d4641ff38d6a44a06e698447ce0b03e2e1dabeec34d25b5c92e4849199",
       "rows": 794,
       "start_date": "2023-07-19",
       "end_date": "2026-10-29",
       "execution_fields_complete": false,
-      "execution_fields_complete_at_latest": false,
+      "execution_fields_complete_at_latest": true,
       "missing_execution_fields": [
         "raw_preclose",
         "is_st"
       ],
-      "missing_execution_fields_at_latest": [
-        "raw_preclose"
-      ],
-      "updated_at": "2026-10-29T19:56:44.319596+08:00",
+      "missing_execution_fields_at_latest": [],
+      "updated_at": "2026-10-29T23:14:50.796700+08:00",
       "source": {
         "provider": "sina",
         "mode": "full_refresh",
         "request_start": "2015-01-01",
         "request_end": "2026-10-29",
-        "downloaded_at": "2026-10-29T19:56:44.184615+08:00"
+        "downloaded_at": "2026-10-29T23:14:50.702513+08:00"
       }
     },
     "SSE:688566": {

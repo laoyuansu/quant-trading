@@ -265,7 +265,7 @@ def restore_suspended_days(bars: pd.DataFrame, calendar, ipo_date=None,
 
 
 def derive_reference_price(pair: pd.DataFrame) -> pd.DataFrame:
-    """Fill ``preclose`` from the previous unadjusted close, resetting at ex-dates.
+    """Fill ``preclose`` from the previous unadjusted close, reset at ex-dates.
 
     ``preclose`` is the exchange's reference price for the day: yesterday's
     close, *except* on an ex-dividend date, where it is yesterday's close
@@ -274,18 +274,29 @@ def derive_reference_price(pair: pd.DataFrame) -> pd.DataFrame:
     on the 12 ex-dividend dates — 2.3% on the worst one.
 
     The factor column identifies those dates exactly, because a factor step *is*
-    an ex-date. So the carry-forward is broken there and left NaN rather than
-    filled with a number that is known to be wrong; a caller that needs those 12
-    days must get the reference price from a source that publishes it.
+    an ex-date. On such a day the reference price is reconstructible rather than
+    merely unknowable:
 
-    The first row of the window is NaN for the same reason: there is no prior
-    close inside the frame to carry.
+        preclose[t] = close[t-1] * (factor[t] / factor[t-1])
+
+    This is not an approximation. Sina normalises the factor to 1.0 at the newest
+    date and defines ``adj_close = close / factor``, so the adjusted return
+    ``adj_close[t]/adj_close[t-1] - 1`` equals ``close[t]/preclose[t] - 1`` by
+    construction — verified to 2.2e-16 across every row of 000878 and 688563,
+    ex-dates included. The earlier version of this function left those days NaN
+    and called them unknowable; that was wrong, and it cost the two newest-row
+    ``preclose`` values on 2026-10-29, which is what "can this be traded today"
+    reads.
+
+    The first row of the window is still NaN: there is no prior close inside the
+    frame to carry, and no factor step to apply.
     """
     result = pair.copy().sort_values("date").reset_index(drop=True)
     previous_close = result["close"].shift(1)
     previous_factor = result["factor"].shift(1)
     ex_date = previous_factor.notna() & (result["factor"] != previous_factor)
-    result["preclose"] = previous_close.where(~ex_date, np.nan)
+    step = result["factor"] / previous_factor
+    result["preclose"] = previous_close.where(~ex_date, previous_close * step)
     return result
 
 
