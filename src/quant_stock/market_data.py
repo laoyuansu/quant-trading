@@ -20,7 +20,8 @@ import numpy as np
 import pandas as pd
 import requests
 
-from .data import PROJECT_ROOT, normalize_daily_frame, result_frame, _configure_socket_timeout, _close_baostock_session
+from .data import (PROJECT_ROOT, normalize_daily_frame, result_frame, _configure_socket_timeout,
+                   _close_baostock_session, _login_or_raise, ProviderBlocked)
 
 SHANGHAI = timezone(timedelta(hours=8))
 EXECUTION_FIELDS = ["raw_open", "raw_close", "raw_preclose", "tradestatus", "is_st"]
@@ -457,9 +458,7 @@ def fetch_market(root: Path = PROJECT_ROOT, *, symbols: list[str] | None = None,
         logged = False
         try:
             if provider == "baostock" and queue:
-                login = bs.login()
-                if login.error_code != "0":
-                    raise ConnectionError(f"BaoStock login failed: {login.error_code} {login.error_msg}")
+                _login_or_raise(bs.login())
                 logged = True
                 _configure_socket_timeout(20)
             for index, row in enumerate(queue, 1):
@@ -514,9 +513,7 @@ def fetch_market(root: Path = PROJECT_ROOT, *, symbols: list[str] | None = None,
                                 _close_baostock_session()
                                 logged = False
                                 time.sleep(delay)
-                                login = bs.login()
-                                if login.error_code != "0":
-                                    raise ConnectionError(login.error_msg)
+                                _login_or_raise(bs.login())
                                 logged = True
                                 _configure_socket_timeout(20)
                             time.sleep(delay)
@@ -524,6 +521,14 @@ def fetch_market(root: Path = PROJECT_ROOT, *, symbols: list[str] | None = None,
                 if len(failures) >= max_failures:
                     break
                 time.sleep(delay)
+        except ProviderBlocked as blocked:
+            # Distinguish "the provider blocked this account" from "the network
+            # dropped". The first will refuse every later run identically; the
+            # second is worth retrying tomorrow. Both stop the batch, but only
+            # one of them means somebody has to change the data source.
+            source_error = f"ProviderBlocked: {blocked}"
+            _log(root, "fetch_attempts", {"status": "provider_blocked", "provider": provider,
+                                          "error": source_error})
         except Exception as error:
             source_error = f"{type(error).__name__}: {error}"
             _log(root, "fetch_attempts", {"status": "source_stopped", "provider": provider,

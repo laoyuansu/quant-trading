@@ -129,6 +129,45 @@ def _configure_socket_timeout(seconds: float = 45.0) -> None:
         connection.settimeout(seconds)
 
 
+#: BaoStock login codes that will not clear on their own.
+#:
+#: ``10001011`` is ``BSERR_BLACKLIST_USER`` — the provider blocked this
+#: account/IP. ``10001002`` and ``10001006`` are a wrong password and missing
+#: entitlement. Retrying any of them is pure waiting: the next attempt fails
+#: identically, and each one is another login the provider logs.
+#:
+#: This distinction matters because the failure surfaces as an ordinary
+#: ``ConnectionError``, which reads like "the network is down" and invites a
+#: retry loop. Measured 2026-10-29: a concurrency probe issued ~60 logins, the
+#: account landed on the blacklist, and every subsequent run — including the
+#: unit tests — failed with the same code for over half an hour while looking
+#: like a transient outage.
+PERMANENT_LOGIN_ERRORS = {
+    "10001011": "黑名单用户（服务商封锁了该账号或 IP）",
+    "10001002": "用户名或密码错误",
+    "10001006": "用户权限不足",
+}
+
+
+class ProviderBlocked(ConnectionError):
+    """The provider refused this account, and will keep refusing it.
+
+    Raised instead of a bare ``ConnectionError`` so callers can stop the whole
+    run and say why, rather than retrying a wall.
+    """
+
+
+def _login_or_raise(login) -> None:
+    if login.error_code == "0":
+        return
+    reason = PERMANENT_LOGIN_ERRORS.get(str(login.error_code))
+    if reason is not None:
+        raise ProviderBlocked(
+            f"BaoStock 拒绝登录（{login.error_code} {reason}）。这不是网络抖动，重试不会恢复；"
+            f"需要换网络出口或换数据源后再跑。服务商原文：{login.error_msg}")
+    raise ConnectionError(f"BaoStock login failed: {login.error_code} {login.error_msg}")
+
+
 def _close_baostock_session() -> None:
     connection = getattr(bs_context, "default_socket", None)
     try:
@@ -239,9 +278,7 @@ def _query_baostock_daily(symbol: str, start_date: str, end_date: str, adjust: s
 
 
 def _baostock_daily_frame(symbol: str, start_date: str, end_date: str, adjust: str) -> pd.DataFrame:
-    login = bs.login()
-    if login.error_code != "0":
-        raise ConnectionError(f"BaoStock login failed: {login.error_code} {login.error_msg}")
+    _login_or_raise(bs.login())
     _configure_socket_timeout()
     try:
         return _query_baostock_daily(symbol, start_date, end_date, adjust)
@@ -498,9 +535,7 @@ def download_daily(symbol: str, start_date: str, end_date: str, adjust: str = "q
         if last is not None:
             full_start, start_date = start_date, last
     if provider == "baostock":
-        login = bs.login()
-        if login.error_code != "0":
-            raise ConnectionError(f"BaoStock login failed: {login.error_code} {login.error_msg}")
+        _login_or_raise(bs.login())
         _configure_socket_timeout()
         try:
             return _download_daily_logged(symbol, start_date, end_date, adjust, output_dir,
@@ -565,9 +600,7 @@ def download_many(symbols: Iterable[str], start_date: str, end_date: str, adjust
             return None, exc
 
     if provider == "baostock":
-        login = bs.login()
-        if login.error_code != "0":
-            raise ConnectionError(f"BaoStock login failed: {login.error_code} {login.error_msg}")
+        _login_or_raise(bs.login())
         _configure_socket_timeout()
     try:
         for index, symbol in enumerate(symbols, 1):
@@ -578,8 +611,14 @@ def download_many(symbols: Iterable[str], start_date: str, end_date: str, adjust
             retried = False
             if error is not None and provider == "baostock":
                 _close_baostock_session()
-                login = bs.login()
-                if login.error_code != "0":
+                try:
+                    _login_or_raise(bs.login())
+                except ProviderBlocked:
+                    # A blocked account will refuse every remaining symbol too.
+                    # Recording one failure per symbol would bury the real cause
+                    # under a thousand identical lines, so this escapes the loop.
+                    raise
+                except ConnectionError:
                     failures.append((symbol, str(error)))
                     break
                 _configure_socket_timeout()

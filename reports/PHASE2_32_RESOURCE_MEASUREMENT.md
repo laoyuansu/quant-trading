@@ -12,7 +12,7 @@
 | 中断可恢复 | **通过（写入层面）** | 下载中途杀进程，磁盘上无残留文件、无临时文件、无半截 parquet |
 | 增量与完整重算一致 | **通过** | 合并 + `incremental=True`；连续交易日实网 3 只逐值全等，跨除权日实网验证护栏触发且全等，见 3.5 / 3.6 |
 | 跨市场代码与公司行动测试通过 | **通过** | 退市、科创板、北交所路由已验证；公司行动已加护栏并实网验证，见 3.6 |
-| 原一期仍可复现 | **未验证** | 280 项测试全过，但这不等于 12 组冻结实验可复跑 |
+| 原一期仍可复现 | **未验证** | 286 项测试全过，但这不等于 12 组冻结实验可复跑 |
 
 每日流水线已切增量：全量 66 只 51 分 46 秒 → 1 分 17 秒，产物与备份逐值全等（3.5 末节）。
 
@@ -162,9 +162,39 @@ failures: BSE:920000, BSE:920001, BSE:920002  (10004011 股票代码未标识sh�
 
 修完后 `unsupported` 与 `failed` 分开记在 `last_fetch` 里，崩溃与不支持的证券不会混成同一个数字。
 
-**并发能力尚未测定。** 单只全量 17–33 秒，5564 只单线程约 38 小时。能否多会话并发决定这是 38 小时还是 4 小时，但这轮探测把账号跑进了限流（`10001011 用户不存在或密码错误`），实测没有完成，不能写数字。已记录为待办。
+**并发能力尚未测定，而且账号被拉黑了。**
 
-**顺带修掉一个测试缺陷。** 发版前跑全量测试，11 项失败全部是 `ConnectionError: BaoStock login failed: 10001011`。原因是 `tests/test_incremental_download.py` 与 `tests/test_corporate_action_merge.py` 只 patch 了查询函数，没 patch `bs.login()`——**单元测试实际在联网**。这次是限流暴露了它；平时会表现为「本机没网时这 11 项全红」，而被误读成合并逻辑回归。三处一并修掉后，这 20 项从 11.5 秒降到 7.3 秒，且断网也能跑。
+单只全量 17–33 秒，5564 只单线程约 38 小时。能否多会话并发决定这是 38 小时还是 4 小时。探测脚本开了 3 组（4/8/12 workers）共约 60 次 login，之后所有 login 都返回 `10001011`。
+
+**这个码不是限流，是黑名单。** 一开始按「等一会儿就好」处理，等了半小时、三次间隔 10 分钟的尝试全部同样失败，才去翻 SDK 的错误码表：
+
+```
+BSERR_BLACKLIST_USER = "10001011"  # 黑名单用户
+BSERR_LOGIN_COUNT_LIMIT = "10001005"  # 账号登陆数达到上限
+```
+
+等待不会恢复。服务端按账号或 IP 封，端口 10030 仍然可连（`public-api.baostock.com` 114.94.20.42 可达），封在应用层。
+
+**东方财富这条退路也不通**（2026-10-29 实测）：
+
+```
+600000   FAIL ProxyError: push2his.eastmoney.com:443 Max retries exceeded
+000001   FAIL ProxyError: 同上
+直连     FAIL ConnectionError: RemoteDisconnected('Remote end closed connection')
+经代理   FAIL ProxyError（同）
+```
+
+本机系统代理是 `127.0.0.1:7897`。经代理访问 `https://www.baidu.com` 返回 200，访问东财根路径返回 404（说明 TLS 通），但真实的 kline 接口在直连和代理下都被对端中断，加浏览器 UA 与 Referer 后仍中断。这是反爬特征，不是本机网络问题。
+
+**结论：当前这台机器上，baostock 与东方财富两个行情来源同时不可用。** 在这条恢复之前，二期扩容（5564 只行情下载）、模型重训、以及任何需要新行情的步骤都无法推进。这不是代码问题，换网络出口或换数据源才能解。
+
+**顺带修掉一个测试缺陷。** 发版前跑全量测试，11 项失败全部是 `ConnectionError: BaoStock login failed: 10001011`。原因是 `tests/test_incremental_download.py` 与 `tests/test_corporate_action_merge.py` 只 patch 了查询函数，没 patch `bs.login()`——**单元测试实际在联网**。这次是黑名单暴露了它；平时会表现为「本机没网时这 11 项全红」，而被误读成合并逻辑回归。三处一并修掉后，这 20 项从 11.5 秒降到 7.3 秒，且断网也能跑。
+
+**再加一道：把「被封」和「网络抖动」分成两个异常。** 原来的写法是 `if login.error_code != "0": raise ConnectionError(...)`，于是黑名单和断网长得一模一样——都是 `ConnectionError`，都读作「网络问题，明天再试」。新增 `ProviderBlocked(ConnectionError)` 与 `_login_or_raise()`，把 `10001011` / `10001002` / `10001006` 归为不会自愈，其余仍是普通 `ConnectionError`。继承关系保持 `ConnectionError`，现有调用方不用改。
+
+`download_many` 里被封时直接抛出而不是逐只记失败——否则 66 只就是 66 条一模一样的错误行，把真正的原因埋掉。`fetch_market` 单独捕获它，在 `fetch_attempts.jsonl` 里记为 `provider_blocked` 而不是 `source_stopped`：两者的区别在于，后者明天值得再试，前者需要有人换数据源。
+
+测试 `tests/test_provider_block.py`（6 项），含变异验证：把 `PERMANENT_LOGIN_ERRORS` 清空 → 3 项立刻失败；还原 → 全过。
 
 ### 3.4 B 股是静默零，但当前不可达
 
@@ -335,7 +365,7 @@ matches a full download: True
 
 **跨市场代码与公司行动 — 通过。** 退市（600070 在自己的上市窗口内可完整下载）、科创板（688001）、北交所路由（正确拒绝）已验证。公司行动这次做了，结论比预期严重：前复权锚在最新价，公司行动会让服务器重算全部历史（66/66 文件末行比值恰为 1.0，002594 拆股日比值跳 3.0358 倍）。已加护栏——重叠日比因子，变了就退回全量重下；实网用真实拆股验证护栏触发且结果与全量全等，66 只零误报。详见 3.6。
 
-**原一期仍可复现 — 未验证。** `pytest tests/ -q` 280 passed，15 subtests passed，46.28 s（各次修复陆续加的测试）。这是代码层面的回归，不是实验层面的复现。真正验证需要重跑 12 组冻结实验，需要 12 个预算单元，而预算只剩 2 个（22/24）。这一条在预算约束下无法在本步完成，应当如实标注为未验证而不是通过。
+**原一期仍可复现 — 未验证。** `pytest tests/ -q` 286 passed，15 subtests passed，35.54 s（各次修复陆续加的测试）。这是代码层面的回归，不是实验层面的复现。真正验证需要重跑 12 组冻结实验，需要 12 个预算单元，而预算只剩 2 个（22/24）。这一条在预算约束下无法在本步完成，应当如实标注为未验证而不是通过。
 
 ## 五、下一步建议
 
@@ -365,6 +395,8 @@ matches a full download: True
 - `src/quant_stock/market_data.py` `is_symbol_level_failure` / `SYMBOL_LEVEL_ERRORS` — 源不支持与运行故障分开计数
 - `src/quant_stock/market_data.py` `fetch_market` 队列排序 — 可下载的市场排前面
 - `tests/test_market_data.py` — 9 项，含 BSE 阻断与队列顺序两项回归
+- `tests/test_provider_block.py` — 6 项，黑名单与网络故障分开，含变异验证
+- `src/quant_stock/data.py` `ProviderBlocked` / `_login_or_raise` — 不会自愈的登录错误单独成类
 - `_tmp/probe_concurrency.py` / `_tmp/probe_conc_serial.py` — 多会话并发探测（触发限流，未完成）
 - `_tmp/pre_incremental/` — 切换增量前的 `manifest.json` 与 66 个 parquet 备份
 - `_tmp/diff_incremental_run.py` / `incremental_run_diff.json` — 切换后与备份的逐值比对
