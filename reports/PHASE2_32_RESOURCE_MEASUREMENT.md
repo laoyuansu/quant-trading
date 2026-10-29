@@ -12,7 +12,7 @@
 | 中断可恢复 | **通过（写入层面）** | 下载中途杀进程，磁盘上无残留文件、无临时文件、无半截 parquet |
 | 增量与完整重算一致 | **通过** | 合并 + `incremental=True`；连续交易日实网 3 只逐值全等，跨除权日实网验证护栏触发且全等，见 3.5 / 3.6 |
 | 跨市场代码与公司行动测试通过 | **通过** | 退市、科创板、北交所路由已验证；公司行动已加护栏并实网验证，见 3.6 |
-| 原一期仍可复现 | **未验证** | 286 项测试全过，但这不等于 12 组冻结实验可复跑 |
+| 原一期仍可复现 | **未验证** | 291 项测试全过，但这不等于 12 组冻结实验可复跑 |
 
 每日流水线已切增量：全量 66 只 51 分 46 秒 → 1 分 17 秒，产物与备份逐值全等（3.5 末节）。
 
@@ -200,6 +200,47 @@ BSERR_LOGIN_COUNT_LIMIT = "10001005"  # 账号登陆数达到上限
 
 900901、200002 查询返回 `err=0` 但 0 行。`_query_baostock_daily` 对空返回 `raise ValueError`，所以不会静默写成空文件——这一点是安全的。而 `securities.csv` 的 `classify_security` 只保留显式 A 股板块，900/200 从来不在表里，所以这个静默零当前无法被触发。属于「已知且已挡住」，不是待修项。
 
+### 3.4b 整个队列同时停更时，日报会说"一切正常" —— **2026-10-29 已修**
+
+`_stale_symbols` 判断"陈旧"的方式是拿每只证券的最新交易日，和**队列内部**的最新交易日比：
+
+```python
+cohort_latest = max(newest_by_symbol.values())
+...
+lag = int(len(pd.bdate_range(newest, cohort_latest)) - 1)
+if lag < STALE_SESSIONS:   # 5
+    continue
+```
+
+这回答的是"有没有哪一只掉队了"。它看不到的是**所有证券一起停**：66 只全停在同一天时，每一只的 `lag` 都是 0，`stale` 列表为空。
+
+而这正是数据源中断时会发生的事。实测（`_stale_symbols(['000001','000002','000009'])` 在 66 只全部停更的数据上返回 `0 条`）：日报会打印 `ok: true`、`stale_count: 0`，而模拟盘台账静默停止积累。台账是策略能否成立唯一的前瞻证据（见 `NEXT_PHASE_PLAN.md` 线 2），它停了两周不会有任何一处报警。
+
+**修法：拿队列和"今天"比，而不是和它自己比。**
+
+```python
+def _cohort_freshness(symbols, today) -> dict:
+    latest = max(每只的最新日期)
+    lag = _calendar_lag(latest, today)      # 按交易日历数，周末和长假不算
+    return {"newest", "lag_sessions", "readable", "stale": lag >= COHORT_LAG_LIMIT}
+```
+
+`lag >= 5` 才报警——单日落后是收盘前的正常状态，长假多几天也正常，落后一周才是行情源没在供数。实测各日期的 lag：
+
+```
+2026-10-28 -> 1 个交易日    (正常，今天还没收盘)
+2026-10-27 -> 2
+2026-10-24 -> 4             (周五到周四，含周末)
+2026-10-20 -> 7             触发
+2026-10-15 -> 10            触发
+```
+
+触发时摘要里多一行 `warning`，写清"这不是个别证券的问题，是行情源没在供数；模拟盘台账今天不会新增"。放在 `main()` 的汇总段而不是 `step_fetch` 里，因为下载阶段失败时会提前返回，而**恰恰是那种运行最需要这个数字**——文件还在盘上，最新一根 K 线有多旧是可知的，哪怕数据源已经不应答。
+
+顺带修掉一个类型错误：`_calendar_lag` 收到 `now()` 返回的 `datetime` 时崩在 `.normalize()`（那是 `Timestamp` 才有的方法），异常被上层 `except` 吞掉，`cohort_newest` 输出 `null`。现在两边都先 `pd.Timestamp()` 化。
+
+测试 `tests/test_cohort_freshness.py`（5 项），含变异验证：把 `lag` 写死为 0 → 3 项立刻失败；还原 → 全过。
+
 ### 3.5 增量更新 —— **已实现 2026-10-28**
 
 #### 先证伪了报告最初的判断
@@ -365,7 +406,7 @@ matches a full download: True
 
 **跨市场代码与公司行动 — 通过。** 退市（600070 在自己的上市窗口内可完整下载）、科创板（688001）、北交所路由（正确拒绝）已验证。公司行动这次做了，结论比预期严重：前复权锚在最新价，公司行动会让服务器重算全部历史（66/66 文件末行比值恰为 1.0，002594 拆股日比值跳 3.0358 倍）。已加护栏——重叠日比因子，变了就退回全量重下；实网用真实拆股验证护栏触发且结果与全量全等，66 只零误报。详见 3.6。
 
-**原一期仍可复现 — 未验证。** `pytest tests/ -q` 286 passed，15 subtests passed，35.54 s（各次修复陆续加的测试）。这是代码层面的回归，不是实验层面的复现。真正验证需要重跑 12 组冻结实验，需要 12 个预算单元，而预算只剩 2 个（22/24）。这一条在预算约束下无法在本步完成，应当如实标注为未验证而不是通过。
+**原一期仍可复现 — 未验证。** `pytest tests/ -q` 291 passed，15 subtests passed，35.78 s（各次修复陆续加的测试）。这是代码层面的回归，不是实验层面的复现。真正验证需要重跑 12 组冻结实验，需要 12 个预算单元，而预算只剩 2 个（22/24）。这一条在预算约束下无法在本步完成，应当如实标注为未验证而不是通过。
 
 ## 五、下一步建议
 
@@ -396,6 +437,8 @@ matches a full download: True
 - `src/quant_stock/market_data.py` `fetch_market` 队列排序 — 可下载的市场排前面
 - `tests/test_market_data.py` — 9 项，含 BSE 阻断与队列顺序两项回归
 - `tests/test_provider_block.py` — 6 项，黑名单与网络故障分开，含变异验证
+- `tests/test_cohort_freshness.py` — 5 项，队列整体停更检测，含变异验证
+- `scripts/daily_run.py` `_cohort_freshness` / `_calendar_lag` — 队列对照今天而非对照自己
 - `src/quant_stock/data.py` `ProviderBlocked` / `_login_or_raise` — 不会自愈的登录错误单独成类
 - `_tmp/probe_concurrency.py` / `_tmp/probe_conc_serial.py` — 多会话并发探测（触发限流，未完成）
 - `_tmp/pre_incremental/` — 切换增量前的 `manifest.json` 与 66 个 parquet 备份

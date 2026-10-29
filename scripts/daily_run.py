@@ -176,6 +176,62 @@ def _stale_symbols(symbols: list[str]) -> list[dict]:
     return stale
 
 
+#: How many sessions behind the exchange calendar the whole cohort may fall
+#: before the run says so. One session is normal before the close; a long
+#: holiday weekend adds a few; a week means the feed is not delivering.
+COHORT_LAG_LIMIT = 5
+
+
+def _calendar_lag(newest, today) -> int:
+    """Trading sessions between the newest stored bar and today.
+
+    Counted on the stored calendar when it is available, so a weekend or a
+    holiday week does not read as a stalled feed. Both arguments are coerced:
+    ``now()`` returns a plain ``datetime`` and ``dates.max()`` a ``Timestamp``,
+    and only the latter has ``.normalize()``.
+    """
+    newest = pd.Timestamp(newest).normalize()
+    today = pd.Timestamp(today).normalize()
+    from quant_stock.research import calendar_dates
+    calendar = calendar_dates()
+    if len(calendar):
+        elapsed = calendar[(calendar > newest) & (calendar <= today)]
+        return int(len(elapsed))
+    return int(len(pd.bdate_range(newest, today)) - 1)
+
+
+def _cohort_freshness(symbols: list[str], today: pd.Timestamp) -> dict:
+    """How far the *whole cohort* is behind today, not behind itself.
+
+    ``_stale_symbols`` compares each name against the cohort's newest bar, which
+    answers "is one name lagging the others". It cannot see every name stopping
+    at once: with all 66 frozen on the same day, each lag is zero and the report
+    reads as healthy.
+
+    That is the failure mode an outage actually produces. Measured 2026-10-29:
+    with the only two quote providers both refusing this machine, a run would
+    have reported ``stale_count: 0`` and ``ok: true`` while the paper ledger
+    silently stopped accumulating — and the ledger is the sole forward evidence
+    for whether the strategy works.
+    """
+    paths = {path.stem.replace("_daily", ""): path
+             for path in DEFAULT_RAW_DIR.glob("*_daily.parquet")}
+    newest = []
+    for symbol in symbols:
+        path = paths.get(str(symbol).zfill(6))
+        if path is None:
+            continue
+        dates = pd.to_datetime(pd.read_parquet(path, columns=["date"])["date"], errors="coerce")
+        if len(dates):
+            newest.append(dates.max())
+    if not newest:
+        return {"newest": None, "lag_sessions": None, "readable": False}
+    latest = max(newest)
+    lag = _calendar_lag(latest, today)
+    return {"newest": str(latest.date()), "lag_sessions": lag, "readable": True,
+            "stale": lag >= COHORT_LAG_LIMIT}
+
+
 def step_predict(config: dict) -> dict:
     panel, universe = research_panel(config)
     latest = _panel_latest(panel)
@@ -339,17 +395,30 @@ def main() -> int:
     record["finished_at"] = now().isoformat()
     record["failed_stages"] = [item["stage"] for item in record["errors"]]
     record["ledger"] = _ledger_state()
+    # Measured here rather than inside ``fetch`` on purpose. A failed download
+    # stage returns before it can report anything, and that is exactly the run
+    # whose freshness matters most: the files are still on disk, so the age of
+    # the newest bar is knowable even when the provider is not.
+    try:
+        symbols, _ = get_universe(_load_config())
+        record["cohort_freshness"] = _cohort_freshness(symbols, now())
+    except Exception as exc:  # noqa: BLE001 - a diagnostic must not sink the run
+        record["cohort_freshness"] = {"error": f"{type(exc).__name__}: {exc}"}
 
     RUN_LOG.parent.mkdir(parents=True, exist_ok=True)
     with RUN_LOG.open("a", encoding="utf-8") as stream:
         stream.write(json.dumps(record, ensure_ascii=False, default=str) + "\n")
 
     fetch = record["stages"].get("fetch", {})
+    freshness = record.get("cohort_freshness") or {}
     summary = {
         "ok": record["ok"],
         "error": record["error"],
         "failed_stages": record["failed_stages"],
         "signal_date": record["stages"].get("predict", {}).get("signal_date"),
+        "cohort_newest": freshness.get("newest"),
+        "cohort_lag_sessions": freshness.get("lag_sessions"),
+        "cohort_stale": freshness.get("stale"),
         "newly_settled": record["stages"].get("settle", {}).get("newly_settled"),
         "recorded_now": record["stages"].get("orders", {}).get("recorded_now"),
         "fetch_failed": fetch.get("failed"),
@@ -367,6 +436,14 @@ def main() -> int:
         # are excluded — they are supposed to stop, and saying so every morning
         # would train the reader to ignore this line.
         summary["stale_live_detail"] = fetch["stale_live"]
+    if freshness.get("stale"):
+        # The whole cohort stopped together, which ``_stale_symbols`` cannot
+        # report by construction. Without this line the run prints ok: true and
+        # stale_count: 0 while the ledger silently stops growing.
+        summary["warning"] = (
+            f"全部证券的行情都停在 {freshness['newest']}，比今天落后 "
+            f"{freshness['lag_sessions']} 个交易日。这不是个别证券的问题，是行情源没在供数；"
+            f"模拟盘台账今天不会新增，继续跑下去也只会重复同一天。")
     print(json.dumps(summary, ensure_ascii=False, indent=2), flush=True)
     return 0 if record["ok"] else 1
 
