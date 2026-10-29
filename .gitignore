@@ -39,6 +39,10 @@ outputs/research/predictions.csv
 outputs/research/experiments/*/*/predictions.csv
 outputs/research/experiments/*/*/last_fold_model.joblib
 outputs/market/training/runs/*/data_snapshots/
+# 全市场训练的逐行预测每个周期 17-18 MB、三档合计近百 MB，源码里没有任何
+# 读取方（只有 market_training.py 写它），指标已在 result.json / summary.json。
+# 与上面同口径：能由源码和参数重算的，不入库。
+outputs/market/training/runs/*/h*/evaluation_predictions.parquet
 # 缓冲研究同样只保留指标与订单，不保留逐行预测和模型二进制。
 outputs/buffer_study/*/predictions.csv
 outputs/buffer_study/*/experiments/*/*/predictions.csv
