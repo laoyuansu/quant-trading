@@ -325,10 +325,30 @@ def save_bars(frame: pd.DataFrame, security_id: str, source: dict, root: Path = 
                 _json(archive.with_suffix(".json"), previous)
     temporary.replace(path)
     complete = all(c in frame and frame[c].notna().all() for c in EXECUTION_FIELDS)
+    # Two different questions, and the report must not blur them:
+    #
+    # * whole-history completeness — every row of this security has all five
+    #   fields. This is what ``execution.py:431`` asserts before a simulated
+    #   portfolio run, so a False here is a real statement about that gate.
+    # * latest-row completeness — the newest session has them. This is what
+    #   ``research.data_quality`` reads to decide whether a *fresh candidate* is
+    #   executable today, and it is the one that is normally True.
+    #
+    # Reporting only the first made the coverage file say 3 of 5482 when 5217
+    # securities were in fact executable, because ``raw_preclose`` is blank on
+    # every ex-dividend date in every source (measured: BaoStock leaves it empty
+    # on all 24009 ex-dates across 3203 files while filling all 8.03M ordinary
+    # sessions). History can never be complete, so that flag alone is not a
+    # coverage measure.
+    latest_rows = frame.loc[frame["date"] == frame["date"].max()]
+    complete_latest = all(c in frame and latest_rows[c].notna().all() for c in EXECUTION_FIELDS)
     metadata = {"security_id": security_id, "exchange": exchange, "symbol": symbol, "path": str(path),
                 "sha256": digest, "rows": len(frame), "start_date": frame.date.min().strftime("%Y-%m-%d"),
                 "end_date": frame.date.max().strftime("%Y-%m-%d"), "execution_fields_complete": bool(complete),
+                "execution_fields_complete_at_latest": bool(complete_latest),
                 "missing_execution_fields": [c for c in EXECUTION_FIELDS if c not in frame or frame[c].isna().any()],
+                "missing_execution_fields_at_latest": [c for c in EXECUTION_FIELDS
+                                                      if c not in frame or latest_rows[c].isna().any()],
                 "updated_at": now().isoformat(), "source": source}
     manifest_path = root / "data" / "market" / "manifest.json"
     manifest = _read(manifest_path, {"schema_version": 1, "files": {}})
@@ -638,10 +658,18 @@ def write_coverage(root: Path = PROJECT_ROOT, *, verify_hashes: bool = True) -> 
         existing = [entry for entry in securities if entry["exchange"] == exchange]
         by_exchange.append({"exchange": exchange, "inventory_count": int(inventory.exchange.eq(exchange).sum()),
                             "available_count": len(existing), "rows": sum(x["rows"] for x in existing),
-                            "execution_complete_count": sum(x["execution_fields_complete"] for x in existing)})
+                            "execution_complete_count": sum(x["execution_fields_complete"] for x in existing),
+                            "execution_complete_at_latest_count": sum(
+                                x.get("execution_fields_complete_at_latest", False) for x in existing)})
     report = {"schema_version": 1, "status": "partial_coverage", "as_of": now().isoformat(),
               "inventory_count": len(inventory), "available_count": len(securities),
+              # Whole-history completeness — the portfolio-simulation gate. Never
+              # True in practice: ex-dividend dates carry no reference price in any
+              # vendor. Read ``execution_complete_at_latest_count`` to answer
+              # "how many securities could be traded on the newest session".
               "execution_complete_count": sum(x["execution_fields_complete"] for x in securities),
+              "execution_complete_at_latest_count": sum(
+                  x.get("execution_fields_complete_at_latest", False) for x in securities),
               "rows": sum(x["rows"] for x in securities), "by_exchange": by_exchange, "securities": securities,
               "failures": failures, "provider_failure_attempts_total": len(provider_failures),
               "hash_audit": "all_available_files_checked" if verify_hashes else "progress_snapshot; readers verify file hashes",

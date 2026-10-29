@@ -108,6 +108,49 @@ class MarketDataTests(unittest.TestCase):
             self.assertEqual(report["execution_complete_count"], 0)
             self.assertEqual(report["securities"][0]["security_id"], "SSE:600000")
 
+    def test_an_ex_dividend_date_leaves_history_incomplete_but_the_latest_row_usable(self):
+        """The two completeness flags answer different questions and must not be merged.
+
+        ``raw_preclose`` is blank on every ex-dividend date in every vendor:
+        measured on 3203 BaoStock files, all 24009 ex-dates lacked it while all
+        8,027,994 ordinary sessions had it. So whole-history completeness is
+        unreachable by construction — it is the portfolio simulator's gate — and
+        reading it as a coverage number reported 3 of 5482 securities when in
+        fact 5217 could trade on the newest session.
+
+        The security below is complete everywhere except its middle day, which is
+        exactly the shape of a real dividend.
+        """
+        with self.temp_root() as folder:
+            root = Path(folder)
+            self.seed(root)
+            market.build_master(root)
+            frame = prices()
+            frame.loc[1, "raw_preclose"] = np.nan          # ex-dividend day
+            meta = market.save_bars(frame, "SSE:600000", {"provider": "test"}, root)
+            self.assertFalse(meta["execution_fields_complete"],
+                             "history with a blank ex-date must not claim completeness")
+            self.assertEqual(meta["missing_execution_fields"], ["raw_preclose"])
+            self.assertTrue(meta["execution_fields_complete_at_latest"],
+                            "the newest session is intact, so a fresh candidate is executable")
+            self.assertEqual(meta["missing_execution_fields_at_latest"], [])
+            report = market.write_coverage(root)
+            self.assertEqual(report["execution_complete_count"], 0)
+            self.assertEqual(report["execution_complete_at_latest_count"], 1)
+
+    def test_a_blank_newest_session_is_caught_by_the_latest_flag(self):
+        """The complement: history complete, but nothing tradeable at the edge."""
+        with self.temp_root() as folder:
+            root = Path(folder)
+            self.seed(root)
+            market.build_master(root)
+            frame = prices()
+            frame.loc[2, "raw_open"] = np.nan             # newest session has no open
+            meta = market.save_bars(frame, "SSE:600000", {"provider": "test"}, root)
+            self.assertFalse(meta["execution_fields_complete"])
+            self.assertFalse(meta["execution_fields_complete_at_latest"])
+            self.assertEqual(meta["missing_execution_fields_at_latest"], ["raw_open"])
+
     def test_disk_guard_stops_before_any_provider_query(self):
         with self.temp_root() as folder:
             root = Path(folder)
