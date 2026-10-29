@@ -391,10 +391,52 @@ def _fetch_pair(security_id: str, start: str, end: str, provider: str, delay: fl
             raw = normalize_daily_frame(ak.stock_zh_a_hist(symbol=symbol, start_date=start.replace("-", ""), end_date=end.replace("-", ""), adjust="", timeout=20), symbol)
         # Public OHLC does not establish historical ST/suspension/reference prices.
         adjusted["tradestatus"], adjusted["is_st"] = np.nan, np.nan
+    elif provider == "sina":
+        from . import sina
+        exchange = parse_security_id(security_id)[0]
+        if not sina.supports(exchange):
+            raise NotImplementedError(f"新浪没有 {exchange} 的行情序列")
+        # Sina returns one unadjusted series plus a factor table, so both the
+        # adjusted and the raw frame come from the same download; there is no
+        # second request to reconcile and nothing to sleep between.
+        pair = sina.fetch_pair(sina.provider_code(security_id, exchange))
+        pair = pair[(pair["date"] >= pd.Timestamp(start)) & (pair["date"] <= pd.Timestamp(end))]
+        if pair.empty:
+            # The listing window and the requested window do not intersect —
+            # delisted before ``start``. This is a fact about the code, and it
+            # must not spend the run's failure budget: three of these at the head
+            # of the SSE queue aborted a 20-symbol batch before a single servable
+            # symbol ran, the same shape as the BaoStock BSE block.
+            raise sina.SeriesUnavailable(
+                f"新浪在 {start}–{end} 区间内没有 {security_id} 的行情（该代码在此区间未交易）")
+        pair = sina.derive_reference_price(pair)
+        pair["tradestatus"] = 1.0
+        raw = normalize_daily_frame(pair[["date", "open", "high", "low", "close",
+                                          "volume", "preclose", "tradestatus"]], symbol)
+        adjusted = normalize_daily_frame(pair[["date", "adj_open", "adj_high", "adj_low",
+                                              "adj_close", "volume"]]
+                                         .rename(columns={f"adj_{c}": c for c in PRICES}), symbol)
+        adjusted["preclose"] = raw["preclose"].values if len(raw) == len(adjusted) else np.nan
+        # The kline endpoint publishes no ST flag, so it stays NaN. Suspension is
+        # recoverable — measured over 62 symbols, every session Sina omitted was
+        # a halted day, 4095 of 4095 — but the fill happens after normalisation
+        # in :func:`fetch_market`, because ``normalize_daily_frame`` drops rows
+        # with no close and a halt has no close by definition.
+        adjusted["is_st"] = np.nan
+        adjusted["tradestatus"] = 1.0
     else:
         raise ValueError("Unknown provider")
     cols = [c for c in PRICES if c in raw]
-    return adjusted.merge(raw[["date", *cols]].rename(columns={c: f"raw_{c}" for c in cols}), on="date", how="left", validate="one_to_one")
+    merged = adjusted.merge(raw[["date", *cols]].rename(columns={c: f"raw_{c}" for c in cols}),
+                            on="date", how="left", validate="one_to_one")
+    # Keep one schema across providers. The Sina branch's temporary columns
+    # (``factor``, ``adj_*``) would otherwise be written to parquet, so a symbol
+    # fetched one way carried five columns a symbol fetched another way did not —
+    # 75 of 89 files diverged before this was noticed.
+    keep = ["date", "open", "high", "low", "close", "volume", "preclose", "amount", "turnover",
+            "pct_change_reported", "tradestatus", "is_st", "adjustflag",
+            "raw_open", "raw_high", "raw_low", "raw_close", "raw_preclose"]
+    return merged[[c for c in keep if c in merged]]
 
 
 def merge_incremental(old: pd.DataFrame, fresh: pd.DataFrame) -> pd.DataFrame:
@@ -406,8 +448,16 @@ def merge_incremental(old: pd.DataFrame, fresh: pd.DataFrame) -> pd.DataFrame:
         a, b = f"{field}_old", f"{field}_new"
         if a in common and b in common:
             left, right = pd.to_numeric(common[a], errors="coerce"), pd.to_numeric(common[b], errors="coerce")
-            if not np.allclose(left, right, rtol=1e-6, atol=1e-6, equal_nan=True):
+            # A value only one side knows is not a revision. ``raw_preclose`` is
+            # structurally unknown for the first row of a fresh window — nothing
+            # precedes it — while the stored file has it, and treating that as
+            # "changed" forced a full refresh on every incremental run.
+            both = left.notna() & right.notna()
+            if not np.allclose(left[both], right[both], rtol=1e-6, atol=1e-6):
                 raise ValueError(f"Overlap {field} changed (adjustment or provider revision); full refresh required")
+            # ...but "no comparable rows" must not pass as "no disagreement".
+            if not both.any():
+                raise ValueError(f"Overlap {field} has no day known by both sides; full refresh required")
     return pd.concat([old, fresh], ignore_index=True).drop_duplicates("date", keep="last").sort_values("date").reset_index(drop=True)
 
 
@@ -453,6 +503,12 @@ def fetch_market(root: Path = PROJECT_ROOT, *, symbols: list[str] | None = None,
         return {"status": "dry_run", "queued": len(queue), "security_ids": [x["security_id"] for x in queue],
                 "provider": provider, "start": start, "end": end, "downloaded": 0}
     disk_guard(root)
+    trading_calendar = None
+    if provider == "sina":
+        from .research import calendar_dates
+        trading_calendar = calendar_dates()
+        if len(trading_calendar) == 0:
+            raise ValueError("sina fetch needs data/calendar.csv to tell a halt from a listing gap")
     results, failures, unsupported, source_error = [], [], [], None
     with download_lock(root):
         logged = False
@@ -485,6 +541,14 @@ def fetch_market(root: Path = PROJECT_ROOT, *, symbols: list[str] | None = None,
                                 time.sleep(delay)
                                 fresh = _fetch_pair(security_id, desired_start, desired_end, provider, delay)
                                 mode = "full_refresh_after_adjustment_or_revision"
+                        if provider == "sina":
+                            # After normalisation, before saving: a halted session
+                            # has no close, so ``normalize_daily_frame`` would drop
+                            # the row a provider-level fill had just created.
+                            from . import sina as sina_source
+                            fresh = sina_source.restore_suspended_days(
+                                fresh, trading_calendar, ipo_date=row["ipo_date"] or None,
+                                out_date=row["out_date"] or None)
                         saved = save_bars(fresh, security_id, {"provider": provider, "mode": mode,
                                           "request_start": desired_start, "request_end": desired_end,
                                           "downloaded_at": now().isoformat()}, root)
@@ -605,7 +669,7 @@ def main() -> None:
     fetch.add_argument("--max-symbols", "--limit", type=int, default=20)
     fetch.add_argument("--start", default="2015-01-01")
     fetch.add_argument("--end")
-    fetch.add_argument("--provider", choices=("baostock", "eastmoney"), default="baostock")
+    fetch.add_argument("--provider", choices=("baostock", "eastmoney", "sina"), default="baostock")
     fetch.add_argument("--dry-run", action="store_true")
     fetch.add_argument("--retries", type=int, default=1)
     fetch.add_argument("--delay", type=float, default=1.0)

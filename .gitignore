@@ -58,3 +58,7 @@ outputs/feature_study/*/models/*.joblib
 **/experiments/*/*/trades.csv
 **/experiments/*/*/last_fold_model.joblib
 !outputs/.gitkeep
+
+# --- 本地密钥与临时文件 -----------------------------------------------------
+# _tmp 里存着 BaoStock 账号密码和各类调试残留，绝不入库。
+_tmp/

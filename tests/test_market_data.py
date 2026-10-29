@@ -69,6 +69,26 @@ class MarketDataTests(unittest.TestCase):
         self.assertEqual(len(combined), 3)
         self.assertFalse(combined.date.duplicated().any())
 
+    def test_a_value_only_the_stored_file_knows_is_not_a_revision(self):
+        """The first row of a fresh window has no predecessor, so its preclose is unknown.
+
+        Sina derives ``raw_preclose`` from the previous close; on the window's
+        first date there is none, while the stored BaoStock file has one. Treating
+        that one-sided NaN as "changed" made every incremental run fall back to a
+        full refresh of eleven years.
+        """
+        old, fresh = prices(), prices()
+        fresh.loc[0, "raw_preclose"] = np.nan
+        combined = market.merge_incremental(old, fresh)
+        self.assertEqual(len(combined), 3)
+
+    def test_an_overlap_where_nothing_is_comparable_is_still_a_failure(self):
+        """Silence must not pass as agreement: no shared value is not the same as no change."""
+        old, fresh = prices(), prices()
+        fresh["raw_preclose"] = np.nan
+        with self.assertRaisesRegex(ValueError, "no day known by both"):
+            market.merge_incremental(old, fresh)
+
     def test_unknown_execution_state_is_retained_and_old_revision_is_recoverable(self):
         with self.temp_root() as folder:
             root = Path(folder)

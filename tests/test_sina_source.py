@@ -1,0 +1,196 @@
+"""Sina's two-part series: unadjusted bars and a separate factor table.
+
+The properties below were each established by measurement on 2026-10-29 against
+the BaoStock files already on disk, and each one had a wrong first version during
+development that the assertion is written to catch:
+
+* the factor table is a **step function** — interpolating between two factor
+  dates invented intermediate values and turned a 1e-7 agreement into 0.3;
+* adjusted price is ``raw / factor``, not ``raw * factor`` — multiplying gave a
+  four-fold error and still "looked plausible" on a chart;
+* a bar dated before the first factor date keeps that first factor rather than
+  becoming NaN — Sina ships a ``1900-01-01`` sentinel row for exactly this;
+* the session must not honour the OS proxy — Eastmoney's kline endpoint answered
+  ``RemoteDisconnected`` through Clash's system proxy and HTTP 200 without it.
+"""
+from __future__ import annotations
+
+import unittest
+from unittest.mock import patch
+
+import numpy as np
+import pandas as pd
+
+from quant_stock import sina
+
+
+def bars(*rows):
+    frame = pd.DataFrame(rows, columns=["date", "open", "high", "low", "close", "volume"])
+    frame["date"] = pd.to_datetime(frame["date"])
+    return frame
+
+
+def factors(*rows):
+    frame = pd.DataFrame(rows, columns=["date", "factor"])
+    frame["date"] = pd.to_datetime(frame["date"])
+    return frame.sort_values("date").reset_index(drop=True)
+
+
+class FactorLookupTest(unittest.TestCase):
+    def test_a_bar_takes_the_factor_in_force_on_its_own_date(self):
+        table = factors(("2024-07-18", 1.08), ("2025-07-16", 1.05), ("2026-07-16", 1.0))
+        frame = bars(("2024-07-17", 10, 10, 10, 10, 1),   # day before the first step
+                     ("2024-07-18", 10, 10, 10, 10, 1),   # the step itself
+                     ("2026-07-16", 10, 10, 10, 10, 1),   # the newest step
+                     ("2026-10-28", 10, 10, 10, 10, 1))   # after the newest step
+        result = sina.apply_factors(frame, table)
+        self.assertEqual(result["factor"].tolist(), [1.08, 1.08, 1.0, 1.0])
+
+    def test_a_bar_before_the_first_factor_keeps_that_factor(self):
+        """Not NaN: Sina's 1900 sentinel is meant to cover pre-listing bars."""
+        table = factors(("2020-01-01", 2.0), ("2026-07-16", 1.0))
+        result = sina.apply_factors(bars(("2015-01-05", 10, 10, 10, 10, 1)), table)
+        self.assertEqual(result["factor"].tolist(), [2.0])
+        self.assertFalse(result["adj_close"].isna().any())
+
+    def test_the_lookup_is_a_step_function_not_interpolation(self):
+        """Between two factor dates the earlier one governs; nothing in between exists.
+
+        2024-07-18 -> 1.08 and 2025-07-16 -> 1.05 are ~360 days apart. Linear
+        interpolation would put a bar on 2024-12-31 near 1.065; the factor in
+        force on that date is 1.08 and must not drift.
+        """
+        table = factors(("2024-07-18", 1.08), ("2025-07-16", 1.05), ("2026-07-16", 1.0))
+        frame = bars(("2024-12-31", 10, 10, 10, 10, 1), ("2025-07-15", 10, 10, 10, 10, 1))
+        result = sina.apply_factors(frame, table)
+        self.assertEqual(result["factor"].tolist(), [1.08, 1.08])
+
+    def test_adjusted_price_divides_by_the_factor(self):
+        """The newest factor is 1.0 and older ones are larger, so history moves down."""
+        table = factors(("2015-01-01", 2.0), ("2026-07-16", 1.0))
+        frame = bars(("2015-01-05", 20, 22, 18, 20, 1), ("2026-10-28", 10, 11, 9, 10, 1))
+        result = sina.apply_factors(frame, table)
+        self.assertAlmostEqual(result.loc[0, "adj_close"], 10.0)   # 20 / 2.0
+        self.assertAlmostEqual(result.loc[1, "adj_close"], 10.0)   # 10 / 1.0
+
+    def test_multiplying_by_the_factor_would_inflate_history(self):
+        """Guards the direction: the wrong formula still produces a monotone series.
+
+        During development ``raw * factor`` was tried first. It made history
+        four times too large rather than obviously broken, so an assertion that
+        only checks "adjusted differs from raw" would have passed.
+        """
+        table = factors(("2015-01-01", 2.0), ("2026-07-16", 1.0))
+        frame = bars(("2015-01-05", 20, 20, 20, 20, 1))
+        result = sina.apply_factors(frame, table)
+        self.assertLess(result.loc[0, "adj_close"], frame.loc[0, "close"])
+
+
+class ReferencePriceTest(unittest.TestCase):
+    def pair(self, dates, closes, factor_values):
+        frame = pd.DataFrame({"date": pd.to_datetime(dates), "close": closes,
+                              "open": closes, "high": closes, "low": closes,
+                              "volume": 1, "factor": factor_values})
+        return sina.derive_reference_price(frame)
+
+    def test_the_reference_price_is_the_previous_unadjusted_close(self):
+        result = self.pair(["2026-10-26", "2026-10-27", "2026-10-28"],
+                           [9.62, 9.82, 9.85], [1.0, 1.0, 1.0])
+        self.assertTrue(np.isnan(result.loc[0, "preclose"]))   # nothing before it
+        self.assertAlmostEqual(result.loc[1, "preclose"], 9.62)
+        self.assertAlmostEqual(result.loc[2, "preclose"], 9.82)
+
+    def test_an_ex_dividend_date_is_left_blank_rather_than_guessed(self):
+        """On an ex-date the reference price is *not* yesterday's close.
+
+        Measured against BaoStock: carry-forward was wrong on exactly the 12
+        ex-dates in 2835 sessions, by as much as 2.3%. Filling it with the
+        previous close would look complete and be wrong, so it stays NaN.
+        """
+        result = self.pair(["2026-07-15", "2026-07-16", "2026-07-17"],
+                           [10.0, 9.5, 9.6], [1.05, 1.0, 1.0])
+        self.assertTrue(np.isnan(result.loc[1, "preclose"]), "ex-date must not carry forward")
+        self.assertAlmostEqual(result.loc[2, "preclose"], 9.5)      # ordinary day carries on
+
+    def test_every_non_ex_date_is_filled(self):
+        result = self.pair(["2026-10-26", "2026-10-27", "2026-10-28", "2026-10-29"],
+                           [1.0, 2.0, 3.0, 4.0], [1.0, 1.0, 1.0, 1.0])
+        self.assertEqual(int(result["preclose"].notna().sum()), 3)
+
+
+class StoredSchemaTest(unittest.TestCase):
+    def test_the_fetcher_emits_only_storage_columns(self):
+        """Sina's working columns must not reach the parquet file.
+
+        ``_fetch_pair`` builds ``factor`` and ``adj_*`` to derive adjusted
+        prices. Returning them unchanged meant a symbol fetched through the Sina
+        branch carried five columns a symbol fetched another way did not — 75 of
+        89 files had diverged by the time this was noticed, which breaks any
+        reader that assumes one schema.
+        """
+        from quant_stock.market_data import _fetch_pair
+        frame = _fetch_pair("SSE:600036", "2026-10-01", "2026-10-28", "sina", 0)
+        forbidden = {"factor", "adj_open", "adj_high", "adj_low", "adj_close"}
+        self.assertFalse(forbidden & set(frame.columns),
+                         f"working columns leaked into the stored frame: {forbidden & set(frame.columns)}")
+        self.assertIn("raw_close", frame.columns)
+        self.assertIn("close", frame.columns)
+
+
+class CoverageTest(unittest.TestCase):
+    def test_bse_is_not_supported(self):
+        self.assertFalse(sina.supports("BSE"))
+        self.assertTrue(sina.supports("SSE"))
+        self.assertTrue(sina.supports("SZSE"))
+
+    def test_provider_code_maps_exchange_to_prefix(self):
+        self.assertEqual(sina.provider_code("SSE:600000"), "sh600000")
+        self.assertEqual(sina.provider_code("SZSE:000001"), "sz000001")
+        self.assertEqual(sina.provider_code("600000", "SSE"), "sh600000")
+
+    def test_an_unknown_exchange_is_an_error_not_a_guess(self):
+        with self.assertRaises(ValueError):
+            sina.provider_code("600000")
+
+
+class SessionTest(unittest.TestCase):
+    def test_the_session_ignores_the_operating_system_proxy(self):
+        """Domestic endpoints through an overseas exit come back disconnected."""
+        session = sina._session()
+        self.assertFalse(session.trust_env)
+
+
+class ComparisonTest(unittest.TestCase):
+    def reference(self):
+        return pd.DataFrame({
+            "date": pd.to_datetime(["2026-10-26", "2026-10-27"]),
+            "close": [9.6, 9.8], "raw_close": [9.6, 9.8],
+        })
+
+    def test_identical_series_agree(self):
+        candidate = pd.DataFrame({"date": pd.to_datetime(["2026-10-26", "2026-10-27"]),
+                                  "close": [9.6, 9.8], "raw_close": [9.6, 9.8]})
+        result = sina.compare_with_baostock(candidate, self.reference())
+        self.assertEqual(result["overlap"], 2)
+        self.assertTrue(result["adjusted_agrees"])
+        self.assertTrue(result["raw_agrees"])
+
+    def test_a_one_percent_gap_is_reported_as_disagreement(self):
+        """0.073% is the measured real-world gap and must not pass as agreement."""
+        candidate = pd.DataFrame({"date": pd.to_datetime(["2026-10-26", "2026-10-27"]),
+                                  "close": [9.6, 9.8 * 1.01], "raw_close": [9.6, 9.8]})
+        result = sina.compare_with_baostock(candidate, self.reference())
+        self.assertFalse(result["adjusted_agrees"])
+        self.assertGreater(result["adjusted_max_rel"], 1e-3)
+
+    def test_the_long_form_from_fetch_pair_is_accepted(self):
+        """``fetch_pair`` yields adj_close beside close; the stored form is close beside raw_close."""
+        candidate = pd.DataFrame({"date": pd.to_datetime(["2026-10-26"]),
+                                  "adj_close": [9.6], "close": [9.6]})
+        result = sina.compare_with_baostock(candidate, self.reference().iloc[[0]])
+        self.assertEqual(result["overlap"], 1)
+        self.assertTrue(result["adjusted_agrees"])
+
+
+if __name__ == "__main__":
+    unittest.main()

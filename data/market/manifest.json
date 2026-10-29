@@ -1146,19 +1146,24 @@
       "exchange": "SSE",
       "symbol": "600000",
       "path": "D:\\Codex\\量化炒股\\data\\market\\bars\\SSE_600000.parquet",
-      "sha256": "d836497e034f1527a464ad50e2fa06105d47269a1d3657f4ac44adf6ccf2ddc1",
-      "rows": 2868,
+      "sha256": "a0c24343f2983f7da454b1a7e9fc38592bf5e62592470cdb7568655bcfc55b59",
+      "rows": 2870,
       "start_date": "2015-01-05",
-      "end_date": "2026-10-26",
-      "execution_fields_complete": true,
-      "missing_execution_fields": [],
-      "updated_at": "2026-10-27T08:56:23.482724+08:00",
+      "end_date": "2026-10-28",
+      "execution_fields_complete": false,
+      "missing_execution_fields": [
+        "raw_open",
+        "raw_close",
+        "raw_preclose",
+        "is_st"
+      ],
+      "updated_at": "2026-10-29T15:10:55.758681+08:00",
       "source": {
-        "provider": "baostock",
-        "mode": "initial_full",
+        "provider": "sina",
+        "mode": "full_refresh_after_adjustment_or_revision",
         "request_start": "2015-01-01",
-        "request_end": "2026-10-26",
-        "downloaded_at": "2026-10-27T08:56:23.344891+08:00"
+        "request_end": "2026-10-28",
+        "downloaded_at": "2026-10-29T15:10:55.736045+08:00"
       }
     },
     "SSE:688001": {
@@ -1223,6 +1228,609 @@
         "request_start": "2024-05-30",
         "request_end": "2026-10-26",
         "downloaded_at": "2026-10-27T08:58:31.473616+08:00"
+      }
+    },
+    "SSE:600519": {
+      "security_id": "SSE:600519",
+      "exchange": "SSE",
+      "symbol": "600519",
+      "path": "D:\\Codex\\量化炒股\\data\\market\\bars\\SSE_600519.parquet",
+      "sha256": "73d4859c42438418b177767149f1b95d7d3a87a33e17bd52084e27bd08bd5b2d",
+      "rows": 2870,
+      "start_date": "2015-01-05",
+      "end_date": "2026-10-28",
+      "execution_fields_complete": false,
+      "missing_execution_fields": [
+        "raw_preclose",
+        "is_st"
+      ],
+      "updated_at": "2026-10-29T15:10:13.592387+08:00",
+      "source": {
+        "provider": "sina",
+        "mode": "initial_full",
+        "request_start": "2015-01-01",
+        "request_end": "2026-10-28",
+        "downloaded_at": "2026-10-29T15:10:13.547296+08:00"
+      }
+    },
+    "SSE:600004": {
+      "security_id": "SSE:600004",
+      "exchange": "SSE",
+      "symbol": "600004",
+      "path": "D:\\Codex\\量化炒股\\data\\market\\bars\\SSE_600004.parquet",
+      "sha256": "8bc2604382017652536d89cb79f9e12a8ec868b90c3ffb9b5265be7b84ecea76",
+      "rows": 2870,
+      "start_date": "2015-01-05",
+      "end_date": "2026-10-28",
+      "execution_fields_complete": false,
+      "missing_execution_fields": [
+        "raw_preclose",
+        "is_st"
+      ],
+      "updated_at": "2026-10-29T15:13:48.615793+08:00",
+      "source": {
+        "provider": "sina",
+        "mode": "initial_full",
+        "request_start": "2015-01-01",
+        "request_end": "2026-10-28",
+        "downloaded_at": "2026-10-29T15:13:48.570662+08:00"
+      }
+    },
+    "SSE:600005": {
+      "security_id": "SSE:600005",
+      "exchange": "SSE",
+      "symbol": "600005",
+      "path": "D:\\Codex\\量化炒股\\data\\market\\bars\\SSE_600005.parquet",
+      "sha256": "ba6333675fe7f54dc7556f0190826c84ff696368656cd2dc49a964b809a54bc3",
+      "rows": 514,
+      "start_date": "2015-01-05",
+      "end_date": "2017-02-14",
+      "execution_fields_complete": false,
+      "missing_execution_fields": [
+        "raw_open",
+        "raw_close",
+        "raw_preclose",
+        "is_st"
+      ],
+      "updated_at": "2026-10-29T15:13:49.648806+08:00",
+      "source": {
+        "provider": "sina",
+        "mode": "initial_full",
+        "request_start": "2015-01-01",
+        "request_end": "2017-02-14",
+        "downloaded_at": "2026-10-29T15:13:49.628562+08:00"
+      }
+    },
+    "SSE:600006": {
+      "security_id": "SSE:600006",
+      "exchange": "SSE",
+      "symbol": "600006",
+      "path": "D:\\Codex\\量化炒股\\data\\market\\bars\\SSE_600006.parquet",
+      "sha256": "398f97e11ecbd58357dc9cf01204a86f95140bafb9fd6c3d6a3dcddcff5ece04",
+      "rows": 2870,
+      "start_date": "2015-01-05",
+      "end_date": "2026-10-28",
+      "execution_fields_complete": false,
+      "missing_execution_fields": [
+        "raw_open",
+        "raw_close",
+        "raw_preclose",
+        "is_st"
+      ],
+      "updated_at": "2026-10-29T15:13:50.640348+08:00",
+      "source": {
+        "provider": "sina",
+        "mode": "initial_full",
+        "request_start": "2015-01-01",
+        "request_end": "2026-10-28",
+        "downloaded_at": "2026-10-29T15:13:50.620829+08:00"
+      }
+    },
+    "SSE:600007": {
+      "security_id": "SSE:600007",
+      "exchange": "SSE",
+      "symbol": "600007",
+      "path": "D:\\Codex\\量化炒股\\data\\market\\bars\\SSE_600007.parquet",
+      "sha256": "7a0df1032267a77d65151c2931d046a2accddc7e91c704ea98fd3af594408de9",
+      "rows": 2870,
+      "start_date": "2015-01-05",
+      "end_date": "2026-10-28",
+      "execution_fields_complete": false,
+      "missing_execution_fields": [
+        "raw_preclose",
+        "is_st"
+      ],
+      "updated_at": "2026-10-29T15:13:51.615679+08:00",
+      "source": {
+        "provider": "sina",
+        "mode": "initial_full",
+        "request_start": "2015-01-01",
+        "request_end": "2026-10-28",
+        "downloaded_at": "2026-10-29T15:13:51.597020+08:00"
+      }
+    },
+    "SSE:600008": {
+      "security_id": "SSE:600008",
+      "exchange": "SSE",
+      "symbol": "600008",
+      "path": "D:\\Codex\\量化炒股\\data\\market\\bars\\SSE_600008.parquet",
+      "sha256": "5692cb068e442bb987f502810bfda3e7b0189f0bbf9fb4c85561c10bc4b2a547",
+      "rows": 2870,
+      "start_date": "2015-01-05",
+      "end_date": "2026-10-28",
+      "execution_fields_complete": false,
+      "missing_execution_fields": [
+        "raw_open",
+        "raw_close",
+        "raw_preclose",
+        "is_st"
+      ],
+      "updated_at": "2026-10-29T15:13:52.617245+08:00",
+      "source": {
+        "provider": "sina",
+        "mode": "initial_full",
+        "request_start": "2015-01-01",
+        "request_end": "2026-10-28",
+        "downloaded_at": "2026-10-29T15:13:52.597769+08:00"
+      }
+    },
+    "SSE:600009": {
+      "security_id": "SSE:600009",
+      "exchange": "SSE",
+      "symbol": "600009",
+      "path": "D:\\Codex\\量化炒股\\data\\market\\bars\\SSE_600009.parquet",
+      "sha256": "b2e9775b4acb50b7ad11275fac4cebbc6db9df766ba18d5204c353da22818c98",
+      "rows": 2870,
+      "start_date": "2015-01-05",
+      "end_date": "2026-10-28",
+      "execution_fields_complete": false,
+      "missing_execution_fields": [
+        "raw_open",
+        "raw_close",
+        "raw_preclose",
+        "is_st"
+      ],
+      "updated_at": "2026-10-29T15:13:53.748267+08:00",
+      "source": {
+        "provider": "sina",
+        "mode": "initial_full",
+        "request_start": "2015-01-01",
+        "request_end": "2026-10-28",
+        "downloaded_at": "2026-10-29T15:13:53.731605+08:00"
+      }
+    },
+    "SSE:600010": {
+      "security_id": "SSE:600010",
+      "exchange": "SSE",
+      "symbol": "600010",
+      "path": "D:\\Codex\\量化炒股\\data\\market\\bars\\SSE_600010.parquet",
+      "sha256": "e2d3a361a5adb9418351bd94b3d4a1c161e0068aa89584f6718e5740f95c8d3d",
+      "rows": 2870,
+      "start_date": "2015-01-05",
+      "end_date": "2026-10-28",
+      "execution_fields_complete": false,
+      "missing_execution_fields": [
+        "raw_open",
+        "raw_close",
+        "raw_preclose",
+        "is_st"
+      ],
+      "updated_at": "2026-10-29T15:13:54.818278+08:00",
+      "source": {
+        "provider": "sina",
+        "mode": "initial_full",
+        "request_start": "2015-01-01",
+        "request_end": "2026-10-28",
+        "downloaded_at": "2026-10-29T15:13:54.799102+08:00"
+      }
+    },
+    "SSE:600011": {
+      "security_id": "SSE:600011",
+      "exchange": "SSE",
+      "symbol": "600011",
+      "path": "D:\\Codex\\量化炒股\\data\\market\\bars\\SSE_600011.parquet",
+      "sha256": "d528179e038f6fd498d1ed61e5da97d60047566afc26b1fb184e566f0bef65d8",
+      "rows": 2870,
+      "start_date": "2015-01-05",
+      "end_date": "2026-10-28",
+      "execution_fields_complete": false,
+      "missing_execution_fields": [
+        "raw_preclose",
+        "is_st"
+      ],
+      "updated_at": "2026-10-29T15:13:55.803942+08:00",
+      "source": {
+        "provider": "sina",
+        "mode": "initial_full",
+        "request_start": "2015-01-01",
+        "request_end": "2026-10-28",
+        "downloaded_at": "2026-10-29T15:13:55.786293+08:00"
+      }
+    },
+    "SSE:600012": {
+      "security_id": "SSE:600012",
+      "exchange": "SSE",
+      "symbol": "600012",
+      "path": "D:\\Codex\\量化炒股\\data\\market\\bars\\SSE_600012.parquet",
+      "sha256": "416b63713d9f0be58e878e9094040d907ed3d72e7bc309488a993bf85827e21e",
+      "rows": 2870,
+      "start_date": "2015-01-05",
+      "end_date": "2026-10-28",
+      "execution_fields_complete": false,
+      "missing_execution_fields": [
+        "raw_open",
+        "raw_close",
+        "raw_preclose",
+        "is_st"
+      ],
+      "updated_at": "2026-10-29T15:13:56.838395+08:00",
+      "source": {
+        "provider": "sina",
+        "mode": "initial_full",
+        "request_start": "2015-01-01",
+        "request_end": "2026-10-28",
+        "downloaded_at": "2026-10-29T15:13:56.819517+08:00"
+      }
+    },
+    "SSE:600015": {
+      "security_id": "SSE:600015",
+      "exchange": "SSE",
+      "symbol": "600015",
+      "path": "D:\\Codex\\量化炒股\\data\\market\\bars\\SSE_600015.parquet",
+      "sha256": "d00ef251be3fb1f5a1e52d9b74ecfed813074427a4f5f1e2847b9d4a54792467",
+      "rows": 2870,
+      "start_date": "2015-01-05",
+      "end_date": "2026-10-28",
+      "execution_fields_complete": false,
+      "missing_execution_fields": [
+        "raw_preclose",
+        "is_st"
+      ],
+      "updated_at": "2026-10-29T15:13:57.824924+08:00",
+      "source": {
+        "provider": "sina",
+        "mode": "initial_full",
+        "request_start": "2015-01-01",
+        "request_end": "2026-10-28",
+        "downloaded_at": "2026-10-29T15:13:57.805484+08:00"
+      }
+    },
+    "SSE:600016": {
+      "security_id": "SSE:600016",
+      "exchange": "SSE",
+      "symbol": "600016",
+      "path": "D:\\Codex\\量化炒股\\data\\market\\bars\\SSE_600016.parquet",
+      "sha256": "2447494e3d67728cd45f13830f5c2cdfccaa6f9bb25f3bede2094c906b9aef81",
+      "rows": 2870,
+      "start_date": "2015-01-05",
+      "end_date": "2026-10-28",
+      "execution_fields_complete": false,
+      "missing_execution_fields": [
+        "raw_preclose",
+        "is_st"
+      ],
+      "updated_at": "2026-10-29T15:13:58.807782+08:00",
+      "source": {
+        "provider": "sina",
+        "mode": "initial_full",
+        "request_start": "2015-01-01",
+        "request_end": "2026-10-28",
+        "downloaded_at": "2026-10-29T15:13:58.790815+08:00"
+      }
+    },
+    "SSE:600017": {
+      "security_id": "SSE:600017",
+      "exchange": "SSE",
+      "symbol": "600017",
+      "path": "D:\\Codex\\量化炒股\\data\\market\\bars\\SSE_600017.parquet",
+      "sha256": "1e768c848309392a5f816a24ae16209acdf7beb90d0e80e4bafa6f611974971d",
+      "rows": 2870,
+      "start_date": "2015-01-05",
+      "end_date": "2026-10-28",
+      "execution_fields_complete": false,
+      "missing_execution_fields": [
+        "raw_preclose",
+        "is_st"
+      ],
+      "updated_at": "2026-10-29T15:13:59.788571+08:00",
+      "source": {
+        "provider": "sina",
+        "mode": "initial_full",
+        "request_start": "2015-01-01",
+        "request_end": "2026-10-28",
+        "downloaded_at": "2026-10-29T15:13:59.768660+08:00"
+      }
+    },
+    "SSE:600018": {
+      "security_id": "SSE:600018",
+      "exchange": "SSE",
+      "symbol": "600018",
+      "path": "D:\\Codex\\量化炒股\\data\\market\\bars\\SSE_600018.parquet",
+      "sha256": "f25b933c891fdfcb379ddfd552c32e9e7247e7bce4cda000fddacca41efd1a9c",
+      "rows": 2870,
+      "start_date": "2015-01-05",
+      "end_date": "2026-10-28",
+      "execution_fields_complete": false,
+      "missing_execution_fields": [
+        "raw_open",
+        "raw_close",
+        "raw_preclose",
+        "is_st"
+      ],
+      "updated_at": "2026-10-29T15:14:00.719904+08:00",
+      "source": {
+        "provider": "sina",
+        "mode": "initial_full",
+        "request_start": "2015-01-01",
+        "request_end": "2026-10-28",
+        "downloaded_at": "2026-10-29T15:14:00.700227+08:00"
+      }
+    },
+    "SSE:600019": {
+      "security_id": "SSE:600019",
+      "exchange": "SSE",
+      "symbol": "600019",
+      "path": "D:\\Codex\\量化炒股\\data\\market\\bars\\SSE_600019.parquet",
+      "sha256": "39fa3c28ffc159de12a87c99cca9147d14ced364a1e59682fe89bcde27db71e0",
+      "rows": 2870,
+      "start_date": "2015-01-05",
+      "end_date": "2026-10-28",
+      "execution_fields_complete": false,
+      "missing_execution_fields": [
+        "raw_open",
+        "raw_close",
+        "raw_preclose",
+        "is_st"
+      ],
+      "updated_at": "2026-10-29T15:14:01.706282+08:00",
+      "source": {
+        "provider": "sina",
+        "mode": "initial_full",
+        "request_start": "2015-01-01",
+        "request_end": "2026-10-28",
+        "downloaded_at": "2026-10-29T15:14:01.687040+08:00"
+      }
+    },
+    "SSE:600020": {
+      "security_id": "SSE:600020",
+      "exchange": "SSE",
+      "symbol": "600020",
+      "path": "D:\\Codex\\量化炒股\\data\\market\\bars\\SSE_600020.parquet",
+      "sha256": "29437691f56c1ec41978eabe12ed06d509a415d5e54ba5bcd50b5f4516355331",
+      "rows": 2870,
+      "start_date": "2015-01-05",
+      "end_date": "2026-10-28",
+      "execution_fields_complete": false,
+      "missing_execution_fields": [
+        "raw_preclose",
+        "is_st"
+      ],
+      "updated_at": "2026-10-29T15:14:02.726990+08:00",
+      "source": {
+        "provider": "sina",
+        "mode": "initial_full",
+        "request_start": "2015-01-01",
+        "request_end": "2026-10-28",
+        "downloaded_at": "2026-10-29T15:14:02.709211+08:00"
+      }
+    },
+    "SSE:600021": {
+      "security_id": "SSE:600021",
+      "exchange": "SSE",
+      "symbol": "600021",
+      "path": "D:\\Codex\\量化炒股\\data\\market\\bars\\SSE_600021.parquet",
+      "sha256": "c6428dcb2dd17eb924e349b368e944fa80373feaa1745262c11ac8bce46c9bf3",
+      "rows": 2870,
+      "start_date": "2015-01-05",
+      "end_date": "2026-10-28",
+      "execution_fields_complete": false,
+      "missing_execution_fields": [
+        "raw_open",
+        "raw_close",
+        "raw_preclose",
+        "is_st"
+      ],
+      "updated_at": "2026-10-29T15:14:03.824911+08:00",
+      "source": {
+        "provider": "sina",
+        "mode": "initial_full",
+        "request_start": "2015-01-01",
+        "request_end": "2026-10-28",
+        "downloaded_at": "2026-10-29T15:14:03.804748+08:00"
+      }
+    },
+    "SSE:600022": {
+      "security_id": "SSE:600022",
+      "exchange": "SSE",
+      "symbol": "600022",
+      "path": "D:\\Codex\\量化炒股\\data\\market\\bars\\SSE_600022.parquet",
+      "sha256": "79bf6f4bf8744adcb9960d5944f5a083dab3b4bda06d1ae1f3d9fb6bf03378cf",
+      "rows": 2870,
+      "start_date": "2015-01-05",
+      "end_date": "2026-10-28",
+      "execution_fields_complete": false,
+      "missing_execution_fields": [
+        "raw_open",
+        "raw_close",
+        "raw_preclose",
+        "is_st"
+      ],
+      "updated_at": "2026-10-29T15:14:05.129195+08:00",
+      "source": {
+        "provider": "sina",
+        "mode": "initial_full",
+        "request_start": "2015-01-01",
+        "request_end": "2026-10-28",
+        "downloaded_at": "2026-10-29T15:14:05.108372+08:00"
+      }
+    },
+    "SSE:600023": {
+      "security_id": "SSE:600023",
+      "exchange": "SSE",
+      "symbol": "600023",
+      "path": "D:\\Codex\\量化炒股\\data\\market\\bars\\SSE_600023.parquet",
+      "sha256": "8d0a0543f9f270596b9211935a34e8bd3a71d7030ac5b529651fd30164fa82dd",
+      "rows": 2870,
+      "start_date": "2015-01-05",
+      "end_date": "2026-10-28",
+      "execution_fields_complete": false,
+      "missing_execution_fields": [
+        "raw_preclose",
+        "is_st"
+      ],
+      "updated_at": "2026-10-29T15:16:12.106614+08:00",
+      "source": {
+        "provider": "sina",
+        "mode": "full_refresh",
+        "request_start": "2015-01-01",
+        "request_end": "2026-10-28",
+        "downloaded_at": "2026-10-29T15:16:12.035921+08:00"
+      }
+    },
+    "SSE:600025": {
+      "security_id": "SSE:600025",
+      "exchange": "SSE",
+      "symbol": "600025",
+      "path": "D:\\Codex\\量化炒股\\data\\market\\bars\\SSE_600025.parquet",
+      "sha256": "2fd73faab625189cee96f426d764e7d9a703286741a3db07f9674e40686636a4",
+      "rows": 2149,
+      "start_date": "2017-12-15",
+      "end_date": "2026-10-28",
+      "execution_fields_complete": false,
+      "missing_execution_fields": [
+        "raw_preclose",
+        "is_st"
+      ],
+      "updated_at": "2026-10-29T15:16:12.821937+08:00",
+      "source": {
+        "provider": "sina",
+        "mode": "full_refresh",
+        "request_start": "2015-01-01",
+        "request_end": "2026-10-28",
+        "downloaded_at": "2026-10-29T15:16:12.799033+08:00"
+      }
+    },
+    "SSE:600026": {
+      "security_id": "SSE:600026",
+      "exchange": "SSE",
+      "symbol": "600026",
+      "path": "D:\\Codex\\量化炒股\\data\\market\\bars\\SSE_600026.parquet",
+      "sha256": "383dd2a1c16cf3098acdfc452c1f1d20083021da79efabd7d0ecb5599955bb38",
+      "rows": 2870,
+      "start_date": "2015-01-05",
+      "end_date": "2026-10-28",
+      "execution_fields_complete": false,
+      "missing_execution_fields": [
+        "raw_open",
+        "raw_close",
+        "raw_preclose",
+        "is_st"
+      ],
+      "updated_at": "2026-10-29T15:16:13.234499+08:00",
+      "source": {
+        "provider": "sina",
+        "mode": "full_refresh",
+        "request_start": "2015-01-01",
+        "request_end": "2026-10-28",
+        "downloaded_at": "2026-10-29T15:16:13.211969+08:00"
+      }
+    },
+    "SSE:600028": {
+      "security_id": "SSE:600028",
+      "exchange": "SSE",
+      "symbol": "600028",
+      "path": "D:\\Codex\\量化炒股\\data\\market\\bars\\SSE_600028.parquet",
+      "sha256": "c81875e6efa8bceb3c97ebe198b4c3c7e90694422c0269db43100c8e46280559",
+      "rows": 2870,
+      "start_date": "2015-01-05",
+      "end_date": "2026-10-28",
+      "execution_fields_complete": false,
+      "missing_execution_fields": [
+        "raw_preclose",
+        "is_st"
+      ],
+      "updated_at": "2026-10-29T15:16:13.390802+08:00",
+      "source": {
+        "provider": "sina",
+        "mode": "full_refresh",
+        "request_start": "2015-01-01",
+        "request_end": "2026-10-28",
+        "downloaded_at": "2026-10-29T15:16:13.372104+08:00"
+      }
+    },
+    "SSE:600027": {
+      "security_id": "SSE:600027",
+      "exchange": "SSE",
+      "symbol": "600027",
+      "path": "D:\\Codex\\量化炒股\\data\\market\\bars\\SSE_600027.parquet",
+      "sha256": "164482547df0f518149b2794efe6aea15af61c5fc38bac7703462d4b8d535090",
+      "rows": 2870,
+      "start_date": "2015-01-05",
+      "end_date": "2026-10-28",
+      "execution_fields_complete": false,
+      "missing_execution_fields": [
+        "raw_open",
+        "raw_close",
+        "raw_preclose",
+        "is_st"
+      ],
+      "updated_at": "2026-10-29T15:16:13.438459+08:00",
+      "source": {
+        "provider": "sina",
+        "mode": "full_refresh",
+        "request_start": "2015-01-01",
+        "request_end": "2026-10-28",
+        "downloaded_at": "2026-10-29T15:16:13.417172+08:00"
+      }
+    },
+    "SSE:600029": {
+      "security_id": "SSE:600029",
+      "exchange": "SSE",
+      "symbol": "600029",
+      "path": "D:\\Codex\\量化炒股\\data\\market\\bars\\SSE_600029.parquet",
+      "sha256": "d6da24b2ef351c271e65d7239e566f15d6dca2d2c02083768c2f156d61f2bf20",
+      "rows": 2870,
+      "start_date": "2015-01-05",
+      "end_date": "2026-10-28",
+      "execution_fields_complete": false,
+      "missing_execution_fields": [
+        "raw_open",
+        "raw_close",
+        "raw_preclose",
+        "is_st"
+      ],
+      "updated_at": "2026-10-29T15:16:13.915030+08:00",
+      "source": {
+        "provider": "sina",
+        "mode": "full_refresh",
+        "request_start": "2015-01-01",
+        "request_end": "2026-10-28",
+        "downloaded_at": "2026-10-29T15:16:13.893178+08:00"
+      }
+    },
+    "SSE:600030": {
+      "security_id": "SSE:600030",
+      "exchange": "SSE",
+      "symbol": "600030",
+      "path": "D:\\Codex\\量化炒股\\data\\market\\bars\\SSE_600030.parquet",
+      "sha256": "1a37b1a985f0eb5528c6e755c98446e7ab7afcd4da15a0966b7cd04ce2dcd187",
+      "rows": 2870,
+      "start_date": "2015-01-05",
+      "end_date": "2026-10-28",
+      "execution_fields_complete": false,
+      "missing_execution_fields": [
+        "raw_open",
+        "raw_close",
+        "raw_preclose",
+        "is_st"
+      ],
+      "updated_at": "2026-10-29T15:16:14.075552+08:00",
+      "source": {
+        "provider": "sina",
+        "mode": "full_refresh",
+        "request_start": "2015-01-01",
+        "request_end": "2026-10-28",
+        "downloaded_at": "2026-10-29T15:16:14.045057+08:00"
       }
     }
   }
