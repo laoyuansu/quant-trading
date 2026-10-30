@@ -1,0 +1,211 @@
+{
+  "horizon": 5,
+  "patience": 100,
+  "folds": [
+    {
+      "period": "2025Q4",
+      "eval_start": "2025-10-09",
+      "eval_end": "2025-12-31",
+      "sessions": 60,
+      "train_rows": 3536393,
+      "valid_rows": 1225048,
+      "eval_rows": 302111
+    },
+    {
+      "period": "2026Q1",
+      "eval_start": "2026-01-05",
+      "eval_end": "2026-03-31",
+      "sessions": 56,
+      "train_rows": 3581762,
+      "valid_rows": 1226631,
+      "eval_rows": 281746
+    },
+    {
+      "period": "2026Q2",
+      "eval_start": "2026-04-01",
+      "eval_end": "2026-06-30",
+      "sessions": 60,
+      "train_rows": 3616064,
+      "valid_rows": 1227860,
+      "eval_rows": 299218
+    },
+    {
+      "period": "2026Q3",
+      "eval_start": "2026-07-01",
+      "eval_end": "2026-09-30",
+      "sessions": 65,
+      "train_rows": 3644360,
+      "valid_rows": 1231160,
+      "eval_rows": 327821
+    },
+    {
+      "period": "2026Q4",
+      "eval_start": "2026-10-08",
+      "eval_end": "2026-10-21",
+      "sessions": 10,
+      "train_rows": 3676332,
+      "valid_rows": 1235638,
+      "eval_rows": 51108
+    }
+  ],
+  "scope": "零预算诊断：不写实验账本，不做组合回测，不构成策略结论。按生产同款 5 折 walk-forward 重新拟合，把各折样本外预测拼起来，用于判断容量是否为顶端反转的约束。",
+  "baseline_reference": {
+    "top10_corr": -0.0621,
+    "top10_t": -5.14,
+    "note": "REPORT_SKIP_TOP.md 记录的数字，口径为 251 个样本外交易日；本表 baseline_nl15 用同口径复算，两者应接近"
+  },
+  "configs": [
+    {
+      "config": "baseline_nl15",
+      "rows": 1262004,
+      "sessions": 251,
+      "top10_corr": -0.06322334840176771,
+      "top10_t": -5.3573204125661595,
+      "top10_sessions": 251,
+      "mid10_corr": 0.01684389656179603,
+      "mid10_t": 1.77458066846696,
+      "mid10_sessions": 251,
+      "bot10_corr": 0.038504316437541916,
+      "bot10_t": 5.301721164538984,
+      "bot10_sessions": 251,
+      "rank_top10_corr": -0.06525961788380713,
+      "rank_top10_t": -4.926412795386391,
+      "rank_top10_sessions": 251,
+      "rank_mid10_corr": 0.06189442894328202,
+      "rank_mid10_t": 6.29548447237405,
+      "rank_mid10_sessions": 251,
+      "rank_bot10_corr": 0.06687700654359462,
+      "rank_bot10_t": 8.902554136076226,
+      "rank_bot10_sessions": 251,
+      "global_rank_ic": 0.06675156399946243,
+      "ma_gap_20_corr": {
+        "pearson": -0.603532457426016,
+        "spearman": -0.3023600968250804
+      },
+      "top50_target_mean": -0.005418626205386702,
+      "top50_target_t": -2.8279103819519746,
+      "top50_positive_share": 0.35856573705179284,
+      "best_iterations": [
+        24,
+        113,
+        201,
+        1,
+        20
+      ]
+    },
+    {
+      "config": "nl63",
+      "rows": 1262004,
+      "sessions": 251,
+      "top10_corr": -0.05027756575687474,
+      "top10_t": -4.859572726861227,
+      "top10_sessions": 251,
+      "mid10_corr": 0.01359915061170826,
+      "mid10_t": 1.536605423502227,
+      "mid10_sessions": 251,
+      "bot10_corr": 0.04418922482254187,
+      "bot10_t": 6.259996629042162,
+      "bot10_sessions": 251,
+      "rank_top10_corr": -0.05010416897396888,
+      "rank_top10_t": -4.142492788530361,
+      "rank_top10_sessions": 251,
+      "rank_mid10_corr": 0.05509753839669095,
+      "rank_mid10_t": 5.833204851066155,
+      "rank_mid10_sessions": 251,
+      "rank_bot10_corr": 0.07378735557783113,
+      "rank_bot10_t": 10.582755796269703,
+      "rank_bot10_sessions": 251,
+      "global_rank_ic": 0.06836920551742222,
+      "ma_gap_20_corr": {
+        "pearson": -0.6044740691478134,
+        "spearman": -0.2673368420673363
+      },
+      "top50_target_mean": -0.0025483316827571924,
+      "top50_target_t": -1.1275805063972426,
+      "top50_positive_share": 0.42231075697211157,
+      "best_iterations": [
+        24,
+        99,
+        96,
+        3,
+        18
+      ]
+    },
+    {
+      "config": "nl127",
+      "rows": 1262004,
+      "sessions": 251,
+      "top10_corr": -0.03951282647038013,
+      "top10_t": -4.234435561599479,
+      "top10_sessions": 251,
+      "mid10_corr": 0.018745004730403563,
+      "mid10_t": 2.089970740820182,
+      "mid10_sessions": 251,
+      "bot10_corr": 0.04220939558400763,
+      "bot10_t": 6.162103557896998,
+      "bot10_sessions": 251,
+      "rank_top10_corr": -0.03754144716850722,
+      "rank_top10_t": -3.754525964438504,
+      "rank_top10_sessions": 251,
+      "rank_mid10_corr": 0.05993386760533129,
+      "rank_mid10_t": 6.912430253779451,
+      "rank_mid10_sessions": 251,
+      "rank_bot10_corr": 0.06406681951464675,
+      "rank_bot10_t": 9.89768056359059,
+      "rank_bot10_sessions": 251,
+      "global_rank_ic": 0.07227459654530463,
+      "ma_gap_20_corr": {
+        "pearson": -0.5794894495658623,
+        "spearman": -0.3054575229245545
+      },
+      "top50_target_mean": -0.0016789885331849675,
+      "top50_target_t": -0.7800496365645581,
+      "top50_positive_share": 0.40239043824701193,
+      "best_iterations": [
+        24,
+        82,
+        84,
+        3,
+        18
+      ]
+    },
+    {
+      "config": "nl255",
+      "rows": 1262004,
+      "sessions": 251,
+      "top10_corr": -0.03246482731276218,
+      "top10_t": -3.6606027867194775,
+      "top10_sessions": 251,
+      "mid10_corr": 0.015986167052878877,
+      "mid10_t": 1.9477462176888274,
+      "mid10_sessions": 251,
+      "bot10_corr": 0.04380754299081996,
+      "bot10_t": 6.625971710755234,
+      "bot10_sessions": 251,
+      "rank_top10_corr": -0.029233579658300115,
+      "rank_top10_t": -3.4598225004563985,
+      "rank_top10_sessions": 251,
+      "rank_mid10_corr": 0.05231110917092016,
+      "rank_mid10_t": 6.7081094957805725,
+      "rank_mid10_sessions": 251,
+      "rank_bot10_corr": 0.0669814445435338,
+      "rank_bot10_t": 10.378054264393953,
+      "rank_bot10_sessions": 251,
+      "global_rank_ic": 0.06433208861487809,
+      "ma_gap_20_corr": {
+        "pearson": -0.5554911830682189,
+        "spearman": -0.29444962714978545
+      },
+      "top50_target_mean": -0.002560312138089773,
+      "top50_target_t": -1.1747760303008055,
+      "top50_positive_share": 0.44223107569721115,
+      "best_iterations": [
+        22,
+        55,
+        62,
+        3,
+        18
+      ]
+    }
+  ]
+}
