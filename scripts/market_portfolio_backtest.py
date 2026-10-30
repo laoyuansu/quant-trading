@@ -231,6 +231,8 @@ def main() -> None:
     parser.add_argument("--is-st", dest="is_st", default="unknown",
                         choices=["unknown", "exclude-newest-flagged"],
                         help="how to treat the blank is_st history (see the module docstring)")
+    parser.add_argument("--skip-top", type=int, default=0,
+                        help="drop each session's N highest-scored names before selecting")
     parser.add_argument("--report", default=str(OUT / "backtest.json"))
     args = parser.parse_args()
 
@@ -248,6 +250,21 @@ def main() -> None:
     predictions["date"] = pd.to_datetime(predictions["date"])
     predictions["symbol"] = predictions["symbol"].astype(str).str.split(":").str[-1].str.zfill(6)
     predictions = predictions.dropna(subset=["score"]).drop_duplicates(["date", "symbol"], keep="last")
+
+    # Skipping the top N is expressed by removing rows, not by changing the
+    # simulator: ``simulate_portfolio`` sorts what it is given and takes the
+    # head, so withholding the top of the ranking is exactly equivalent and
+    # leaves the fingerprinted execution module untouched.
+    skip_record = None
+    if args.skip_top > 0:
+        before = len(predictions)
+        ordered = predictions.sort_values(["date", "score"], ascending=[True, False])
+        rank_within_day = ordered.groupby("date").cumcount()
+        predictions = ordered.loc[rank_within_day >= args.skip_top].reset_index(drop=True)
+        skip_record = {"skip_top_per_session": args.skip_top,
+                       "rows_before": int(before), "rows_after": int(len(predictions))}
+        if predictions.empty:
+            raise SystemExit(f"每个交易日都只有 ≤{args.skip_top} 个分数，跳过之后无剩余")
 
     cutoff = predictions["date"].max()
     panel = load_panel(str(predictions["date"].min().date()), str(cutoff.date()))
@@ -322,6 +339,7 @@ def main() -> None:
                           else f"top {args.top_k} ranked"),
         "max_weight": args.max_weight,
         "is_st": is_st_record,
+        "skip": skip_record,
         "scenarios": {k: {"cost_bps": v[0], "slippage_bps": v[1], "note": v[2]} for k, v in SCENARIOS.items()},
         "reference": {key: (float(value) if isinstance(value, (int, float, np.floating)) else value)
                       for key, value in reference.to_dict().items()},
