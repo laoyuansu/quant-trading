@@ -419,7 +419,7 @@
         "symbol": "000728",
         "start_date": "2015-01-05T00:00:00",
         "end_date": "2026-10-29T00:00:00",
-        "rows": 2871
+        "rows": 2841
       },
       {
         "symbol": "000729",
@@ -556,7 +556,7 @@
     ],
     "latest_date": "2026-10-29T00:00:00",
     "symbols": 60,
-    "rows": 166189,
+    "rows": 166159,
     "execution_data_complete": false,
     "calendar_current": true,
     "data_age_sessions": 0,
@@ -1380,7 +1380,7 @@
       "rows": 166280,
       "missing_symbols": [],
       "hash_mismatches": [],
-      "raw_price_missing_rows": 91,
+      "raw_price_missing_rows": 121,
       "status_missing_rows": 0,
       "start": "2015-01-05",
       "end": "2026-10-29"
@@ -1446,5 +1446,5 @@
     }
   },
   "latest_signal_date": "2026-10-29T00:00:00",
-  "latest_generated_at": "2026-10-29T22:52:09.805702+08:00"
+  "latest_generated_at": "2026-10-30T09:30:55.246097+08:00"
 }

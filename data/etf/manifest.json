@@ -4,7 +4,7 @@
       "symbol": "513770",
       "name": "华宝中证港股通互联网ETF",
       "path": "D:\\Codex\\量化炒股\\data\\etf\\raw\\513770_daily.parquet",
-      "sha256": "a0c53f83e8abc97d9672dec72dfe724b5c53a57e1cca9c291eabf607ad506a26",
+      "sha256": "5ce026de68f98c8aabfb6cec3653cd3b979fb352be9e4203ccf8fb624e753d00",
       "rows": 1138,
       "start": "2022-02-18",
       "end": "2026-10-29",
@@ -28,13 +28,13 @@
         "note": "基金不存在风险警示；此字段为数据源填充缺陷，按 0 处理，原值保留在 is_st_raw。"
       },
       "previous_snapshot": null,
-      "downloaded_at": "2026-10-29T14:52:10.643252+00:00"
+      "downloaded_at": "2026-10-30T01:30:57.928884+00:00"
     },
     "513330": {
       "symbol": "513330",
       "name": "华夏恒生互联网科技业ETF(QDII)",
       "path": "D:\\Codex\\量化炒股\\data\\etf\\raw\\513330_daily.parquet",
-      "sha256": "121b8c749000ba93b2f1bc9912206b5a800005ea00d23f81a4561e5a6b37c76f",
+      "sha256": "b683f97f77f808724d752a86373405ad1ae897103fde7c71de4c4098bec3ead5",
       "rows": 1384,
       "start": "2021-02-08",
       "end": "2026-10-29",
@@ -49,13 +49,13 @@
         "note": "基金不存在风险警示；此字段为数据源填充缺陷，按 0 处理，原值保留在 is_st_raw。"
       },
       "previous_snapshot": null,
-      "downloaded_at": "2026-10-29T14:52:11.494542+00:00"
+      "downloaded_at": "2026-10-30T01:31:02.691371+00:00"
     },
     "159792": {
       "symbol": "159792",
       "name": "富国中证港股通互联网ETF",
       "path": "D:\\Codex\\量化炒股\\data\\etf\\raw\\159792_daily.parquet",
-      "sha256": "8098713abdef3e87e1b30896872b7e1cea19b3a28b95165059dd8a3fdcdabf2e",
+      "sha256": "7034ba042d5a3317751ca9aa0e3c4da46d0fa6213e79a88f51560fd918d4691e",
       "rows": 1230,
       "start": "2021-09-28",
       "end": "2026-10-29",
@@ -70,13 +70,13 @@
         "note": "基金不存在风险警示；此字段为数据源填充缺陷，按 0 处理，原值保留在 is_st_raw。"
       },
       "previous_snapshot": null,
-      "downloaded_at": "2026-10-29T14:52:12.226154+00:00"
+      "downloaded_at": "2026-10-30T01:31:05.157167+00:00"
     },
     "513050": {
       "symbol": "513050",
       "name": "易方达中证海外中国互联网50(QDII-ETF)",
       "path": "D:\\Codex\\量化炒股\\data\\etf\\raw\\513050_daily.parquet",
-      "sha256": "09e876df116aba140d6b4824871ce50302a74848d7c8310a43474475ba471e6b",
+      "sha256": "e06ff7529ad20d3f122dada34728a359d8177cc70c42300ebdee1cd35d2f943d",
       "rows": 1652,
       "start": "2020-01-02",
       "end": "2026-10-29",
@@ -91,13 +91,13 @@
         "note": "基金不存在风险警示；此字段为数据源填充缺陷，按 0 处理，原值保留在 is_st_raw。"
       },
       "previous_snapshot": null,
-      "downloaded_at": "2026-10-29T14:52:13.060218+00:00"
+      "downloaded_at": "2026-10-30T01:31:07.486755+00:00"
     },
     "588000": {
       "symbol": "588000",
       "name": "华夏上证科创板50ETF",
       "path": "D:\\Codex\\量化炒股\\data\\etf\\raw\\588000_daily.parquet",
-      "sha256": "9c822ecee37c01cb1fdad45252f220b71743e3df21452f51cfc363d4f4555c20",
+      "sha256": "fd1a9bfe2526ee874ac71f38cb7fc9f9ff11b10b4a482eb57ce0fdf4e8af2a98",
       "rows": 1443,
       "start": "2020-11-16",
       "end": "2026-10-29",
@@ -112,13 +112,13 @@
         "note": "基金不存在风险警示；此字段为数据源填充缺陷，按 0 处理，原值保留在 is_st_raw。"
       },
       "previous_snapshot": null,
-      "downloaded_at": "2026-10-29T14:52:15.148590+00:00"
+      "downloaded_at": "2026-10-30T01:31:10.926043+00:00"
     },
     "510300": {
       "symbol": "510300",
       "name": "华泰柏瑞沪深300ETF",
       "path": "D:\\Codex\\量化炒股\\data\\etf\\raw\\510300_daily.parquet",
-      "sha256": "e7ba5cae4f2c6eda7b1fd3038594fa7f4fb43bc3bdeca1f6cfa1a1d429ea4ca7",
+      "sha256": "ea34704f40906f182cbd57c29aa2410362ad98a32c3287b339bdefe05fbe0397",
       "rows": 1652,
       "start": "2020-01-02",
       "end": "2026-10-29",
@@ -133,7 +133,7 @@
         "note": "基金不存在风险警示；此字段为数据源填充缺陷，按 0 处理，原值保留在 is_st_raw。"
       },
       "previous_snapshot": null,
-      "downloaded_at": "2026-10-29T14:52:14.183392+00:00"
+      "downloaded_at": "2026-10-30T01:31:09.418046+00:00"
     },
     "510050": {
       "symbol": "510050",
@@ -4044,5 +4044,5 @@
       "downloaded_at": "2026-10-28T01:08:40.747467+00:00"
     }
   },
-  "updated_at": "2026-10-29T14:52:15.184251+00:00"
+  "updated_at": "2026-10-30T01:31:11.018699+00:00"
 }
