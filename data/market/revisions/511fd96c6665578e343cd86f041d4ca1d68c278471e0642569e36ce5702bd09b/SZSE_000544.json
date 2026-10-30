@@ -1,0 +1,25 @@
+{
+  "security_id": "SZSE:000544",
+  "exchange": "SZSE",
+  "symbol": "000544",
+  "path": "D:\\Codex\\量化炒股\\data\\market\\bars\\SZSE_000544.parquet",
+  "sha256": "511fd96c6665578e343cd86f041d4ca1d68c278471e0642569e36ce5702bd09b",
+  "rows": 2841,
+  "start_date": "2015-02-13",
+  "end_date": "2026-10-28",
+  "execution_fields_complete": false,
+  "missing_execution_fields": [
+    "raw_open",
+    "raw_close",
+    "raw_preclose",
+    "is_st"
+  ],
+  "updated_at": "2026-10-29T15:45:32.957119+08:00",
+  "source": {
+    "provider": "sina",
+    "mode": "full_refresh",
+    "request_start": "2015-01-01",
+    "request_end": "2026-10-28",
+    "downloaded_at": "2026-10-29T15:31:02.824153+08:00"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "security_id": "SSE:600999",
+  "exchange": "SSE",
+  "symbol": "600999",
+  "path": "D:\\Codex\\量化炒股\\data\\market\\bars\\SSE_600999.parquet",
+  "sha256": "76a189352f67bcb8b72dd93be7a2acca1f03135a77bdac0327aa60cf849ee000",
+  "rows": 2870,
+  "start_date": "2015-01-05",
+  "end_date": "2026-10-28",
+  "execution_fields_complete": false,
+  "missing_execution_fields": [
+    "raw_open",
+    "raw_close",
+    "raw_preclose",
+    "is_st"
+  ],
+  "updated_at": "2026-10-29T15:45:01.585142+08:00",
+  "source": {
+    "provider": "sina",
+    "mode": "full_refresh",
+    "request_start": "2015-01-01",
+    "request_end": "2026-10-28",
+    "downloaded_at": "2026-10-29T15:23:26.393780+08:00"
+  }
+}

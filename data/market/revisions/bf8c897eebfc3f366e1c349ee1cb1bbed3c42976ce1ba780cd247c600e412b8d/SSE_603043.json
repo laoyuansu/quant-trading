@@ -1,0 +1,23 @@
+{
+  "security_id": "SSE:603043",
+  "exchange": "SSE",
+  "symbol": "603043",
+  "path": "D:\\Codex\\量化炒股\\data\\market\\bars\\SSE_603043.parquet",
+  "sha256": "bf8c897eebfc3f366e1c349ee1cb1bbed3c42976ce1ba780cd247c600e412b8d",
+  "rows": 2267,
+  "start_date": "2017-06-27",
+  "end_date": "2026-10-28",
+  "execution_fields_complete": false,
+  "missing_execution_fields": [
+    "raw_preclose",
+    "is_st"
+  ],
+  "updated_at": "2026-10-29T15:45:06.460935+08:00",
+  "source": {
+    "provider": "sina",
+    "mode": "full_refresh",
+    "request_start": "2015-01-01",
+    "request_end": "2026-10-28",
+    "downloaded_at": "2026-10-29T15:24:40.834362+08:00"
+  }
+}

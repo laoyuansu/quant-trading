@@ -1,0 +1,23 @@
+{
+  "security_id": "SZSE:301080",
+  "exchange": "SZSE",
+  "symbol": "301080",
+  "path": "D:\\Codex\\量化炒股\\data\\market\\bars\\SZSE_301080.parquet",
+  "sha256": "2bcafd8054106a8538f698f7419d2583d51c37bd29a9510761efe6b5a5689821",
+  "rows": 1220,
+  "start_date": "2021-10-18",
+  "end_date": "2026-10-28",
+  "execution_fields_complete": false,
+  "missing_execution_fields": [
+    "raw_preclose",
+    "is_st"
+  ],
+  "updated_at": "2026-10-29T15:46:22.143257+08:00",
+  "source": {
+    "provider": "sina",
+    "mode": "full_refresh",
+    "request_start": "2015-01-01",
+    "request_end": "2026-10-28",
+    "downloaded_at": "2026-10-29T15:42:21.572364+08:00"
+  }
+}

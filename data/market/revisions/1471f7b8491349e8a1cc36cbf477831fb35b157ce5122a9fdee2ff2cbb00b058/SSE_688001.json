@@ -1,0 +1,20 @@
+{
+  "security_id": "SSE:688001",
+  "exchange": "SSE",
+  "symbol": "688001",
+  "path": "D:\\Codex\\量化炒股\\data\\market\\bars\\SSE_688001.parquet",
+  "sha256": "1471f7b8491349e8a1cc36cbf477831fb35b157ce5122a9fdee2ff2cbb00b058",
+  "rows": 1760,
+  "start_date": "2019-07-22",
+  "end_date": "2026-10-26",
+  "execution_fields_complete": true,
+  "missing_execution_fields": [],
+  "updated_at": "2026-10-27T08:56:36.940842+08:00",
+  "source": {
+    "provider": "baostock",
+    "mode": "initial_full",
+    "request_start": "2019-07-22",
+    "request_end": "2026-10-26",
+    "downloaded_at": "2026-10-27T08:56:36.892539+08:00"
+  }
+}

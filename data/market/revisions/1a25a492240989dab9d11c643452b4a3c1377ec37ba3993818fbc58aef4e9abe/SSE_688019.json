@@ -1,0 +1,23 @@
+{
+  "security_id": "SSE:688019",
+  "exchange": "SSE",
+  "symbol": "688019",
+  "path": "D:\\Codex\\量化炒股\\data\\market\\bars\\SSE_688019.parquet",
+  "sha256": "1a25a492240989dab9d11c643452b4a3c1377ec37ba3993818fbc58aef4e9abe",
+  "rows": 1762,
+  "start_date": "2019-07-22",
+  "end_date": "2026-10-28",
+  "execution_fields_complete": false,
+  "missing_execution_fields": [
+    "raw_preclose",
+    "is_st"
+  ],
+  "updated_at": "2026-10-29T15:45:20.205003+08:00",
+  "source": {
+    "provider": "sina",
+    "mode": "full_refresh",
+    "request_start": "2015-01-01",
+    "request_end": "2026-10-28",
+    "downloaded_at": "2026-10-29T15:27:44.972934+08:00"
+  }
+}

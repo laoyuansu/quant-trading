@@ -1,0 +1,23 @@
+{
+  "security_id": "SZSE:301616",
+  "exchange": "SZSE",
+  "symbol": "301616",
+  "path": "D:\\Codex\\量化炒股\\data\\market\\bars\\SZSE_301616.parquet",
+  "sha256": "361a94fb6c13e8f425d4645c0efe22cb517cd9d1a94402c1839feb740e9604e3",
+  "rows": 385,
+  "start_date": "2025-03-27",
+  "end_date": "2026-10-28",
+  "execution_fields_complete": false,
+  "missing_execution_fields": [
+    "raw_preclose",
+    "is_st"
+  ],
+  "updated_at": "2026-10-29T15:46:27.232695+08:00",
+  "source": {
+    "provider": "sina",
+    "mode": "full_refresh",
+    "request_start": "2015-01-01",
+    "request_end": "2026-10-28",
+    "downloaded_at": "2026-10-29T15:43:58.161043+08:00"
+  }
+}
