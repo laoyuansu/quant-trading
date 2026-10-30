@@ -28,6 +28,19 @@
       ],
       "port": 8600,
       "url": "http://localhost:8600"
+    },
+    {
+      "name": "model-state",
+      "runtimeExecutable": ".venv/Scripts/python.exe",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8700",
+        "--directory",
+        "outputs/market/regime_replay"
+      ],
+      "port": 8700,
+      "url": "http://localhost:8700"
     }
   ]
 }
