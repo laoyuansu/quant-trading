@@ -2,20 +2,20 @@
 
 本项目在本地完成日线数据准备、滚动训练、含成本的组合回测和最新候选分析。工作台展示 5／10／20 个交易日的相对强弱、执行条件及验证依据。模型分数不是上涨概率；“研究候选”也不表示已经成交。
 
-2026-10-27 一期已完成：60 只历史队列股票、12 组真实滚动实验及三个周期的独立模型已保存，66 项测试和 51 项产物核验通过。当前研究筛选为**数据不足**，最新预测均保持等待；原因、结果与验证证据见 [一期验收报告](/D:/Codex/量化炒股/reports/VALIDATION.md)。
+2026-10-27 一期已完成：60 只历史队列股票、12 组真实滚动实验及三个周期的独立模型已保存，66 项测试和 51 项产物核验通过。当前研究筛选为**数据不足**，最新预测均保持等待；原因、结果与验证证据见 [一期验收报告](./reports/VALIDATION.md)。
 
-用户提出的后续方向为全 A 股历史训练与 AI 政策/公告/新闻辅助分析，范围、数据来源和验证要求已记录在 [二期方案](/D:/Codex/量化炒股/PHASE2_ALL_A_EVENTS.md)。这是待实施扩展，当前 60 只版本尚未接入全市场或新闻模型。
+用户提出的后续方向为全 A 股历史训练与 AI 政策/公告/新闻辅助分析，范围、数据来源和验证要求已记录在 [二期方案](./PHASE2_ALL_A_EVENTS.md)。这是待实施扩展，当前 60 只版本尚未接入全市场或新闻模型。
 
 AI 接入偏好已明确为现有 Codex 订阅额度，通过官方应用/CLI 处理事件资料；暂不新增按量付费的大模型 API。东方财富数据先评估现有 AKShare 入口，正式 Choice 数据服务按缺口另行评估。具体接入尚待实施。
 
-2026-10-27 已执行现有三周期模型重新拟合，记录见 [本轮训练状态](/D:/Codex/量化炒股/reports/TRAINING_START.json)。同时新增全市场证券清单预检：`.\.venv\Scripts\python.exe scripts\prepare_market_inventory.py`。当前缓存筛出 5,563 条沪深候选记录（含退市），北交所尚未覆盖；这不是已下载的行情数，全 A 股训练尚未开始。详见 [覆盖预检](/D:/Codex/量化炒股/reports/MARKET_INVENTORY.json)。
+2026-10-27 已执行现有三周期模型重新拟合，记录见 [本轮训练状态](./reports/TRAINING_START.json)。同时新增全市场证券清单预检：`.\.venv\Scripts\python.exe scripts\prepare_market_inventory.py`。当前缓存筛出 5,563 条沪深候选记录（含退市），北交所尚未覆盖；这不是已下载的行情数，全 A 股训练尚未开始。详见 [覆盖预检](./reports/MARKET_INVENTORY.json)。
 
 ## 快速使用
 
 在 PowerShell 进入项目，始终使用项目内虚拟环境：
 
 ```powershell
-Set-Location 'D:\Codex\量化炒股'
+Set-Location 'D:\AI-Workspace\Shared\Projects\量化炒股'
 $env:TEMP = (Join-Path $PWD '.tmp')
 $env:TMP = $env:TEMP
 .\.venv\Scripts\python.exe --version
@@ -48,9 +48,9 @@ $env:TMP = $env:TEMP
 
 默认数据源为 BaoStock。日线同时保留用于特征与收益比较的复权价格，以及用于模拟成交和报价展示的 `raw_open/raw_close/raw_preclose` 等实际价格；交易状态、风险警示标记、数据来源、下载版本和失败记录写入数据清单。既有数据版本应保留，不把下载失败的股票悄悄移出历史队列。
 
-默认 `research.universe = "historical_cohort"`，优先采用 [历史队列清单](/D:/Codex/量化炒股/data/universe.json) 中的 `selected_symbols`。`fetch-cohort` 从 2015 年指定日期的历史沪深 300 成分确定一个固定研究队列，再下载这些证券的后续行情。**它是历史固定队列，不是动态沪深 300，也不是全 A 股。** 抽样、退市回收和上游数据缺口均需在结果中保留。
+默认 `research.universe = "historical_cohort"`，优先采用 [历史队列清单](./data/universe.json) 中的 `selected_symbols`。`fetch-cohort` 从 2015 年指定日期的历史沪深 300 成分确定一个固定研究队列，再下载这些证券的后续行情。**它是历史固定队列，不是动态沪深 300，也不是全 A 股。** 抽样、退市回收和上游数据缺口均需在结果中保留。
 
-若只研究配置中的 `symbols`，修改 [config.toml](/D:/Codex/量化炒股/config.toml)：
+若只研究配置中的 `symbols`，修改 [config.toml](./config.toml)：
 
 ```toml
 [research]
@@ -68,7 +68,7 @@ universe = "configured"
 - 组合采用次日开盘的现金与份额模拟，默认选 10 只、单股目标权重上限 10%，按预测周期调仓；策略与基准按各自实际换手使用同样的费用和滑点假设。
 - 最新预测不要求未来标签。候选必须通过数据、排名、研究筛选和可交易性检查；次日尚未知的条件保持待确认，不能使用事后最低价假设成交。
 
-公开模型和参数是对照起点。当前实现参考 Qlib 的研究工作流与信号分析结构，没有把它的历史参数直接认定为本项目最优值。详细步骤见 [TRAINING_GUIDE.md](/D:/Codex/量化炒股/TRAINING_GUIDE.md)。
+公开模型和参数是对照起点。当前实现参考 Qlib 的研究工作流与信号分析结构，没有把它的历史参数直接认定为本项目最优值。详细步骤见 [TRAINING_GUIDE.md](./TRAINING_GUIDE.md)。
 
 ## 常用命令
 
@@ -122,7 +122,7 @@ universe = "configured"
 环境面向 Windows、Python 3.11+。现有虚拟环境位于项目的 `.venv`。若要重建，使用已有 D 盘 Python 创建项目虚拟环境，并把临时文件和缓存留在项目内：
 
 ```powershell
-Set-Location 'D:\Codex\量化炒股'
+Set-Location 'D:\AI-Workspace\Shared\Projects\量化炒股'
 New-Item -ItemType Directory -Force .tmp, .cache\pip | Out-Null
 $env:TEMP = (Join-Path $PWD '.tmp')
 $env:TMP = $env:TEMP

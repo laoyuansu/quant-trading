@@ -1,6 +1,8 @@
 # --- 环境与临时文件 ---------------------------------------------------------
 .venv/
 .tmp/
+# README/TRAINING_GUIDE 约定把 pip 缓存留在项目内 .cache/pip，不随仓库分发。
+.cache/
 __pycache__/
 *.py[cod]
 *.egg-info/
@@ -16,6 +18,10 @@ data/processed/*
 !data/processed/.gitkeep
 data/market/bars/
 data/market/features/
+# revisions 是 bars 的内容寻址历史副本（每个旧版本一份 parquet 与 json），
+# 实测 742 MB、一万余个文件，与 bars 同属可重下载的行情数据；本地文件保留，
+# 仓库只依赖 data/market/manifest.json 里当前版本的哈希与范围记录。
+data/market/revisions/
 data/market/sources/
 data/snapshots/
 data/events/documents/
@@ -43,6 +49,10 @@ outputs/market/training/runs/*/data_snapshots/
 # 读取方（只有 market_training.py 写它），指标已在 result.json / summary.json。
 # 与上面同口径：能由源码和参数重算的，不入库。
 outputs/market/training/runs/*/h*/evaluation_predictions.parquet
+# research_loop 的逐行预测每个变体 10-18 MB、五档合计约 62 MB，结论已在
+# ledger.jsonl / LEADERBOARD.md / FINDINGS.md；脚本可凭参数重新拟合，
+# 且没有任何代码或 dashboard 回读这些 parquet。
+outputs/market/research_loop/predictions/
 # 缓冲研究同样只保留指标与订单，不保留逐行预测和模型二进制。
 outputs/buffer_study/*/predictions.csv
 outputs/buffer_study/*/experiments/*/*/predictions.csv
@@ -66,5 +76,8 @@ outputs/feature_study/*/models/*.joblib
 # --- 本地密钥与临时文件 -----------------------------------------------------
 # _tmp 里存着 BaoStock 账号密码和各类调试残留，绝不入库。
 _tmp/
+# .claude 下只保留可复用的启动配置与技能说明；scheduled_tasks.json 是
+# 代理运行时的本机定时任务状态，含本机路径与进程号，不入库。
+.claude/scheduled_tasks.json
 data/market/lhb/
 outputs/market/top_diagnosis/scores/

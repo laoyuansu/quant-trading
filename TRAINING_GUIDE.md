@@ -1,6 +1,6 @@
 # 量化模型训练、验证与日常使用步骤
 
-本手册对应当前实现。完整使用入口见 [README.md](/D:/Codex/量化炒股/README.md)，源码位于 [features.py](/D:/Codex/量化炒股/src/quant_stock/features.py)、[model.py](/D:/Codex/量化炒股/src/quant_stock/model.py)、[execution.py](/D:/Codex/量化炒股/src/quant_stock/execution.py) 和 [research.py](/D:/Codex/量化炒股/src/quant_stock/research.py)。此前的 [公开参数研究路线](/D:/Codex/量化炒股/RESEARCH_ROADMAP.md) 保留为设计背景，其中“拟实现”不代表当前已经运行成功的实验证据。
+本手册对应当前实现。完整使用入口见 [README.md](./README.md)，源码位于 [features.py](./src/quant_stock/features.py)、[model.py](./src/quant_stock/model.py)、[execution.py](./src/quant_stock/execution.py) 和 [research.py](./src/quant_stock/research.py)。此前的 [公开参数研究路线](./RESEARCH_ROADMAP.md) 保留为设计背景，其中“拟实现”不代表当前已经运行成功的实验证据。
 
 训练的目标是学习股票的相对强弱，随后通过模拟组合检查它能否转化为扣费后的表现。代码和历史结果可以检验；未来最低点、确定收益和每次都能成交无法由日线模型预先确定。
 
@@ -9,7 +9,7 @@
 所有命令在项目目录运行，使用项目内 `.venv`：
 
 ```powershell
-Set-Location 'D:\Codex\量化炒股'
+Set-Location 'D:\AI-Workspace\Shared\Projects\量化炒股'
 New-Item -ItemType Directory -Force .tmp | Out-Null
 $env:TEMP = (Join-Path $PWD '.tmp')
 $env:TMP = $env:TEMP
@@ -21,7 +21,7 @@ $env:TMP = $env:TEMP
 
 ## 第二步：确定研究股票池与日期
 
-打开 [config.toml](/D:/Codex/量化炒股/config.toml)，确认默认设置：
+打开 [config.toml](./config.toml)，确认默认设置：
 
 ```toml
 start_date = "20150101"
@@ -69,7 +69,7 @@ initial_cash = 1000000.0
 .\.venv\Scripts\python.exe -m quant_stock fetch --symbols 600000,000001 --start-date 20150101 --end-date today
 ```
 
-单独下载并不等于改变研究股票池；研究仍按所选 `universe` 和起止日期过滤。查看 [数据目录](/D:/Codex/量化炒股/data) 中的行情、历史队列、交易日历及版本化清单。用于特征的复权价和用于实际模拟报价的 `raw_*` 字段必须分开；复权收盘价不能直接显示成可下单报价。
+单独下载并不等于改变研究股票池；研究仍按所选 `universe` 和起止日期过滤。查看 [数据目录](./data) 中的行情、历史队列、交易日历及版本化清单。用于特征的复权价和用于实际模拟报价的 `raw_*` 字段必须分开；复权收盘价不能直接显示成可下单报价。
 
 运行质量检查：
 
