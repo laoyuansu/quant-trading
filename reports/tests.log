@@ -1,0 +1,87 @@
+test_backtest_switches_to_selected_artifact_returns (test_dashboard.DashboardContractTests.test_backtest_switches_to_selected_artifact_returns) ... 2026-10-27 07:46:34.506 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_candidate_conditions_are_visible_in_detail (test_dashboard.DashboardContractTests.test_candidate_conditions_are_visible_in_detail) ... 2026-10-27 07:46:37.508 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_current_candidate_gate_overrides_old_passed_summary (test_dashboard.DashboardContractTests.test_current_candidate_gate_overrides_old_passed_summary) ... 2026-10-27 07:46:38.419 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_entry_check_is_separate_from_candidate_and_past_check_is_labelled (test_dashboard.DashboardContractTests.test_entry_check_is_separate_from_candidate_and_past_check_is_labelled) ... 2026-10-27 07:46:39.274 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_gate_is_scoped_to_selected_horizon (test_dashboard.DashboardContractTests.test_gate_is_scoped_to_selected_horizon) ... 2026-10-27 07:46:40.137 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_missing_calendar_cannot_keep_conditions_satisfied (test_dashboard.DashboardContractTests.test_missing_calendar_cannot_keep_conditions_satisfied) ... 2026-10-27 07:46:41.180 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_missing_selected_artifact_never_substitutes_main_results (test_dashboard.DashboardContractTests.test_missing_selected_artifact_never_substitutes_main_results) ... 2026-10-27 07:46:41.962 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_nested_snapshot_and_replay_are_visible (test_dashboard.DashboardContractTests.test_nested_snapshot_and_replay_are_visible) ... 2026-10-27 07:46:43.224 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_selected_benchmark_valuation_gap_is_visible_and_does_not_leak (test_dashboard.DashboardContractTests.test_selected_benchmark_valuation_gap_is_visible_and_does_not_leak) ... 2026-10-27 07:46:44.187 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_unchanged_candidate_csv_expires_after_next_completed_session (test_dashboard.DashboardContractTests.test_unchanged_candidate_csv_expires_after_next_completed_session) ... 2026-10-27 07:46:45.548 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_closed_upstream_socket_raises_instead_of_infinite_receive_loop (test_data_layer.DataLayerTests.test_closed_upstream_socket_raises_instead_of_infinite_receive_loop) ... ok
+test_failed_pagination_cannot_silently_accept_a_full_partial_page (test_data_layer.DataLayerTests.test_failed_pagination_cannot_silently_accept_a_full_partial_page) ... ok
+test_future_membership_snapshot_is_rejected (test_data_layer.DataLayerTests.test_future_membership_snapshot_is_rejected) ... ok
+test_historical_selection_does_not_drop_later_delisted_stocks (test_data_layer.DataLayerTests.test_historical_selection_does_not_drop_later_delisted_stocks) ... ok
+test_next_trade_uses_provider_calendar_and_never_extrapolates (test_data_layer.DataLayerTests.test_next_trade_uses_provider_calendar_and_never_extrapolates) ... ok
+test_normalization_keeps_historical_trading_and_st_status (test_data_layer.DataLayerTests.test_normalization_keeps_historical_trading_and_st_status) ... ok
+test_quality_detects_file_changed_after_download (test_data_layer.DataLayerTests.test_quality_detects_file_changed_after_download) ... ok
+test_replacement_preserves_previous_data_and_manifest_version (test_data_layer.DataLayerTests.test_replacement_preserves_previous_data_and_manifest_version) ... ok
+test_selected_symbols_and_date_range_exclude_unrelated_cached_files (test_data_layer.DataLayerTests.test_selected_symbols_and_date_range_exclude_unrelated_cached_files) ... ok
+test_day_before_execution_is_pending (test_entry_conditions.EntryConditionTests.test_day_before_execution_is_pending) ... ok
+test_expired_execution_window_requires_new_prediction (test_entry_conditions.EntryConditionTests.test_expired_execution_window_requires_new_prediction) ... ok
+test_inputs_are_not_mutated_and_invalid_policy_fails_closed (test_entry_conditions.EntryConditionTests.test_inputs_are_not_mutated_and_invalid_policy_fails_closed) ... ok
+test_insufficient_cash_and_costs_prevent_buying_one_lot (test_entry_conditions.EntryConditionTests.test_insufficient_cash_and_costs_prevent_buying_one_lot) ... ok
+test_invalid_execution_date_cannot_pass (test_entry_conditions.EntryConditionTests.test_invalid_execution_date_cannot_pass) ... ok
+test_later_high_low_close_and_volume_do_not_affect_opening_check (test_entry_conditions.EntryConditionTests.test_later_high_low_close_and_volume_do_not_affect_opening_check) ... ok
+test_missing_and_mismatched_quotes_are_insufficient (test_entry_conditions.EntryConditionTests.test_missing_and_mismatched_quotes_are_insufficient) ... ok
+test_naive_time_is_shanghai_and_utc_matches (test_entry_conditions.EntryConditionTests.test_naive_time_is_shanghai_and_utc_matches) ... ok
+test_preopen_candidate_does_not_read_future_quote (test_entry_conditions.EntryConditionTests.test_preopen_candidate_does_not_read_future_quote) ... ok
+test_quote_available_in_future_is_not_used (test_entry_conditions.EntryConditionTests.test_quote_available_in_future_is_not_used) ... ok
+test_stale_signal_cannot_pass (test_entry_conditions.EntryConditionTests.test_stale_signal_cannot_pass) ... ok
+test_star_minimum_quantity_uses_conservative_two_hundred_lot (test_entry_conditions.EntryConditionTests.test_star_minimum_quantity_uses_conservative_two_hundred_lot) ... ok
+test_success_is_only_a_paper_condition_and_never_an_order (test_entry_conditions.EntryConditionTests.test_success_is_only_a_paper_condition_and_never_an_order) ... ok
+test_suspension_st_and_limit_up_all_wait (test_entry_conditions.EntryConditionTests.test_suspension_st_and_limit_up_all_wait) ... ok
+test_unpassed_research_and_negative_score_wait (test_entry_conditions.EntryConditionTests.test_unpassed_research_and_negative_score_wait) ... ok
+test_existing_risk_warning_share_can_be_sold (test_model_engine.ExecutionTests.test_existing_risk_warning_share_can_be_sold) ... ok
+test_first_day_loss_is_counted_in_drawdown (test_model_engine.ExecutionTests.test_first_day_loss_is_counted_in_drawdown) ... ok
+test_limit_up_blocks_buy (test_model_engine.ExecutionTests.test_limit_up_blocks_buy) ... ok
+test_mainboard_risk_warning_limit_changes_on_2026_07_06 (test_model_engine.ExecutionTests.test_mainboard_risk_warning_limit_changes_on_2026_07_06) ... ok
+test_missing_held_bar_keeps_stale_value_and_flags_it (test_model_engine.ExecutionTests.test_missing_held_bar_keeps_stale_value_and_flags_it) ... ok
+test_nonpositive_scores_do_not_create_strategy_orders (test_model_engine.ExecutionTests.test_nonpositive_scores_do_not_create_strategy_orders) ... ok
+test_old_data_cannot_claim_executable_prices (test_model_engine.ExecutionTests.test_old_data_cannot_claim_executable_prices) ... ok
+test_open_orders_do_not_use_todays_closing_prices (test_model_engine.ExecutionTests.test_open_orders_do_not_use_todays_closing_prices) ... ok
+test_orders_execute_after_signal_and_cash_nonnegative (test_model_engine.ExecutionTests.test_orders_execute_after_signal_and_cash_nonnegative) ... ok
+test_risk_warning_blocks_new_buy (test_model_engine.ExecutionTests.test_risk_warning_blocks_new_buy) ... ok
+test_same_portfolio_gets_same_costed_baseline (test_model_engine.ExecutionTests.test_same_portfolio_gets_same_costed_baseline) ... ok
+test_suspension_does_not_erase_owned_stock (test_model_engine.ExecutionTests.test_suspension_does_not_erase_owned_stock) ... ok
+test_whole_market_missing_bar_is_still_a_valuation_session (test_model_engine.ExecutionTests.test_whole_market_missing_bar_is_still_a_valuation_session) ... ok
+test_future_prices_do_not_change_past_features (test_model_engine.FeatureAndLabelTests.test_future_prices_do_not_change_past_features) ... ok
+test_label_is_next_open_to_exact_horizon_open (test_model_engine.FeatureAndLabelTests.test_label_is_next_open_to_exact_horizon_open) ... ok
+test_latest_feature_does_not_require_future_label (test_model_engine.FeatureAndLabelTests.test_latest_feature_does_not_require_future_label) ... ok
+test_missing_session_does_not_shift_entry_to_later_bar (test_model_engine.FeatureAndLabelTests.test_missing_session_does_not_shift_entry_to_later_bar) ... ok
+test_official_calendar_preserves_session_missing_for_every_stock (test_model_engine.FeatureAndLabelTests.test_official_calendar_preserves_session_missing_for_every_stock) ... ok
+test_suspended_entry_is_not_a_label (test_model_engine.FeatureAndLabelTests.test_suspended_entry_is_not_a_label) ... ok
+test_lightgbm_uses_validation_early_stop_and_explicit_bagging (test_model_engine.ModelTests.test_lightgbm_uses_validation_early_stop_and_explicit_bagging) ... ok
+test_ridge_scaler_uses_training_only_and_latest_predicts (test_model_engine.ModelTests.test_ridge_scaler_uses_training_only_and_latest_predicts) ... ok
+test_training_label_must_not_cross_validation (test_model_engine.ModelTests.test_training_label_must_not_cross_validation) ... ok
+test_walk_forward_purges_by_label_end_and_date_groups (test_model_engine.ModelTests.test_walk_forward_purges_by_label_end_and_date_groups) ... ok
+test_corrupt_snapshot_is_not_silently_accepted (test_research_workflow.ResearchWorkflowTests.test_corrupt_snapshot_is_not_silently_accepted) ... ok
+test_data_and_calendar_revision_change_model_fingerprint (test_research_workflow.ResearchWorkflowTests.test_data_and_calendar_revision_change_model_fingerprint) ... ok
+test_intraday_fetch_is_not_used_as_completed_close (test_research_workflow.ResearchWorkflowTests.test_intraday_fetch_is_not_used_as_completed_close) ... ok
+test_null_cached_metrics_cannot_pass_or_crash_gate (test_research_workflow.ResearchWorkflowTests.test_null_cached_metrics_cannot_pass_or_crash_gate) ... ok
+test_plan_is_finite_and_contains_three_horizons_and_model_families (test_research_workflow.ResearchWorkflowTests.test_plan_is_finite_and_contains_three_horizons_and_model_families) ... ok
+test_posthoc_and_mature_missing_data_are_not_future_waiting (test_research_workflow.ResearchWorkflowTests.test_posthoc_and_mature_missing_data_are_not_future_waiting) ... ok
+test_snapshot_handles_missing_values_and_is_idempotent (test_research_workflow.ResearchWorkflowTests.test_snapshot_handles_missing_values_and_is_idempotent) ... ok
+test_snapshot_index_recovers_without_overwriting_prediction (test_research_workflow.ResearchWorkflowTests.test_snapshot_index_recovers_without_overwriting_prediction) ... ok
+[train] momentum_h5 / 3 planned
+[train] ridge_h5 / 3 planned
+[train] lightgbm15_h5 / 3 planned
+[cache] momentum_h5
+[cache] ridge_h5
+[cache] lightgbm15_h5
+test_three_model_families_train_predict_record_and_resume (test_workflow_integration.WorkflowIntegrationTests.test_three_model_families_train_predict_record_and_resume) ... ok
+
+----------------------------------------------------------------------
+Ran 66 tests in 32.389s
+
+OK

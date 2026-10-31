@@ -1,0 +1,25 @@
+{
+  "event_id": "a393ebeb39574d9a0b9e6147",
+  "title": "中国证监会召开资本市场和金融形势专家座谈会_中国证券监督管理委员会",
+  "source_url": "https://www.csrc.gov.cn/csrc/c100028/c7663814/content.shtml",
+  "source_name": "www.csrc.gov.cn",
+  "source_authenticity": "fetched_official_https",
+  "published_at": "2026-10-10",
+  "timestamp_precision": "date",
+  "timezone": "Asia/Shanghai",
+  "first_seen_at": "2026-10-27T08:54:06.424939+08:00",
+  "fetched_at": "2026-10-27T08:54:06.424939+08:00",
+  "content_hash": "a393ebeb39574d9a0b9e614797e97d9bca66eaeb21cf0de75be29ef83b691a66",
+  "text_path": "D:\\Codex\\量化炒股\\data\\events\\documents\\a393ebeb39574d9a0b9e614797e97d9bca66eaeb21cf0de75be29ef83b691a66.txt",
+  "forward_only": true,
+  "supersedes_event_id": null,
+  "publication_note": "Unknown/date-only timestamps cannot establish an earlier intraday availability.",
+  "scope": "前瞻采集的事件辅助解释；未加入选股分数，不是上涨概率或买入建议。",
+  "available_at": "2026-10-27T08:54:06.424939+08:00",
+  "metadata_revision": {
+    "revised_at": "2026-10-27T08:55:25.633206+08:00",
+    "reason": "Article title selector corrected against the saved original official HTML; prior metadata preserved.",
+    "previous_snapshot": "D:\\Codex\\量化炒股\\data\\events\\revisions\\a393ebeb39574d9a0b9e6147\\3365e795b90ddff1f1092bf8d8cada0ab37433b6c77b77dea865e2316118e546.json",
+    "original_html": "D:\\Codex\\量化炒股\\data\\events\\documents\\0e3884edeac37cf4bbbedebe550fbe6376a1a3428acf3f5539c05caddd83596a.html"
+  }
+}

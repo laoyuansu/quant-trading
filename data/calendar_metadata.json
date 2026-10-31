@@ -1,0 +1,10 @@
+{
+  "provider": "baostock",
+  "downloaded_at": "2026-10-26T15:52:56.911830+00:00",
+  "requested_end": "2027-01-31",
+  "start": "2015-01-01",
+  "end": "2026-12-31",
+  "rows": 4383,
+  "future_dates_known": true,
+  "note": "Only returned exchange-calendar dates are known; dates outside this file are unknown."
+}

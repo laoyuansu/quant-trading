@@ -1,0 +1,125 @@
+{
+  "experiment": {
+    "experiment_id": "lightgbm15_h10",
+    "model_name": "lightgbm15",
+    "model_kind": "lightgbm",
+    "horizon": 10,
+    "params": {
+      "num_leaves": 15,
+      "learning_rate": 0.03
+    },
+    "rebalance_every": 10,
+    "out_of_sample_sessions": 1405,
+    "strategy_total_return_net": 0.3604251737234845,
+    "strategy_annualized_return_net": 0.05675864865884517,
+    "strategy_max_drawdown_net": -0.25089276959790474,
+    "strategy_sharpe_no_risk_free": 0.3649238199002665,
+    "benchmark_total_return_net": 0.112538232887053,
+    "excess_total_return_net": 0.22281206479813398,
+    "information_ratio": 0.38195786521305275,
+    "mean_daily_turnover": 0.1266967440492462,
+    "mean_daily_trading_cost": 0.00019034184300046453,
+    "stale_valuation_count": 0,
+    "unsettled_valuation_count": 0,
+    "corporate_action_adjustments": 73,
+    "delisted_settlements": 0,
+    "delisting_haircut": 0.0,
+    "delisting_haircut_total": 0.0,
+    "pending_settlement_positions": 0,
+    "hold_buffer": 0,
+    "trade_step": 1.0,
+    "partial_moves": 0,
+    "buffer_retained_orders": 0,
+    "ending_holdings": {
+      "000001": 11800.0,
+      "000598": 19400.0,
+      "000538": 2500.0,
+      "000625": 19300.0,
+      "000651": 3400.0,
+      "000858": 1800.0,
+      "000338": 6560.543048950876,
+      "000895": 5700.0,
+      "000778": 37900.0,
+      "000825": 40600.0
+    },
+    "benchmark_stale_valuation_count": 59,
+    "benchmark_unsettled_valuation_count": 0,
+    "benchmark_pending_settlement_positions": 0,
+    "benchmark_delisted_settlements": 1,
+    "execution_data_complete": true,
+    "execution_assumptions": "次日开盘、保守涨跌停限制、现金与整手；固定综合费率和滑点；公司行动按复权因子近似再投资；连续 60 个交易日无行情视为退市，按最后价格扣减 0% 后结算为现金；排名缓冲 0 位；退市实际回收现金、换股比例与特殊规则仍未完整建模。",
+    "status": "completed",
+    "key": "94a1824f0c596359",
+    "artifact_dir": "D:\\Codex\\量化炒股\\outputs\\feature_study\\base\\experiments\\lightgbm15_h10\\94a1824f0c596359",
+    "dataset": "9cba47df766ab410",
+    "fold_count": 24,
+    "rank_ic": 0.024173532450086938,
+    "completed_at": "2026-10-27T23:57:27.328606+08:00",
+    "excess_total_return": 0.24788694083643148,
+    "stress_excess_total_return": -0.06745534322681923,
+    "selection_score": 0.24788694083643148,
+    "gate": {
+      "status": "failed",
+      "reasons": [
+        "提高成本后的累计收益未超过对应基准"
+      ],
+      "criteria": {
+        "扣费累计收益未超过同费率等权基准": true,
+        "平均Rank IC未为正": true,
+        "扣费夏普未为正": true,
+        "最大回撤超过预设研究筛选上限30%": true,
+        "提高成本后的累计收益未超过对应基准": false,
+        "不超过一半季度取得正超额收益": true
+      },
+      "note": "30%回撤是本轮研究筛选值，不是用户实盘风险预算或未来亏损上限。"
+    }
+  },
+  "as_of": "2026-10-26T00:00:00",
+  "train_dates": [
+    "2022-07-25T00:00:00",
+    "2025-09-02T00:00:00"
+  ],
+  "train_label_end": "2025-09-17T00:00:00",
+  "valid_dates": [
+    "2025-09-18T00:00:00",
+    "2026-10-09T00:00:00"
+  ],
+  "valid_label_end": "2026-10-26T00:00:00",
+  "trained_until": "2025-09-17",
+  "validation_until": "2026-10-26",
+  "features": [
+    "ret_1",
+    "ret_5",
+    "ret_10",
+    "ret_20",
+    "ret_60",
+    "volatility_20",
+    "volume_ratio_20",
+    "range_pct",
+    "ma_gap_20",
+    "ma_gap_60",
+    "volume_change_5",
+    "close_location",
+    "intraday_return",
+    "downside_volatility_20",
+    "momentum_reversal"
+  ],
+  "data_version": "9cba47df766ab410",
+  "model_path": "D:\\Codex\\量化炒股\\outputs\\feature_study\\base\\models\\lightgbm15_h10_652e8a98ac04d8f37f3c.joblib",
+  "model_sha256": "2e8e2b91aa089c7edbc974c3a403004376b5dee11d2274b49fda6ad176a1052c",
+  "gate": {
+    "status": "failed",
+    "reasons": [
+      "提高成本后的累计收益未超过对应基准"
+    ],
+    "criteria": {
+      "扣费累计收益未超过同费率等权基准": true,
+      "平均Rank IC未为正": true,
+      "扣费夏普未为正": true,
+      "最大回撤超过预设研究筛选上限30%": true,
+      "提高成本后的累计收益未超过对应基准": false,
+      "不超过一半季度取得正超额收益": true
+    },
+    "note": "30%回撤是本轮研究筛选值，不是用户实盘风险预算或未来亏损上限。"
+  }
+}

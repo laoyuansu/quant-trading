@@ -1,0 +1,25 @@
+{
+  "security_id": "SSE:688073",
+  "exchange": "SSE",
+  "symbol": "688073",
+  "path": "D:\\Codex\\量化炒股\\data\\market\\bars\\SSE_688073.parquet",
+  "sha256": "f3a9312020b442e3f17d66640687d064d9978a210bc69f92f5bf734f1a944aef",
+  "rows": 982,
+  "start_date": "2022-10-11",
+  "end_date": "2026-10-28",
+  "execution_fields_complete": false,
+  "missing_execution_fields": [
+    "raw_open",
+    "raw_close",
+    "raw_preclose",
+    "is_st"
+  ],
+  "updated_at": "2026-10-29T15:45:20.980863+08:00",
+  "source": {
+    "provider": "sina",
+    "mode": "full_refresh",
+    "request_start": "2015-01-01",
+    "request_end": "2026-10-28",
+    "downloaded_at": "2026-10-29T15:27:56.219612+08:00"
+  }
+}

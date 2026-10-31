@@ -1,0 +1,25 @@
+{
+  "security_id": "SZSE:300513",
+  "exchange": "SZSE",
+  "symbol": "300513",
+  "path": "D:\\Codex\\量化炒股\\data\\market\\bars\\SZSE_300513.parquet",
+  "sha256": "62453ff16d75f2b7f59313458092dc2405ebef9fa234c68a30e51fa4ce51d6ca",
+  "rows": 2528,
+  "start_date": "2016-05-30",
+  "end_date": "2026-10-28",
+  "execution_fields_complete": false,
+  "missing_execution_fields": [
+    "raw_open",
+    "raw_close",
+    "raw_preclose",
+    "is_st"
+  ],
+  "updated_at": "2026-10-29T15:46:12.860666+08:00",
+  "source": {
+    "provider": "sina",
+    "mode": "full_refresh",
+    "request_start": "2015-01-01",
+    "request_end": "2026-10-28",
+    "downloaded_at": "2026-10-29T15:40:01.135700+08:00"
+  }
+}

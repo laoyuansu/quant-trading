@@ -1,0 +1,10 @@
+{
+  "out_of_sample_sessions": 678,
+  "strategy_total_return_net": -0.3074534044478585,
+  "strategy_annualized_return_net": -0.1276357534305046,
+  "strategy_sharpe_no_risk_free": -0.40417271462180115,
+  "strategy_max_drawdown_net": -0.5750927116738894,
+  "universe_equal_weight_total_return_gross": 0.428226758623488,
+  "mean_daily_turnover": 1.247235371989813,
+  "mean_daily_trading_cost": 0.001247235371989813
+}

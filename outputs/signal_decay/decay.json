@@ -1,0 +1,130 @@
+{
+  "generated_at": "2026-10-27T17:25:48.006468",
+  "source_predictions": "D:\\Codex\\量化炒股\\outputs\\research\\experiments\\lightgbm15_h10\\212589b0b7efeab8\\predictions.csv",
+  "note": "离线测量，未训练、未记账、不计入实验预算",
+  "window_sessions": 10,
+  "stored_h10_rank_ic": 0.024173532450086938,
+  "rows": [
+    {
+      "delay_sessions": 0,
+      "window": "1->11",
+      "rank_ic_mean": 0.024173532450086938,
+      "rank_ic_median": 0.024324138840203794,
+      "rank_ic_positive_share": 0.5448028673835126,
+      "rank_ic_t": 4.859196224330921,
+      "top_minus_bottom": 0.004709800453027739,
+      "dates": 1395,
+      "observations": 79698
+    },
+    {
+      "delay_sessions": 1,
+      "window": "2->12",
+      "rank_ic_mean": 0.023675046372066827,
+      "rank_ic_median": 0.03026198029952444,
+      "rank_ic_positive_share": 0.5523672883787661,
+      "rank_ic_t": 4.752575807861084,
+      "top_minus_bottom": 0.004533347657561658,
+      "dates": 1394,
+      "observations": 79633
+    },
+    {
+      "delay_sessions": 2,
+      "window": "3->13",
+      "rank_ic_mean": 0.023776841227566264,
+      "rank_ic_median": 0.026100419208812193,
+      "rank_ic_positive_share": 0.5470208183776023,
+      "rank_ic_t": 4.691100905582872,
+      "top_minus_bottom": 0.0044382563354197204,
+      "dates": 1393,
+      "observations": 79568
+    },
+    {
+      "delay_sessions": 3,
+      "window": "4->14",
+      "rank_ic_mean": 0.023940326741562844,
+      "rank_ic_median": 0.02730019018289101,
+      "rank_ic_positive_share": 0.5538793103448276,
+      "rank_ic_t": 4.636458063785887,
+      "top_minus_bottom": 0.0038092706146170365,
+      "dates": 1392,
+      "observations": 79503
+    },
+    {
+      "delay_sessions": 4,
+      "window": "5->15",
+      "rank_ic_mean": 0.021662878252094533,
+      "rank_ic_median": 0.024417120139281892,
+      "rank_ic_positive_share": 0.5506829618979152,
+      "rank_ic_t": 4.192096811693915,
+      "top_minus_bottom": 0.0030313837660912294,
+      "dates": 1391,
+      "observations": 79438
+    },
+    {
+      "delay_sessions": 5,
+      "window": "6->16",
+      "rank_ic_mean": 0.018579505375644262,
+      "rank_ic_median": 0.01938097448795626,
+      "rank_ic_positive_share": 0.5266187050359712,
+      "rank_ic_t": 3.5987707831463545,
+      "top_minus_bottom": 0.002552687618043312,
+      "dates": 1390,
+      "observations": 79373
+    },
+    {
+      "delay_sessions": 6,
+      "window": "7->17",
+      "rank_ic_mean": 0.01622702976716982,
+      "rank_ic_median": 0.012120819289603301,
+      "rank_ic_positive_share": 0.531317494600432,
+      "rank_ic_t": 3.1291290574267743,
+      "top_minus_bottom": 0.0021222794546387506,
+      "dates": 1389,
+      "observations": 79308
+    },
+    {
+      "delay_sessions": 7,
+      "window": "8->18",
+      "rank_ic_mean": 0.01405252607364068,
+      "rank_ic_median": 0.012904322423965053,
+      "rank_ic_positive_share": 0.5259365994236311,
+      "rank_ic_t": 2.7305097703612455,
+      "top_minus_bottom": 0.002038562846071304,
+      "dates": 1388,
+      "observations": 79243
+    },
+    {
+      "delay_sessions": 8,
+      "window": "9->19",
+      "rank_ic_mean": 0.011897862801005845,
+      "rank_ic_median": 0.011317140411007953,
+      "rank_ic_positive_share": 0.5219899062725306,
+      "rank_ic_t": 2.324494280825517,
+      "top_minus_bottom": 0.0016993230762971042,
+      "dates": 1387,
+      "observations": 79178
+    },
+    {
+      "delay_sessions": 9,
+      "window": "10->20",
+      "rank_ic_mean": 0.008141336225411947,
+      "rank_ic_median": 0.007680625130919303,
+      "rank_ic_positive_share": 0.5144300144300145,
+      "rank_ic_t": 1.626651927440808,
+      "top_minus_bottom": 0.0010946162841740485,
+      "dates": 1386,
+      "observations": 79115
+    },
+    {
+      "delay_sessions": 10,
+      "window": "11->21",
+      "rank_ic_mean": 0.007380450465706633,
+      "rank_ic_median": 0.003776434268730409,
+      "rank_ic_positive_share": 0.5097472924187726,
+      "rank_ic_t": 1.4918324068640387,
+      "top_minus_bottom": 0.001074433337811425,
+      "dates": 1385,
+      "observations": 79056
+    }
+  ]
+}

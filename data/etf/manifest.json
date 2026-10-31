@@ -1,0 +1,4048 @@
+{
+  "funds": {
+    "513770": {
+      "symbol": "513770",
+      "name": "华宝中证港股通互联网ETF",
+      "path": "D:\\Codex\\量化炒股\\data\\etf\\raw\\513770_daily.parquet",
+      "sha256": "164a9bde06a25e03dfefc5e9bf7e54ffb0d49904c6819aa49a8f7a541f832452",
+      "rows": 1139,
+      "start": "2022-02-18",
+      "end": "2026-10-30",
+      "provider_adjustment_effective": false,
+      "corporate_actions": [
+        {
+          "date": "2025-09-01",
+          "prior_close": 1.178,
+          "preclose": 0.589,
+          "ratio": 0.5,
+          "kind": "share_count_change",
+          "corrected": true
+        }
+      ],
+      "cumulative_adjustment": 0.5,
+      "remaining_breaks": 0,
+      "max_pct_discrepancy_bp": null,
+      "risk_warning_override": {
+        "raw_nonzero_rows": 0,
+        "first_raw_nonzero": null,
+        "note": "基金不存在风险警示；此字段为数据源填充缺陷，按 0 处理，原值保留在 is_st_raw。"
+      },
+      "previous_snapshot": "snapshots\\5ce026de68f98c8aabfb6cec3653cd3b979fb352be9e4203ccf8fb624e753d00\\513770_daily.parquet",
+      "downloaded_at": "2026-10-30T08:18:32.203763+00:00"
+    },
+    "513330": {
+      "symbol": "513330",
+      "name": "华夏恒生互联网科技业ETF(QDII)",
+      "path": "D:\\Codex\\量化炒股\\data\\etf\\raw\\513330_daily.parquet",
+      "sha256": "892e39915232f3d4637214ea6fee55977bd65f8df2e5bd498fff207bde682575",
+      "rows": 1385,
+      "start": "2021-02-08",
+      "end": "2026-10-30",
+      "provider_adjustment_effective": false,
+      "corporate_actions": [],
+      "cumulative_adjustment": 1.0,
+      "remaining_breaks": 0,
+      "max_pct_discrepancy_bp": null,
+      "risk_warning_override": {
+        "raw_nonzero_rows": 0,
+        "first_raw_nonzero": null,
+        "note": "基金不存在风险警示；此字段为数据源填充缺陷，按 0 处理，原值保留在 is_st_raw。"
+      },
+      "previous_snapshot": "snapshots\\b683f97f77f808724d752a86373405ad1ae897103fde7c71de4c4098bec3ead5\\513330_daily.parquet",
+      "downloaded_at": "2026-10-30T08:18:32.897776+00:00"
+    },
+    "159792": {
+      "symbol": "159792",
+      "name": "富国中证港股通互联网ETF",
+      "path": "D:\\Codex\\量化炒股\\data\\etf\\raw\\159792_daily.parquet",
+      "sha256": "dce5a62979b3bb5c380c5ab1892eb63c18e27c51882abdbfacd6da46f3260259",
+      "rows": 1231,
+      "start": "2021-09-28",
+      "end": "2026-10-30",
+      "provider_adjustment_effective": false,
+      "corporate_actions": [],
+      "cumulative_adjustment": 1.0,
+      "remaining_breaks": 0,
+      "max_pct_discrepancy_bp": null,
+      "risk_warning_override": {
+        "raw_nonzero_rows": 0,
+        "first_raw_nonzero": null,
+        "note": "基金不存在风险警示；此字段为数据源填充缺陷，按 0 处理，原值保留在 is_st_raw。"
+      },
+      "previous_snapshot": "snapshots\\7034ba042d5a3317751ca9aa0e3c4da46d0fa6213e79a88f51560fd918d4691e\\159792_daily.parquet",
+      "downloaded_at": "2026-10-30T08:18:33.570174+00:00"
+    },
+    "513050": {
+      "symbol": "513050",
+      "name": "易方达中证海外中国互联网50(QDII-ETF)",
+      "path": "D:\\Codex\\量化炒股\\data\\etf\\raw\\513050_daily.parquet",
+      "sha256": "b079e39a59f2fbfc7c3ab2841649505884d6786dce528c431d72c3498b73cde7",
+      "rows": 1653,
+      "start": "2020-01-02",
+      "end": "2026-10-30",
+      "provider_adjustment_effective": false,
+      "corporate_actions": [],
+      "cumulative_adjustment": 1.0,
+      "remaining_breaks": 0,
+      "max_pct_discrepancy_bp": null,
+      "risk_warning_override": {
+        "raw_nonzero_rows": 0,
+        "first_raw_nonzero": null,
+        "note": "基金不存在风险警示；此字段为数据源填充缺陷，按 0 处理，原值保留在 is_st_raw。"
+      },
+      "previous_snapshot": "snapshots\\e06ff7529ad20d3f122dada34728a359d8177cc70c42300ebdee1cd35d2f943d\\513050_daily.parquet",
+      "downloaded_at": "2026-10-30T08:18:34.347265+00:00"
+    },
+    "588000": {
+      "symbol": "588000",
+      "name": "华夏上证科创板50ETF",
+      "path": "D:\\Codex\\量化炒股\\data\\etf\\raw\\588000_daily.parquet",
+      "sha256": "bf2e9739292f5d662735047198328e0f781f93f4e6cfb2b0bd2c2038184a92b3",
+      "rows": 1444,
+      "start": "2020-11-16",
+      "end": "2026-10-30",
+      "provider_adjustment_effective": false,
+      "corporate_actions": [],
+      "cumulative_adjustment": 1.0,
+      "remaining_breaks": 0,
+      "max_pct_discrepancy_bp": null,
+      "risk_warning_override": {
+        "raw_nonzero_rows": 0,
+        "first_raw_nonzero": null,
+        "note": "基金不存在风险警示；此字段为数据源填充缺陷，按 0 处理，原值保留在 is_st_raw。"
+      },
+      "previous_snapshot": "snapshots\\fd1a9bfe2526ee874ac71f38cb7fc9f9ff11b10b4a482eb57ce0fdf4e8af2a98\\588000_daily.parquet",
+      "downloaded_at": "2026-10-30T08:18:35.923678+00:00"
+    },
+    "510300": {
+      "symbol": "510300",
+      "name": "华泰柏瑞沪深300ETF",
+      "path": "D:\\Codex\\量化炒股\\data\\etf\\raw\\510300_daily.parquet",
+      "sha256": "65359230df5a5c08b4a0f05a2187f5cdd01a02e39c019ba4bff7887515015928",
+      "rows": 1653,
+      "start": "2020-01-02",
+      "end": "2026-10-30",
+      "provider_adjustment_effective": false,
+      "corporate_actions": [],
+      "cumulative_adjustment": 1.0,
+      "remaining_breaks": 0,
+      "max_pct_discrepancy_bp": null,
+      "risk_warning_override": {
+        "raw_nonzero_rows": 0,
+        "first_raw_nonzero": null,
+        "note": "基金不存在风险警示；此字段为数据源填充缺陷，按 0 处理，原值保留在 is_st_raw。"
+      },
+      "previous_snapshot": "snapshots\\ea34704f40906f182cbd57c29aa2410362ad98a32c3287b339bdefe05fbe0397\\510300_daily.parquet",
+      "downloaded_at": "2026-10-30T08:18:35.228816+00:00"
+    },
+    "510050": {
+      "symbol": "510050",
+      "name": "华夏上证50ETF",
+      "path": "D:\\Codex\\量化炒股\\data\\etf\\raw\\510050_daily.parquet",
+      "sha256": "1ee4ae793a80b81b78b783dd207cdb205e4d70a50d621c5b996cdbc95bdab487",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "provider_adjustment_effective": false,
+      "corporate_actions": [
+        {
+          "date": "2020-11-30",
+          "prior_close": 3.557,
+          "preclose": 3.206544511465293,
+          "ratio": 0.9856620747821198,
+          "kind": "share_count_change",
+          "corrected": true
+        },
+        {
+          "date": "2021-11-29",
+          "prior_close": 3.223,
+          "preclose": 2.9477161895187214,
+          "ratio": 0.9872789326714242,
+          "kind": "share_count_change",
+          "corrected": true
+        },
+        {
+          "date": "2022-12-01",
+          "prior_close": 2.645,
+          "preclose": 2.4502543435817152,
+          "ratio": 0.9860113421550095,
+          "kind": "share_count_change",
+          "corrected": true
+        },
+        {
+          "date": "2023-11-27",
+          "prior_close": 2.467,
+          "preclose": 2.3177827705583174,
+          "ratio": 0.9841913254965544,
+          "kind": "share_count_change",
+          "corrected": true
+        },
+        {
+          "date": "2024-12-02",
+          "prior_close": 2.732,
+          "preclose": 2.6079829197550755,
+          "ratio": 0.9798682284040995,
+          "kind": "share_count_change",
+          "corrected": true
+        },
+        {
+          "date": "2025-12-17",
+          "prior_close": 3.103,
+          "preclose": 3.023,
+          "ratio": 0.9742184982275217,
+          "kind": "share_count_change",
+          "corrected": true
+        }
+      ],
+      "cumulative_adjustment": 0.9014744198665426,
+      "remaining_breaks": 0,
+      "max_pct_discrepancy_bp": 0.005000000000177085,
+      "risk_warning_override": {
+        "raw_nonzero_rows": 195,
+        "first_raw_nonzero": "2026-01-05",
+        "note": "基金不存在风险警示；此字段为数据源填充缺陷，按 0 处理，原值保留在 is_st_raw。"
+      },
+      "previous_snapshot": null,
+      "downloaded_at": "2026-10-28T01:03:08.915431+00:00"
+    },
+    "159901": {
+      "symbol": "159901",
+      "name": "易方达深证100ETF",
+      "path": "D:\\Codex\\量化炒股\\data\\etf\\raw\\159901_daily.parquet",
+      "sha256": "62dab47b0d8e5b318be3e05b0e0fb89b7583718fa7b8a9337727a0a8aa84b64e",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "provider_adjustment_effective": false,
+      "corporate_actions": [
+        {
+          "date": "2021-04-12",
+          "prior_close": 7.411,
+          "preclose": 3.6162791227570494,
+          "ratio": 0.50006746727837,
+          "kind": "share_count_change",
+          "corrected": true
+        },
+        {
+          "date": "2025-11-17",
+          "prior_close": 3.511,
+          "preclose": 3.426,
+          "ratio": 0.9757903731130733,
+          "kind": "share_count_change",
+          "corrected": true
+        }
+      ],
+      "cumulative_adjustment": 0.48796102047727025,
+      "remaining_breaks": 0,
+      "max_pct_discrepancy_bp": 0.005000000001509353,
+      "risk_warning_override": {
+        "raw_nonzero_rows": 195,
+        "first_raw_nonzero": "2026-01-05",
+        "note": "基金不存在风险警示；此字段为数据源填充缺陷，按 0 处理，原值保留在 is_st_raw。"
+      },
+      "previous_snapshot": null,
+      "downloaded_at": "2026-10-28T01:03:11.473874+00:00"
+    },
+    "510180": {
+      "symbol": "510180",
+      "name": "华安上证180ETF",
+      "path": "D:\\Codex\\量化炒股\\data\\etf\\raw\\510180_daily.parquet",
+      "sha256": "be1eb8b89cdb938c03c80a584e6a47024a975e958e930f1739b41b26bddde49a",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "provider_adjustment_effective": false,
+      "corporate_actions": [
+        {
+          "date": "2020-11-18",
+          "prior_close": 4.056,
+          "preclose": 3.606789785698554,
+          "ratio": 0.9834812623274162,
+          "kind": "share_count_change",
+          "corrected": true
+        },
+        {
+          "date": "2024-11-15",
+          "prior_close": 3.857,
+          "preclose": 3.4874375039958196,
+          "ratio": 0.9611096707285454,
+          "kind": "share_count_change",
+          "corrected": true
+        },
+        {
+          "date": "2025-01-17",
+          "prior_close": 3.53,
+          "preclose": 3.3209210653102894,
+          "ratio": 0.9844192634560908,
+          "kind": "share_count_change",
+          "corrected": true
+        },
+        {
+          "date": "2025-04-17",
+          "prior_close": 3.503,
+          "preclose": 3.3476795659804157,
+          "ratio": 0.9848701113331431,
+          "kind": "share_count_change",
+          "corrected": true
+        },
+        {
+          "date": "2025-07-15",
+          "prior_close": 3.677,
+          "preclose": 3.567947178002895,
+          "ratio": 0.9853141147674735,
+          "kind": "share_count_change",
+          "corrected": true
+        },
+        {
+          "date": "2025-10-23",
+          "prior_close": 4.146,
+          "preclose": 4.083,
+          "ratio": 0.9848046309696094,
+          "kind": "share_count_change",
+          "corrected": true
+        },
+        {
+          "date": "2026-01-16",
+          "prior_close": 4.222,
+          "preclose": 4.181,
+          "ratio": 0.9902889625769776,
+          "kind": "small_mismatch_not_corrected",
+          "corrected": false
+        },
+        {
+          "date": "2026-04-16",
+          "prior_close": 4.024,
+          "preclose": 4.005,
+          "ratio": 0.9952783300198806,
+          "kind": "small_mismatch_not_corrected",
+          "corrected": false
+        },
+        {
+          "date": "2026-07-15",
+          "prior_close": 4.054,
+          "preclose": 4.023,
+          "ratio": 0.9923532313764182,
+          "kind": "small_mismatch_not_corrected",
+          "corrected": false
+        },
+        {
+          "date": "2026-10-22",
+          "prior_close": 3.705,
+          "preclose": 3.676,
+          "ratio": 0.9921727395411606,
+          "kind": "small_mismatch_not_corrected",
+          "corrected": false
+        }
+      ],
+      "cumulative_adjustment": 0.88924797477775,
+      "remaining_breaks": 4,
+      "max_pct_discrepancy_bp": 0.0049938949939168364,
+      "risk_warning_override": {
+        "raw_nonzero_rows": 195,
+        "first_raw_nonzero": "2026-01-05",
+        "note": "基金不存在风险警示；此字段为数据源填充缺陷，按 0 处理，原值保留在 is_st_raw。"
+      },
+      "previous_snapshot": null,
+      "downloaded_at": "2026-10-28T01:03:15.134162+00:00"
+    },
+    "159902": {
+      "symbol": "159902",
+      "name": "华夏中小企业100ETF",
+      "path": "D:\\Codex\\量化炒股\\data\\etf\\raw\\159902_daily.parquet",
+      "sha256": "7115efe30f3347fa3ede2868e804effc131a06d1427851ff6346e84ab1a52a63",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "provider_adjustment_effective": false,
+      "corporate_actions": [],
+      "cumulative_adjustment": 1.0,
+      "remaining_breaks": 0,
+      "max_pct_discrepancy_bp": 0.005000000001109672,
+      "risk_warning_override": {
+        "raw_nonzero_rows": 195,
+        "first_raw_nonzero": "2026-01-05",
+        "note": "基金不存在风险警示；此字段为数据源填充缺陷，按 0 处理，原值保留在 is_st_raw。"
+      },
+      "previous_snapshot": null,
+      "downloaded_at": "2026-10-28T01:03:16.624770+00:00"
+    },
+    "510880": {
+      "symbol": "510880",
+      "name": "华泰柏瑞上证红利ETF",
+      "path": "D:\\Codex\\量化炒股\\data\\etf\\raw\\510880_daily.parquet",
+      "sha256": "101ead11b3efcc2bb7ad5b2d9c805a747fc753139e0e7fff3bc114182acc367c",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "provider_adjustment_effective": false,
+      "corporate_actions": [
+        {
+          "date": "2020-01-17",
+          "prior_close": 2.947,
+          "preclose": 2.141532467319859,
+          "ratio": 0.9511367492365117,
+          "kind": "share_count_change",
+          "corrected": true
+        },
+        {
+          "date": "2021-01-18",
+          "prior_close": 2.735,
+          "preclose": 2.0895794855939407,
+          "ratio": 0.9484460694698355,
+          "kind": "share_count_change",
+          "corrected": true
+        },
+        {
+          "date": "2022-01-17",
+          "prior_close": 2.911,
+          "preclose": 2.3449367319059213,
+          "ratio": 0.9704568876674683,
+          "kind": "share_count_change",
+          "corrected": true
+        },
+        {
+          "date": "2023-01-16",
+          "prior_close": 2.907,
+          "preclose": 2.4130021520886773,
+          "ratio": 0.9525283797729619,
+          "kind": "share_count_change",
+          "corrected": true
+        },
+        {
+          "date": "2024-01-23",
+          "prior_close": 2.881,
+          "preclose": 2.510602816961892,
+          "ratio": 0.9545296771954184,
+          "kind": "share_count_change",
+          "corrected": true
+        },
+        {
+          "date": "2025-01-21",
+          "prior_close": 3.185,
+          "preclose": 2.907734535281318,
+          "ratio": 0.9554160125588698,
+          "kind": "share_count_change",
+          "corrected": true
+        },
+        {
+          "date": "2026-01-21",
+          "prior_close": 3.217,
+          "preclose": 3.074,
+          "ratio": 0.9555486478085172,
+          "kind": "share_count_change",
+          "corrected": true
+        }
+      ],
+      "cumulative_adjustment": 0.7266822081166809,
+      "remaining_breaks": 0,
+      "max_pct_discrepancy_bp": 0.005000000000676685,
+      "risk_warning_override": {
+        "raw_nonzero_rows": 195,
+        "first_raw_nonzero": "2026-01-05",
+        "note": "基金不存在风险警示；此字段为数据源填充缺陷，按 0 处理，原值保留在 is_st_raw。"
+      },
+      "previous_snapshot": null,
+      "downloaded_at": "2026-10-28T01:03:18.815958+00:00"
+    },
+    "510060": {
+      "symbol": "510060",
+      "name": "工银上证央企ETF",
+      "path": "D:\\Codex\\量化炒股\\data\\etf\\raw\\510060_daily.parquet",
+      "sha256": "6d4c9c6e74d6e09a2081943432a9a6e62d0b695dfe710809e7a528780d59b381",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "provider_adjustment_effective": false,
+      "corporate_actions": [],
+      "cumulative_adjustment": 1.0,
+      "remaining_breaks": 0,
+      "max_pct_discrepancy_bp": 0.004999999998889226,
+      "risk_warning_override": {
+        "raw_nonzero_rows": 195,
+        "first_raw_nonzero": "2026-01-05",
+        "note": "基金不存在风险警示；此字段为数据源填充缺陷，按 0 处理，原值保留在 is_st_raw。"
+      },
+      "previous_snapshot": null,
+      "downloaded_at": "2026-10-28T01:03:20.284373+00:00"
+    },
+    "510010": {
+      "symbol": "510010",
+      "name": "交银上证180公司治理ETF",
+      "path": "D:\\Codex\\量化炒股\\data\\etf\\raw\\510010_daily.parquet",
+      "sha256": "ccdf5f9950d676514d733e6596410224a277208347ce0a21c70b3d633707eb7f",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "provider_adjustment_effective": false,
+      "corporate_actions": [],
+      "cumulative_adjustment": 1.0,
+      "remaining_breaks": 0,
+      "max_pct_discrepancy_bp": 0.005000000001109672,
+      "risk_warning_override": {
+        "raw_nonzero_rows": 195,
+        "first_raw_nonzero": "2026-01-05",
+        "note": "基金不存在风险警示；此字段为数据源填充缺陷，按 0 处理，原值保留在 is_st_raw。"
+      },
+      "previous_snapshot": null,
+      "downloaded_at": "2026-10-28T01:03:25.999853+00:00"
+    },
+    "159903": {
+      "symbol": "159903",
+      "name": "南方深证成份ETF",
+      "path": "D:\\Codex\\量化炒股\\data\\etf\\raw\\159903_daily.parquet",
+      "sha256": "23c5a240b08632759167a2557e4514927253431f1d2ca5a1dcc1994c192fc20f",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "provider_adjustment_effective": false,
+      "corporate_actions": [],
+      "cumulative_adjustment": 1.0,
+      "remaining_breaks": 0,
+      "max_pct_discrepancy_bp": 0.004999999999988347,
+      "risk_warning_override": {
+        "raw_nonzero_rows": 195,
+        "first_raw_nonzero": "2026-01-05",
+        "note": "基金不存在风险警示；此字段为数据源填充缺陷，按 0 处理，原值保留在 is_st_raw。"
+      },
+      "previous_snapshot": null,
+      "downloaded_at": "2026-10-28T01:03:30.904941+00:00"
+    },
+    "510020": {
+      "symbol": "510020",
+      "name": "博时上证超大盘ETF",
+      "path": "D:\\Codex\\量化炒股\\data\\etf\\raw\\510020_daily.parquet",
+      "sha256": "c933397e90256beddf9caa7d83e9908e72ca9dbd9408a5d60eded4be0de69ddf",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "provider_adjustment_effective": false,
+      "corporate_actions": [],
+      "cumulative_adjustment": 1.0,
+      "remaining_breaks": 0,
+      "max_pct_discrepancy_bp": 0.004999999999721894,
+      "risk_warning_override": {
+        "raw_nonzero_rows": 195,
+        "first_raw_nonzero": "2026-01-05",
+        "note": "基金不存在风险警示；此字段为数据源填充缺陷，按 0 处理，原值保留在 is_st_raw。"
+      },
+      "previous_snapshot": null,
+      "downloaded_at": "2026-10-28T01:03:32.133244+00:00"
+    },
+    "510030": {
+      "symbol": "510030",
+      "name": "上证180价值ETF",
+      "path": "D:\\Codex\\量化炒股\\data\\etf\\raw\\510030_daily.parquet",
+      "sha256": "0c7082c9ec7bbe10649293da256266fe1b9568cff98de375b055c5cbc27d981f",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "provider_adjustment_effective": false,
+      "corporate_actions": [
+        {
+          "date": "2021-06-21",
+          "prior_close": 6.471,
+          "preclose": 0.805,
+          "ratio": 0.12440117447071551,
+          "kind": "share_count_change",
+          "corrected": true
+        }
+      ],
+      "cumulative_adjustment": 0.12440117447071551,
+      "remaining_breaks": 0,
+      "max_pct_discrepancy_bp": 0.004990176817498693,
+      "risk_warning_override": {
+        "raw_nonzero_rows": 195,
+        "first_raw_nonzero": "2026-01-05",
+        "note": "基金不存在风险警示；此字段为数据源填充缺陷，按 0 处理，原值保留在 is_st_raw。"
+      },
+      "previous_snapshot": null,
+      "downloaded_at": "2026-10-28T01:03:33.635821+00:00"
+    },
+    "510130": {
+      "symbol": "510130",
+      "name": "易方达上证中盘ETF",
+      "path": "D:\\Codex\\量化炒股\\data\\etf\\raw\\510130_daily.parquet",
+      "sha256": "72f1e9c2a772f05c1a4eb5e41728e1eaee13d3bd4ef31bd675fc95f8841bdc2b",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "provider_adjustment_effective": false,
+      "corporate_actions": [],
+      "cumulative_adjustment": 1.0,
+      "remaining_breaks": 0,
+      "max_pct_discrepancy_bp": 0.005000000000676685,
+      "risk_warning_override": {
+        "raw_nonzero_rows": 195,
+        "first_raw_nonzero": "2026-01-05",
+        "note": "基金不存在风险警示；此字段为数据源填充缺陷，按 0 处理，原值保留在 is_st_raw。"
+      },
+      "previous_snapshot": null,
+      "downloaded_at": "2026-10-28T01:03:36.968589+00:00"
+    },
+    "510090": {
+      "symbol": "510090",
+      "name": "建信上证社会责任ETF",
+      "path": "D:\\Codex\\量化炒股\\data\\etf\\raw\\510090_daily.parquet",
+      "sha256": "54275c054fcbd6953d14381fd4c4977f7fa37264d236553e6cb4ee62fd85e71c",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "provider_adjustment_effective": false,
+      "corporate_actions": [],
+      "cumulative_adjustment": 1.0,
+      "remaining_breaks": 0,
+      "max_pct_discrepancy_bp": 0.004997664641065436,
+      "risk_warning_override": {
+        "raw_nonzero_rows": 195,
+        "first_raw_nonzero": "2026-01-05",
+        "note": "基金不存在风险警示；此字段为数据源填充缺陷，按 0 处理，原值保留在 is_st_raw。"
+      },
+      "previous_snapshot": null,
+      "downloaded_at": "2026-10-28T01:03:39.843889+00:00"
+    },
+    "510160": {
+      "symbol": "510160",
+      "name": "中证南方小康产业指数ETF",
+      "path": "D:\\Codex\\量化炒股\\data\\etf\\raw\\510160_daily.parquet",
+      "sha256": "6bd8cdd5e1a3cb5998d4751d06f74b064b0e5c50772b3a879b95a19c2a0607d5",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "provider_adjustment_effective": false,
+      "corporate_actions": [],
+      "cumulative_adjustment": 1.0,
+      "remaining_breaks": 0,
+      "max_pct_discrepancy_bp": 0.004999999999999449,
+      "risk_warning_override": {
+        "raw_nonzero_rows": 195,
+        "first_raw_nonzero": "2026-01-05",
+        "note": "基金不存在风险警示；此字段为数据源填充缺陷，按 0 处理，原值保留在 is_st_raw。"
+      },
+      "previous_snapshot": null,
+      "downloaded_at": "2026-10-28T01:03:41.945884+00:00"
+    },
+    "159905": {
+      "symbol": "159905",
+      "name": "工银深证红利ETF",
+      "path": "D:\\Codex\\量化炒股\\data\\etf\\raw\\159905_daily.parquet",
+      "sha256": "b551f35ebd9e26c1e6862217f93520b0053740c4d579d2f3475f1fe47d43a274",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "provider_adjustment_effective": false,
+      "corporate_actions": [
+        {
+          "date": "2024-09-27",
+          "prior_close": 1.875,
+          "preclose": 1.5793042095803953,
+          "ratio": 0.9605333333333334,
+          "kind": "share_count_change",
+          "corrected": true
+        },
+        {
+          "date": "2024-10-30",
+          "prior_close": 1.913,
+          "preclose": 1.6775174641461943,
+          "ratio": 0.9555671719811815,
+          "kind": "share_count_change",
+          "corrected": true
+        },
+        {
+          "date": "2024-11-29",
+          "prior_close": 1.774,
+          "preclose": 1.6279627906976744,
+          "ratio": 0.9560315670800451,
+          "kind": "share_count_change",
+          "corrected": true
+        },
+        {
+          "date": "2024-12-23",
+          "prior_close": 1.72,
+          "preclose": 1.651,
+          "ratio": 0.9598837209302326,
+          "kind": "share_count_change",
+          "corrected": true
+        }
+      ],
+      "cumulative_adjustment": 0.8422955784428775,
+      "remaining_breaks": 0,
+      "max_pct_discrepancy_bp": 0.004999999999566462,
+      "risk_warning_override": {
+        "raw_nonzero_rows": 195,
+        "first_raw_nonzero": "2026-01-05",
+        "note": "基金不存在风险警示；此字段为数据源填充缺陷，按 0 处理，原值保留在 is_st_raw。"
+      },
+      "previous_snapshot": null,
+      "downloaded_at": "2026-10-28T01:03:43.754589+00:00"
+    },
+    "510170": {
+      "symbol": "510170",
+      "name": "国联安上证商品ETF",
+      "path": "D:\\Codex\\量化炒股\\data\\etf\\raw\\510170_daily.parquet",
+      "sha256": "62254b67d4b1ce9f3a00eb28d0987a90b266ee21d6ca8c94227e75771c505233",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "provider_adjustment_effective": false,
+      "corporate_actions": [
+        {
+          "date": "2022-07-11",
+          "prior_close": 3.726,
+          "preclose": 0.921,
+          "ratio": 0.24718196457326894,
+          "kind": "share_count_change",
+          "corrected": true
+        }
+      ],
+      "cumulative_adjustment": 0.24718196457326894,
+      "remaining_breaks": 0,
+      "max_pct_discrepancy_bp": 0.004999999999999449,
+      "risk_warning_override": {
+        "raw_nonzero_rows": 195,
+        "first_raw_nonzero": "2026-01-05",
+        "note": "基金不存在风险警示；此字段为数据源填充缺陷，按 0 处理，原值保留在 is_st_raw。"
+      },
+      "previous_snapshot": null,
+      "downloaded_at": "2026-10-28T01:03:51.358676+00:00"
+    },
+    "159906": {
+      "symbol": "159906",
+      "name": "大成深证成长40ETF",
+      "path": "D:\\Codex\\量化炒股\\data\\etf\\raw\\159906_daily.parquet",
+      "sha256": "09474792c7f708552daced731c6994e372f3341c568b4a3100e205b5ff5f3cf5",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "provider_adjustment_effective": false,
+      "corporate_actions": [],
+      "cumulative_adjustment": 1.0,
+      "remaining_breaks": 0,
+      "max_pct_discrepancy_bp": 0.0050000000004435385,
+      "risk_warning_override": {
+        "raw_nonzero_rows": 195,
+        "first_raw_nonzero": "2026-01-05",
+        "note": "基金不存在风险警示；此字段为数据源填充缺陷，按 0 处理，原值保留在 is_st_raw。"
+      },
+      "previous_snapshot": null,
+      "downloaded_at": "2026-10-28T01:03:52.841898+00:00"
+    },
+    "510150": {
+      "symbol": "510150",
+      "name": "招商上证消费80ETF",
+      "path": "D:\\Codex\\量化炒股\\data\\etf\\raw\\510150_daily.parquet",
+      "sha256": "44e3b77a24ac77e4a6c869600cee3c0f2a3d5e12c378b4d7e5b4d1ffc0cbade4",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "provider_adjustment_effective": false,
+      "corporate_actions": [
+        {
+          "date": "2021-05-31",
+          "prior_close": 10.414,
+          "preclose": 0.863,
+          "ratio": 0.08286921451891685,
+          "kind": "share_count_change",
+          "corrected": true
+        }
+      ],
+      "cumulative_adjustment": 0.08286921451891685,
+      "remaining_breaks": 0,
+      "max_pct_discrepancy_bp": 0.004999999999999449,
+      "risk_warning_override": {
+        "raw_nonzero_rows": 195,
+        "first_raw_nonzero": "2026-01-05",
+        "note": "基金不存在风险警示；此字段为数据源填充缺陷，按 0 处理，原值保留在 is_st_raw。"
+      },
+      "previous_snapshot": null,
+      "downloaded_at": "2026-10-28T01:03:54.267188+00:00"
+    },
+    "510210": {
+      "symbol": "510210",
+      "name": "上证综指ETF",
+      "path": "D:\\Codex\\量化炒股\\data\\etf\\raw\\510210_daily.parquet",
+      "sha256": "27d735d354b1c956c882f029a28c1dddfb1f66e20c7a64fc3b35bf5b670abc5e",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "provider_adjustment_effective": false,
+      "corporate_actions": [
+        {
+          "date": "2021-01-25",
+          "prior_close": 5.019,
+          "preclose": 0.8111055030691297,
+          "ratio": 0.1990436341900777,
+          "kind": "share_count_change",
+          "corrected": true
+        },
+        {
+          "date": "2023-06-20",
+          "prior_close": 0.968,
+          "preclose": 0.7859360630339515,
+          "ratio": 0.9214876033057852,
+          "kind": "share_count_change",
+          "corrected": true
+        },
+        {
+          "date": "2023-08-23",
+          "prior_close": 0.87,
+          "preclose": 0.7665519897304235,
+          "ratio": 0.9586206896551723,
+          "kind": "share_count_change",
+          "corrected": true
+        },
+        {
+          "date": "2023-12-20",
+          "prior_close": 0.779,
+          "preclose": 0.716,
+          "ratio": 0.9191270860077021,
+          "kind": "share_count_change",
+          "corrected": true
+        }
+      ],
+      "cumulative_adjustment": 0.1616069940364873,
+      "remaining_breaks": 0,
+      "max_pct_discrepancy_bp": 0.004999999999999449,
+      "risk_warning_override": {
+        "raw_nonzero_rows": 195,
+        "first_raw_nonzero": "2026-01-05",
+        "note": "基金不存在风险警示；此字段为数据源填充缺陷，按 0 处理，原值保留在 is_st_raw。"
+      },
+      "previous_snapshot": null,
+      "downloaded_at": "2026-10-28T01:03:57.426118+00:00"
+    },
+    "510230": {
+      "symbol": "510230",
+      "name": "国泰上证180金融ETF",
+      "path": "D:\\Codex\\量化炒股\\data\\etf\\raw\\510230_daily.parquet",
+      "sha256": "2f63d6569bb149e7d508eb4b05baf1769c04ee2d1d49671d40f78db1f923ec63",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "provider_adjustment_effective": false,
+      "corporate_actions": [
+        {
+          "date": "2020-08-17",
+          "prior_close": 5.683,
+          "preclose": 1.1017238962859146,
+          "ratio": 0.20341368995248987,
+          "kind": "share_count_change",
+          "corrected": true
+        },
+        {
+          "date": "2025-06-24",
+          "prior_close": 1.427,
+          "preclose": 1.36,
+          "ratio": 0.9530483531885074,
+          "kind": "share_count_change",
+          "corrected": true
+        }
+      ],
+      "cumulative_adjustment": 0.19386308222521811,
+      "remaining_breaks": 0,
+      "max_pct_discrepancy_bp": 0.004989604989881491,
+      "risk_warning_override": {
+        "raw_nonzero_rows": 195,
+        "first_raw_nonzero": "2026-01-05",
+        "note": "基金不存在风险警示；此字段为数据源填充缺陷，按 0 处理，原值保留在 is_st_raw。"
+      },
+      "previous_snapshot": null,
+      "downloaded_at": "2026-10-28T01:04:00.003867+00:00"
+    },
+    "159908": {
+      "symbol": "159908",
+      "name": "博时创业板ETF",
+      "path": "D:\\Codex\\量化炒股\\data\\etf\\raw\\159908_daily.parquet",
+      "sha256": "8303974b43408991e566bdb89e856e9e7f9dbe5af0f41052313dfc48128c7c6f",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "provider_adjustment_effective": false,
+      "corporate_actions": [],
+      "cumulative_adjustment": 1.0,
+      "remaining_breaks": 0,
+      "max_pct_discrepancy_bp": 0.0049979765283425515,
+      "risk_warning_override": {
+        "raw_nonzero_rows": 195,
+        "first_raw_nonzero": "2026-01-05",
+        "note": "基金不存在风险警示；此字段为数据源填充缺陷，按 0 处理，原值保留在 is_st_raw。"
+      },
+      "previous_snapshot": null,
+      "downloaded_at": "2026-10-28T01:04:02.410076+00:00"
+    },
+    "159907": {
+      "symbol": "159907",
+      "name": "广发国证2000ETF",
+      "path": "D:\\Codex\\量化炒股\\data\\etf\\raw\\159907_daily.parquet",
+      "sha256": "046ae46921b8235efed838693606fc5a042b4d70d8222b5a35087fc5d5498b6f",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "provider_adjustment_effective": false,
+      "corporate_actions": [
+        {
+          "date": "2024-04-01",
+          "prior_close": 1.346,
+          "preclose": 0.673,
+          "ratio": 0.5,
+          "kind": "share_count_change",
+          "corrected": true
+        }
+      ],
+      "cumulative_adjustment": 0.5,
+      "remaining_breaks": 0,
+      "max_pct_discrepancy_bp": 0.004999999999999449,
+      "risk_warning_override": {
+        "raw_nonzero_rows": 195,
+        "first_raw_nonzero": "2026-01-05",
+        "note": "基金不存在风险警示；此字段为数据源填充缺陷，按 0 处理，原值保留在 is_st_raw。"
+      },
+      "previous_snapshot": null,
+      "downloaded_at": "2026-10-28T01:04:05.978788+00:00"
+    },
+    "510270": {
+      "symbol": "510270",
+      "name": "中银上证国企100ETF",
+      "path": "D:\\Codex\\量化炒股\\data\\etf\\raw\\510270_daily.parquet",
+      "sha256": "3d74d0c657e3a427792192262da52a9c5da6b7174a88140269b2e0a128e76193",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "provider_adjustment_effective": false,
+      "corporate_actions": [],
+      "cumulative_adjustment": 1.0,
+      "remaining_breaks": 0,
+      "max_pct_discrepancy_bp": 0.005000000000232596,
+      "risk_warning_override": {
+        "raw_nonzero_rows": 195,
+        "first_raw_nonzero": "2026-01-05",
+        "note": "基金不存在风险警示；此字段为数据源填充缺陷，按 0 处理，原值保留在 is_st_raw。"
+      },
+      "previous_snapshot": null,
+      "downloaded_at": "2026-10-28T01:04:12.743404+00:00"
+    },
+    "159909": {
+      "symbol": "159909",
+      "name": "招商深证TMT50ETF",
+      "path": "D:\\Codex\\量化炒股\\data\\etf\\raw\\159909_daily.parquet",
+      "sha256": "0c329c72f129bb3ec14e9b5c7d22f6461523e1c0b24db6d1b9fae1d120d76116",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "provider_adjustment_effective": false,
+      "corporate_actions": [
+        {
+          "date": "2021-03-11",
+          "prior_close": 6.874,
+          "preclose": 0.702,
+          "ratio": 0.10212394530113471,
+          "kind": "share_count_change",
+          "corrected": true
+        }
+      ],
+      "cumulative_adjustment": 0.10212394530113471,
+      "remaining_breaks": 0,
+      "max_pct_discrepancy_bp": 0.00500000000089873,
+      "risk_warning_override": {
+        "raw_nonzero_rows": 195,
+        "first_raw_nonzero": "2026-01-05",
+        "note": "基金不存在风险警示；此字段为数据源填充缺陷，按 0 处理，原值保留在 is_st_raw。"
+      },
+      "previous_snapshot": null,
+      "downloaded_at": "2026-10-28T01:04:14.973030+00:00"
+    },
+    "159910": {
+      "symbol": "159910",
+      "name": "嘉实深证基本面120ETF",
+      "path": "D:\\Codex\\量化炒股\\data\\etf\\raw\\159910_daily.parquet",
+      "sha256": "a1979cb2bd82053c1fb394d30a13361c9f2bb6e53686dd91d305f30788b62d71",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "provider_adjustment_effective": false,
+      "corporate_actions": [],
+      "cumulative_adjustment": 1.0,
+      "remaining_breaks": 0,
+      "max_pct_discrepancy_bp": 0.004997927890482146,
+      "risk_warning_override": {
+        "raw_nonzero_rows": 195,
+        "first_raw_nonzero": "2026-01-05",
+        "note": "基金不存在风险警示；此字段为数据源填充缺陷，按 0 处理，原值保留在 is_st_raw。"
+      },
+      "previous_snapshot": null,
+      "downloaded_at": "2026-10-28T01:04:17.442387+00:00"
+    },
+    "159916": {
+      "symbol": "159916",
+      "name": "建信深证基本面60ETF",
+      "path": "D:\\Codex\\量化炒股\\data\\etf\\raw\\159916_daily.parquet",
+      "sha256": "e612a58f88c130ba6b24987e0404ebdb281de37067b9bff720ac6a83610c0df7",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "provider_adjustment_effective": false,
+      "corporate_actions": [],
+      "cumulative_adjustment": 1.0,
+      "remaining_breaks": 0,
+      "max_pct_discrepancy_bp": 0.004999040858810755,
+      "risk_warning_override": {
+        "raw_nonzero_rows": 195,
+        "first_raw_nonzero": "2026-01-05",
+        "note": "基金不存在风险警示；此字段为数据源填充缺陷，按 0 处理，原值保留在 is_st_raw。"
+      },
+      "previous_snapshot": null,
+      "downloaded_at": "2026-10-28T01:04:22.532747+00:00"
+    },
+    "159913": {
+      "symbol": "159913",
+      "name": "交银深证300价值ETF",
+      "path": "D:\\Codex\\量化炒股\\data\\etf\\raw\\159913_daily.parquet",
+      "sha256": "3cdf63c01d6d8bbeea41a355ffa958181e4f3afca080772ef3915e494070b052",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "provider_adjustment_effective": false,
+      "corporate_actions": [],
+      "cumulative_adjustment": 1.0,
+      "remaining_breaks": 0,
+      "max_pct_discrepancy_bp": 0.004999999999999449,
+      "risk_warning_override": {
+        "raw_nonzero_rows": 195,
+        "first_raw_nonzero": "2026-01-05",
+        "note": "基金不存在风险警示；此字段为数据源填充缺陷，按 0 处理，原值保留在 is_st_raw。"
+      },
+      "previous_snapshot": null,
+      "downloaded_at": "2026-10-28T01:04:23.968196+00:00"
+    },
+    "510290": {
+      "symbol": "510290",
+      "name": "南方上证380ETF",
+      "path": "D:\\Codex\\量化炒股\\data\\etf\\raw\\510290_daily.parquet",
+      "sha256": "3ca69858aa2924d005b5f23dbd5ae3060bf29fe7825346372e324b4c662a9231",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "provider_adjustment_effective": false,
+      "corporate_actions": [],
+      "cumulative_adjustment": 1.0,
+      "remaining_breaks": 0,
+      "max_pct_discrepancy_bp": 0.0049974987500839285,
+      "risk_warning_override": {
+        "raw_nonzero_rows": 195,
+        "first_raw_nonzero": "2026-01-05",
+        "note": "基金不存在风险警示；此字段为数据源填充缺陷，按 0 处理，原值保留在 is_st_raw。"
+      },
+      "previous_snapshot": null,
+      "downloaded_at": "2026-10-28T01:04:25.826123+00:00"
+    },
+    "159912": {
+      "symbol": "159912",
+      "name": "汇添富深证300ETF",
+      "path": "D:\\Codex\\量化炒股\\data\\etf\\raw\\159912_daily.parquet",
+      "sha256": "f76a1801cec6e6371d259df10bb0c47045da05698cfc70f4f14ab1a0613eeb80",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "provider_adjustment_effective": false,
+      "corporate_actions": [],
+      "cumulative_adjustment": 1.0,
+      "remaining_breaks": 0,
+      "max_pct_discrepancy_bp": 0.004999999999999449,
+      "risk_warning_override": {
+        "raw_nonzero_rows": 195,
+        "first_raw_nonzero": "2026-01-05",
+        "note": "基金不存在风险警示；此字段为数据源填充缺陷，按 0 处理，原值保留在 is_st_raw。"
+      },
+      "previous_snapshot": null,
+      "downloaded_at": "2026-10-28T01:04:27.065213+00:00"
+    },
+    "159918": {
+      "symbol": "159918",
+      "name": "嘉实中创400ETF",
+      "path": "D:\\Codex\\量化炒股\\data\\etf\\raw\\159918_daily.parquet",
+      "sha256": "27e572b30e9065d119c108a73636572225931a793e6b53ee7c2dc7b19ef73208",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "provider_adjustment_effective": false,
+      "corporate_actions": [],
+      "cumulative_adjustment": 1.0,
+      "remaining_breaks": 0,
+      "max_pct_discrepancy_bp": 0.004999999998889226,
+      "risk_warning_override": {
+        "raw_nonzero_rows": 195,
+        "first_raw_nonzero": "2026-01-05",
+        "note": "基金不存在风险警示；此字段为数据源填充缺陷，按 0 处理，原值保留在 is_st_raw。"
+      },
+      "previous_snapshot": null,
+      "downloaded_at": "2026-10-28T01:04:28.847606+00:00"
+    },
+    "510410": {
+      "symbol": "510410",
+      "name": "博时上证自然资源ETF",
+      "path": "D:\\Codex\\量化炒股\\data\\etf\\raw\\510410_daily.parquet",
+      "sha256": "7af78ed79fa3386386d56a77a6603979882b6c86bafd51b08b58ffcdc70ab4f9",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "provider_adjustment_effective": false,
+      "corporate_actions": [],
+      "cumulative_adjustment": 1.0,
+      "remaining_breaks": 0,
+      "max_pct_discrepancy_bp": 0.004999999999999449,
+      "risk_warning_override": {
+        "raw_nonzero_rows": 195,
+        "first_raw_nonzero": "2026-01-05",
+        "note": "基金不存在风险警示；此字段为数据源填充缺陷，按 0 处理，原值保留在 is_st_raw。"
+      },
+      "previous_snapshot": null,
+      "downloaded_at": "2026-10-28T01:04:30.806767+00:00"
+    },
+    "510900": {
+      "symbol": "510900",
+      "name": "易方达恒生国企(QDII-ETF)",
+      "path": "D:\\Codex\\量化炒股\\data\\etf\\raw\\510900_daily.parquet",
+      "sha256": "3c090b7187e02395735e2bf0a061b29a2e244412d5f3149895ba92bec6c761ff",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "provider_adjustment_effective": false,
+      "corporate_actions": [],
+      "cumulative_adjustment": 1.0,
+      "remaining_breaks": 0,
+      "max_pct_discrepancy_bp": 0.004999999999777405,
+      "risk_warning_override": {
+        "raw_nonzero_rows": 195,
+        "first_raw_nonzero": "2026-01-05",
+        "note": "基金不存在风险警示；此字段为数据源填充缺陷，按 0 处理，原值保留在 is_st_raw。"
+      },
+      "previous_snapshot": null,
+      "downloaded_at": "2026-10-28T01:04:36.075570+00:00"
+    },
+    "511990": {
+      "symbol": "511990",
+      "name": "华宝添益A",
+      "path": "D:\\Codex\\量化炒股\\data\\etf\\raw\\511990_daily.parquet",
+      "sha256": "69ddc7faf858b8f06c0031b55643925b70f0de471f7d10811f16761492d55375",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "provider_adjustment_effective": false,
+      "corporate_actions": [],
+      "cumulative_adjustment": 1.0,
+      "remaining_breaks": 0,
+      "max_pct_discrepancy_bp": 0.004843094142933935,
+      "risk_warning_override": {
+        "raw_nonzero_rows": 195,
+        "first_raw_nonzero": "2026-01-05",
+        "note": "基金不存在风险警示；此字段为数据源填充缺陷，按 0 处理，原值保留在 is_st_raw。"
+      },
+      "previous_snapshot": null,
+      "downloaded_at": "2026-10-28T01:04:41.893261+00:00"
+    },
+    "159923": {
+      "symbol": "159923",
+      "name": "大成中证A100ETF",
+      "path": "D:\\Codex\\量化炒股\\data\\etf\\raw\\159923_daily.parquet",
+      "sha256": "a2793811d242cdf53ab877cdf00f8fcabcd6fab62296d616dbbec8d5a72bc910",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "provider_adjustment_effective": false,
+      "corporate_actions": [],
+      "cumulative_adjustment": 1.0,
+      "remaining_breaks": 0,
+      "max_pct_discrepancy_bp": 0.004997664641065436,
+      "risk_warning_override": {
+        "raw_nonzero_rows": 195,
+        "first_raw_nonzero": "2026-01-05",
+        "note": "基金不存在风险警示；此字段为数据源填充缺陷，按 0 处理，原值保留在 is_st_raw。"
+      },
+      "previous_snapshot": null,
+      "downloaded_at": "2026-10-28T01:04:46.886258+00:00"
+    },
+    "510500": {
+      "symbol": "510500",
+      "name": "南方中证500ETF",
+      "path": "D:\\Codex\\量化炒股\\data\\etf\\raw\\510500_daily.parquet",
+      "sha256": "96b03757dd33af31bd678702e4eb50b592aa090aa71008ddeb805f2349338eec",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "provider_adjustment_effective": false,
+      "corporate_actions": [
+        {
+          "date": "2022-08-29",
+          "prior_close": 7.22,
+          "preclose": 5.995769848651774,
+          "ratio": 0.8731301939058173,
+          "kind": "share_count_change",
+          "corrected": true
+        },
+        {
+          "date": "2024-05-17",
+          "prior_close": 5.513,
+          "preclose": 5.243445300700702,
+          "ratio": 0.9842191184473064,
+          "kind": "share_count_change",
+          "corrected": true
+        },
+        {
+          "date": "2025-01-16",
+          "prior_close": 5.61,
+          "preclose": 5.421254724830619,
+          "ratio": 0.9837789661319073,
+          "kind": "share_count_change",
+          "corrected": true
+        },
+        {
+          "date": "2026-01-16",
+          "prior_close": 8.339,
+          "preclose": 8.130408653274692,
+          "ratio": 0.9925650557620816,
+          "kind": "small_mismatch_not_corrected",
+          "corrected": false
+        },
+        {
+          "date": "2026-07-15",
+          "prior_close": 8.413,
+          "preclose": 8.264,
+          "ratio": 0.9822893141566622,
+          "kind": "share_count_change",
+          "corrected": true
+        }
+      ],
+      "cumulative_adjustment": 0.8304390372093868,
+      "remaining_breaks": 1,
+      "max_pct_discrepancy_bp": 0.004999999999988347,
+      "risk_warning_override": {
+        "raw_nonzero_rows": 195,
+        "first_raw_nonzero": "2026-01-05",
+        "note": "基金不存在风险警示；此字段为数据源填充缺陷，按 0 处理，原值保留在 is_st_raw。"
+      },
+      "previous_snapshot": null,
+      "downloaded_at": "2026-10-28T01:04:50.104464+00:00"
+    },
+    "511010": {
+      "symbol": "511010",
+      "name": "国泰上证5年期国债ETF",
+      "path": "D:\\Codex\\量化炒股\\data\\etf\\raw\\511010_daily.parquet",
+      "sha256": "d57958cd7f434deaa8459093f361693df3cf3b2a9b5244fc0b3c39d242dd15c1",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "provider_adjustment_effective": false,
+      "corporate_actions": [
+        {
+          "date": "2025-09-23",
+          "prior_close": 141.497,
+          "preclose": 140.047,
+          "ratio": 0.9897524329137719,
+          "kind": "share_count_change",
+          "corrected": true
+        },
+        {
+          "date": "2025-12-26",
+          "prior_close": 140.847,
+          "preclose": 140.193,
+          "ratio": 0.9953566636137086,
+          "kind": "small_mismatch_not_corrected",
+          "corrected": false
+        },
+        {
+          "date": "2026-03-25",
+          "prior_close": 140.764,
+          "preclose": 140.193,
+          "ratio": 0.9959435651160808,
+          "kind": "small_mismatch_not_corrected",
+          "corrected": false
+        },
+        {
+          "date": "2026-06-25",
+          "prior_close": 141.433,
+          "preclose": 140.619,
+          "ratio": 0.9942446246632681,
+          "kind": "small_mismatch_not_corrected",
+          "corrected": false
+        },
+        {
+          "date": "2026-09-18",
+          "prior_close": 141.25,
+          "preclose": 140.63,
+          "ratio": 0.9956106194690265,
+          "kind": "small_mismatch_not_corrected",
+          "corrected": false
+        }
+      ],
+      "cumulative_adjustment": 0.9897524329137719,
+      "remaining_breaks": 4,
+      "max_pct_discrepancy_bp": 0.004998582913905668,
+      "risk_warning_override": {
+        "raw_nonzero_rows": 195,
+        "first_raw_nonzero": "2026-01-05",
+        "note": "基金不存在风险警示；此字段为数据源填充缺陷，按 0 处理，原值保留在 is_st_raw。"
+      },
+      "previous_snapshot": null,
+      "downloaded_at": "2026-10-28T01:04:51.792774+00:00"
+    },
+    "511880": {
+      "symbol": "511880",
+      "name": "银华日利A",
+      "path": "D:\\Codex\\量化炒股\\data\\etf\\raw\\511880_daily.parquet",
+      "sha256": "0056cbe88b493210cc6d0970103c50e9cba0092c4dd5b05a1b6afdffb1b3a9c6",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "provider_adjustment_effective": false,
+      "corporate_actions": [
+        {
+          "date": "2020-12-31",
+          "prior_close": 102.098,
+          "preclose": 92.13545909128331,
+          "ratio": 0.9802640600207644,
+          "kind": "share_count_change",
+          "corrected": true
+        },
+        {
+          "date": "2021-12-31",
+          "prior_close": 102.216,
+          "preclose": 94.0990786294837,
+          "ratio": 0.9790443766142287,
+          "kind": "share_count_change",
+          "corrected": true
+        },
+        {
+          "date": "2022-12-30",
+          "prior_close": 101.729,
+          "preclose": 95.6552668015543,
+          "ratio": 0.983121823668767,
+          "kind": "share_count_change",
+          "corrected": true
+        },
+        {
+          "date": "2023-12-29",
+          "prior_close": 101.809,
+          "preclose": 97.37398569971046,
+          "ratio": 0.982486813543007,
+          "kind": "share_count_change",
+          "corrected": true
+        },
+        {
+          "date": "2024-12-31",
+          "prior_close": 101.613,
+          "preclose": 98.9189091726619,
+          "ratio": 0.9847263637526695,
+          "kind": "share_count_change",
+          "corrected": true
+        },
+        {
+          "date": "2025-12-31",
+          "prior_close": 101.192,
+          "preclose": 100.037,
+          "ratio": 0.9885860542335364,
+          "kind": "share_count_change",
+          "corrected": true
+        }
+      ],
+      "cumulative_adjustment": 0.9024217819279841,
+      "remaining_breaks": 0,
+      "max_pct_discrepancy_bp": 0.004998675313897145,
+      "risk_warning_override": {
+        "raw_nonzero_rows": 195,
+        "first_raw_nonzero": "2026-01-05",
+        "note": "基金不存在风险警示；此字段为数据源填充缺陷，按 0 处理，原值保留在 is_st_raw。"
+      },
+      "previous_snapshot": null,
+      "downloaded_at": "2026-10-28T01:04:52.470675+00:00"
+    },
+    "510630": {
+      "symbol": "510630",
+      "name": "华夏消费ETF",
+      "path": "D:\\Codex\\量化炒股\\data\\etf\\raw\\510630_daily.parquet",
+      "sha256": "80a050f3ef6c811082be51598ff45f4e097a14d78eef2877d93fd7a231b8b13d",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "provider_adjustment_effective": false,
+      "corporate_actions": [
+        {
+          "date": "2021-04-26",
+          "prior_close": 5.659,
+          "preclose": 1.433,
+          "ratio": 0.25322495140484186,
+          "kind": "share_count_change",
+          "corrected": true
+        }
+      ],
+      "cumulative_adjustment": 0.25322495140484186,
+      "remaining_breaks": 0,
+      "max_pct_discrepancy_bp": 0.004995571301069646,
+      "risk_warning_override": {
+        "raw_nonzero_rows": 195,
+        "first_raw_nonzero": "2026-01-05",
+        "note": "基金不存在风险警示；此字段为数据源填充缺陷，按 0 处理，原值保留在 is_st_raw。"
+      },
+      "previous_snapshot": null,
+      "downloaded_at": "2026-10-28T01:04:53.844024+00:00"
+    },
+    "510660": {
+      "symbol": "510660",
+      "name": "华夏医药ETF",
+      "path": "D:\\Codex\\量化炒股\\data\\etf\\raw\\510660_daily.parquet",
+      "sha256": "e2429197a2c858fc6c1ca4f66ac62904f09195a515703ccd5bb631f15170e1b1",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "provider_adjustment_effective": false,
+      "corporate_actions": [],
+      "cumulative_adjustment": 1.0,
+      "remaining_breaks": 0,
+      "max_pct_discrepancy_bp": 0.004999999999522053,
+      "risk_warning_override": {
+        "raw_nonzero_rows": 195,
+        "first_raw_nonzero": "2026-01-05",
+        "note": "基金不存在风险警示；此字段为数据源填充缺陷，按 0 处理，原值保留在 is_st_raw。"
+      },
+      "previous_snapshot": null,
+      "downloaded_at": "2026-10-28T01:04:55.923199+00:00"
+    },
+    "510650": {
+      "symbol": "510650",
+      "name": "上证金融地产发起式ETF",
+      "path": "D:\\Codex\\量化炒股\\data\\etf\\raw\\510650_daily.parquet",
+      "sha256": "5ea5ce378af34edfdc6449a96e286a29b917de3fab45576f21c683f1c9bd2a4e",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "provider_adjustment_effective": false,
+      "corporate_actions": [],
+      "cumulative_adjustment": 1.0,
+      "remaining_breaks": 0,
+      "max_pct_discrepancy_bp": 0.004999999999999449,
+      "risk_warning_override": {
+        "raw_nonzero_rows": 195,
+        "first_raw_nonzero": "2026-01-05",
+        "note": "基金不存在风险警示；此字段为数据源填充缺陷，按 0 处理，原值保留在 is_st_raw。"
+      },
+      "previous_snapshot": null,
+      "downloaded_at": "2026-10-28T01:04:58.630472+00:00"
+    },
+    "513100": {
+      "symbol": "513100",
+      "name": "国泰纳斯达克100(QDII-ETF)",
+      "path": "D:\\Codex\\量化炒股\\data\\etf\\raw\\513100_daily.parquet",
+      "sha256": "7a00a1191b2d829d839d4924f99a0a3a1604aca4dc3ba01e34e9d7b8e97d5a9f",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "provider_adjustment_effective": false,
+      "corporate_actions": [
+        {
+          "date": "2022-01-14",
+          "prior_close": 5.192,
+          "preclose": 1.038,
+          "ratio": 0.19992295839753466,
+          "kind": "share_count_change",
+          "corrected": true
+        }
+      ],
+      "cumulative_adjustment": 0.19992295839753466,
+      "remaining_breaks": 0,
+      "max_pct_discrepancy_bp": 0.004990870359627975,
+      "risk_warning_override": {
+        "raw_nonzero_rows": 195,
+        "first_raw_nonzero": "2026-01-05",
+        "note": "基金不存在风险警示；此字段为数据源填充缺陷，按 0 处理，原值保留在 is_st_raw。"
+      },
+      "previous_snapshot": null,
+      "downloaded_at": "2026-10-28T01:04:59.863865+00:00"
+    },
+    "159929": {
+      "symbol": "159929",
+      "name": "汇添富中证医药卫生ETF",
+      "path": "D:\\Codex\\量化炒股\\data\\etf\\raw\\159929_daily.parquet",
+      "sha256": "c4f09a35dc1f078654e19b5312898c90373f50b70334d25a7fd47ed4eef363c0",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "provider_adjustment_effective": false,
+      "corporate_actions": [],
+      "cumulative_adjustment": 1.0,
+      "remaining_breaks": 0,
+      "max_pct_discrepancy_bp": 0.0050000000004435385,
+      "risk_warning_override": {
+        "raw_nonzero_rows": 195,
+        "first_raw_nonzero": "2026-01-05",
+        "note": "基金不存在风险警示；此字段为数据源填充缺陷，按 0 处理，原值保留在 is_st_raw。"
+      },
+      "previous_snapshot": null,
+      "downloaded_at": "2026-10-28T01:05:01.755489+00:00"
+    },
+    "159928": {
+      "symbol": "159928",
+      "name": "汇添富中证主要消费ETF",
+      "path": "D:\\Codex\\量化炒股\\data\\etf\\raw\\159928_daily.parquet",
+      "sha256": "c3fa82ac00fdc4fe34f23354b9e2de2847d8ab85d150a9c0127765a5f043ac4b",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "provider_adjustment_effective": false,
+      "corporate_actions": [
+        {
+          "date": "2021-06-25",
+          "prior_close": 4.94,
+          "preclose": 1.235,
+          "ratio": 0.25,
+          "kind": "share_count_change",
+          "corrected": true
+        }
+      ],
+      "cumulative_adjustment": 0.25,
+      "remaining_breaks": 0,
+      "max_pct_discrepancy_bp": 0.004999999999999449,
+      "risk_warning_override": {
+        "raw_nonzero_rows": 195,
+        "first_raw_nonzero": "2026-01-05",
+        "note": "基金不存在风险警示；此字段为数据源填充缺陷，按 0 处理，原值保留在 is_st_raw。"
+      },
+      "previous_snapshot": null,
+      "downloaded_at": "2026-10-28T01:05:04.494738+00:00"
+    },
+    "159931": {
+      "symbol": "159931",
+      "name": "汇添富中证金融地产ETF",
+      "path": "D:\\Codex\\量化炒股\\data\\etf\\raw\\159931_daily.parquet",
+      "sha256": "4dc8da88cc1bf298e8c56f71913fbe7e958abd99389a7e85e69aec92da998f9d",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "provider_adjustment_effective": false,
+      "corporate_actions": [],
+      "cumulative_adjustment": 1.0,
+      "remaining_breaks": 0,
+      "max_pct_discrepancy_bp": 0.004999999998678284,
+      "risk_warning_override": {
+        "raw_nonzero_rows": 195,
+        "first_raw_nonzero": "2026-01-05",
+        "note": "基金不存在风险警示；此字段为数据源填充缺陷，按 0 处理，原值保留在 is_st_raw。"
+      },
+      "previous_snapshot": null,
+      "downloaded_at": "2026-10-28T01:05:06.017547+00:00"
+    },
+    "159930": {
+      "symbol": "159930",
+      "name": "汇添富中证能源ETF",
+      "path": "D:\\Codex\\量化炒股\\data\\etf\\raw\\159930_daily.parquet",
+      "sha256": "bbe646fb52746c9570f1cb4e8b7d3ffef291d098cbd16da2312057d56ea81828",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "provider_adjustment_effective": false,
+      "corporate_actions": [],
+      "cumulative_adjustment": 1.0,
+      "remaining_breaks": 0,
+      "max_pct_discrepancy_bp": 0.004999999999988347,
+      "risk_warning_override": {
+        "raw_nonzero_rows": 195,
+        "first_raw_nonzero": "2026-01-05",
+        "note": "基金不存在风险警示；此字段为数据源填充缺陷，按 0 处理，原值保留在 is_st_raw。"
+      },
+      "previous_snapshot": null,
+      "downloaded_at": "2026-10-28T01:05:07.139931+00:00"
+    },
+    "159933": {
+      "symbol": "159933",
+      "name": "国投瑞银金融地产ETF",
+      "path": "D:\\Codex\\量化炒股\\data\\etf\\raw\\159933_daily.parquet",
+      "sha256": "57fd747f7750d149c94855b830710d885208f76747bb801babb7171ba278ade2",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "provider_adjustment_effective": false,
+      "corporate_actions": [],
+      "cumulative_adjustment": 1.0,
+      "remaining_breaks": 0,
+      "max_pct_discrepancy_bp": 0.004993564993947819,
+      "risk_warning_override": {
+        "raw_nonzero_rows": 195,
+        "first_raw_nonzero": "2026-01-05",
+        "note": "基金不存在风险警示；此字段为数据源填充缺陷，按 0 处理，原值保留在 is_st_raw。"
+      },
+      "previous_snapshot": null,
+      "downloaded_at": "2026-10-28T01:05:12.796444+00:00"
+    },
+    "512010": {
+      "symbol": "512010",
+      "name": "易方达沪深300医药ETF",
+      "path": "D:\\Codex\\量化炒股\\data\\etf\\raw\\512010_daily.parquet",
+      "sha256": "5e0dd90f0c87a6d8d958e6004848a277713288da12318dfb898d83b527745065",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "provider_adjustment_effective": false,
+      "corporate_actions": [
+        {
+          "date": "2021-06-28",
+          "prior_close": 3.206,
+          "preclose": 0.821,
+          "ratio": 0.2560823456019962,
+          "kind": "share_count_change",
+          "corrected": true
+        }
+      ],
+      "cumulative_adjustment": 0.2560823456019962,
+      "remaining_breaks": 0,
+      "max_pct_discrepancy_bp": 0.004999999999988347,
+      "risk_warning_override": {
+        "raw_nonzero_rows": 195,
+        "first_raw_nonzero": "2026-01-05",
+        "note": "基金不存在风险警示；此字段为数据源填充缺陷，按 0 处理，原值保留在 is_st_raw。"
+      },
+      "previous_snapshot": null,
+      "downloaded_at": "2026-10-28T01:05:15.315589+00:00"
+    },
+    "512120": {
+      "symbol": "512120",
+      "name": "华安中证细分医药ETF",
+      "path": "D:\\Codex\\量化炒股\\data\\etf\\raw\\512120_daily.parquet",
+      "sha256": "5d63b7752e6dbe3672d2f28ff126194ddc6a8431488557ca37781099690b0d53",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "provider_adjustment_effective": false,
+      "corporate_actions": [
+        {
+          "date": "2022-03-28",
+          "prior_close": 1.851,
+          "preclose": 0.598,
+          "ratio": 0.3230686115613182,
+          "kind": "share_count_change",
+          "corrected": true
+        }
+      ],
+      "cumulative_adjustment": 0.3230686115613182,
+      "remaining_breaks": 0,
+      "max_pct_discrepancy_bp": 0.004999999999999449,
+      "risk_warning_override": {
+        "raw_nonzero_rows": 195,
+        "first_raw_nonzero": "2026-01-05",
+        "note": "基金不存在风险警示；此字段为数据源填充缺陷，按 0 处理，原值保留在 is_st_raw。"
+      },
+      "previous_snapshot": null,
+      "downloaded_at": "2026-10-28T01:05:18.127116+00:00"
+    },
+    "513500": {
+      "symbol": "513500",
+      "name": "博时标普500ETF(QDII)",
+      "path": "D:\\Codex\\量化炒股\\data\\etf\\raw\\513500_daily.parquet",
+      "sha256": "a17db9563c95fdaea409fee2d3ad1877860403f086f881176f0895e90605a8d5",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "provider_adjustment_effective": false,
+      "corporate_actions": [
+        {
+          "date": "2022-03-30",
+          "prior_close": 2.735,
+          "preclose": 1.378,
+          "ratio": 0.5038391224862888,
+          "kind": "share_count_change",
+          "corrected": true
+        }
+      ],
+      "cumulative_adjustment": 0.5038391224862888,
+      "remaining_breaks": 0,
+      "max_pct_discrepancy_bp": 0.004997501250594838,
+      "risk_warning_override": {
+        "raw_nonzero_rows": 195,
+        "first_raw_nonzero": "2026-01-05",
+        "note": "基金不存在风险警示；此字段为数据源填充缺陷，按 0 处理，原值保留在 is_st_raw。"
+      },
+      "previous_snapshot": null,
+      "downloaded_at": "2026-10-28T01:05:19.236518+00:00"
+    },
+    "159936": {
+      "symbol": "159936",
+      "name": "广发中证全指可选消费ETF",
+      "path": "D:\\Codex\\量化炒股\\data\\etf\\raw\\159936_daily.parquet",
+      "sha256": "e843410e78dc78ac4ca2d1aaddcabcd3c9e8fbcb1c0164ecfd83a9d0bbc0d12c",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "provider_adjustment_effective": false,
+      "corporate_actions": [],
+      "cumulative_adjustment": 1.0,
+      "remaining_breaks": 0,
+      "max_pct_discrepancy_bp": 0.0049974987500839285,
+      "risk_warning_override": {
+        "raw_nonzero_rows": 195,
+        "first_raw_nonzero": "2026-01-05",
+        "note": "基金不存在风险警示；此字段为数据源填充缺陷，按 0 处理，原值保留在 is_st_raw。"
+      },
+      "previous_snapshot": null,
+      "downloaded_at": "2026-10-28T01:05:21.552827+00:00"
+    },
+    "512070": {
+      "symbol": "512070",
+      "name": "易方达沪深300非银ETF",
+      "path": "D:\\Codex\\量化炒股\\data\\etf\\raw\\512070_daily.parquet",
+      "sha256": "9f1ce112a45080e0cec74f4741a433351a21882fce37a9f7a726761510c884ab",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "provider_adjustment_effective": false,
+      "corporate_actions": [
+        {
+          "date": "2021-09-13",
+          "prior_close": 2.318,
+          "preclose": 0.781,
+          "ratio": 0.3369283865401208,
+          "kind": "share_count_change",
+          "corrected": true
+        }
+      ],
+      "cumulative_adjustment": 0.3369283865401208,
+      "remaining_breaks": 0,
+      "max_pct_discrepancy_bp": 0.0050000000004435385,
+      "risk_warning_override": {
+        "raw_nonzero_rows": 195,
+        "first_raw_nonzero": "2026-01-05",
+        "note": "基金不存在风险警示；此字段为数据源填充缺陷，按 0 处理，原值保留在 is_st_raw。"
+      },
+      "previous_snapshot": null,
+      "downloaded_at": "2026-10-28T01:05:23.969724+00:00"
+    },
+    "512220": {
+      "symbol": "512220",
+      "name": "景顺长城中证科技传媒通信150ETF",
+      "path": "D:\\Codex\\量化炒股\\data\\etf\\raw\\512220_daily.parquet",
+      "sha256": "05ea82e01d4c2f1f3575bc1e40a66a8b4dcae6e426f4fb1d25a8f539895f7006",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "provider_adjustment_effective": false,
+      "corporate_actions": [],
+      "cumulative_adjustment": 1.0,
+      "remaining_breaks": 0,
+      "max_pct_discrepancy_bp": 0.0049938949939168364,
+      "risk_warning_override": {
+        "raw_nonzero_rows": 195,
+        "first_raw_nonzero": "2026-01-05",
+        "note": "基金不存在风险警示；此字段为数据源填充缺陷，按 0 处理，原值保留在 is_st_raw。"
+      },
+      "previous_snapshot": null,
+      "downloaded_at": "2026-10-28T01:05:26.643440+00:00"
+    },
+    "159003": {
+      "symbol": "159003",
+      "name": "招商保证金快线A",
+      "path": "D:\\Codex\\量化炒股\\data\\etf\\raw\\159003_daily.parquet",
+      "sha256": "1d6bd800bae3e1e82841c4a8e764c888929c1ced7f034b8c0f61fbb640af9d4a",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "provider_adjustment_effective": false,
+      "corporate_actions": [],
+      "cumulative_adjustment": 1.0,
+      "remaining_breaks": 0,
+      "max_pct_discrepancy_bp": 0.00412809607214723,
+      "risk_warning_override": {
+        "raw_nonzero_rows": 195,
+        "first_raw_nonzero": "2026-01-05",
+        "note": "基金不存在风险警示；此字段为数据源填充缺陷，按 0 处理，原值保留在 is_st_raw。"
+      },
+      "previous_snapshot": null,
+      "downloaded_at": "2026-10-28T01:05:27.438265+00:00"
+    },
+    "159001": {
+      "symbol": "159001",
+      "name": "易方达保证金货币A",
+      "path": "D:\\Codex\\量化炒股\\data\\etf\\raw\\159001_daily.parquet",
+      "sha256": "aa91d58fe0f294c297bcfdf205652ce12d58387b8950993895dcc9dba897a290",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "provider_adjustment_effective": false,
+      "corporate_actions": [],
+      "cumulative_adjustment": 1.0,
+      "remaining_breaks": 0,
+      "max_pct_discrepancy_bp": 0.0013448607098971027,
+      "risk_warning_override": {
+        "raw_nonzero_rows": 195,
+        "first_raw_nonzero": "2026-01-05",
+        "note": "基金不存在风险警示；此字段为数据源填充缺陷，按 0 处理，原值保留在 is_st_raw。"
+      },
+      "previous_snapshot": null,
+      "downloaded_at": "2026-10-28T01:05:30.725768+00:00"
+    },
+    "511800": {
+      "symbol": "511800",
+      "name": "易方达货币E",
+      "path": "D:\\Codex\\量化炒股\\data\\etf\\raw\\511800_daily.parquet",
+      "sha256": "0010a2f360e74bbccba8b4ddcd104d50a1aa0818ef6a4b6e2a5afad287b94eae",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "provider_adjustment_effective": false,
+      "corporate_actions": [],
+      "cumulative_adjustment": 1.0,
+      "remaining_breaks": 0,
+      "max_pct_discrepancy_bp": 0.004675791786330069,
+      "risk_warning_override": {
+        "raw_nonzero_rows": 195,
+        "first_raw_nonzero": "2026-01-05",
+        "note": "基金不存在风险警示；此字段为数据源填充缺陷，按 0 处理，原值保留在 is_st_raw。"
+      },
+      "previous_snapshot": null,
+      "downloaded_at": "2026-10-28T01:05:35.059657+00:00"
+    },
+    "511860": {
+      "symbol": "511860",
+      "name": "博时保证金货币ETFA",
+      "path": "D:\\Codex\\量化炒股\\data\\etf\\raw\\511860_daily.parquet",
+      "sha256": "02e26ef272156b31f8ac31d876c804b9a22507a2c0aa996f113202be9cf93e80",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "provider_adjustment_effective": false,
+      "corporate_actions": [],
+      "cumulative_adjustment": 1.0,
+      "remaining_breaks": 0,
+      "max_pct_discrepancy_bp": 0.004811085135852933,
+      "risk_warning_override": {
+        "raw_nonzero_rows": 195,
+        "first_raw_nonzero": "2026-01-05",
+        "note": "基金不存在风险警示；此字段为数据源填充缺陷，按 0 处理，原值保留在 is_st_raw。"
+      },
+      "previous_snapshot": null,
+      "downloaded_at": "2026-10-28T01:05:35.957977+00:00"
+    },
+    "511220": {
+      "symbol": "511220",
+      "name": "海富通上证城投债ETF",
+      "path": "D:\\Codex\\量化炒股\\data\\etf\\raw\\511220_daily.parquet",
+      "sha256": "1c01c6e484ad6ace8da87d340b3e66e7a085457a072e9450e7373f369fef948f",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "provider_adjustment_effective": false,
+      "corporate_actions": [
+        {
+          "date": "2020-03-23",
+          "prior_close": 98.578,
+          "preclose": 8.931389696672598,
+          "ratio": 0.9923918115603887,
+          "kind": "small_mismatch_not_corrected",
+          "corrected": false
+        },
+        {
+          "date": "2020-06-22",
+          "prior_close": 97.951,
+          "preclose": 8.860452032667256,
+          "ratio": 0.9908117323968108,
+          "kind": "small_mismatch_not_corrected",
+          "corrected": false
+        },
+        {
+          "date": "2020-09-22",
+          "prior_close": 96.894,
+          "preclose": 8.763951246497827,
+          "ratio": 0.9907114991640349,
+          "kind": "small_mismatch_not_corrected",
+          "corrected": false
+        },
+        {
+          "date": "2020-12-18",
+          "prior_close": 95.784,
+          "preclose": 8.662611726490198,
+          "ratio": 0.9906038586820345,
+          "kind": "small_mismatch_not_corrected",
+          "corrected": false
+        },
+        {
+          "date": "2021-03-17",
+          "prior_close": 96.3,
+          "preclose": 8.79188808714858,
+          "ratio": 0.9896157840083074,
+          "kind": "share_count_change",
+          "corrected": true
+        },
+        {
+          "date": "2021-06-25",
+          "prior_close": 97.048,
+          "preclose": 8.953149581129015,
+          "ratio": 0.9896958206248454,
+          "kind": "share_count_change",
+          "corrected": true
+        },
+        {
+          "date": "2021-09-17",
+          "prior_close": 97.6,
+          "preclose": 9.097819830899049,
+          "ratio": 0.9897540983606558,
+          "kind": "share_count_change",
+          "corrected": true
+        },
+        {
+          "date": "2021-12-28",
+          "prior_close": 97.507,
+          "preclose": 9.18324138976681,
+          "ratio": 0.9897443260483862,
+          "kind": "share_count_change",
+          "corrected": true
+        },
+        {
+          "date": "2022-03-18",
+          "prior_close": 98.458,
+          "preclose": 9.36889117632566,
+          "ratio": 0.9898433849966484,
+          "kind": "share_count_change",
+          "corrected": true
+        },
+        {
+          "date": "2022-06-27",
+          "prior_close": 99.377,
+          "preclose": 9.55336964056019,
+          "ratio": 0.9899373094377975,
+          "kind": "share_count_change",
+          "corrected": true
+        },
+        {
+          "date": "2022-09-21",
+          "prior_close": 99.131,
+          "preclose": 9.568324547953653,
+          "ratio": 0.9939474029314745,
+          "kind": "small_mismatch_not_corrected",
+          "corrected": false
+        },
+        {
+          "date": "2022-12-16",
+          "prior_close": 96.758,
+          "preclose": 9.323316552150429,
+          "ratio": 0.9922487029496269,
+          "kind": "small_mismatch_not_corrected",
+          "corrected": false
+        },
+        {
+          "date": "2023-01-16",
+          "prior_close": 95.318,
+          "preclose": 9.256310798244675,
+          "ratio": 0.100002098239577,
+          "kind": "share_count_change",
+          "corrected": true
+        },
+        {
+          "date": "2023-03-27",
+          "prior_close": 9.669,
+          "preclose": 9.338852386353235,
+          "ratio": 0.9946219877960493,
+          "kind": "small_mismatch_not_corrected",
+          "corrected": false
+        },
+        {
+          "date": "2023-06-21",
+          "prior_close": 9.876,
+          "preclose": 9.547634050392535,
+          "ratio": 0.9955447549615231,
+          "kind": "small_mismatch_not_corrected",
+          "corrected": false
+        },
+        {
+          "date": "2024-04-11",
+          "prior_close": 10.231,
+          "preclose": 9.87197393778382,
+          "ratio": 0.9936467598475223,
+          "kind": "small_mismatch_not_corrected",
+          "corrected": false
+        },
+        {
+          "date": "2024-09-26",
+          "prior_close": 10.325,
+          "preclose": 9.92926751070623,
+          "ratio": 0.9903147699757869,
+          "kind": "small_mismatch_not_corrected",
+          "corrected": false
+        },
+        {
+          "date": "2025-03-14",
+          "prior_close": 10.299,
+          "preclose": 10.001127246236036,
+          "ratio": 0.9854354791727352,
+          "kind": "share_count_change",
+          "corrected": true
+        },
+        {
+          "date": "2025-09-18",
+          "prior_close": 10.295,
+          "preclose": 10.145,
+          "ratio": 0.985429820301117,
+          "kind": "share_count_change",
+          "corrected": true
+        }
+      ],
+      "cumulative_adjustment": 0.0912968648717402,
+      "remaining_breaks": 10,
+      "max_pct_discrepancy_bp": 0.004991717822164232,
+      "risk_warning_override": {
+        "raw_nonzero_rows": 195,
+        "first_raw_nonzero": "2026-01-05",
+        "note": "基金不存在风险警示；此字段为数据源填充缺陷，按 0 处理，原值保留在 is_st_raw。"
+      },
+      "previous_snapshot": null,
+      "downloaded_at": "2026-10-28T01:05:39.120210+00:00"
+    },
+    "511810": {
+      "symbol": "511810",
+      "name": "南方理财金交易型货币H",
+      "path": "D:\\Codex\\量化炒股\\data\\etf\\raw\\511810_daily.parquet",
+      "sha256": "952ca796d7cd1086c0958c2608da88ed7fab8bf4f74ec264b42eb9116ff6bfd7",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "provider_adjustment_effective": false,
+      "corporate_actions": [],
+      "cumulative_adjustment": 1.0,
+      "remaining_breaks": 0,
+      "max_pct_discrepancy_bp": 0.004644284571671264,
+      "risk_warning_override": {
+        "raw_nonzero_rows": 195,
+        "first_raw_nonzero": "2026-01-05",
+        "note": "基金不存在风险警示；此字段为数据源填充缺陷，按 0 处理，原值保留在 is_st_raw。"
+      },
+      "previous_snapshot": null,
+      "downloaded_at": "2026-10-28T01:05:41.414467+00:00"
+    },
+    "159938": {
+      "symbol": "159938",
+      "name": "广发中证全指医药卫生ETF",
+      "path": "D:\\Codex\\量化炒股\\data\\etf\\raw\\159938_daily.parquet",
+      "sha256": "d54bd7bc8b19f5192cb57af3e3ac047075124a4e567ed709f96a8f7585dfeefb",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "provider_adjustment_effective": false,
+      "corporate_actions": [
+        {
+          "date": "2022-05-30",
+          "prior_close": 1.51,
+          "preclose": 0.755,
+          "ratio": 0.5,
+          "kind": "share_count_change",
+          "corrected": true
+        }
+      ],
+      "cumulative_adjustment": 0.5,
+      "remaining_breaks": 0,
+      "max_pct_discrepancy_bp": 0.004992503748452171,
+      "risk_warning_override": {
+        "raw_nonzero_rows": 195,
+        "first_raw_nonzero": "2026-01-05",
+        "note": "基金不存在风险警示；此字段为数据源填充缺陷，按 0 处理，原值保留在 is_st_raw。"
+      },
+      "previous_snapshot": null,
+      "downloaded_at": "2026-10-28T01:05:43.782807+00:00"
+    },
+    "513600": {
+      "symbol": "513600",
+      "name": "南方恒指ETF",
+      "path": "D:\\Codex\\量化炒股\\data\\etf\\raw\\513600_daily.parquet",
+      "sha256": "1bf5b902124c9f683b16198dec6fb185604ab2517c8952e97d45e3162f64d916",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "provider_adjustment_effective": false,
+      "corporate_actions": [
+        {
+          "date": "2024-09-18",
+          "prior_close": 1.996,
+          "preclose": 1.9549407532797294,
+          "ratio": 0.9894789579158317,
+          "kind": "share_count_change",
+          "corrected": true
+        },
+        {
+          "date": "2024-10-21",
+          "prior_close": 2.363,
+          "preclose": 2.339,
+          "ratio": 0.9898434193821414,
+          "kind": "share_count_change",
+          "corrected": true
+        }
+      ],
+      "cumulative_adjustment": 0.9794292351100848,
+      "remaining_breaks": 0,
+      "max_pct_discrepancy_bp": 0.004990791896730684,
+      "risk_warning_override": {
+        "raw_nonzero_rows": 195,
+        "first_raw_nonzero": "2026-01-05",
+        "note": "基金不存在风险警示；此字段为数据源填充缺陷，按 0 处理，原值保留在 is_st_raw。"
+      },
+      "previous_snapshot": null,
+      "downloaded_at": "2026-10-28T01:05:47.900416+00:00"
+    },
+    "159939": {
+      "symbol": "159939",
+      "name": "广发中证全指信息技术ETF",
+      "path": "D:\\Codex\\量化炒股\\data\\etf\\raw\\159939_daily.parquet",
+      "sha256": "35def1df76eb296e7b213f1ea4fb85d82c0b865a9530ee604e7d57d4d9e80471",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "provider_adjustment_effective": false,
+      "corporate_actions": [
+        {
+          "date": "2023-02-16",
+          "prior_close": 1.186,
+          "preclose": 0.593,
+          "ratio": 0.5,
+          "kind": "share_count_change",
+          "corrected": true
+        }
+      ],
+      "cumulative_adjustment": 0.5,
+      "remaining_breaks": 0,
+      "max_pct_discrepancy_bp": 0.0050000000004435385,
+      "risk_warning_override": {
+        "raw_nonzero_rows": 195,
+        "first_raw_nonzero": "2026-01-05",
+        "note": "基金不存在风险警示；此字段为数据源填充缺陷，按 0 处理，原值保留在 is_st_raw。"
+      },
+      "previous_snapshot": null,
+      "downloaded_at": "2026-10-28T01:05:53.931548+00:00"
+    },
+    "512990": {
+      "symbol": "512990",
+      "name": "华夏MSCI中国A股国际通ETF",
+      "path": "D:\\Codex\\量化炒股\\data\\etf\\raw\\512990_daily.parquet",
+      "sha256": "fead6b4827e79242a72062ef7b0a4c778fca454d977eff5ddd19d8e284853919",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "provider_adjustment_effective": false,
+      "corporate_actions": [],
+      "cumulative_adjustment": 1.0,
+      "remaining_breaks": 0,
+      "max_pct_discrepancy_bp": 0.0049938949950270595,
+      "risk_warning_override": {
+        "raw_nonzero_rows": 195,
+        "first_raw_nonzero": "2026-01-05",
+        "note": "基金不存在风险警示；此字段为数据源填充缺陷，按 0 处理，原值保留在 is_st_raw。"
+      },
+      "previous_snapshot": null,
+      "downloaded_at": "2026-10-28T01:05:58.298579+00:00"
+    },
+    "159940": {
+      "symbol": "159940",
+      "name": "广发中证全指金融地产ETF",
+      "path": "D:\\Codex\\量化炒股\\data\\etf\\raw\\159940_daily.parquet",
+      "sha256": "ad5ff2f8fdbaf052b50510e8cdfb687b35c619ebae1f2d7e0d182a59069b6a9b",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "provider_adjustment_effective": false,
+      "corporate_actions": [],
+      "cumulative_adjustment": 1.0,
+      "remaining_breaks": 0,
+      "max_pct_discrepancy_bp": 0.004995857499115464,
+      "risk_warning_override": {
+        "raw_nonzero_rows": 195,
+        "first_raw_nonzero": "2026-01-05",
+        "note": "基金不存在风险警示；此字段为数据源填充缺陷，按 0 处理，原值保留在 is_st_raw。"
+      },
+      "previous_snapshot": null,
+      "downloaded_at": "2026-10-28T01:06:00.286553+00:00"
+    },
+    "159944": {
+      "symbol": "159944",
+      "name": "广发中证全指原材料ETF",
+      "path": "D:\\Codex\\量化炒股\\data\\etf\\raw\\159944_daily.parquet",
+      "sha256": "f9f8df8ab8106d861806bec871ec243046295f1b3c5fef67f8bec09f5877c96f",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "provider_adjustment_effective": false,
+      "corporate_actions": [],
+      "cumulative_adjustment": 1.0,
+      "remaining_breaks": 0,
+      "max_pct_discrepancy_bp": 0.004999999999988347,
+      "risk_warning_override": {
+        "raw_nonzero_rows": 195,
+        "first_raw_nonzero": "2026-01-05",
+        "note": "基金不存在风险警示；此字段为数据源填充缺陷，按 0 处理，原值保留在 is_st_raw。"
+      },
+      "previous_snapshot": null,
+      "downloaded_at": "2026-10-28T01:06:02.161951+00:00"
+    },
+    "159945": {
+      "symbol": "159945",
+      "name": "广发中证全指能源ETF",
+      "path": "D:\\Codex\\量化炒股\\data\\etf\\raw\\159945_daily.parquet",
+      "sha256": "7e552c49766ce45b7033dbf2bb6a98ebf002d563168cc0ff108fbc85303bbc5f",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "provider_adjustment_effective": false,
+      "corporate_actions": [],
+      "cumulative_adjustment": 1.0,
+      "remaining_breaks": 0,
+      "max_pct_discrepancy_bp": 0.004999999999544258,
+      "risk_warning_override": {
+        "raw_nonzero_rows": 195,
+        "first_raw_nonzero": "2026-01-05",
+        "note": "基金不存在风险警示；此字段为数据源填充缺陷，按 0 处理，原值保留在 is_st_raw。"
+      },
+      "previous_snapshot": null,
+      "downloaded_at": "2026-10-28T01:06:04.636275+00:00"
+    },
+    "159941": {
+      "symbol": "159941",
+      "name": "广发纳指100ETF",
+      "path": "D:\\Codex\\量化炒股\\data\\etf\\raw\\159941_daily.parquet",
+      "sha256": "ca0f4b4ca93b097feac7d21f8d1f29a1370341683b2b4fa53106b941c91d6070",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "provider_adjustment_effective": false,
+      "corporate_actions": [
+        {
+          "date": "2022-07-05",
+          "prior_close": 2.384,
+          "preclose": 0.596,
+          "ratio": 0.25,
+          "kind": "share_count_change",
+          "corrected": true
+        }
+      ],
+      "cumulative_adjustment": 0.25,
+      "remaining_breaks": 0,
+      "max_pct_discrepancy_bp": 0.005000000000232596,
+      "risk_warning_override": {
+        "raw_nonzero_rows": 195,
+        "first_raw_nonzero": "2026-01-05",
+        "note": "基金不存在风险警示；此字段为数据源填充缺陷，按 0 处理，原值保留在 is_st_raw。"
+      },
+      "previous_snapshot": null,
+      "downloaded_at": "2026-10-28T01:06:10.108980+00:00"
+    },
+    "512330": {
+      "symbol": "512330",
+      "name": "南方中证500信息技术ETF",
+      "path": "D:\\Codex\\量化炒股\\data\\etf\\raw\\512330_daily.parquet",
+      "sha256": "92dacfb03f069821faff52d3ceac74b26475b0ba14b8346fd7a8aa8c76126040",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "provider_adjustment_effective": false,
+      "corporate_actions": [],
+      "cumulative_adjustment": 1.0,
+      "remaining_breaks": 0,
+      "max_pct_discrepancy_bp": 0.004995206134550401,
+      "risk_warning_override": {
+        "raw_nonzero_rows": 195,
+        "first_raw_nonzero": "2026-01-05",
+        "note": "基金不存在风险警示；此字段为数据源填充缺陷，按 0 处理，原值保留在 is_st_raw。"
+      },
+      "previous_snapshot": null,
+      "downloaded_at": "2026-10-28T01:06:11.477521+00:00"
+    },
+    "511930": {
+      "symbol": "511930",
+      "name": "国联日盈A",
+      "path": "D:\\Codex\\量化炒股\\data\\etf\\raw\\511930_daily.parquet",
+      "sha256": "b52ceb75c9e56545f2d94b1cf764f95da7c4b03739e7fb6c34a5f7d69a06f61f",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "provider_adjustment_effective": false,
+      "corporate_actions": [],
+      "cumulative_adjustment": 1.0,
+      "remaining_breaks": 0,
+      "max_pct_discrepancy_bp": 0.004977578474957278,
+      "risk_warning_override": {
+        "raw_nonzero_rows": 195,
+        "first_raw_nonzero": "2026-01-05",
+        "note": "基金不存在风险警示；此字段为数据源填充缺陷，按 0 处理，原值保留在 is_st_raw。"
+      },
+      "previous_snapshot": null,
+      "downloaded_at": "2026-10-28T01:06:14.296460+00:00"
+    },
+    "511820": {
+      "symbol": "511820",
+      "name": "鹏华添利交易型货币B",
+      "path": "D:\\Codex\\量化炒股\\data\\etf\\raw\\511820_daily.parquet",
+      "sha256": "e3e77470478bb368de8ecce3caf42835f228cc7f6618721411349efefcf30082",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "provider_adjustment_effective": false,
+      "corporate_actions": [],
+      "cumulative_adjustment": 1.0,
+      "remaining_breaks": 0,
+      "max_pct_discrepancy_bp": 0.00496647313476678,
+      "risk_warning_override": {
+        "raw_nonzero_rows": 195,
+        "first_raw_nonzero": "2026-01-05",
+        "note": "基金不存在风险警示；此字段为数据源填充缺陷，按 0 处理，原值保留在 is_st_raw。"
+      },
+      "previous_snapshot": null,
+      "downloaded_at": "2026-10-28T01:06:15.560693+00:00"
+    },
+    "159949": {
+      "symbol": "159949",
+      "name": "华安创业板50ETF",
+      "path": "D:\\Codex\\量化炒股\\data\\etf\\raw\\159949_daily.parquet",
+      "sha256": "f2420d085860ee484723d5d45eedb13714e75050bfda4f1fc3df8b32a5d78539",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "provider_adjustment_effective": false,
+      "corporate_actions": [],
+      "cumulative_adjustment": 1.0,
+      "remaining_breaks": 0,
+      "max_pct_discrepancy_bp": 0.004999999999999449,
+      "risk_warning_override": {
+        "raw_nonzero_rows": 195,
+        "first_raw_nonzero": "2026-01-05",
+        "note": "基金不存在风险警示；此字段为数据源填充缺陷，按 0 处理，原值保留在 is_st_raw。"
+      },
+      "previous_snapshot": null,
+      "downloaded_at": "2026-10-28T01:06:16.468061+00:00"
+    },
+    "512660": {
+      "symbol": "512660",
+      "name": "国泰中证军工ETF",
+      "path": "D:\\Codex\\量化炒股\\data\\etf\\raw\\512660_daily.parquet",
+      "sha256": "8d5846f59bcb2b086b945ca77ff37068974076ae1893fe52c0258a3ddbd56936",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "provider_adjustment_effective": false,
+      "corporate_actions": [],
+      "cumulative_adjustment": 1.0,
+      "remaining_breaks": 0,
+      "max_pct_discrepancy_bp": 0.005000000001109672,
+      "risk_warning_override": {
+        "raw_nonzero_rows": 195,
+        "first_raw_nonzero": "2026-01-05",
+        "note": "基金不存在风险警示；此字段为数据源填充缺陷，按 0 处理，原值保留在 is_st_raw。"
+      },
+      "previous_snapshot": null,
+      "downloaded_at": "2026-10-28T01:06:19.348681+00:00"
+    },
+    "512880": {
+      "symbol": "512880",
+      "name": "国泰中证全指证券公司ETF",
+      "path": "D:\\Codex\\量化炒股\\data\\etf\\raw\\512880_daily.parquet",
+      "sha256": "32a0c1d205466345adad3776c04826bfddd87fc307c36c4ae7cbc2b4a9698fc8",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "provider_adjustment_effective": false,
+      "corporate_actions": [],
+      "cumulative_adjustment": 1.0,
+      "remaining_breaks": 0,
+      "max_pct_discrepancy_bp": 0.004999999999988347,
+      "risk_warning_override": {
+        "raw_nonzero_rows": 195,
+        "first_raw_nonzero": "2026-01-05",
+        "note": "基金不存在风险警示；此字段为数据源填充缺陷，按 0 处理，原值保留在 is_st_raw。"
+      },
+      "previous_snapshot": null,
+      "downloaded_at": "2026-10-28T01:06:23.956408+00:00"
+    },
+    "510810": {
+      "symbol": "510810",
+      "name": "汇添富中证上海国企ETF",
+      "path": "D:\\Codex\\量化炒股\\data\\etf\\raw\\510810_daily.parquet",
+      "sha256": "061cbac903eeebedf80ac9520209478dbdc3ac211f3bc6918cf66440bc002324",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "provider_adjustment_effective": false,
+      "corporate_actions": [
+        {
+          "date": "2023-10-18",
+          "prior_close": 0.796,
+          "preclose": 0.7252149230712738,
+          "ratio": 0.9623115577889447,
+          "kind": "share_count_change",
+          "corrected": true
+        },
+        {
+          "date": "2024-11-20",
+          "prior_close": 0.904,
+          "preclose": 0.8558672199170124,
+          "ratio": 0.9668141592920354,
+          "kind": "share_count_change",
+          "corrected": true
+        },
+        {
+          "date": "2025-10-24",
+          "prior_close": 0.964,
+          "preclose": 0.944,
+          "ratio": 0.979253112033195,
+          "kind": "share_count_change",
+          "corrected": true
+        }
+      ],
+      "cumulative_adjustment": 0.9110740239588867,
+      "remaining_breaks": 0,
+      "max_pct_discrepancy_bp": 0.004988344988184068,
+      "risk_warning_override": {
+        "raw_nonzero_rows": 195,
+        "first_raw_nonzero": "2026-01-05",
+        "note": "基金不存在风险警示；此字段为数据源填充缺陷，按 0 处理，原值保留在 is_st_raw。"
+      },
+      "previous_snapshot": null,
+      "downloaded_at": "2026-10-28T01:06:26.268451+00:00"
+    },
+    "511700": {
+      "symbol": "511700",
+      "name": "平安日鑫E",
+      "path": "D:\\Codex\\量化炒股\\data\\etf\\raw\\511700_daily.parquet",
+      "sha256": "da08f2f4065956473340bba2e697d5a697f8f069f260c1cd21429a25ea1b40f2",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "provider_adjustment_effective": false,
+      "corporate_actions": [],
+      "cumulative_adjustment": 1.0,
+      "remaining_breaks": 0,
+      "max_pct_discrepancy_bp": 0.004412955060523194,
+      "risk_warning_override": {
+        "raw_nonzero_rows": 195,
+        "first_raw_nonzero": "2026-01-05",
+        "note": "基金不存在风险警示；此字段为数据源填充缺陷，按 0 处理，原值保留在 is_st_raw。"
+      },
+      "previous_snapshot": null,
+      "downloaded_at": "2026-10-28T01:06:26.915219+00:00"
+    },
+    "512100": {
+      "symbol": "512100",
+      "name": "南方中证1000ETF",
+      "path": "D:\\Codex\\量化炒股\\data\\etf\\raw\\512100_daily.parquet",
+      "sha256": "04a420f91f43035ae77e4f70c1d54f955d79656c9885b750c308cbf83027b2e6",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "provider_adjustment_effective": false,
+      "corporate_actions": [
+        {
+          "date": "2022-09-05",
+          "prior_close": 0.982,
+          "preclose": 2.6357717905624742,
+          "ratio": 2.760692464358452,
+          "kind": "share_count_change",
+          "corrected": true
+        },
+        {
+          "date": "2025-01-15",
+          "prior_close": 2.364,
+          "preclose": 2.298400779376499,
+          "ratio": 0.9843485617597293,
+          "kind": "share_count_change",
+          "corrected": true
+        },
+        {
+          "date": "2026-01-19",
+          "prior_close": 3.336,
+          "preclose": 3.295,
+          "ratio": 0.9877098321342926,
+          "kind": "share_count_change",
+          "corrected": true
+        }
+      ],
+      "cumulative_adjustment": 2.6840853264383644,
+      "remaining_breaks": 0,
+      "max_pct_discrepancy_bp": 0.004999999999999449,
+      "risk_warning_override": {
+        "raw_nonzero_rows": 195,
+        "first_raw_nonzero": "2026-01-05",
+        "note": "基金不存在风险警示；此字段为数据源填充缺陷，按 0 处理，原值保留在 is_st_raw。"
+      },
+      "previous_snapshot": null,
+      "downloaded_at": "2026-10-28T01:06:29.343811+00:00"
+    },
+    "511650": {
+      "symbol": "511650",
+      "name": "华夏快线货币ETFE",
+      "path": "D:\\Codex\\量化炒股\\data\\etf\\raw\\511650_daily.parquet",
+      "sha256": "66cc27a3ba52d88b1f6a3a96dd36f9c37454ef6c0955291bc69ced87d9ff0b3b",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "provider_adjustment_effective": false,
+      "corporate_actions": [],
+      "cumulative_adjustment": 1.0,
+      "remaining_breaks": 0,
+      "max_pct_discrepancy_bp": 0.0047402129528972825,
+      "risk_warning_override": {
+        "raw_nonzero_rows": 195,
+        "first_raw_nonzero": "2026-01-05",
+        "note": "基金不存在风险警示；此字段为数据源填充缺陷，按 0 处理，原值保留在 is_st_raw。"
+      },
+      "previous_snapshot": null,
+      "downloaded_at": "2026-10-28T01:06:31.055003+00:00"
+    },
+    "512580": {
+      "symbol": "512580",
+      "name": "广发中证环保ETF",
+      "path": "D:\\Codex\\量化炒股\\data\\etf\\raw\\512580_daily.parquet",
+      "sha256": "b36994e6c07d1b7a9449ff6b675699e4457801462243e8cf446e0bbb69deaea6",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "provider_adjustment_effective": false,
+      "corporate_actions": [],
+      "cumulative_adjustment": 1.0,
+      "remaining_breaks": 0,
+      "max_pct_discrepancy_bp": 0.004999999999999449,
+      "risk_warning_override": {
+        "raw_nonzero_rows": 195,
+        "first_raw_nonzero": "2026-01-05",
+        "note": "基金不存在风险警示；此字段为数据源填充缺陷，按 0 处理，原值保留在 is_st_raw。"
+      },
+      "previous_snapshot": null,
+      "downloaded_at": "2026-10-28T01:06:36.204072+00:00"
+    },
+    "512700": {
+      "symbol": "512700",
+      "name": "南方中证银行ETF",
+      "path": "D:\\Codex\\量化炒股\\data\\etf\\raw\\512700_daily.parquet",
+      "sha256": "e53931016ad0b801a256ce214e27cfe0a99479fed9ff929dd6bdcdba9882c7d4",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "provider_adjustment_effective": false,
+      "corporate_actions": [
+        {
+          "date": "2020-03-25",
+          "prior_close": 1.061,
+          "preclose": 0.8062627174457659,
+          "ratio": 0.9057492931196984,
+          "kind": "share_count_change",
+          "corrected": true
+        },
+        {
+          "date": "2024-08-13",
+          "prior_close": 1.331,
+          "preclose": 1.1166864484082355,
+          "ratio": 0.9496619083395943,
+          "kind": "share_count_change",
+          "corrected": true
+        },
+        {
+          "date": "2025-12-08",
+          "prior_close": 1.669,
+          "preclose": 1.4744855082225832,
+          "ratio": 0.9688436189334931,
+          "kind": "share_count_change",
+          "corrected": true
+        },
+        {
+          "date": "2026-03-09",
+          "prior_close": 1.534,
+          "preclose": 1.398800723323094,
+          "ratio": 0.9693611473272491,
+          "kind": "share_count_change",
+          "corrected": true
+        },
+        {
+          "date": "2026-05-27",
+          "prior_close": 1.462,
+          "preclose": 1.37528356254093,
+          "ratio": 0.9699042407660738,
+          "kind": "share_count_change",
+          "corrected": true
+        },
+        {
+          "date": "2026-09-01",
+          "prior_close": 1.527,
+          "preclose": 1.481,
+          "ratio": 0.9698755730189916,
+          "kind": "share_count_change",
+          "corrected": true
+        }
+      ],
+      "cumulative_adjustment": 0.7599083105049632,
+      "remaining_breaks": 0,
+      "max_pct_discrepancy_bp": 0.0049957876968154125,
+      "risk_warning_override": {
+        "raw_nonzero_rows": 195,
+        "first_raw_nonzero": "2026-01-05",
+        "note": "基金不存在风险警示；此字段为数据源填充缺陷，按 0 处理，原值保留在 is_st_raw。"
+      },
+      "previous_snapshot": null,
+      "downloaded_at": "2026-10-28T01:06:37.231977+00:00"
+    },
+    "512550": {
+      "symbol": "512550",
+      "name": "嘉实富时中国A50ETF",
+      "path": "D:\\Codex\\量化炒股\\data\\etf\\raw\\512550_daily.parquet",
+      "sha256": "c0c349ca50f9a12d40744d258acbd8fac3877bfd6481b90157091e4e93fc48bb",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "provider_adjustment_effective": false,
+      "corporate_actions": [],
+      "cumulative_adjustment": 1.0,
+      "remaining_breaks": 0,
+      "max_pct_discrepancy_bp": 0.00499433748508693,
+      "risk_warning_override": {
+        "raw_nonzero_rows": 195,
+        "first_raw_nonzero": "2026-01-05",
+        "note": "基金不存在风险警示；此字段为数据源填充缺陷，按 0 处理，原值保留在 is_st_raw。"
+      },
+      "previous_snapshot": null,
+      "downloaded_at": "2026-10-28T01:06:38.745288+00:00"
+    },
+    "511260": {
+      "symbol": "511260",
+      "name": "国泰上证10年期国债ETF",
+      "path": "D:\\Codex\\量化炒股\\data\\etf\\raw\\511260_daily.parquet",
+      "sha256": "0c198f650763a5a32f93949cef1b1cd50cd49cfb61fb47c2f5b7550e06148ec6",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "provider_adjustment_effective": false,
+      "corporate_actions": [
+        {
+          "date": "2025-09-23",
+          "prior_close": 135.66,
+          "preclose": 134.3,
+          "ratio": 0.9899749373433585,
+          "kind": "share_count_change",
+          "corrected": true
+        },
+        {
+          "date": "2025-12-26",
+          "prior_close": 135.176,
+          "preclose": 134.343,
+          "ratio": 0.9938376634905605,
+          "kind": "small_mismatch_not_corrected",
+          "corrected": false
+        },
+        {
+          "date": "2026-03-25",
+          "prior_close": 134.911,
+          "preclose": 134.24,
+          "ratio": 0.9950263507052798,
+          "kind": "small_mismatch_not_corrected",
+          "corrected": false
+        },
+        {
+          "date": "2026-06-25",
+          "prior_close": 135.912,
+          "preclose": 134.643,
+          "ratio": 0.9906630761080699,
+          "kind": "small_mismatch_not_corrected",
+          "corrected": false
+        },
+        {
+          "date": "2026-09-18",
+          "prior_close": 135.97,
+          "preclose": 134.695,
+          "ratio": 0.9906229315290137,
+          "kind": "small_mismatch_not_corrected",
+          "corrected": false
+        }
+      ],
+      "cumulative_adjustment": 0.9899749373433585,
+      "remaining_breaks": 4,
+      "max_pct_discrepancy_bp": 0.004995912960673032,
+      "risk_warning_override": {
+        "raw_nonzero_rows": 195,
+        "first_raw_nonzero": "2026-01-05",
+        "note": "基金不存在风险警示；此字段为数据源填充缺陷，按 0 处理，原值保留在 is_st_raw。"
+      },
+      "previous_snapshot": null,
+      "downloaded_at": "2026-10-28T01:06:40.642074+00:00"
+    },
+    "512400": {
+      "symbol": "512400",
+      "name": "南方中证申万有色金属ETF",
+      "path": "D:\\Codex\\量化炒股\\data\\etf\\raw\\512400_daily.parquet",
+      "sha256": "7bcbb812427d1282cc602c2195a5864d3fa29770c6098d7270228d37eed71bec",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "provider_adjustment_effective": false,
+      "corporate_actions": [
+        {
+          "date": "2024-09-18",
+          "prior_close": 0.863,
+          "preclose": 0.8171031036296685,
+          "ratio": 0.9884125144843569,
+          "kind": "share_count_change",
+          "corrected": true
+        },
+        {
+          "date": "2025-09-15",
+          "prior_close": 1.562,
+          "preclose": 1.481897422409258,
+          "ratio": 0.9903969270166453,
+          "kind": "small_mismatch_not_corrected",
+          "corrected": false
+        },
+        {
+          "date": "2026-09-09",
+          "prior_close": 1.901,
+          "preclose": 1.821,
+          "ratio": 0.9579168858495528,
+          "kind": "share_count_change",
+          "corrected": true
+        }
+      ],
+      "cumulative_adjustment": 0.9468170378095812,
+      "remaining_breaks": 1,
+      "max_pct_discrepancy_bp": 0.004999999999999449,
+      "risk_warning_override": {
+        "raw_nonzero_rows": 195,
+        "first_raw_nonzero": "2026-01-05",
+        "note": "基金不存在风险警示；此字段为数据源填充缺陷，按 0 处理，原值保留在 is_st_raw。"
+      },
+      "previous_snapshot": null,
+      "downloaded_at": "2026-10-28T01:06:41.378870+00:00"
+    },
+    "512200": {
+      "symbol": "512200",
+      "name": "南方中证房地产ETF",
+      "path": "D:\\Codex\\量化炒股\\data\\etf\\raw\\512200_daily.parquet",
+      "sha256": "e61a3ce06b75f1507af1553650e627487e1e6f2986e3823f95fbda180bc4078d",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "provider_adjustment_effective": false,
+      "corporate_actions": [
+        {
+          "date": "2024-08-12",
+          "prior_close": 0.441,
+          "preclose": 1.232,
+          "ratio": 2.7936507936507935,
+          "kind": "share_count_change",
+          "corrected": true
+        }
+      ],
+      "cumulative_adjustment": 2.7936507936507935,
+      "remaining_breaks": 0,
+      "max_pct_discrepancy_bp": 0.005000000000887628,
+      "risk_warning_override": {
+        "raw_nonzero_rows": 195,
+        "first_raw_nonzero": "2026-01-05",
+        "note": "基金不存在风险警示；此字段为数据源填充缺陷，按 0 处理，原值保留在 is_st_raw。"
+      },
+      "previous_snapshot": null,
+      "downloaded_at": "2026-10-28T01:06:44.418903+00:00"
+    },
+    "512980": {
+      "symbol": "512980",
+      "name": "广发中证传媒ETF",
+      "path": "D:\\Codex\\量化炒股\\data\\etf\\raw\\512980_daily.parquet",
+      "sha256": "55754111004fe16289bd9f51740a7bc8bf45b995ee1c81295b9393b78f707564",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "provider_adjustment_effective": false,
+      "corporate_actions": [],
+      "cumulative_adjustment": 1.0,
+      "remaining_breaks": 0,
+      "max_pct_discrepancy_bp": 0.00499416569410549,
+      "risk_warning_override": {
+        "raw_nonzero_rows": 195,
+        "first_raw_nonzero": "2026-01-05",
+        "note": "基金不存在风险警示；此字段为数据源填充缺陷，按 0 处理，原值保留在 is_st_raw。"
+      },
+      "previous_snapshot": null,
+      "downloaded_at": "2026-10-28T01:06:46.081969+00:00"
+    },
+    "159954": {
+      "symbol": "159954",
+      "name": "南方恒生中国企业ETF",
+      "path": "D:\\Codex\\量化炒股\\data\\etf\\raw\\159954_daily.parquet",
+      "sha256": "95bad8dfbfdea3d47f8a7f3e977e1efab3572f9692d63c3b6762bb5d5e83940c",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "provider_adjustment_effective": false,
+      "corporate_actions": [],
+      "cumulative_adjustment": 1.0,
+      "remaining_breaks": 0,
+      "max_pct_discrepancy_bp": 0.004999999999999449,
+      "risk_warning_override": {
+        "raw_nonzero_rows": 195,
+        "first_raw_nonzero": "2026-01-05",
+        "note": "基金不存在风险警示；此字段为数据源填充缺陷，按 0 处理，原值保留在 is_st_raw。"
+      },
+      "previous_snapshot": null,
+      "downloaded_at": "2026-10-28T01:06:48.627557+00:00"
+    },
+    "513900": {
+      "symbol": "513900",
+      "name": "华安CES港股通精选100ETF",
+      "path": "D:\\Codex\\量化炒股\\data\\etf\\raw\\513900_daily.parquet",
+      "sha256": "40a18ba71aa9d558e5f5165be3fb72e4b9e6d1a2c408acbf93769e36cf2a93bd",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "provider_adjustment_effective": false,
+      "corporate_actions": [],
+      "cumulative_adjustment": 1.0,
+      "remaining_breaks": 0,
+      "max_pct_discrepancy_bp": 0.005000000001109672,
+      "risk_warning_override": {
+        "raw_nonzero_rows": 195,
+        "first_raw_nonzero": "2026-01-05",
+        "note": "基金不存在风险警示；此字段为数据源填充缺陷，按 0 处理，原值保留在 is_st_raw。"
+      },
+      "previous_snapshot": null,
+      "downloaded_at": "2026-10-28T01:06:57.246042+00:00"
+    },
+    "512390": {
+      "symbol": "512390",
+      "name": "平安MSCI中国A股低波动ETF",
+      "path": "D:\\Codex\\量化炒股\\data\\etf\\raw\\512390_daily.parquet",
+      "sha256": "c68ae51644de8950ad7ad265ba8cb734f62e895032be4424fa3941a0809c748a",
+      "rows": 1621,
+      "start": "2020-01-02",
+      "end": "2026-09-08",
+      "provider_adjustment_effective": false,
+      "corporate_actions": [
+        {
+          "date": "2021-12-20",
+          "prior_close": 1.49,
+          "preclose": 1.1379446308724832,
+          "ratio": 0.9013422818791946,
+          "kind": "share_count_change",
+          "corrected": true
+        },
+        {
+          "date": "2024-06-24",
+          "prior_close": 1.192,
+          "preclose": 1.01,
+          "ratio": 0.8473154362416108,
+          "kind": "share_count_change",
+          "corrected": true
+        }
+      ],
+      "cumulative_adjustment": 0.7637212287734787,
+      "remaining_breaks": 0,
+      "max_pct_discrepancy_bp": 0.004999999999999449,
+      "risk_warning_override": {
+        "raw_nonzero_rows": 166,
+        "first_raw_nonzero": "2026-01-05",
+        "note": "基金不存在风险警示；此字段为数据源填充缺陷，按 0 处理，原值保留在 is_st_raw。"
+      },
+      "previous_snapshot": null,
+      "downloaded_at": "2026-10-28T01:06:59.185196+00:00"
+    },
+    "512360": {
+      "symbol": "512360",
+      "name": "平安MSCI中国A股国际ETF",
+      "path": "D:\\Codex\\量化炒股\\data\\etf\\raw\\512360_daily.parquet",
+      "sha256": "6739d6a1cc45c8937932a11069a99c77b576b0e1d4439012c8e13aeb4ec2cd45",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "provider_adjustment_effective": false,
+      "corporate_actions": [],
+      "cumulative_adjustment": 1.0,
+      "remaining_breaks": 0,
+      "max_pct_discrepancy_bp": 0.004999999999999449,
+      "risk_warning_override": {
+        "raw_nonzero_rows": 195,
+        "first_raw_nonzero": "2026-01-05",
+        "note": "基金不存在风险警示；此字段为数据源填充缺陷，按 0 处理，原值保留在 is_st_raw。"
+      },
+      "previous_snapshot": null,
+      "downloaded_at": "2026-10-28T01:07:02.477098+00:00"
+    },
+    "512770": {
+      "symbol": "512770",
+      "name": "华夏战略新兴成指ETF",
+      "path": "D:\\Codex\\量化炒股\\data\\etf\\raw\\512770_daily.parquet",
+      "sha256": "978a7cd475470ea36ee2f9f3f41d218e419f9f440bfa8c518fa7ec82d72dabd8",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "provider_adjustment_effective": false,
+      "corporate_actions": [],
+      "cumulative_adjustment": 1.0,
+      "remaining_breaks": 0,
+      "max_pct_discrepancy_bp": 0.004999999999999449,
+      "risk_warning_override": {
+        "raw_nonzero_rows": 195,
+        "first_raw_nonzero": "2026-01-05",
+        "note": "基金不存在风险警示；此字段为数据源填充缺陷，按 0 处理，原值保留在 is_st_raw。"
+      },
+      "previous_snapshot": null,
+      "downloaded_at": "2026-10-28T01:07:03.964463+00:00"
+    },
+    "159960": {
+      "symbol": "159960",
+      "name": "平安港股通恒生中国企业ETF",
+      "path": "D:\\Codex\\量化炒股\\data\\etf\\raw\\159960_daily.parquet",
+      "sha256": "b4c4c9af0fa1e27f39198bc9693e65a7611d0f1b24e8ea4642c605edfd4c3946",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "provider_adjustment_effective": false,
+      "corporate_actions": [
+        {
+          "date": "2021-11-16",
+          "prior_close": 0.902,
+          "preclose": 0.7347184986595175,
+          "ratio": 0.9002217294900222,
+          "kind": "share_count_change",
+          "corrected": true
+        },
+        {
+          "date": "2024-06-24",
+          "prior_close": 0.746,
+          "preclose": 0.675,
+          "ratio": 0.9048257372654156,
+          "kind": "share_count_change",
+          "corrected": true
+        }
+      ],
+      "cumulative_adjustment": 0.8145437900881569,
+      "remaining_breaks": 0,
+      "max_pct_discrepancy_bp": 0.005000000000887628,
+      "risk_warning_override": {
+        "raw_nonzero_rows": 195,
+        "first_raw_nonzero": "2026-01-05",
+        "note": "基金不存在风险警示；此字段为数据源填充缺陷，按 0 处理，原值保留在 is_st_raw。"
+      },
+      "previous_snapshot": null,
+      "downloaded_at": "2026-10-28T01:07:06.868308+00:00"
+    },
+    "511270": {
+      "symbol": "511270",
+      "name": "海富通上证10年期地方政府债ETF",
+      "path": "D:\\Codex\\量化炒股\\data\\etf\\raw\\511270_daily.parquet",
+      "sha256": "24a48bf20cb4b900e3adcc80cb80b7234eef4024e96ac439423908557136d2a3",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "provider_adjustment_effective": false,
+      "corporate_actions": [
+        {
+          "date": "2020-03-05",
+          "prior_close": 107.987,
+          "preclose": 107.387,
+          "ratio": 0.9944437756396604,
+          "kind": "small_mismatch_not_corrected",
+          "corrected": false
+        },
+        {
+          "date": "2020-05-21",
+          "prior_close": 109.05,
+          "preclose": 108.3,
+          "ratio": 0.9931224209078404,
+          "kind": "small_mismatch_not_corrected",
+          "corrected": false
+        },
+        {
+          "date": "2020-08-20",
+          "prior_close": 106.9,
+          "preclose": 105.9,
+          "ratio": 0.990645463049579,
+          "kind": "small_mismatch_not_corrected",
+          "corrected": false
+        },
+        {
+          "date": "2020-11-24",
+          "prior_close": 103.999,
+          "preclose": 102.999,
+          "ratio": 0.9903845229281051,
+          "kind": "small_mismatch_not_corrected",
+          "corrected": false
+        },
+        {
+          "date": "2021-01-21",
+          "prior_close": 104.75,
+          "preclose": 103.75,
+          "ratio": 0.9904534606205251,
+          "kind": "small_mismatch_not_corrected",
+          "corrected": false
+        },
+        {
+          "date": "2021-05-19",
+          "prior_close": 103.748,
+          "preclose": 102.998,
+          "ratio": 0.992770944982072,
+          "kind": "small_mismatch_not_corrected",
+          "corrected": false
+        },
+        {
+          "date": "2021-08-27",
+          "prior_close": 106.858,
+          "preclose": 106.258,
+          "ratio": 0.994385071777499,
+          "kind": "small_mismatch_not_corrected",
+          "corrected": false
+        },
+        {
+          "date": "2021-11-18",
+          "prior_close": 106.75,
+          "preclose": 105.85,
+          "ratio": 0.9915690866510538,
+          "kind": "small_mismatch_not_corrected",
+          "corrected": false
+        },
+        {
+          "date": "2022-02-25",
+          "prior_close": 107.696,
+          "preclose": 107.096,
+          "ratio": 0.9944287624424306,
+          "kind": "small_mismatch_not_corrected",
+          "corrected": false
+        },
+        {
+          "date": "2022-05-30",
+          "prior_close": 108.59,
+          "preclose": 107.89,
+          "ratio": 0.9935537342296712,
+          "kind": "small_mismatch_not_corrected",
+          "corrected": false
+        },
+        {
+          "date": "2022-08-26",
+          "prior_close": 109.267,
+          "preclose": 108.267,
+          "ratio": 0.99084810601554,
+          "kind": "small_mismatch_not_corrected",
+          "corrected": false
+        },
+        {
+          "date": "2022-12-16",
+          "prior_close": 108.152,
+          "preclose": 107.152,
+          "ratio": 0.9907537539758858,
+          "kind": "small_mismatch_not_corrected",
+          "corrected": false
+        },
+        {
+          "date": "2023-03-15",
+          "prior_close": 108.347,
+          "preclose": 107.597,
+          "ratio": 0.9930777963395387,
+          "kind": "small_mismatch_not_corrected",
+          "corrected": false
+        },
+        {
+          "date": "2023-06-21",
+          "prior_close": 109.227,
+          "preclose": 108.427,
+          "ratio": 0.9926758036016736,
+          "kind": "small_mismatch_not_corrected",
+          "corrected": false
+        },
+        {
+          "date": "2023-09-26",
+          "prior_close": 109.24,
+          "preclose": 108.56,
+          "ratio": 0.9937751739289639,
+          "kind": "small_mismatch_not_corrected",
+          "corrected": false
+        },
+        {
+          "date": "2023-12-22",
+          "prior_close": 109.561,
+          "preclose": 109.021,
+          "ratio": 0.9950712388532416,
+          "kind": "small_mismatch_not_corrected",
+          "corrected": false
+        },
+        {
+          "date": "2024-03-28",
+          "prior_close": 112.825,
+          "preclose": 112.175,
+          "ratio": 0.9942388654996676,
+          "kind": "small_mismatch_not_corrected",
+          "corrected": false
+        },
+        {
+          "date": "2024-06-27",
+          "prior_close": 114.267,
+          "preclose": 113.467,
+          "ratio": 0.9929988535622708,
+          "kind": "small_mismatch_not_corrected",
+          "corrected": false
+        },
+        {
+          "date": "2024-09-26",
+          "prior_close": 116.229,
+          "preclose": 115.479,
+          "ratio": 0.9935472214335492,
+          "kind": "small_mismatch_not_corrected",
+          "corrected": false
+        },
+        {
+          "date": "2024-12-25",
+          "prior_close": 118.3,
+          "preclose": 117.5,
+          "ratio": 0.9932375316990701,
+          "kind": "small_mismatch_not_corrected",
+          "corrected": false
+        },
+        {
+          "date": "2025-03-14",
+          "prior_close": 116.339,
+          "preclose": 116.039,
+          "ratio": 0.9974213290470092,
+          "kind": "small_mismatch_not_corrected",
+          "corrected": false
+        },
+        {
+          "date": "2025-06-19",
+          "prior_close": 118.658,
+          "preclose": 118.058,
+          "ratio": 0.9949434509261913,
+          "kind": "small_mismatch_not_corrected",
+          "corrected": false
+        },
+        {
+          "date": "2025-09-18",
+          "prior_close": 117.125,
+          "preclose": 116.425,
+          "ratio": 0.9940234791889008,
+          "kind": "small_mismatch_not_corrected",
+          "corrected": false
+        },
+        {
+          "date": "2025-12-30",
+          "prior_close": 117.2,
+          "preclose": 116.955,
+          "ratio": 0.9979095563139931,
+          "kind": "small_mismatch_not_corrected",
+          "corrected": false
+        }
+      ],
+      "cumulative_adjustment": 1.0,
+      "remaining_breaks": 24,
+      "max_pct_discrepancy_bp": 0.004995537042898346,
+      "risk_warning_override": {
+        "raw_nonzero_rows": 195,
+        "first_raw_nonzero": "2026-01-05",
+        "note": "基金不存在风险警示；此字段为数据源填充缺陷，按 0 处理，原值保留在 is_st_raw。"
+      },
+      "previous_snapshot": null,
+      "downloaded_at": "2026-10-28T01:07:14.134188+00:00"
+    },
+    "512040": {
+      "symbol": "512040",
+      "name": "富国中证价值ETF",
+      "path": "D:\\Codex\\量化炒股\\data\\etf\\raw\\512040_daily.parquet",
+      "sha256": "fd6705b354cf2ae55d84bde23d25121114001edb980944c4529acb8daae3bbe4",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "provider_adjustment_effective": false,
+      "corporate_actions": [
+        {
+          "date": "2023-10-11",
+          "prior_close": 1.857,
+          "preclose": 0.8264352441613588,
+          "ratio": 0.5002692514808832,
+          "kind": "share_count_change",
+          "corrected": true
+        },
+        {
+          "date": "2023-12-13",
+          "prior_close": 0.942,
+          "preclose": 0.838,
+          "ratio": 0.8895966029723992,
+          "kind": "share_count_change",
+          "corrected": true
+        }
+      ],
+      "cumulative_adjustment": 0.44503782668893854,
+      "remaining_breaks": 0,
+      "max_pct_discrepancy_bp": 0.004999999997779003,
+      "risk_warning_override": {
+        "raw_nonzero_rows": 195,
+        "first_raw_nonzero": "2026-01-05",
+        "note": "基金不存在风险警示；此字段为数据源填充缺陷，按 0 处理，原值保留在 is_st_raw。"
+      },
+      "previous_snapshot": null,
+      "downloaded_at": "2026-10-28T01:07:21.167385+00:00"
+    },
+    "512260": {
+      "symbol": "512260",
+      "name": "华安中证500低波ETF",
+      "path": "D:\\Codex\\量化炒股\\data\\etf\\raw\\512260_daily.parquet",
+      "sha256": "3c4ddc5665bd0eb6581f96e4954ab63818fb4c3e37854f285828253df8783f78",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "provider_adjustment_effective": false,
+      "corporate_actions": [],
+      "cumulative_adjustment": 1.0,
+      "remaining_breaks": 0,
+      "max_pct_discrepancy_bp": 0.004993026498567588,
+      "risk_warning_override": {
+        "raw_nonzero_rows": 195,
+        "first_raw_nonzero": "2026-01-05",
+        "note": "基金不存在风险警示；此字段为数据源填充缺陷，按 0 处理，原值保留在 is_st_raw。"
+      },
+      "previous_snapshot": null,
+      "downloaded_at": "2026-10-28T01:07:22.891755+00:00"
+    },
+    "159959": {
+      "symbol": "159959",
+      "name": "银华中证央企结构调整ETF",
+      "path": "D:\\Codex\\量化炒股\\data\\etf\\raw\\159959_daily.parquet",
+      "sha256": "93fd9b990fc1f76bc33d31c4e2ac2f56df2141d2a06bb39cb16fbef2a6311cf6",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "provider_adjustment_effective": false,
+      "corporate_actions": [],
+      "cumulative_adjustment": 1.0,
+      "remaining_breaks": 0,
+      "max_pct_discrepancy_bp": 0.004999999999999449,
+      "risk_warning_override": {
+        "raw_nonzero_rows": 195,
+        "first_raw_nonzero": "2026-01-05",
+        "note": "基金不存在风险警示；此字段为数据源填充缺陷，按 0 处理，原值保留在 is_st_raw。"
+      },
+      "previous_snapshot": null,
+      "downloaded_at": "2026-10-28T01:07:23.499917+00:00"
+    },
+    "512960": {
+      "symbol": "512960",
+      "name": "博时央企结构调整ETF",
+      "path": "D:\\Codex\\量化炒股\\data\\etf\\raw\\512960_daily.parquet",
+      "sha256": "d25eebc4bfaec59e6836e5203235473887b81b648ddb6d66cfb7fa23b236502c",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "provider_adjustment_effective": false,
+      "corporate_actions": [
+        {
+          "date": "2023-03-29",
+          "prior_close": 1.301,
+          "preclose": 1.262,
+          "ratio": 0.9700230591852422,
+          "kind": "share_count_change",
+          "corrected": true
+        }
+      ],
+      "cumulative_adjustment": 0.9700230591852422,
+      "remaining_breaks": 0,
+      "max_pct_discrepancy_bp": 0.005000000000887628,
+      "risk_warning_override": {
+        "raw_nonzero_rows": 195,
+        "first_raw_nonzero": "2026-01-05",
+        "note": "基金不存在风险警示；此字段为数据源填充缺陷，按 0 处理，原值保留在 is_st_raw。"
+      },
+      "previous_snapshot": null,
+      "downloaded_at": "2026-10-28T01:07:24.869716+00:00"
+    },
+    "512890": {
+      "symbol": "512890",
+      "name": "华泰柏瑞中证红利低波动ETF",
+      "path": "D:\\Codex\\量化炒股\\data\\etf\\raw\\512890_daily.parquet",
+      "sha256": "77bdcd0e7c0430ee05fb64a693f38fa7d4112dd71dd78c8740751dd29116d5b0",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "provider_adjustment_effective": false,
+      "corporate_actions": [
+        {
+          "date": "2021-10-25",
+          "prior_close": 1.639,
+          "preclose": 0.801,
+          "ratio": 0.488712629652227,
+          "kind": "share_count_change",
+          "corrected": true
+        }
+      ],
+      "cumulative_adjustment": 0.488712629652227,
+      "remaining_breaks": 0,
+      "max_pct_discrepancy_bp": 0.004999999999999449,
+      "risk_warning_override": {
+        "raw_nonzero_rows": 195,
+        "first_raw_nonzero": "2026-01-05",
+        "note": "基金不存在风险警示；此字段为数据源填充缺陷，按 0 处理，原值保留在 is_st_raw。"
+      },
+      "previous_snapshot": null,
+      "downloaded_at": "2026-10-28T01:07:27.813729+00:00"
+    },
+    "512950": {
+      "symbol": "512950",
+      "name": "华夏中证央企ETF",
+      "path": "D:\\Codex\\量化炒股\\data\\etf\\raw\\512950_daily.parquet",
+      "sha256": "a8ae753dc8733bffea5481b527283c605fa87e02e101d79023ec7a3dea7d551f",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "provider_adjustment_effective": false,
+      "corporate_actions": [],
+      "cumulative_adjustment": 1.0,
+      "remaining_breaks": 0,
+      "max_pct_discrepancy_bp": 0.004999999999988347,
+      "risk_warning_override": {
+        "raw_nonzero_rows": 195,
+        "first_raw_nonzero": "2026-01-05",
+        "note": "基金不存在风险警示；此字段为数据源填充缺陷，按 0 处理，原值保留在 is_st_raw。"
+      },
+      "previous_snapshot": null,
+      "downloaded_at": "2026-10-28T01:07:29.666063+00:00"
+    },
+    "512870": {
+      "symbol": "512870",
+      "name": "南华中证杭州湾区ETF",
+      "path": "D:\\Codex\\量化炒股\\data\\etf\\raw\\512870_daily.parquet",
+      "sha256": "6394aee5468ae5f4e5f7b2c35c6e433c8aef8513fcb45c060f59800267dd3f0d",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "provider_adjustment_effective": false,
+      "corporate_actions": [],
+      "cumulative_adjustment": 1.0,
+      "remaining_breaks": 0,
+      "max_pct_discrepancy_bp": 0.005000000000232596,
+      "risk_warning_override": {
+        "raw_nonzero_rows": 195,
+        "first_raw_nonzero": "2026-01-05",
+        "note": "基金不存在风险警示；此字段为数据源填充缺陷，按 0 处理，原值保留在 is_st_raw。"
+      },
+      "previous_snapshot": null,
+      "downloaded_at": "2026-10-28T01:07:30.646396+00:00"
+    },
+    "511020": {
+      "symbol": "511020",
+      "name": "平安5-10年期国债活跃券ETF",
+      "path": "D:\\Codex\\量化炒股\\data\\etf\\raw\\511020_daily.parquet",
+      "sha256": "1794f82d33834744ab629f81a2f927e851eb709f1c73673dfd8f7a90d0177d0b",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "provider_adjustment_effective": false,
+      "corporate_actions": [
+        {
+          "date": "2021-11-09",
+          "prior_close": 108.35,
+          "preclose": 99.4433264343306,
+          "ratio": 0.9603137978772497,
+          "kind": "share_count_change",
+          "corrected": true
+        },
+        {
+          "date": "2024-06-12",
+          "prior_close": 114.591,
+          "preclose": 109.51763786099355,
+          "ratio": 0.9700936373711723,
+          "kind": "share_count_change",
+          "corrected": true
+        },
+        {
+          "date": "2025-11-24",
+          "prior_close": 117.419,
+          "preclose": 115.68,
+          "ratio": 0.9851897904087074,
+          "kind": "share_count_change",
+          "corrected": true
+        }
+      ],
+      "cumulative_adjustment": 0.9177971982863924,
+      "remaining_breaks": 0,
+      "max_pct_discrepancy_bp": 0.0049931637950473284,
+      "risk_warning_override": {
+        "raw_nonzero_rows": 195,
+        "first_raw_nonzero": "2026-01-05",
+        "note": "基金不存在风险警示；此字段为数据源填充缺陷，按 0 处理，原值保留在 is_st_raw。"
+      },
+      "previous_snapshot": null,
+      "downloaded_at": "2026-10-28T01:07:33.719678+00:00"
+    },
+    "511030": {
+      "symbol": "511030",
+      "name": "平安中高等级公司债利差因子ETF",
+      "path": "D:\\Codex\\量化炒股\\data\\etf\\raw\\511030_daily.parquet",
+      "sha256": "32b847cc6d09fef08bc5adb7a0b03128c15628fd9a78101a5ae72401d58b8b15",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "provider_adjustment_effective": false,
+      "corporate_actions": [
+        {
+          "date": "2020-12-17",
+          "prior_close": 104.701,
+          "preclose": 98.11171529980415,
+          "ratio": 0.9694367771081461,
+          "kind": "share_count_change",
+          "corrected": true
+        },
+        {
+          "date": "2021-01-11",
+          "prior_close": 101.771,
+          "preclose": 98.37269955740699,
+          "ratio": 0.10093248567863145,
+          "kind": "share_count_change",
+          "corrected": true
+        },
+        {
+          "date": "2021-08-02",
+          "prior_close": 10.535,
+          "preclose": 100.89139309163576,
+          "ratio": 0.9810156620787851,
+          "kind": "share_count_change",
+          "corrected": true
+        },
+        {
+          "date": "2021-12-15",
+          "prior_close": 10.454,
+          "preclose": 101.27211532971741,
+          "ratio": 0.992347426822269,
+          "kind": "small_mismatch_not_corrected",
+          "corrected": false
+        },
+        {
+          "date": "2022-06-24",
+          "prior_close": 10.429,
+          "preclose": 100.83282043962319,
+          "ratio": 0.9904113529580977,
+          "kind": "small_mismatch_not_corrected",
+          "corrected": false
+        },
+        {
+          "date": "2023-07-05",
+          "prior_close": 10.509,
+          "preclose": 102.59000000000002,
+          "ratio": 0.976210866876011,
+          "kind": "share_count_change",
+          "corrected": true
+        },
+        {
+          "date": "2024-06-12",
+          "prior_close": 10.582,
+          "preclose": 104.77000000000002,
+          "ratio": 0.99007749007749,
+          "kind": "small_mismatch_not_corrected",
+          "corrected": false
+        },
+        {
+          "date": "2024-12-24",
+          "prior_close": 10.62,
+          "preclose": 105.15000000000002,
+          "ratio": 0.9901129943502827,
+          "kind": "small_mismatch_not_corrected",
+          "corrected": false
+        },
+        {
+          "date": "2025-03-19",
+          "prior_close": 10.495,
+          "preclose": 104.95,
+          "ratio": 10.000000000000002,
+          "kind": "share_count_change",
+          "corrected": true
+        }
+      ],
+      "cumulative_adjustment": 0.9370656946906346,
+      "remaining_breaks": 4,
+      "max_pct_discrepancy_bp": 0.00499370581955455,
+      "risk_warning_override": {
+        "raw_nonzero_rows": 195,
+        "first_raw_nonzero": "2026-01-05",
+        "note": "基金不存在风险警示；此字段为数据源填充缺陷，按 0 处理，原值保留在 is_st_raw。"
+      },
+      "previous_snapshot": null,
+      "downloaded_at": "2026-10-28T01:07:36.019007+00:00"
+    },
+    "159965": {
+      "symbol": "159965",
+      "name": "国联央视财经50ETF",
+      "path": "D:\\Codex\\量化炒股\\data\\etf\\raw\\159965_daily.parquet",
+      "sha256": "edeab3473e808f8f4943fb5562a5cf5ae9c2c850cfe9e845f24a772935541d6b",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "provider_adjustment_effective": false,
+      "corporate_actions": [],
+      "cumulative_adjustment": 1.0,
+      "remaining_breaks": 0,
+      "max_pct_discrepancy_bp": 0.004999999999999449,
+      "risk_warning_override": {
+        "raw_nonzero_rows": 195,
+        "first_raw_nonzero": "2026-01-05",
+        "note": "基金不存在风险警示；此字段为数据源填充缺陷，按 0 处理，原值保留在 is_st_raw。"
+      },
+      "previous_snapshot": null,
+      "downloaded_at": "2026-10-28T01:07:43.607530+00:00"
+    },
+    "512380": {
+      "symbol": "512380",
+      "name": "银华MSCI中国A股ETF",
+      "path": "D:\\Codex\\量化炒股\\data\\etf\\raw\\512380_daily.parquet",
+      "sha256": "b1e48a4d99f45368af40b17e50bc6a264738f341d01bfa94bbd1242bb0e3a12b",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "provider_adjustment_effective": false,
+      "corporate_actions": [],
+      "cumulative_adjustment": 1.0,
+      "remaining_breaks": 0,
+      "max_pct_discrepancy_bp": 0.004999999999566462,
+      "risk_warning_override": {
+        "raw_nonzero_rows": 195,
+        "first_raw_nonzero": "2026-01-05",
+        "note": "基金不存在风险警示；此字段为数据源填充缺陷，按 0 处理，原值保留在 is_st_raw。"
+      },
+      "previous_snapshot": null,
+      "downloaded_at": "2026-10-28T01:07:45.348995+00:00"
+    },
+    "512690": {
+      "symbol": "512690",
+      "name": "鹏华中证酒ETF",
+      "path": "D:\\Codex\\量化炒股\\data\\etf\\raw\\512690_daily.parquet",
+      "sha256": "9d16b29f55b36b34aab1195beabb093d77979a9cb3ad7de9e14159bd15e11e4a",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "provider_adjustment_effective": false,
+      "corporate_actions": [
+        {
+          "date": "2021-05-17",
+          "prior_close": 2.644,
+          "preclose": 0.9913862433862435,
+          "ratio": 0.5098335854765507,
+          "kind": "share_count_change",
+          "corrected": true
+        },
+        {
+          "date": "2021-12-31",
+          "prior_close": 1.323,
+          "preclose": 0.973,
+          "ratio": 0.7354497354497355,
+          "kind": "share_count_change",
+          "corrected": true
+        }
+      ],
+      "cumulative_adjustment": 0.37495697556211927,
+      "remaining_breaks": 0,
+      "max_pct_discrepancy_bp": 0.005000000000887628,
+      "risk_warning_override": {
+        "raw_nonzero_rows": 195,
+        "first_raw_nonzero": "2026-01-05",
+        "note": "基金不存在风险警示；此字段为数据源填充缺陷，按 0 处理，原值保留在 is_st_raw。"
+      },
+      "previous_snapshot": null,
+      "downloaded_at": "2026-10-28T01:07:48.055970+00:00"
+    },
+    "512290": {
+      "symbol": "512290",
+      "name": "国泰中证生物医药ETF",
+      "path": "D:\\Codex\\量化炒股\\data\\etf\\raw\\512290_daily.parquet",
+      "sha256": "077e45be6acf8d00c57ebb75a4203db8178aa6ce9c63cefe57608cce4e4be849",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "provider_adjustment_effective": false,
+      "corporate_actions": [],
+      "cumulative_adjustment": 1.0,
+      "remaining_breaks": 0,
+      "max_pct_discrepancy_bp": 0.004996829422165838,
+      "risk_warning_override": {
+        "raw_nonzero_rows": 195,
+        "first_raw_nonzero": "2026-01-05",
+        "note": "基金不存在风险警示；此字段为数据源填充缺陷，按 0 处理，原值保留在 is_st_raw。"
+      },
+      "previous_snapshot": null,
+      "downloaded_at": "2026-10-28T01:07:50.020577+00:00"
+    },
+    "512480": {
+      "symbol": "512480",
+      "name": "国联安半导体ETF",
+      "path": "D:\\Codex\\量化炒股\\data\\etf\\raw\\512480_daily.parquet",
+      "sha256": "05cab501417ea8d42710c1f6ccd8c2fa9a547c7d852232d611368987ca47d0c5",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "provider_adjustment_effective": false,
+      "corporate_actions": [
+        {
+          "date": "2021-03-29",
+          "prior_close": 1.734,
+          "preclose": 0.4415,
+          "ratio": 0.5092272202998847,
+          "kind": "share_count_change",
+          "corrected": true
+        },
+        {
+          "date": "2026-07-03",
+          "prior_close": 2.7,
+          "preclose": 1.35,
+          "ratio": 0.5,
+          "kind": "share_count_change",
+          "corrected": true
+        }
+      ],
+      "cumulative_adjustment": 0.2546136101499423,
+      "remaining_breaks": 0,
+      "max_pct_discrepancy_bp": 0.004997501247264169,
+      "risk_warning_override": {
+        "raw_nonzero_rows": 195,
+        "first_raw_nonzero": "2026-01-05",
+        "note": "基金不存在风险警示；此字段为数据源填充缺陷，按 0 处理，原值保留在 is_st_raw。"
+      },
+      "previous_snapshot": null,
+      "downloaded_at": "2026-10-28T01:07:56.277111+00:00"
+    },
+    "512760": {
+      "symbol": "512760",
+      "name": "国泰CES芯片ETF",
+      "path": "D:\\Codex\\量化炒股\\data\\etf\\raw\\512760_daily.parquet",
+      "sha256": "4b9a6f819618b9917bf15efe72cb4f3a680d7da1dcf7e2889b1698735d7997f3",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "provider_adjustment_effective": false,
+      "corporate_actions": [
+        {
+          "date": "2020-09-10",
+          "prior_close": 2.271,
+          "preclose": 0.542,
+          "ratio": 0.4773227653016293,
+          "kind": "share_count_change",
+          "corrected": true
+        },
+        {
+          "date": "2026-03-27",
+          "prior_close": 1.588,
+          "preclose": 0.794,
+          "ratio": 0.5,
+          "kind": "share_count_change",
+          "corrected": true
+        }
+      ],
+      "cumulative_adjustment": 0.23866138265081466,
+      "remaining_breaks": 0,
+      "max_pct_discrepancy_bp": 0.004999999999999449,
+      "risk_warning_override": {
+        "raw_nonzero_rows": 195,
+        "first_raw_nonzero": "2026-01-05",
+        "note": "基金不存在风险警示；此字段为数据源填充缺陷，按 0 处理，原值保留在 is_st_raw。"
+      },
+      "previous_snapshot": null,
+      "downloaded_at": "2026-10-28T01:07:58.528615+00:00"
+    },
+    "512170": {
+      "symbol": "512170",
+      "name": "华宝中证医疗ETF",
+      "path": "D:\\Codex\\量化炒股\\data\\etf\\raw\\512170_daily.parquet",
+      "sha256": "7544575679443b2040efb6c43dc318cec8825bf0067166d284a30ca5e59d7aec",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "provider_adjustment_effective": false,
+      "corporate_actions": [
+        {
+          "date": "2021-02-25",
+          "prior_close": 2.564,
+          "preclose": 0.822,
+          "ratio": 0.3205928237129485,
+          "kind": "share_count_change",
+          "corrected": true
+        }
+      ],
+      "cumulative_adjustment": 0.3205928237129485,
+      "remaining_breaks": 0,
+      "max_pct_discrepancy_bp": 0.004988814319517587,
+      "risk_warning_override": {
+        "raw_nonzero_rows": 195,
+        "first_raw_nonzero": "2026-01-05",
+        "note": "基金不存在风险警示；此字段为数据源填充缺陷，按 0 处理，原值保留在 is_st_raw。"
+      },
+      "previous_snapshot": null,
+      "downloaded_at": "2026-10-28T01:07:59.460165+00:00"
+    },
+    "513800": {
+      "symbol": "513800",
+      "name": "南方顶峰TOPIX(ETF-QDII)",
+      "path": "D:\\Codex\\量化炒股\\data\\etf\\raw\\513800_daily.parquet",
+      "sha256": "4ee5a5fa8a887509d0ae1629d1ae7d34cc7548a3a62007915c6e0ab09c825a64",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "provider_adjustment_effective": false,
+      "corporate_actions": [
+        {
+          "date": "2024-08-13",
+          "prior_close": 1.311,
+          "preclose": 1.281,
+          "ratio": 0.977116704805492,
+          "kind": "share_count_change",
+          "corrected": true
+        }
+      ],
+      "cumulative_adjustment": 0.977116704805492,
+      "remaining_breaks": 0,
+      "max_pct_discrepancy_bp": 0.00500000000089873,
+      "risk_warning_override": {
+        "raw_nonzero_rows": 195,
+        "first_raw_nonzero": "2026-01-05",
+        "note": "基金不存在风险警示；此字段为数据源填充缺陷，按 0 处理，原值保留在 is_st_raw。"
+      },
+      "previous_snapshot": null,
+      "downloaded_at": "2026-10-28T01:08:02.658762+00:00"
+    },
+    "513880": {
+      "symbol": "513880",
+      "name": "华安日经225ETF(QDII)",
+      "path": "D:\\Codex\\量化炒股\\data\\etf\\raw\\513880_daily.parquet",
+      "sha256": "81bc6788e8f1ed88998905c52dc342b86ecb8e644e64ed9c4b15de39c6db983c",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "provider_adjustment_effective": false,
+      "corporate_actions": [],
+      "cumulative_adjustment": 1.0,
+      "remaining_breaks": 0,
+      "max_pct_discrepancy_bp": 0.004997764864134169,
+      "risk_warning_override": {
+        "raw_nonzero_rows": 195,
+        "first_raw_nonzero": "2026-01-05",
+        "note": "基金不存在风险警示；此字段为数据源填充缺陷，按 0 处理，原值保留在 is_st_raw。"
+      },
+      "previous_snapshot": null,
+      "downloaded_at": "2026-10-28T01:08:05.982560+00:00"
+    },
+    "512750": {
+      "symbol": "512750",
+      "name": "嘉实中证锐联基本面50ETF",
+      "path": "D:\\Codex\\量化炒股\\data\\etf\\raw\\512750_daily.parquet",
+      "sha256": "6931b37e22c174e6ee3cd84a0d02e8d9781d0b703693120bea7fb783c626b281",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "provider_adjustment_effective": false,
+      "corporate_actions": [],
+      "cumulative_adjustment": 1.0,
+      "remaining_breaks": 0,
+      "max_pct_discrepancy_bp": 0.0049945711181997865,
+      "risk_warning_override": {
+        "raw_nonzero_rows": 195,
+        "first_raw_nonzero": "2026-01-05",
+        "note": "基金不存在风险警示；此字段为数据源填充缺陷，按 0 处理，原值保留在 is_st_raw。"
+      },
+      "previous_snapshot": null,
+      "downloaded_at": "2026-10-28T01:08:06.568007+00:00"
+    },
+    "159966": {
+      "symbol": "159966",
+      "name": "华夏创业板低波价值ETF",
+      "path": "D:\\Codex\\量化炒股\\data\\etf\\raw\\159966_daily.parquet",
+      "sha256": "0899a3e20643dbde0cbbb836a6d1e47e84aa1051fa7aa4f251fe0d6bdd202af6",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "provider_adjustment_effective": false,
+      "corporate_actions": [
+        {
+          "date": "2020-11-06",
+          "prior_close": 1.941,
+          "preclose": 0.631,
+          "ratio": 0.3250901597114889,
+          "kind": "share_count_change",
+          "corrected": true
+        }
+      ],
+      "cumulative_adjustment": 0.3250901597114889,
+      "remaining_breaks": 0,
+      "max_pct_discrepancy_bp": 0.004999999999999449,
+      "risk_warning_override": {
+        "raw_nonzero_rows": 195,
+        "first_raw_nonzero": "2026-01-05",
+        "note": "基金不存在风险警示；此字段为数据源填充缺陷，按 0 处理，原值保留在 is_st_raw。"
+      },
+      "previous_snapshot": null,
+      "downloaded_at": "2026-10-28T01:08:08.727909+00:00"
+    },
+    "159967": {
+      "symbol": "159967",
+      "name": "华夏创成长ETF",
+      "path": "D:\\Codex\\量化炒股\\data\\etf\\raw\\159967_daily.parquet",
+      "sha256": "b4c0535b5c13b491f3980f64556bc2f55df827e847f6e2defd299684bbed75c7",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "provider_adjustment_effective": false,
+      "corporate_actions": [
+        {
+          "date": "2020-11-06",
+          "prior_close": 2.11,
+          "preclose": 0.58,
+          "ratio": 0.27488151658767773,
+          "kind": "share_count_change",
+          "corrected": true
+        }
+      ],
+      "cumulative_adjustment": 0.27488151658767773,
+      "remaining_breaks": 0,
+      "max_pct_discrepancy_bp": 0.0050000000004435385,
+      "risk_warning_override": {
+        "raw_nonzero_rows": 195,
+        "first_raw_nonzero": "2026-01-05",
+        "note": "基金不存在风险警示；此字段为数据源填充缺陷，按 0 处理，原值保留在 is_st_raw。"
+      },
+      "previous_snapshot": null,
+      "downloaded_at": "2026-10-28T01:08:09.866921+00:00"
+    },
+    "512670": {
+      "symbol": "512670",
+      "name": "鹏华中证国防ETF",
+      "path": "D:\\Codex\\量化炒股\\data\\etf\\raw\\512670_daily.parquet",
+      "sha256": "129abaab894ae61cdbafbb9b316a81dfe94ffdcb6ad96b9981a2f31101360fde",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "provider_adjustment_effective": false,
+      "corporate_actions": [
+        {
+          "date": "2021-08-23",
+          "prior_close": 2.253,
+          "preclose": 1.124,
+          "ratio": 0.49889036839769196,
+          "kind": "share_count_change",
+          "corrected": true
+        }
+      ],
+      "cumulative_adjustment": 0.49889036839769196,
+      "remaining_breaks": 0,
+      "max_pct_discrepancy_bp": 0.004995625546078131,
+      "risk_warning_override": {
+        "raw_nonzero_rows": 195,
+        "first_raw_nonzero": "2026-01-05",
+        "note": "基金不存在风险警示；此字段为数据源填充缺陷，按 0 处理，原值保留在 is_st_raw。"
+      },
+      "previous_snapshot": null,
+      "downloaded_at": "2026-10-28T01:08:11.333599+00:00"
+    },
+    "159973": {
+      "symbol": "159973",
+      "name": "弘毅远方国证民企领先100ETF",
+      "path": "D:\\Codex\\量化炒股\\data\\etf\\raw\\159973_daily.parquet",
+      "sha256": "f83a8d9eebae33e1e571d7997521541a81085e7e65ca42d6a78761d3a15c852e",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "provider_adjustment_effective": false,
+      "corporate_actions": [],
+      "cumulative_adjustment": 1.0,
+      "remaining_breaks": 0,
+      "max_pct_discrepancy_bp": 0.004999999999999449,
+      "risk_warning_override": {
+        "raw_nonzero_rows": 195,
+        "first_raw_nonzero": "2026-01-05",
+        "note": "基金不存在风险警示；此字段为数据源填充缺陷，按 0 处理，原值保留在 is_st_raw。"
+      },
+      "previous_snapshot": null,
+      "downloaded_at": "2026-10-28T01:08:15.255945+00:00"
+    },
+    "512720": {
+      "symbol": "512720",
+      "name": "国泰中证计算机主题ETF",
+      "path": "D:\\Codex\\量化炒股\\data\\etf\\raw\\512720_daily.parquet",
+      "sha256": "04239d39bb3fae4d57e2807f3823395a5e48f6c4e449673c73c25beca97a5957",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "provider_adjustment_effective": false,
+      "corporate_actions": [
+        {
+          "date": "2023-09-25",
+          "prior_close": 1.109,
+          "preclose": 1.008170124481328,
+          "ratio": 0.956717763751127,
+          "kind": "share_count_change",
+          "corrected": true
+        },
+        {
+          "date": "2023-12-25",
+          "prior_close": 0.964,
+          "preclose": 0.916,
+          "ratio": 0.9502074688796681,
+          "kind": "share_count_change",
+          "corrected": true
+        }
+      ],
+      "cumulative_adjustment": 0.9090803647261747,
+      "remaining_breaks": 0,
+      "max_pct_discrepancy_bp": 0.005000000000432436,
+      "risk_warning_override": {
+        "raw_nonzero_rows": 195,
+        "first_raw_nonzero": "2026-01-05",
+        "note": "基金不存在风险警示；此字段为数据源填充缺陷，按 0 处理，原值保留在 is_st_raw。"
+      },
+      "previous_snapshot": null,
+      "downloaded_at": "2026-10-28T01:08:18.567871+00:00"
+    },
+    "515000": {
+      "symbol": "515000",
+      "name": "华宝中证科技龙头ETF",
+      "path": "D:\\Codex\\量化炒股\\data\\etf\\raw\\515000_daily.parquet",
+      "sha256": "2047e9154c534178d43132e8e08333b5c211f0d96c5e30a998a891d33f3de60e",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "provider_adjustment_effective": false,
+      "corporate_actions": [
+        {
+          "date": "2025-09-08",
+          "prior_close": 1.835,
+          "preclose": 0.918,
+          "ratio": 0.5002724795640328,
+          "kind": "share_count_change",
+          "corrected": true
+        }
+      ],
+      "cumulative_adjustment": 0.5002724795640328,
+      "remaining_breaks": 0,
+      "max_pct_discrepancy_bp": 0.004999999999999449,
+      "risk_warning_override": {
+        "raw_nonzero_rows": 195,
+        "first_raw_nonzero": "2026-01-05",
+        "note": "基金不存在风险警示；此字段为数据源填充缺陷，按 0 处理，原值保留在 is_st_raw。"
+      },
+      "previous_snapshot": null,
+      "downloaded_at": "2026-10-28T01:08:19.801090+00:00"
+    },
+    "512930": {
+      "symbol": "512930",
+      "name": "平安人工智能ETF",
+      "path": "D:\\Codex\\量化炒股\\data\\etf\\raw\\512930_daily.parquet",
+      "sha256": "c8bf6a41ffe6f8905be278327154fad9b5eb0be7175b81912a05e0d094710edc",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "provider_adjustment_effective": false,
+      "corporate_actions": [
+        {
+          "date": "2021-11-09",
+          "prior_close": 1.607,
+          "preclose": 0.3467348619768477,
+          "ratio": 0.9066583696328563,
+          "kind": "share_count_change",
+          "corrected": true
+        },
+        {
+          "date": "2024-06-24",
+          "prior_close": 1.123,
+          "preclose": 0.26725,
+          "ratio": 0.9519145146927871,
+          "kind": "share_count_change",
+          "corrected": true
+        },
+        {
+          "date": "2026-05-22",
+          "prior_close": 2.748,
+          "preclose": 0.687,
+          "ratio": 0.25,
+          "kind": "share_count_change",
+          "corrected": true
+        }
+      ],
+      "cumulative_adjustment": 0.2157653154803035,
+      "remaining_breaks": 0,
+      "max_pct_discrepancy_bp": 0.004999999999999449,
+      "risk_warning_override": {
+        "raw_nonzero_rows": 195,
+        "first_raw_nonzero": "2026-01-05",
+        "note": "基金不存在风险警示；此字段为数据源填充缺陷，按 0 处理，原值保留在 is_st_raw。"
+      },
+      "previous_snapshot": null,
+      "downloaded_at": "2026-10-28T01:08:22.603119+00:00"
+    },
+    "512710": {
+      "symbol": "512710",
+      "name": "富国中证军工龙头ETF",
+      "path": "D:\\Codex\\量化炒股\\data\\etf\\raw\\512710_daily.parquet",
+      "sha256": "4c51b3aa02749ad8d949fca372122a651852db3073c88485fe8363fb78d242c9",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "provider_adjustment_effective": false,
+      "corporate_actions": [
+        {
+          "date": "2021-03-22",
+          "prior_close": 1.481,
+          "preclose": 0.742,
+          "ratio": 0.5010128291694801,
+          "kind": "share_count_change",
+          "corrected": true
+        }
+      ],
+      "cumulative_adjustment": 0.5010128291694801,
+      "remaining_breaks": 0,
+      "max_pct_discrepancy_bp": 0.004991974318024894,
+      "risk_warning_override": {
+        "raw_nonzero_rows": 195,
+        "first_raw_nonzero": "2026-01-05",
+        "note": "基金不存在风险警示；此字段为数据源填充缺陷，按 0 处理，原值保留在 is_st_raw。"
+      },
+      "previous_snapshot": null,
+      "downloaded_at": "2026-10-28T01:08:32.799274+00:00"
+    },
+    "515880": {
+      "symbol": "515880",
+      "name": "国泰中证全指通信设备ETF",
+      "path": "D:\\Codex\\量化炒股\\data\\etf\\raw\\515880_daily.parquet",
+      "sha256": "c0fe6b10f0e34c25d7424210a655df77abb15ae285e69dc2c4c836bef676258b",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "provider_adjustment_effective": false,
+      "corporate_actions": [
+        {
+          "date": "2026-02-03",
+          "prior_close": 3.16,
+          "preclose": 0.5268334388853705,
+          "ratio": 0.33322784810126577,
+          "kind": "share_count_change",
+          "corrected": true
+        },
+        {
+          "date": "2026-07-06",
+          "prior_close": 1.579,
+          "preclose": 0.79,
+          "ratio": 0.500316656111463,
+          "kind": "share_count_change",
+          "corrected": true
+        }
+      ],
+      "cumulative_adjustment": 0.16671944268524383,
+      "remaining_breaks": 0,
+      "max_pct_discrepancy_bp": 0.005000000000809912,
+      "risk_warning_override": {
+        "raw_nonzero_rows": 195,
+        "first_raw_nonzero": "2026-01-05",
+        "note": "基金不存在风险警示；此字段为数据源填充缺陷，按 0 处理，原值保留在 is_st_raw。"
+      },
+      "previous_snapshot": null,
+      "downloaded_at": "2026-10-28T01:08:35.705160+00:00"
+    },
+    "512190": {
+      "symbol": "512190",
+      "name": "浙商汇金中证浙江凤凰行动50ETF",
+      "path": "D:\\Codex\\量化炒股\\data\\etf\\raw\\512190_daily.parquet",
+      "sha256": "3cf0d21d841bb04f3eb7551ef9a37f63250b703593fb89ce394155b98ef83223",
+      "rows": 1650,
+      "start": "2020-01-02",
+      "end": "2026-10-27",
+      "provider_adjustment_effective": false,
+      "corporate_actions": [],
+      "cumulative_adjustment": 1.0,
+      "remaining_breaks": 0,
+      "max_pct_discrepancy_bp": 0.00499396863669066,
+      "risk_warning_override": {
+        "raw_nonzero_rows": 195,
+        "first_raw_nonzero": "2026-01-05",
+        "note": "基金不存在风险警示；此字段为数据源填充缺陷，按 0 处理，原值保留在 is_st_raw。"
+      },
+      "previous_snapshot": null,
+      "downloaded_at": "2026-10-28T01:08:40.747467+00:00"
+    }
+  },
+  "updated_at": "2026-10-30T08:18:35.965226+00:00"
+}

@@ -1,0 +1,56 @@
+{
+  "run": "a6e13ad60babda20091e",
+  "horizon": 5,
+  "signal_sessions": 251,
+  "signal_date_start": "2025-10-09",
+  "signal_date_end": "2026-10-21",
+  "panel_securities": 5250,
+  "position_rule": "top 50 ranked",
+  "max_weight": 0.05,
+  "is_st": {
+    "stance": "unknown",
+    "rows_filled": 1303850,
+    "securities_dropped": 0,
+    "note": "空白按 0 处理（未警示），最新行保留回补打上的真实标签"
+  },
+  "scenarios": {
+    "as_graded": {
+      "cost_bps": 10.0,
+      "slippage_bps": 5.0,
+      "note": "原评分口径：佣金10 + 滑点5，往返30bp"
+    },
+    "real_fee": {
+      "cost_bps": 5.1,
+      "slippage_bps": 5.0,
+      "note": "真实费率 + 滑点5：佣金5.1 + 滑点5，往返20.2bp"
+    },
+    "stress": {
+      "cost_bps": 20.0,
+      "slippage_bps": 10.0,
+      "note": "压力档：佣金20 + 滑点10，往返60bp"
+    }
+  },
+  "reference": {
+    "sessions": 250.0,
+    "net_total_return": -0.3105533094185946,
+    "benchmark_total_return": -0.05011002343666715,
+    "excess_total_return": -0.26044328598192745,
+    "max_drawdown": -0.4019603657849593,
+    "sharpe": -1.4357184475200448,
+    "excess_sharpe": -1.0400611371973345,
+    "annualised_net": -0.31260131529108615,
+    "total_cost": 0.08510478339181454,
+    "mean_turnover": 0.22340727475505484,
+    "positive_session_share": 0.436,
+    "cadence": 5.0,
+    "scenario": "as_graded",
+    "cost_bps": 10.0,
+    "slippage_bps": 5.0,
+    "round_trip_bps": 30.0,
+    "positions": 50.0,
+    "top_fraction": null,
+    "note": "原评分口径：佣金10 + 滑点5，往返30bp",
+    "delisted_settlements": 0.0
+  },
+  "interpretation": "这是把已完成的样本外排序转成组合口径，不是新实验：模型、特征、标签和预测全部沿用已存储结果，只替换组合规则与费用参数，不写实验账本。基准是同一面板、同一调仓节奏下的等权全市场（simulate_portfolio 内置）。结论只对这 251 个样本外交易日成立；样本外起点 2025-09-30 之前的一切都不在本表里。"
+}

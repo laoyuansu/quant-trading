@@ -1,0 +1,14 @@
+{
+  "run_id": "20261027T085528_148fc7e4",
+  "started_at": "2026-10-27T08:55:28.008884+08:00",
+  "completed_at": "2026-10-27T08:57:30.431355+08:00",
+  "status": "analyzed",
+  "error": null,
+  "subscription_auth_status": "chatgpt_confirmed",
+  "event_ids": [
+    "a393ebeb39574d9a0b9e6147"
+  ],
+  "prompt_version": "evidence-extraction-v1",
+  "run_dir": "D:\\Codex\\量化炒股\\data\\events\\runs\\20261027T085528_148fc7e4",
+  "scope": "前瞻采集的事件辅助解释；未加入选股分数，不是上涨概率或买入建议。"
+}

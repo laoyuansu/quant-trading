@@ -1,0 +1,27 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "events": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "event_id": {"type": "string"},
+          "event_type": {"type": "string"},
+          "facts": {"type": "array", "items": {"type": "object", "additionalProperties": false, "properties": {"claim": {"type": "string"}, "evidence": {"type": "string"}}, "required": ["claim", "evidence"]}},
+          "securities": {"type": "array", "items": {"type": "object", "additionalProperties": false, "properties": {"code": {"type": "string"}, "exchange": {"type": "string"}, "association": {"type": "string"}, "evidence": {"type": "string"}}, "required": ["code", "exchange", "association", "evidence"]}},
+          "industries": {"type": "array", "items": {"type": "object", "additionalProperties": false, "properties": {"industry": {"type": "string"}, "hypothesis": {"type": "string"}, "evidence": {"type": "string"}}, "required": ["industry", "hypothesis", "evidence"]}},
+          "impact_hypothesis": {"type": "string"},
+          "uncertainty": {"type": "string"},
+          "extraction_confidence": {"type": "string", "enum": ["high", "medium", "low"]},
+          "effective_from": {"type": ["string", "null"]},
+          "expires_at": {"type": ["string", "null"]}
+        },
+        "required": ["event_id", "event_type", "facts", "securities", "industries", "impact_hypothesis", "uncertainty", "extraction_confidence", "effective_from", "expires_at"]
+      }
+    }
+  },
+  "required": ["events"]
+}

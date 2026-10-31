@@ -1,0 +1,15 @@
+{
+  "experiment_id": "etf_lightgbm15_h10",
+  "model_name": "lightgbm15",
+  "model_kind": "lightgbm",
+  "horizon": 10,
+  "params": {
+    "num_leaves": 15,
+    "learning_rate": 0.03
+  },
+  "rebalance_every": 10,
+  "status": "failed",
+  "key": "b5991aa5578538c6",
+  "error": "",
+  "traceback": "Traceback (most recent call last):\n  File \"D:\\Codex\\量化炒股\\src\\quant_stock\\etf_research.py\", line 316, in run\n    predictions, folds, _ = walk_forward_ts(\n                            ~~~~~~~~~~~~~~~^\n        panel, spec[\"horizon\"], spec[\"model_kind\"], spec[\"params\"],\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        evaluation_start, train_sessions, valid_sessions, features, feature_columns)\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\Codex\\量化炒股\\src\\quant_stock\\etf_research.py\", line 194, in walk_forward_ts\n    latest = fit_model(training, validation, model_kind, params, horizon,\n                       feature_names=feature_columns)\n  File \"D:\\Codex\\量化炒股\\src\\quant_stock\\model.py\", line 106, in fit_model\n    estimator.fit(training[columns], training[\"target\"], **validation_args,\n    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                  callbacks=[early_stopping(int(params.get(\"early_stopping_rounds\", 40)), verbose=False)])\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\Codex\\量化炒股\\.venv\\Lib\\site-packages\\lightgbm\\sklearn.py\", line 1536, in fit\n    super().fit(\n    ~~~~~~~~~~~^\n        X,\n        ^^\n    ...<13 lines>...\n        init_model=init_model,\n        ^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"D:\\Codex\\量化炒股\\.venv\\Lib\\site-packages\\lightgbm\\sklearn.py\", line 1171, in fit\n    self._Booster = train(\n                    ~~~~~^\n        params=params,\n        ^^^^^^^^^^^^^^\n    ...<6 lines>...\n        callbacks=callbacks,\n        ^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"D:\\Codex\\量化炒股\\.venv\\Lib\\site-packages\\lightgbm\\engine.py\", line 349, in train\n    booster.model_from_string(booster.model_to_string()).free_dataset()\n                              ~~~~~~~~~~~~~~~~~~~~~~~^^\n  File \"D:\\Codex\\量化炒股\\.venv\\Lib\\site-packages\\lightgbm\\basic.py\", line 4709, in model_to_string\n    string_buffer = ctypes.create_string_buffer(buffer_len)\n  File \"D:\\Python\\Lib\\ctypes\\__init__.py\", line 65, in create_string_buffer\n    buf = buftype()\nMemoryError\n"
+}

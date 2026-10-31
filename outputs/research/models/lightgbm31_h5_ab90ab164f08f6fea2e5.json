@@ -1,0 +1,95 @@
+{
+  "experiment": {
+    "experiment_id": "lightgbm31_h5",
+    "model_name": "lightgbm31",
+    "model_kind": "lightgbm",
+    "horizon": 5,
+    "params": {
+      "num_leaves": 31,
+      "learning_rate": 0.05
+    },
+    "rebalance_every": 5,
+    "out_of_sample_sessions": 1405,
+    "strategy_total_return_net": 0.133914809111229,
+    "strategy_annualized_return_net": 0.02279716214249139,
+    "strategy_max_drawdown_net": -0.35194342103582976,
+    "strategy_sharpe_no_risk_free": 0.21227532220284898,
+    "benchmark_total_return_net": 0.1171181970241233,
+    "excess_total_return_net": 0.01503566241410259,
+    "information_ratio": 0.08655267375284939,
+    "mean_daily_turnover": 0.20445177357592204,
+    "mean_daily_trading_cost": 0.0003079842280374709,
+    "stale_valuation_count": 0,
+    "corporate_action_adjustments": 68,
+    "ending_holdings": {
+      "000001": 9800.0,
+      "000581": 6300.0,
+      "000538": 2100.0,
+      "000651": 2800.0,
+      "000858": 1500.0,
+      "000400": 5000.0,
+      "000027": 18300.0,
+      "000895": 4700.0,
+      "000625": 16100.0,
+      "000060": 21400.0
+    },
+    "benchmark_stale_valuation_count": 494,
+    "execution_data_complete": true,
+    "execution_assumptions": "次日开盘、保守涨跌停限制、现金与整手；固定综合费率和滑点；公司行动按复权因子近似再投资；缺价持仓保留上次估值，退市回收和特殊规则未完整建模。",
+    "status": "completed",
+    "key": "9981de5e6ff7cb82",
+    "artifact_dir": "D:\\Codex\\量化炒股\\outputs\\research\\experiments\\lightgbm31_h5\\9981de5e6ff7cb82",
+    "dataset": "78c4d88774263c52",
+    "fold_count": 24,
+    "rank_ic": 0.013247522255063258,
+    "completed_at": "2026-10-27T00:27:49.582524+08:00",
+    "excess_total_return": 0.0167966120871057,
+    "stress_excess_total_return": -0.3705447633458909,
+    "selection_score": 0.0167966120871057,
+    "gate": {
+      "status": "insufficient_data",
+      "reasons": [
+        "历史持仓存在缺失估值，保守维持原价的结果不足以通过筛选"
+      ]
+    }
+  },
+  "as_of": "2026-10-26T00:00:00",
+  "train_dates": [
+    "2022-08-08T00:00:00",
+    "2025-09-16T00:00:00"
+  ],
+  "train_label_end": "2025-09-24T00:00:00",
+  "valid_dates": [
+    "2025-09-25T00:00:00",
+    "2026-10-16T00:00:00"
+  ],
+  "valid_label_end": "2026-10-26T00:00:00",
+  "trained_until": "2025-09-24",
+  "validation_until": "2026-10-26",
+  "features": [
+    "ret_1",
+    "ret_5",
+    "ret_10",
+    "ret_20",
+    "ret_60",
+    "volatility_20",
+    "volume_ratio_20",
+    "range_pct",
+    "ma_gap_20",
+    "ma_gap_60",
+    "volume_change_5",
+    "close_location",
+    "intraday_return",
+    "downside_volatility_20",
+    "momentum_reversal"
+  ],
+  "data_version": "78c4d88774263c52",
+  "model_path": "D:\\Codex\\量化炒股\\outputs\\research\\models\\lightgbm31_h5_ab90ab164f08f6fea2e5.joblib",
+  "model_sha256": "1adf3143f5d3ea45f346c5b7cd97d1378ae805fc920b3fda522d82dd67dd11e9",
+  "gate": {
+    "status": "insufficient_data",
+    "reasons": [
+      "历史持仓存在缺失估值，保守维持原价的结果不足以通过筛选"
+    ]
+  }
+}

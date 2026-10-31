@@ -1,0 +1,25 @@
+{
+  "security_id": "SZSE:300665",
+  "exchange": "SZSE",
+  "symbol": "300665",
+  "path": "D:\\Codex\\量化炒股\\data\\market\\bars\\SZSE_300665.parquet",
+  "sha256": "8adb417cbb56f046e7c3c8d6c32f08c0e2e0065624f14a0cae4da13b70d55050",
+  "rows": 2277,
+  "start_date": "2017-06-13",
+  "end_date": "2026-10-28",
+  "execution_fields_complete": false,
+  "missing_execution_fields": [
+    "raw_open",
+    "raw_close",
+    "raw_preclose",
+    "is_st"
+  ],
+  "updated_at": "2026-10-29T15:46:15.886815+08:00",
+  "source": {
+    "provider": "sina",
+    "mode": "full_refresh",
+    "request_start": "2015-01-01",
+    "request_end": "2026-10-28",
+    "downloaded_at": "2026-10-29T15:40:39.636853+08:00"
+  }
+}

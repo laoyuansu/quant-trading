@@ -1,0 +1,49 @@
+{
+  "audited_at": "2026-10-26T16:24:35.687972+00:00",
+  "source": "BaoStock",
+  "universe_as_of": "2015-01-05",
+  "cohort_type": "fixed_historical_cohort",
+  "selection_method": "first 60 codes sorted ascending from historical HS300 snapshot; no current status filter",
+  "coverage": {
+    "selected_symbols": 60,
+    "available_symbols": 60,
+    "rows": 166109,
+    "missing_symbols": [],
+    "hash_mismatches": [],
+    "raw_price_missing_rows": 0,
+    "status_missing_rows": 0,
+    "start": "2015-01-05",
+    "end": "2026-10-26"
+  },
+  "dataset_version": "57fd74bc9f565d8b",
+  "failed_symbols": [],
+  "manifest_failures": [],
+  "actual_file_count": 60,
+  "total_rows": 166109,
+  "file_hashes_match": true,
+  "duplicate_symbol_dates": 0,
+  "missing_status_rows": 0,
+  "invalid_adjusted_ohlc_on_trading_rows": 0,
+  "invalid_raw_quote_on_trading_rows": 0,
+  "later_delisted_symbols": [
+    "000024",
+    "000413",
+    "000562"
+  ],
+  "calendar": {
+    "provider": "baostock",
+    "downloaded_at": "2026-10-26T15:52:56.911830+00:00",
+    "requested_end": "2027-01-31",
+    "start": "2015-01-01",
+    "end": "2026-12-31",
+    "rows": 4383,
+    "future_dates_known": true,
+    "note": "Only returned exchange-calendar dates are known; dates outside this file are unknown."
+  },
+  "limitations": [
+    "Fixed historical cohort, not the evolving historical HS300 index and not all A shares.",
+    "Code-order subset is concentrated and does not represent the whole market.",
+    "Provider history has not been independently reconciled with exchange constituent notices.",
+    "Delisted names remain selected; missing terminal prices or cash settlement require explicit handling."
+  ]
+}

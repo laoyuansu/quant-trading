@@ -1,0 +1,19 @@
+{
+  "security_id": "SZSE:000402",
+  "exchange": "SZSE",
+  "symbol": "000402",
+  "path": "D:\\Codex\\量化炒股\\data\\market\\bars\\SZSE_000402.parquet",
+  "sha256": "c92bb325a8d8359bd35c8e9ba50d012440124983bbe56a6a4fde962003d265fd",
+  "rows": 2868,
+  "start_date": "2015-01-05",
+  "end_date": "2026-10-26",
+  "execution_fields_complete": true,
+  "missing_execution_fields": [],
+  "updated_at": "2026-10-27T08:52:40.238449+08:00",
+  "source": {
+    "provider": "legacy_verified_import",
+    "legacy_path": "D:\\Codex\\量化炒股\\data\\raw\\000402_daily.parquet",
+    "legacy_sha256": "a6a9ed7bc35f22367d4cb7a81132e4d8d4e9128885228f235882bd751f87d37a",
+    "identity_basis": "unique qualified source-master stock code and matching file symbol"
+  }
+}

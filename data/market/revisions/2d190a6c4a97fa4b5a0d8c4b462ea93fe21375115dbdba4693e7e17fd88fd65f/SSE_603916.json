@@ -1,0 +1,23 @@
+{
+  "security_id": "SSE:603916",
+  "exchange": "SSE",
+  "symbol": "603916",
+  "path": "D:\\Codex\\量化炒股\\data\\market\\bars\\SSE_603916.parquet",
+  "sha256": "2d190a6c4a97fa4b5a0d8c4b462ea93fe21375115dbdba4693e7e17fd88fd65f",
+  "rows": 2174,
+  "start_date": "2017-11-10",
+  "end_date": "2026-10-28",
+  "execution_fields_complete": false,
+  "missing_execution_fields": [
+    "raw_preclose",
+    "is_st"
+  ],
+  "updated_at": "2026-10-29T15:45:16.870361+08:00",
+  "source": {
+    "provider": "sina",
+    "mode": "full_refresh",
+    "request_start": "2015-01-01",
+    "request_end": "2026-10-28",
+    "downloaded_at": "2026-10-29T15:26:59.323390+08:00"
+  }
+}

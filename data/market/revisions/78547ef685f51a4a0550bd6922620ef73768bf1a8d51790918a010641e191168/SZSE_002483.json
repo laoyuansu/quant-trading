@@ -1,0 +1,25 @@
+{
+  "security_id": "SZSE:002483",
+  "exchange": "SZSE",
+  "symbol": "002483",
+  "path": "D:\\Codex\\量化炒股\\data\\market\\bars\\SZSE_002483.parquet",
+  "sha256": "78547ef685f51a4a0550bd6922620ef73768bf1a8d51790918a010641e191168",
+  "rows": 2870,
+  "start_date": "2015-01-05",
+  "end_date": "2026-10-28",
+  "execution_fields_complete": false,
+  "missing_execution_fields": [
+    "raw_open",
+    "raw_close",
+    "raw_preclose",
+    "is_st"
+  ],
+  "updated_at": "2026-10-29T15:45:51.830381+08:00",
+  "source": {
+    "provider": "sina",
+    "mode": "full_refresh",
+    "request_start": "2015-01-01",
+    "request_end": "2026-10-28",
+    "downloaded_at": "2026-10-29T15:35:21.761086+08:00"
+  }
+}

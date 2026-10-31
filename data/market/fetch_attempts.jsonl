@@ -1,0 +1,51 @@
+{"at": "2026-10-27T08:56:23.487641+08:00", "security_id": "SSE:600000", "status": "completed", "rows": 2868, "mode": "initial_full"}
+{"at": "2026-10-27T08:56:36.945821+08:00", "security_id": "SSE:688001", "status": "completed", "rows": 1760, "mode": "initial_full"}
+{"at": "2026-10-27T08:56:47.810970+08:00", "security_id": "SZSE:300750", "status": "completed", "rows": 2031, "mode": "initial_full"}
+{"at": "2026-10-27T08:58:17.345144+08:00", "security_id": "BSE:920002", "status": "failed", "attempt": 1, "provider": "baostock", "error": "RuntimeError: BaoStock query failed: 10004011 股票代码未标识sh或sz"}
+{"at": "2026-10-27T08:58:31.533456+08:00", "security_id": "BSE:920002", "status": "completed", "rows": 583, "mode": "initial_full"}
+{"at": "2026-10-29T13:21:47.969706+08:00", "security_id": "BSE:920000", "status": "failed", "attempt": 1, "provider": "baostock", "error": "RuntimeError: BaoStock query failed: 10004011 股票代码未标识sh或sz"}
+{"at": "2026-10-29T13:21:48.750327+08:00", "security_id": "BSE:920000", "status": "failed", "attempt": 2, "provider": "baostock", "error": "RuntimeError: BaoStock query failed: 10004011 股票代码未标识sh或sz"}
+{"at": "2026-10-29T13:21:49.036772+08:00", "security_id": "BSE:920001", "status": "failed", "attempt": 1, "provider": "baostock", "error": "RuntimeError: BaoStock query failed: 10004011 股票代码未标识sh或sz"}
+{"at": "2026-10-29T13:21:49.590288+08:00", "security_id": "BSE:920001", "status": "failed", "attempt": 2, "provider": "baostock", "error": "RuntimeError: BaoStock query failed: 10004011 股票代码未标识sh或sz"}
+{"at": "2026-10-29T13:21:50.302776+08:00", "security_id": "BSE:920002", "status": "failed", "attempt": 1, "provider": "baostock", "error": "RuntimeError: BaoStock query failed: 10004011 股票代码未标识sh或sz"}
+{"at": "2026-10-29T13:21:52.521143+08:00", "security_id": "BSE:920002", "status": "failed", "attempt": 2, "provider": "baostock", "error": "RuntimeError: BaoStock query failed: 10004011 股票代码未标识sh或sz"}
+{"at": "2026-10-29T15:10:13.594120+08:00", "security_id": "SSE:600519", "status": "completed", "rows": 2870, "mode": "initial_full"}
+{"at": "2026-10-29T15:10:55.760635+08:00", "security_id": "SSE:600000", "status": "completed", "rows": 2870, "mode": "full_refresh_after_adjustment_or_revision"}
+{"at": "2026-10-29T15:10:56.882024+08:00", "security_id": "SSE:600001", "status": "failed", "attempt": 1, "provider": "sina", "error": "ValueError: No daily rows returned for 600001"}
+{"at": "2026-10-29T15:10:57.677686+08:00", "security_id": "SSE:600001", "status": "failed", "attempt": 2, "provider": "sina", "error": "ValueError: No daily rows returned for 600001"}
+{"at": "2026-10-29T15:10:58.542866+08:00", "security_id": "SSE:600002", "status": "failed", "attempt": 1, "provider": "sina", "error": "ValueError: No daily rows returned for 600002"}
+{"at": "2026-10-29T15:10:59.385048+08:00", "security_id": "SSE:600002", "status": "failed", "attempt": 2, "provider": "sina", "error": "ValueError: No daily rows returned for 600002"}
+{"at": "2026-10-29T15:11:00.379733+08:00", "security_id": "SSE:600003", "status": "failed", "attempt": 1, "provider": "sina", "error": "ValueError: No daily rows returned for 600003"}
+{"at": "2026-10-29T15:11:01.236537+08:00", "security_id": "SSE:600003", "status": "failed", "attempt": 2, "provider": "sina", "error": "ValueError: No daily rows returned for 600003"}
+{"at": "2026-10-29T15:13:09.427113+08:00", "security_id": "SSE:600001", "status": "failed", "attempt": 1, "provider": "sina", "error": "ValueError: No daily rows returned for 600001"}
+{"at": "2026-10-29T15:13:10.819022+08:00", "security_id": "SSE:600001", "status": "failed", "attempt": 2, "provider": "sina", "error": "ValueError: No daily rows returned for 600001"}
+{"at": "2026-10-29T15:13:12.561165+08:00", "security_id": "SSE:600002", "status": "failed", "attempt": 1, "provider": "sina", "error": "ValueError: No daily rows returned for 600002"}
+{"at": "2026-10-29T15:13:13.276583+08:00", "security_id": "SSE:600002", "status": "failed", "attempt": 2, "provider": "sina", "error": "ValueError: No daily rows returned for 600002"}
+{"at": "2026-10-29T15:13:14.273121+08:00", "security_id": "SSE:600003", "status": "failed", "attempt": 1, "provider": "sina", "error": "ValueError: No daily rows returned for 600003"}
+{"at": "2026-10-29T15:13:15.117638+08:00", "security_id": "SSE:600003", "status": "failed", "attempt": 2, "provider": "sina", "error": "ValueError: No daily rows returned for 600003"}
+{"at": "2026-10-29T15:13:25.615686+08:00", "security_id": "SSE:600001", "status": "failed", "attempt": 1, "provider": "sina", "error": "ValueError: No daily rows returned for 600001"}
+{"at": "2026-10-29T15:13:26.281149+08:00", "security_id": "SSE:600001", "status": "failed", "attempt": 2, "provider": "sina", "error": "ValueError: No daily rows returned for 600001"}
+{"at": "2026-10-29T15:13:27.042241+08:00", "security_id": "SSE:600002", "status": "failed", "attempt": 1, "provider": "sina", "error": "ValueError: No daily rows returned for 600002"}
+{"at": "2026-10-29T15:13:27.839378+08:00", "security_id": "SSE:600002", "status": "failed", "attempt": 2, "provider": "sina", "error": "ValueError: No daily rows returned for 600002"}
+{"at": "2026-10-29T15:13:28.567204+08:00", "security_id": "SSE:600003", "status": "failed", "attempt": 1, "provider": "sina", "error": "ValueError: No daily rows returned for 600003"}
+{"at": "2026-10-29T15:13:29.267681+08:00", "security_id": "SSE:600003", "status": "failed", "attempt": 2, "provider": "sina", "error": "ValueError: No daily rows returned for 600003"}
+{"at": "2026-10-29T15:13:45.903979+08:00", "security_id": "SSE:600001", "status": "unsupported", "attempt": 1, "provider": "sina", "error": "SeriesUnavailable: 新浪在 2015-01-01–2009-12-29 区间内没有 SSE:600001 的行情（该代码在此区间未交易）"}
+{"at": "2026-10-29T15:13:46.609735+08:00", "security_id": "SSE:600002", "status": "unsupported", "attempt": 1, "provider": "sina", "error": "SeriesUnavailable: 新浪在 2015-01-01–2006-04-24 区间内没有 SSE:600002 的行情（该代码在此区间未交易）"}
+{"at": "2026-10-29T15:13:47.339669+08:00", "security_id": "SSE:600003", "status": "unsupported", "attempt": 1, "provider": "sina", "error": "SeriesUnavailable: 新浪在 2015-01-01–2010-02-26 区间内没有 SSE:600003 的行情（该代码在此区间未交易）"}
+{"at": "2026-10-29T15:13:48.617760+08:00", "security_id": "SSE:600004", "status": "completed", "rows": 2870, "mode": "initial_full"}
+{"at": "2026-10-29T15:13:49.650672+08:00", "security_id": "SSE:600005", "status": "completed", "rows": 514, "mode": "initial_full"}
+{"at": "2026-10-29T15:13:50.642080+08:00", "security_id": "SSE:600006", "status": "completed", "rows": 2870, "mode": "initial_full"}
+{"at": "2026-10-29T15:13:51.618042+08:00", "security_id": "SSE:600007", "status": "completed", "rows": 2870, "mode": "initial_full"}
+{"at": "2026-10-29T15:13:52.619027+08:00", "security_id": "SSE:600008", "status": "completed", "rows": 2870, "mode": "initial_full"}
+{"at": "2026-10-29T15:13:53.750281+08:00", "security_id": "SSE:600009", "status": "completed", "rows": 2870, "mode": "initial_full"}
+{"at": "2026-10-29T15:13:54.820119+08:00", "security_id": "SSE:600010", "status": "completed", "rows": 2870, "mode": "initial_full"}
+{"at": "2026-10-29T15:13:55.806293+08:00", "security_id": "SSE:600011", "status": "completed", "rows": 2870, "mode": "initial_full"}
+{"at": "2026-10-29T15:13:56.840461+08:00", "security_id": "SSE:600012", "status": "completed", "rows": 2870, "mode": "initial_full"}
+{"at": "2026-10-29T15:13:57.826840+08:00", "security_id": "SSE:600015", "status": "completed", "rows": 2870, "mode": "initial_full"}
+{"at": "2026-10-29T15:13:58.809604+08:00", "security_id": "SSE:600016", "status": "completed", "rows": 2870, "mode": "initial_full"}
+{"at": "2026-10-29T15:13:59.790782+08:00", "security_id": "SSE:600017", "status": "completed", "rows": 2870, "mode": "initial_full"}
+{"at": "2026-10-29T15:14:00.722031+08:00", "security_id": "SSE:600018", "status": "completed", "rows": 2870, "mode": "initial_full"}
+{"at": "2026-10-29T15:14:01.708623+08:00", "security_id": "SSE:600019", "status": "completed", "rows": 2870, "mode": "initial_full"}
+{"at": "2026-10-29T15:14:02.729549+08:00", "security_id": "SSE:600020", "status": "completed", "rows": 2870, "mode": "initial_full"}
+{"at": "2026-10-29T15:14:03.827562+08:00", "security_id": "SSE:600021", "status": "completed", "rows": 2870, "mode": "initial_full"}
+{"at": "2026-10-29T15:14:05.131207+08:00", "security_id": "SSE:600022", "status": "completed", "rows": 2870, "mode": "initial_full"}

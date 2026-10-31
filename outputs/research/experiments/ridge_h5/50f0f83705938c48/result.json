@@ -1,0 +1,53 @@
+{
+  "experiment_id": "ridge_h5",
+  "model_name": "ridge",
+  "model_kind": "ridge",
+  "horizon": 5,
+  "params": {
+    "alpha": 10.0
+  },
+  "rebalance_every": 5,
+  "out_of_sample_sessions": 1405,
+  "strategy_total_return_net": -0.3242346132338353,
+  "strategy_annualized_return_net": -0.06787898959341099,
+  "strategy_max_drawdown_net": -0.3922581025944203,
+  "strategy_sharpe_no_risk_free": -0.1866380588870572,
+  "benchmark_total_return_net": 0.1171181970241224,
+  "excess_total_return_net": -0.3950815691962337,
+  "information_ratio": -0.599451191155245,
+  "mean_daily_turnover": 0.2201671155130937,
+  "mean_daily_trading_cost": 0.0003319460145882601,
+  "stale_valuation_count": 0,
+  "corporate_action_adjustments": 51,
+  "ending_holdings": {
+    "000063": 2400.0,
+    "000060": 12600.0,
+    "000630": 12952.384807257382,
+    "000831": 1300.0,
+    "000783": 8757.237303012489,
+    "000725": 13400.0,
+    "000338": 3177.7630393355807,
+    "000039": 8500.0,
+    "000878": 4600.0,
+    "000009": 10200.0
+  },
+  "benchmark_stale_valuation_count": 494,
+  "execution_data_complete": true,
+  "execution_assumptions": "次日开盘、保守涨跌停限制、现金与整手；固定综合费率和滑点；公司行动按复权因子近似再投资；缺价持仓保留上次估值，退市回收和特殊规则未完整建模。",
+  "status": "completed",
+  "key": "50f0f83705938c48",
+  "artifact_dir": "D:\\Codex\\量化炒股\\outputs\\research\\experiments\\ridge_h5\\50f0f83705938c48",
+  "dataset": "78c4d88774263c52",
+  "fold_count": 24,
+  "rank_ic": 0.011502488168579152,
+  "completed_at": "2026-10-27T00:26:35.499791+08:00",
+  "excess_total_return": -0.4413528102579577,
+  "stress_excess_total_return": -0.679929909941984,
+  "selection_score": -0.4413528102579577,
+  "gate": {
+    "status": "insufficient_data",
+    "reasons": [
+      "历史持仓存在缺失估值，保守维持原价的结果不足以通过筛选"
+    ]
+  }
+}

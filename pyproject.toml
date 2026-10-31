@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "quant-stock-lab"
+version = "0.1.0"
+description = "A local A-share daily quant research and backtesting starter"
+requires-python = ">=3.11"
+dependencies = [
+    "akshare",
+    "baostock",
+    "lightgbm",
+    "joblib",
+    "matplotlib",
+    "numpy",
+    "pandas",
+    "pyarrow",
+    "plotly",
+    "scikit-learn",
+    "streamlit",
+]
+
+[project.scripts]
+quant-stock = "quant_stock.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+

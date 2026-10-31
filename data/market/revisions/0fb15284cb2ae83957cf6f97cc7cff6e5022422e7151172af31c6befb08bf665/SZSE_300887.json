@@ -1,0 +1,23 @@
+{
+  "security_id": "SZSE:300887",
+  "exchange": "SZSE",
+  "symbol": "300887",
+  "path": "D:\\Codex\\量化炒股\\data\\market\\bars\\SZSE_300887.parquet",
+  "sha256": "0fb15284cb2ae83957cf6f97cc7cff6e5022422e7151172af31c6befb08bf665",
+  "rows": 1479,
+  "start_date": "2020-09-16",
+  "end_date": "2026-10-28",
+  "execution_fields_complete": false,
+  "missing_execution_fields": [
+    "raw_preclose",
+    "is_st"
+  ],
+  "updated_at": "2026-10-29T15:46:19.396911+08:00",
+  "source": {
+    "provider": "sina",
+    "mode": "full_refresh",
+    "request_start": "2015-01-01",
+    "request_end": "2026-10-28",
+    "downloaded_at": "2026-10-29T15:41:34.158413+08:00"
+  }
+}

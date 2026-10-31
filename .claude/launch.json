@@ -1,0 +1,46 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "dashboard",
+      "runtimeExecutable": ".venv/Scripts/python.exe",
+      "runtimeArgs": [
+        "-m",
+        "streamlit",
+        "run",
+        "dashboard.py",
+        "--server.port",
+        "8501",
+        "--server.headless",
+        "true"
+      ],
+      "port": 8501
+    },
+    {
+      "name": "overview",
+      "runtimeExecutable": ".venv/Scripts/python.exe",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8600",
+        "--directory",
+        "reports/site"
+      ],
+      "port": 8600,
+      "url": "http://localhost:8600"
+    },
+    {
+      "name": "model-state",
+      "runtimeExecutable": ".venv/Scripts/python.exe",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8700",
+        "--directory",
+        "outputs/market/regime_replay"
+      ],
+      "port": 8700,
+      "url": "http://localhost:8700"
+    }
+  ]
+}

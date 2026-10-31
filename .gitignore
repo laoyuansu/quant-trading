@@ -1,0 +1,70 @@
+# --- 环境与临时文件 ---------------------------------------------------------
+.venv/
+.tmp/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# --- 第三方行情数据 ---------------------------------------------------------
+# BaoStock / 交易所名录的再分发需遵守来源条款（见 reports/SOURCES.md）。
+# 本地文件保留在磁盘，仓库只保存其哈希、范围与来源记录。
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+data/market/bars/
+data/market/features/
+data/market/sources/
+data/snapshots/
+data/events/documents/
+data/market_inventory/sources/
+# ETF 是独立轨道，行情与快照同样不入库，只留 manifest 里的哈希与范围。
+data/etf/raw/*
+data/etf/snapshots/
+!data/etf/raw/.gitkeep
+
+# --- 运行期锁与进程文件 -----------------------------------------------------
+data/market/download.lock
+outputs/market/training/.run.lock
+# 下载与探针的逐行日志是过程输出，结论已写入 reports/。
+outputs/fetch_*.log
+outputs/*.log
+
+# --- 可重算的大型产物 -------------------------------------------------------
+# 保留 result.json / fold_metrics.csv / 汇总指标；逐行预测、模型二进制和
+# 数据快照可由源码与本仓库中的参数重新生成，不入库。
+outputs/research/predictions.csv
+outputs/research/experiments/*/*/predictions.csv
+outputs/research/experiments/*/*/last_fold_model.joblib
+outputs/market/training/runs/*/data_snapshots/
+# 全市场训练的逐行预测每个周期 17-18 MB、三档合计近百 MB，源码里没有任何
+# 读取方（只有 market_training.py 写它），指标已在 result.json / summary.json。
+# 与上面同口径：能由源码和参数重算的，不入库。
+outputs/market/training/runs/*/h*/evaluation_predictions.parquet
+# 缓冲研究同样只保留指标与订单，不保留逐行预测和模型二进制。
+outputs/buffer_study/*/predictions.csv
+outputs/buffer_study/*/experiments/*/*/predictions.csv
+outputs/buffer_study/*/experiments/*/*/last_fold_model.joblib
+outputs/buffer_study/*/models/*.joblib
+# 扩特征研究同此口径：三个变体的对比结论要留，逐行预测和模型不入库。
+outputs/feature_study/*/predictions.csv
+outputs/feature_study/*/experiments/*/*/predictions.csv
+outputs/feature_study/*/experiments/*/*/last_fold_model.joblib
+outputs/feature_study/*/models/*.joblib
+# ETF 时序研究同此口径：结论与季度明细要留，逐行预测和模型不入库。
+# 逐行预测与日收益是模型的中间产物，可由 experiments.csv 之外的过程重新生成，
+# 体积占 ETF 产物的九成。pool 比单标的轨道多一层 <symbol>/，每段用 ** 匹配，
+# 这样两处实验目录共用同一组规则，不会因为多一层目录就悄悄把 89M 提交进去。
+**/experiments/*/*/predictions.csv
+**/experiments/*/*/daily_returns.csv
+**/experiments/*/*/trades.csv
+**/experiments/*/*/last_fold_model.joblib
+!outputs/.gitkeep
+
+# --- 本地密钥与临时文件 -----------------------------------------------------
+# _tmp 里存着 BaoStock 账号密码和各类调试残留，绝不入库。
+_tmp/
+data/market/lhb/
+outputs/market/top_diagnosis/scores/

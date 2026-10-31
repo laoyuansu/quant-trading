@@ -1,0 +1,54 @@
+{
+  "experiment_id": "lightgbm15_h5",
+  "model_name": "lightgbm15",
+  "model_kind": "lightgbm",
+  "horizon": 5,
+  "params": {
+    "num_leaves": 15,
+    "learning_rate": 0.03
+  },
+  "rebalance_every": 5,
+  "out_of_sample_sessions": 1405,
+  "strategy_total_return_net": -0.08074059294432123,
+  "strategy_annualized_return_net": -0.01498628988961448,
+  "strategy_max_drawdown_net": -0.4311861844199063,
+  "strategy_sharpe_no_risk_free": 0.037796573943040604,
+  "benchmark_total_return_net": 0.1171181970241233,
+  "excess_total_return_net": -0.17711535851400328,
+  "information_ratio": -0.2393120234205899,
+  "mean_daily_turnover": 0.19686759548968963,
+  "mean_daily_trading_cost": 0.0002968459311694679,
+  "stale_valuation_count": 0,
+  "corporate_action_adjustments": 70,
+  "ending_holdings": {
+    "000581": 5100.0,
+    "000001": 8000.0,
+    "000538": 1700.0,
+    "000651": 2300.0,
+    "000027": 14900.0,
+    "000895": 3800.0,
+    "000858": 1200.0,
+    "000792": 4000.0,
+    "000625": 13100.0,
+    "000898": 46200.0
+  },
+  "benchmark_stale_valuation_count": 494,
+  "execution_data_complete": true,
+  "execution_assumptions": "次日开盘、保守涨跌停限制、现金与整手；固定综合费率和滑点；公司行动按复权因子近似再投资；缺价持仓保留上次估值，退市回收和特殊规则未完整建模。",
+  "status": "completed",
+  "key": "c4d7b0043069d0f8",
+  "artifact_dir": "D:\\Codex\\量化炒股\\outputs\\research\\experiments\\lightgbm15_h5\\c4d7b0043069d0f8",
+  "dataset": "78c4d88774263c52",
+  "fold_count": 24,
+  "rank_ic": 0.008261872392464014,
+  "completed_at": "2026-10-27T00:27:13.173026+08:00",
+  "excess_total_return": -0.19785878996844453,
+  "stress_excess_total_return": -0.5034942692081129,
+  "selection_score": -0.19785878996844453,
+  "gate": {
+    "status": "insufficient_data",
+    "reasons": [
+      "历史持仓存在缺失估值，保守维持原价的结果不足以通过筛选"
+    ]
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "status": "available",
+  "total_documents": 1,
+  "pending": 0,
+  "analyzed": 1,
+  "failed": 0,
+  "fetch_failures": 1,
+  "last_run": {
+    "run_id": "20261027T085528_148fc7e4",
+    "started_at": "2026-10-27T08:55:28.008884+08:00",
+    "completed_at": "2026-10-27T08:57:30.431355+08:00",
+    "status": "analyzed",
+    "error": null,
+    "subscription_auth_status": "chatgpt_confirmed",
+    "event_ids": [
+      "a393ebeb39574d9a0b9e6147"
+    ],
+    "prompt_version": "evidence-extraction-v1",
+    "run_dir": "D:\\Codex\\量化炒股\\data\\events\\runs\\20261027T085528_148fc7e4",
+    "scope": "前瞻采集的事件辅助解释；未加入选股分数，不是上涨概率或买入建议。"
+  },
+  "subscription_auth_status": "chatgpt_confirmed",
+  "scope": "前瞻采集的事件辅助解释；未加入选股分数，不是上涨概率或买入建议。",
+  "limitations": [
+    "尚无事件预测增量有效性证据，当前结果不参与历史回测或选股排序。",
+    "现代模型可能知道历史后续结果，旧新闻解读不属于无污染历史预测。",
+    "模型别名的服务端修订可能未公开；额度不足时保留待处理状态。"
+  ],
+  "updated_at": "2026-10-27T09:00:05.504384+08:00"
+}

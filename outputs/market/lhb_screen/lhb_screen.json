@@ -1,0 +1,154 @@
+{
+  "window": {
+    "start": "2025-10-09",
+    "end": "2026-10-21",
+    "sessions": 251,
+    "rows": 1262004
+  },
+  "run": "a6e13ad60babda20091e",
+  "horizon": 5,
+  "reference": {
+    "excess": -0.00545971138344467,
+    "t": -3.0581585855546947,
+    "sessions": 251,
+    "test": "reference",
+    "feature": "生产模型"
+  },
+  "model_in_disclosed_subset": {
+    "excess": -0.013064115024096977,
+    "t": -4.980570117989256,
+    "sessions": 179
+  },
+  "scope": "零预算龙虎榜筛选：不训练、不写实验账本。三个问题——作为剔除过滤器、作为上榜子集内的排序、正交化后是否有增量信息。",
+  "data_note": "东方财富免费主力资金流只有滚动 121 个交易日、横截面表仅存当日，覆盖不了 251 天的评估窗口；龙虎榜自 2004 年起完整可下载。",
+  "candidates": [
+    {
+      "excess": -0.005373731013272359,
+      "t": -3.03590048617587,
+      "sessions": 251,
+      "test": "filter",
+      "feature": "on_lhb==0",
+      "covered": 1.0
+    },
+    {
+      "excess": -0.014494076485331978,
+      "t": -4.875961887401397,
+      "sessions": 179,
+      "test": "score",
+      "feature": "inst_buy",
+      "coverage": 0.011027698802856409
+    },
+    {
+      "excess": -0.01479979392959588,
+      "t": -5.041578765328305,
+      "sessions": 179,
+      "test": "score",
+      "feature": "inst_sell",
+      "coverage": 0.011027698802856409
+    },
+    {
+      "excess": -0.013218653147848968,
+      "t": -4.613758990638787,
+      "sessions": 179,
+      "test": "score",
+      "feature": "inst_net",
+      "coverage": 0.011027698802856409
+    },
+    {
+      "excess": -0.014259592577614744,
+      "t": -4.598926075248077,
+      "sessions": 179,
+      "test": "score",
+      "feature": "lhb_count_20",
+      "coverage": 0.011027698802856409
+    },
+    {
+      "excess": -0.01433655235779962,
+      "t": -4.637286017163114,
+      "sessions": 179,
+      "test": "score",
+      "feature": "lhb_count_60",
+      "coverage": 0.011027698802856409
+    },
+    {
+      "excess": -0.014342621700646657,
+      "t": -6.584702804463723,
+      "sessions": 251,
+      "test": "orthogonal",
+      "feature": "on_lhb",
+      "coverage": 1.0
+    },
+    {
+      "excess": -0.008858362142626471,
+      "t": -5.024721438147339,
+      "sessions": 251,
+      "test": "orthogonal",
+      "feature": "inst_buy",
+      "coverage": 1.0
+    },
+    {
+      "excess": -0.010369912201377045,
+      "t": -6.388564936822587,
+      "sessions": 251,
+      "test": "orthogonal",
+      "feature": "inst_sell",
+      "coverage": 1.0
+    },
+    {
+      "excess": -0.009311064776307736,
+      "t": -4.070697846898792,
+      "sessions": 251,
+      "test": "orthogonal",
+      "feature": "inst_net",
+      "coverage": 1.0
+    },
+    {
+      "excess": -0.010381099413287274,
+      "t": -5.8081502234911415,
+      "sessions": 251,
+      "test": "orthogonal",
+      "feature": "inst_seats",
+      "coverage": 1.0
+    },
+    {
+      "excess": -0.010371287213847138,
+      "t": -5.803457188239859,
+      "sessions": 251,
+      "test": "orthogonal",
+      "feature": "has_inst",
+      "coverage": 1.0
+    },
+    {
+      "excess": -0.011991976730586253,
+      "t": -5.21453628355676,
+      "sessions": 251,
+      "test": "orthogonal",
+      "feature": "lhb_count_5",
+      "coverage": 1.0
+    },
+    {
+      "excess": -0.012013415151260736,
+      "t": -4.89282322335047,
+      "sessions": 251,
+      "test": "orthogonal",
+      "feature": "lhb_count_20",
+      "coverage": 1.0
+    },
+    {
+      "excess": -0.01228333044709001,
+      "t": -5.639644312675073,
+      "sessions": 251,
+      "test": "orthogonal",
+      "feature": "lhb_count_60",
+      "coverage": 1.0
+    },
+    {
+      "excess": -0.0042197733775820555,
+      "t": -1.8111484397383983,
+      "sessions": 251,
+      "test": "orthogonal",
+      "feature": "lhb_recency",
+      "coverage": 1.0
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "security_id": "SZSE:301638",
+  "exchange": "SZSE",
+  "symbol": "301638",
+  "path": "D:\\Codex\\量化炒股\\data\\market\\bars\\SZSE_301638.parquet",
+  "sha256": "dea6e6f79b09e20bb5c7ef51df55eff1cb916d5c6f115441bb1d3328531fd8dc",
+  "rows": 228,
+  "start_date": "2025-11-18",
+  "end_date": "2026-10-28",
+  "execution_fields_complete": false,
+  "missing_execution_fields": [
+    "raw_preclose",
+    "is_st"
+  ],
+  "updated_at": "2026-10-29T15:46:27.393917+08:00",
+  "source": {
+    "provider": "sina",
+    "mode": "full_refresh",
+    "request_start": "2015-01-01",
+    "request_end": "2026-10-28",
+    "downloaded_at": "2026-10-29T15:44:00.758353+08:00"
+  }
+}

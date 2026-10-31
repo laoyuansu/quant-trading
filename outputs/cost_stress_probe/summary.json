@@ -1,0 +1,32 @@
+{
+  "scenarios": {
+    "reproduce_base": {
+      "cost_bps": 10.0,
+      "slippage_bps": 5.0,
+      "note": "复现原基准：佣金10 + 滑点5，往返30bp",
+      "round_trip_bps": 30.0
+    },
+    "reproduce_stress": {
+      "cost_bps": 20.0,
+      "slippage_bps": 10.0,
+      "note": "复现原压力档：佣金20 + 滑点10，往返60bp",
+      "round_trip_bps": 60.0
+    },
+    "real_fee_base": {
+      "cost_bps": 5.1,
+      "slippage_bps": 5.0,
+      "note": "真实费率 + 滑点5，往返20.2bp",
+      "round_trip_bps": 20.2
+    },
+    "real_fee_stress": {
+      "cost_bps": 5.1,
+      "slippage_bps": 10.0,
+      "note": "真实费率 + 滑点10，往返30.2bp",
+      "round_trip_bps": 30.2
+    }
+  },
+  "max_reproduction_difference": 0.003943692116437192,
+  "reproduction_ok": true,
+  "unexplained_experiments": [],
+  "interpretation": "这是成本口径重述，不是新实验：模型、特征、标签与预测全部沿用已存储结果，只替换费用参数。两组复现场景与原记录逐位一致时，其余情景才可引用；仅当旧产物存在缺价持仓、而重放出现退市结算时，差异才归因于引擎版本。"
+}

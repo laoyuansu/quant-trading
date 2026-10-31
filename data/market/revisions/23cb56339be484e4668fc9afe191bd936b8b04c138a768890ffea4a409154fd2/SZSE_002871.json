@@ -1,0 +1,23 @@
+{
+  "security_id": "SZSE:002871",
+  "exchange": "SZSE",
+  "symbol": "002871",
+  "path": "D:\\Codex\\量化炒股\\data\\market\\bars\\SZSE_002871.parquet",
+  "sha256": "23cb56339be484e4668fc9afe191bd936b8b04c138a768890ffea4a409154fd2",
+  "rows": 2298,
+  "start_date": "2017-05-11",
+  "end_date": "2026-10-28",
+  "execution_fields_complete": false,
+  "missing_execution_fields": [
+    "raw_preclose",
+    "is_st"
+  ],
+  "updated_at": "2026-10-29T15:46:00.024305+08:00",
+  "source": {
+    "provider": "sina",
+    "mode": "full_refresh",
+    "request_start": "2015-01-01",
+    "request_end": "2026-10-28",
+    "downloaded_at": "2026-10-29T15:37:00.852363+08:00"
+  }
+}

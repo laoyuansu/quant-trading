@@ -1,0 +1,28 @@
+{
+  "status": "completed",
+  "horizon": 10,
+  "experiment_id": "market_signal_lightgbm15_h10",
+  "data_fingerprint": "a6e13ad60babda20091e",
+  "model_version": "7b6e03791477e526a973",
+  "model_sha256": "83d38d458f26b81f1d2367910d5c61c0b1730651ec7f087a571413dea0cfb90c",
+  "trained_until": "2025-09-22",
+  "validation_until": "2026-10-29",
+  "folds": 5,
+  "evaluation_rows": 1235870,
+  "rank_ic": 0.07509063057154942,
+  "latest_rows": 5118,
+  "artifact_dir": "D:\\Codex\\量化炒股\\outputs\\market\\training\\runs\\a6e13ad60babda20091e\\h10",
+  "completed_at": "2026-10-29 22:35:07.588584+08:00",
+  "fitted_scope": {
+    "train_rows": 3702029,
+    "valid_rows": 1266068,
+    "train_securities": 5262,
+    "valid_securities": 5221,
+    "train_start": "2022-07-28",
+    "valid_start": "2025-09-23",
+    "train_label_max": "2025-09-22",
+    "valid_label_max": "2026-10-29"
+  },
+  "research_gate": "insufficient_data",
+  "return_scope": "individual gross forward labels; no portfolio return claim"
+}

@@ -1,0 +1,23 @@
+{
+  "security_id": "SZSE:002945",
+  "exchange": "SZSE",
+  "symbol": "002945",
+  "path": "D:\\Codex\\量化炒股\\data\\market\\bars\\SZSE_002945.parquet",
+  "sha256": "7c164af9a376a94ed50066a962e1164e4ee997011dc1b19bca6df8e792600e50",
+  "rows": 1884,
+  "start_date": "2019-01-17",
+  "end_date": "2026-10-28",
+  "execution_fields_complete": false,
+  "missing_execution_fields": [
+    "raw_preclose",
+    "is_st"
+  ],
+  "updated_at": "2026-10-29T15:46:01.428502+08:00",
+  "source": {
+    "provider": "sina",
+    "mode": "full_refresh",
+    "request_start": "2015-01-01",
+    "request_end": "2026-10-28",
+    "downloaded_at": "2026-10-29T15:37:21.077560+08:00"
+  }
+}

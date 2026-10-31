@@ -1,0 +1,55 @@
+{
+  "frozen_at": "2026-10-27T23:55:30.715787+08:00",
+  "max_experiments": 24,
+  "settings": {
+    "evaluation_start": "20210101",
+    "train_sessions": 756,
+    "valid_sessions": 252,
+    "dataset": "9cba47df766ab410",
+    "costs": {
+      "top_k": 10,
+      "rebalance_every": 5,
+      "cost_bps": 10.0,
+      "slippage_bps": 5.0,
+      "initial_cash": 1000000.0,
+      "max_weight": 0.1,
+      "hold_buffer": 0,
+      "delisting_grace_sessions": 60,
+      "delisting_haircut": 0.0
+    },
+    "feature_names": [
+      "ret_1",
+      "ret_5",
+      "ret_10",
+      "ret_20",
+      "ret_60",
+      "volatility_20",
+      "volume_ratio_20",
+      "range_pct",
+      "ma_gap_20",
+      "ma_gap_60",
+      "volume_change_5",
+      "close_location",
+      "intraday_return",
+      "downside_volatility_20",
+      "momentum_reversal"
+    ],
+    "feature_set": "base",
+    "config_id": "82f2af839efae3e9",
+    "source_snapshot": "outputs\\feature_study\\base_pinned\\source_snapshots\\9cba47df766ab410"
+  },
+  "experiments": [
+    {
+      "experiment_id": "lightgbm15_h10",
+      "model_name": "lightgbm15",
+      "model_kind": "lightgbm",
+      "horizon": 10,
+      "params": {
+        "num_leaves": 15,
+        "learning_rate": 0.03
+      },
+      "rebalance_every": 10
+    }
+  ],
+  "screening": "net excess >0, rankIC >0, Sharpe >0, drawdown >=-30%, positive quarters >50%, stress excess >0"
+}
