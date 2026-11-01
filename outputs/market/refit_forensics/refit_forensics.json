@@ -1,0 +1,6936 @@
+{
+  "reproduce": {
+    "stage": "reproduce",
+    "method": "逐字复刻 market_regime_replay.run_window：评估段 = 当年整年，训练一切早于评估段首日的数据，split_before 756/252，超参取 run_window 的 BASE（n_estimators=1000, early_stopping(40)）。分数缓存由 top_decile_diagnosis.load_predictions 调 run_window 生成。",
+    "windows": [
+      {
+        "year": 2022,
+        "cache_file": "2022-01-01_2022-12-30.parquet",
+        "cache_rows": 1070944,
+        "cache_sessions": 236,
+        "cache_median_names": 4504.5,
+        "cache_symbols": 4854,
+        "cache_first_date": "2022-01-04",
+        "cache_last_date": "2022-12-22",
+        "replay_record": {
+          "eval_start": "2022-01-01",
+          "eval_end": "2022-12-30",
+          "train_sessions": 750,
+          "validation_sessions": 246,
+          "eval_sessions": 236,
+          "train_rows": 2499077,
+          "trees": 45,
+          "rank_ic": 0.06831589469818551
+        },
+        "status": "ok",
+        "boundary": "2022-01-04",
+        "eval_end": "2022-12-30",
+        "fit": {
+          "trees": 45,
+          "train_rows": 2499077,
+          "valid_rows": 1007895,
+          "train_sessions": 750,
+          "valid_sessions": 246,
+          "train_start": "2017-11-13",
+          "train_end": "2020-12-10",
+          "train_label_max": "2020-12-18",
+          "valid_start": "2020-12-21",
+          "fit_s": 4.9
+        },
+        "reproduced_rows": 1070944,
+        "reproduced_sessions": 236,
+        "agreement": {
+          "rows": 1070944,
+          "sessions": 236,
+          "mean_rank_corr": 1.0,
+          "min_rank_corr": 0.9999999999999998,
+          "share_sessions_above_099": 1.0,
+          "exact_equal_share": 1.0,
+          "max_abs_diff": 0.0
+        },
+        "daily_rank_corr": {
+          "mean": 1.0,
+          "median": 1.0,
+          "min": 0.9999999999999998,
+          "max": 1.0,
+          "sessions": 236,
+          "share_above_099": 1.0,
+          "share_above_095": 1.0
+        },
+        "daily_rank_corr_series": [
+          {
+            "date": "2022-01-04",
+            "names": 4408,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2022-01-05",
+            "names": 4409,
+            "rank_corr": 0.9999999999999998
+          },
+          {
+            "date": "2022-01-06",
+            "names": 4411,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2022-01-07",
+            "names": 4411,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2022-01-10",
+            "names": 4414,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2022-01-11",
+            "names": 4418,
+            "rank_corr": 0.9999999999999998
+          },
+          {
+            "date": "2022-01-12",
+            "names": 4418,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2022-01-13",
+            "names": 4421,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2022-01-14",
+            "names": 4424,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2022-01-17",
+            "names": 4424,
+            "rank_corr": 0.9999999999999998
+          },
+          {
+            "date": "2022-01-18",
+            "names": 4426,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2022-01-19",
+            "names": 4430,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2022-01-20",
+            "names": 4437,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2022-01-21",
+            "names": 4440,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2022-01-24",
+            "names": 4438,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2022-01-25",
+            "names": 4441,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2022-01-26",
+            "names": 4444,
+            "rank_corr": 0.9999999999999998
+          },
+          {
+            "date": "2022-01-27",
+            "names": 4446,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2022-01-28",
+            "names": 4445,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2022-02-07",
+            "names": 4445,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2022-02-08",
+            "names": 4445,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2022-02-09",
+            "names": 4445,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2022-02-10",
+            "names": 4450,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2022-02-11",
+            "names": 4449,
+            "rank_corr": 0.9999999999999998
+          },
+          {
+            "date": "2022-02-14",
+            "names": 4450,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2022-02-15",
+            "names": 4453,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2022-02-16",
+            "names": 4456,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2022-02-17",
+            "names": 4460,
+            "rank_corr": 0.9999999999999998
+          },
+          {
+            "date": "2022-02-18",
+            "names": 4462,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2022-02-21",
+            "names": 4463,
+            "rank_corr": 0.9999999999999998
+          },
+          {
+            "date": "2022-02-22",
+            "names": 4466,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2022-02-23",
+            "names": 4468,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2022-02-24",
+            "names": 4469,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2022-02-25",
+            "names": 4470,
+            "rank_corr": 0.9999999999999998
+          },
+          {
+            "date": "2022-02-28",
+            "names": 4471,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2022-03-01",
+            "names": 4470,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2022-03-02",
+            "names": 4470,
+            "rank_corr": 0.9999999999999998
+          },
+          {
+            "date": "2022-03-03",
+            "names": 4472,
+            "rank_corr": 0.9999999999999998
+          },
+          {
+            "date": "2022-03-04",
+            "names": 4476,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2022-03-07",
+            "names": 4478,
+            "rank_corr": 0.9999999999999998
+          },
+          {
+            "date": "2022-03-08",
+            "names": 4482,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2022-03-09",
+            "names": 4484,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2022-03-10",
+            "names": 4485,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2022-03-11",
+            "names": 4486,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2022-03-14",
+            "names": 4490,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2022-03-15",
+            "names": 4492,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2022-03-16",
+            "names": 4492,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2022-03-17",
+            "names": 4495,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2022-03-18",
+            "names": 4499,
+            "rank_corr": 0.9999999999999998
+          },
+          {
+            "date": "2022-03-21",
+            "names": 4501,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2022-03-22",
+            "names": 4504,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2022-03-23",
+            "names": 4497,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2022-03-24",
+            "names": 4501,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2022-03-25",
+            "names": 4506,
+            "rank_corr": 0.9999999999999998
+          },
+          {
+            "date": "2022-03-28",
+            "names": 4509,
+            "rank_corr": 0.9999999999999998
+          },
+          {
+            "date": "2022-03-29",
+            "names": 4511,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2022-03-30",
+            "names": 4514,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2022-03-31",
+            "names": 4519,
+            "rank_corr": 0.9999999999999998
+          },
+          {
+            "date": "2022-04-01",
+            "names": 4524,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2022-04-06",
+            "names": 4525,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2022-04-07",
+            "names": 4525,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2022-04-08",
+            "names": 4521,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2022-04-11",
+            "names": 4523,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2022-04-12",
+            "names": 4525,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2022-04-13",
+            "names": 4528,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2022-04-14",
+            "names": 4527,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2022-04-15",
+            "names": 4525,
+            "rank_corr": 0.9999999999999998
+          },
+          {
+            "date": "2022-04-18",
+            "names": 4524,
+            "rank_corr": 0.9999999999999998
+          },
+          {
+            "date": "2022-04-19",
+            "names": 4518,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2022-04-20",
+            "names": 4512,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2022-04-21",
+            "names": 4507,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2022-04-22",
+            "names": 4451,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2022-04-25",
+            "names": 4485,
+            "rank_corr": 0.9999999999999998
+          },
+          {
+            "date": "2022-04-26",
+            "names": 4481,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2022-04-27",
+            "names": 4477,
+            "rank_corr": 0.9999999999999998
+          },
+          {
+            "date": "2022-04-28",
+            "names": 4471,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2022-04-29",
+            "names": 4438,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2022-05-05",
+            "names": 4444,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2022-05-06",
+            "names": 4444,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2022-05-09",
+            "names": 4443,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2022-05-10",
+            "names": 4441,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2022-05-11",
+            "names": 4436,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2022-05-12",
+            "names": 4440,
+            "rank_corr": 0.9999999999999998
+          },
+          {
+            "date": "2022-05-13",
+            "names": 4439,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2022-05-16",
+            "names": 4439,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2022-05-17",
+            "names": 4436,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2022-05-18",
+            "names": 4434,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2022-05-19",
+            "names": 4431,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2022-05-20",
+            "names": 4432,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2022-05-23",
+            "names": 4435,
+            "rank_corr": 0.9999999999999998
+          },
+          {
+            "date": "2022-05-24",
+            "names": 4433,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2022-05-25",
+            "names": 4430,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2022-05-26",
+            "names": 4431,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2022-05-27",
+            "names": 4427,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2022-05-30",
+            "names": 4428,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2022-05-31",
+            "names": 4426,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2022-06-01",
+            "names": 4426,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2022-06-02",
+            "names": 4426,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2022-06-06",
+            "names": 4424,
+            "rank_corr": 0.9999999999999998
+          },
+          {
+            "date": "2022-06-07",
+            "names": 4428,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2022-06-08",
+            "names": 4426,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2022-06-09",
+            "names": 4424,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2022-06-10",
+            "names": 4426,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2022-06-13",
+            "names": 4428,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2022-06-14",
+            "names": 4429,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2022-06-15",
+            "names": 4436,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2022-06-16",
+            "names": 4435,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2022-06-17",
+            "names": 4439,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2022-06-20",
+            "names": 4440,
+            "rank_corr": 0.9999999999999998
+          },
+          {
+            "date": "2022-06-21",
+            "names": 4434,
+            "rank_corr": 0.9999999999999998
+          },
+          {
+            "date": "2022-06-22",
+            "names": 4438,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2022-06-23",
+            "names": 4442,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2022-06-24",
+            "names": 4438,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2022-06-27",
+            "names": 4442,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2022-06-28",
+            "names": 4443,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2022-06-29",
+            "names": 4444,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2022-06-30",
+            "names": 4445,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2022-07-01",
+            "names": 4442,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2022-07-04",
+            "names": 4442,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2022-07-05",
+            "names": 4442,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2022-07-06",
+            "names": 4447,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2022-07-07",
+            "names": 4450,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2022-07-08",
+            "names": 4452,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2022-07-11",
+            "names": 4455,
+            "rank_corr": 0.9999999999999998
+          },
+          {
+            "date": "2022-07-12",
+            "names": 4457,
+            "rank_corr": 0.9999999999999998
+          },
+          {
+            "date": "2022-07-13",
+            "names": 4458,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2022-07-14",
+            "names": 4459,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2022-07-15",
+            "names": 4457,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2022-07-18",
+            "names": 4465,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2022-07-19",
+            "names": 4469,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2022-07-20",
+            "names": 4475,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2022-07-21",
+            "names": 4479,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2022-07-22",
+            "names": 4482,
+            "rank_corr": 0.9999999999999998
+          },
+          {
+            "date": "2022-07-25",
+            "names": 4486,
+            "rank_corr": 0.9999999999999998
+          },
+          {
+            "date": "2022-07-26",
+            "names": 4487,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2022-07-27",
+            "names": 4491,
+            "rank_corr": 0.9999999999999998
+          },
+          {
+            "date": "2022-07-28",
+            "names": 4505,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2022-07-29",
+            "names": 4517,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2022-08-01",
+            "names": 4551,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2022-08-02",
+            "names": 4553,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2022-08-03",
+            "names": 4557,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2022-08-04",
+            "names": 4559,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2022-08-05",
+            "names": 4560,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2022-08-08",
+            "names": 4566,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2022-08-09",
+            "names": 4565,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2022-08-10",
+            "names": 4567,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2022-08-11",
+            "names": 4570,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2022-08-12",
+            "names": 4569,
+            "rank_corr": 0.9999999999999998
+          },
+          {
+            "date": "2022-08-15",
+            "names": 4577,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2022-08-16",
+            "names": 4578,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2022-08-17",
+            "names": 4580,
+            "rank_corr": 0.9999999999999998
+          },
+          {
+            "date": "2022-08-18",
+            "names": 4582,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2022-08-19",
+            "names": 4588,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2022-08-22",
+            "names": 4590,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2022-08-23",
+            "names": 4595,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2022-08-24",
+            "names": 4596,
+            "rank_corr": 0.9999999999999998
+          },
+          {
+            "date": "2022-08-25",
+            "names": 4598,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2022-08-26",
+            "names": 4598,
+            "rank_corr": 0.9999999999999998
+          },
+          {
+            "date": "2022-08-29",
+            "names": 4606,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2022-08-30",
+            "names": 4607,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2022-08-31",
+            "names": 4611,
+            "rank_corr": 0.9999999999999998
+          },
+          {
+            "date": "2022-09-01",
+            "names": 4611,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2022-09-02",
+            "names": 4613,
+            "rank_corr": 0.9999999999999998
+          },
+          {
+            "date": "2022-09-05",
+            "names": 4616,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2022-09-06",
+            "names": 4614,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2022-09-07",
+            "names": 4616,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2022-09-08",
+            "names": 4617,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2022-09-09",
+            "names": 4618,
+            "rank_corr": 0.9999999999999998
+          },
+          {
+            "date": "2022-09-13",
+            "names": 4621,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2022-09-14",
+            "names": 4618,
+            "rank_corr": 0.9999999999999998
+          },
+          {
+            "date": "2022-09-15",
+            "names": 4621,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2022-09-16",
+            "names": 4626,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2022-09-19",
+            "names": 4630,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2022-09-20",
+            "names": 4633,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2022-09-21",
+            "names": 4631,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2022-09-22",
+            "names": 4633,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2022-09-23",
+            "names": 4639,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2022-09-26",
+            "names": 4646,
+            "rank_corr": 0.9999999999999998
+          },
+          {
+            "date": "2022-09-27",
+            "names": 4647,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2022-09-28",
+            "names": 4648,
+            "rank_corr": 0.9999999999999998
+          },
+          {
+            "date": "2022-09-29",
+            "names": 4651,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2022-09-30",
+            "names": 4650,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2022-10-10",
+            "names": 4653,
+            "rank_corr": 0.9999999999999998
+          },
+          {
+            "date": "2022-10-11",
+            "names": 4655,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2022-10-12",
+            "names": 4657,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2022-10-13",
+            "names": 4658,
+            "rank_corr": 0.9999999999999998
+          },
+          {
+            "date": "2022-10-14",
+            "names": 4657,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2022-10-17",
+            "names": 4659,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2022-10-18",
+            "names": 4659,
+            "rank_corr": 0.9999999999999998
+          },
+          {
+            "date": "2022-10-19",
+            "names": 4660,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2022-10-20",
+            "names": 4662,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2022-10-21",
+            "names": 4659,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2022-10-24",
+            "names": 4659,
+            "rank_corr": 0.9999999999999998
+          },
+          {
+            "date": "2022-10-25",
+            "names": 4659,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2022-10-26",
+            "names": 4660,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2022-10-27",
+            "names": 4663,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2022-10-28",
+            "names": 4664,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2022-10-31",
+            "names": 4663,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2022-11-01",
+            "names": 4664,
+            "rank_corr": 0.9999999999999998
+          },
+          {
+            "date": "2022-11-02",
+            "names": 4667,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2022-11-03",
+            "names": 4669,
+            "rank_corr": 0.9999999999999998
+          },
+          {
+            "date": "2022-11-04",
+            "names": 4666,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2022-11-07",
+            "names": 4668,
+            "rank_corr": 0.9999999999999998
+          },
+          {
+            "date": "2022-11-08",
+            "names": 4669,
+            "rank_corr": 0.9999999999999998
+          },
+          {
+            "date": "2022-11-09",
+            "names": 4669,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2022-11-10",
+            "names": 4670,
+            "rank_corr": 0.9999999999999998
+          },
+          {
+            "date": "2022-11-11",
+            "names": 4671,
+            "rank_corr": 0.9999999999999998
+          },
+          {
+            "date": "2022-11-14",
+            "names": 4675,
+            "rank_corr": 0.9999999999999998
+          },
+          {
+            "date": "2022-11-15",
+            "names": 4676,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2022-11-16",
+            "names": 4681,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2022-11-17",
+            "names": 4682,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2022-11-18",
+            "names": 4687,
+            "rank_corr": 0.9999999999999998
+          },
+          {
+            "date": "2022-11-21",
+            "names": 4689,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2022-11-22",
+            "names": 4688,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2022-11-23",
+            "names": 4690,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2022-11-24",
+            "names": 4690,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2022-11-25",
+            "names": 4692,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2022-11-28",
+            "names": 4695,
+            "rank_corr": 0.9999999999999998
+          },
+          {
+            "date": "2022-11-29",
+            "names": 4698,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2022-11-30",
+            "names": 4698,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2022-12-01",
+            "names": 4701,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2022-12-02",
+            "names": 4702,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2022-12-05",
+            "names": 4707,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2022-12-06",
+            "names": 4708,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2022-12-07",
+            "names": 4708,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2022-12-08",
+            "names": 4705,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2022-12-09",
+            "names": 4704,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2022-12-12",
+            "names": 4709,
+            "rank_corr": 0.9999999999999998
+          },
+          {
+            "date": "2022-12-13",
+            "names": 4707,
+            "rank_corr": 0.9999999999999998
+          },
+          {
+            "date": "2022-12-14",
+            "names": 4713,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2022-12-15",
+            "names": 4717,
+            "rank_corr": 0.9999999999999998
+          },
+          {
+            "date": "2022-12-16",
+            "names": 4714,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2022-12-19",
+            "names": 4722,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2022-12-20",
+            "names": 4716,
+            "rank_corr": 0.9999999999999998
+          },
+          {
+            "date": "2022-12-21",
+            "names": 4722,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2022-12-22",
+            "names": 4720,
+            "rank_corr": 1.0
+          }
+        ],
+        "reproduced_profile": {
+          "sessions": 236,
+          "vol_pct": {
+            "mean": 0.5240698196108114,
+            "se": 0.00535229382100429,
+            "t": 97.91499441868766
+          },
+          "range_pct": {
+            "mean": 0.5528717267768462,
+            "se": 0.00433083468713765,
+            "t": 127.65939286919584
+          },
+          "market_vol_median": {
+            "mean": 0.025982855748132628,
+            "se": 0.00025830868675230304,
+            "t": 100.58839319270771
+          },
+          "picked_vol_median": {
+            "mean": 0.02701712953779152,
+            "se": 0.00031059036619844957,
+            "t": 86.98637330086765
+          }
+        },
+        "cached_profile": {
+          "sessions": 236,
+          "vol_pct": {
+            "mean": 0.5240698196108114,
+            "se": 0.005352293821004288,
+            "t": 97.91499441868768
+          },
+          "range_pct": {
+            "mean": 0.5528717267768462,
+            "se": 0.00433083468713765,
+            "t": 127.65939286919584
+          },
+          "market_vol_median": {
+            "mean": 0.025982855748132628,
+            "se": 0.00025830868675230304,
+            "t": 100.58839319270771
+          },
+          "picked_vol_median": {
+            "mean": 0.02701712953779152,
+            "se": 0.00031059036619844957,
+            "t": 86.98637330086765
+          }
+        },
+        "target_check": {
+          "rows": 1070944,
+          "max_abs_diff": 0.0,
+          "share_equal": 1.0
+        },
+        "elapsed_s": 26.6
+      },
+      {
+        "year": 2023,
+        "cache_file": "2023-01-01_2023-12-29.parquet",
+        "cache_rows": 1146253,
+        "cache_sessions": 236,
+        "cache_median_names": 4822.5,
+        "cache_symbols": 5103,
+        "cache_first_date": "2023-01-03",
+        "cache_last_date": "2023-12-21",
+        "replay_record": {
+          "eval_start": "2023-01-01",
+          "eval_end": "2023-12-29",
+          "train_sessions": 750,
+          "validation_sessions": 246,
+          "eval_sessions": 236,
+          "train_rows": 2777061,
+          "trees": 371,
+          "rank_ic": -0.0022260452944912945
+        },
+        "status": "ok",
+        "boundary": "2023-01-03",
+        "eval_end": "2023-12-29",
+        "fit": {
+          "trees": 371,
+          "train_rows": 2777061,
+          "valid_rows": 1114933,
+          "train_sessions": 750,
+          "valid_sessions": 246,
+          "train_start": "2018-11-09",
+          "train_end": "2021-12-09",
+          "train_label_max": "2021-12-17",
+          "valid_start": "2021-12-20",
+          "fit_s": 23.8
+        },
+        "reproduced_rows": 1146253,
+        "reproduced_sessions": 236,
+        "agreement": {
+          "rows": 1146253,
+          "sessions": 236,
+          "mean_rank_corr": 1.0,
+          "min_rank_corr": 0.9999999999999999,
+          "share_sessions_above_099": 1.0,
+          "exact_equal_share": 1.0,
+          "max_abs_diff": 0.0
+        },
+        "daily_rank_corr": {
+          "mean": 1.0,
+          "median": 1.0,
+          "min": 0.9999999999999999,
+          "max": 1.0,
+          "sessions": 236,
+          "share_above_099": 1.0,
+          "share_above_095": 1.0
+        },
+        "daily_rank_corr_series": [
+          {
+            "date": "2023-01-03",
+            "names": 4736,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2023-01-04",
+            "names": 4734,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2023-01-05",
+            "names": 4737,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2023-01-06",
+            "names": 4738,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2023-01-09",
+            "names": 4738,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2023-01-10",
+            "names": 4738,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2023-01-11",
+            "names": 4736,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2023-01-12",
+            "names": 4742,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2023-01-13",
+            "names": 4742,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2023-01-16",
+            "names": 4740,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2023-01-17",
+            "names": 4742,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2023-01-18",
+            "names": 4744,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2023-01-19",
+            "names": 4745,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2023-01-20",
+            "names": 4748,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2023-01-30",
+            "names": 4750,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2023-01-31",
+            "names": 4753,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2023-02-01",
+            "names": 4757,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2023-02-02",
+            "names": 4758,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2023-02-03",
+            "names": 4762,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2023-02-06",
+            "names": 4763,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2023-02-07",
+            "names": 4766,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2023-02-08",
+            "names": 4768,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2023-02-09",
+            "names": 4770,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2023-02-10",
+            "names": 4776,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2023-02-13",
+            "names": 4776,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2023-02-14",
+            "names": 4779,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2023-02-15",
+            "names": 4779,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2023-02-16",
+            "names": 4781,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2023-02-17",
+            "names": 4783,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2023-02-20",
+            "names": 4788,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2023-02-21",
+            "names": 4791,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2023-02-22",
+            "names": 4798,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2023-02-23",
+            "names": 4798,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2023-02-24",
+            "names": 4799,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2023-02-27",
+            "names": 4799,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2023-02-28",
+            "names": 4801,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2023-03-01",
+            "names": 4802,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2023-03-02",
+            "names": 4804,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2023-03-03",
+            "names": 4806,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2023-03-06",
+            "names": 4808,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2023-03-07",
+            "names": 4809,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2023-03-08",
+            "names": 4807,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2023-03-09",
+            "names": 4806,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2023-03-10",
+            "names": 4808,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2023-03-13",
+            "names": 4812,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2023-03-14",
+            "names": 4817,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2023-03-15",
+            "names": 4818,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2023-03-16",
+            "names": 4818,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2023-03-17",
+            "names": 4819,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2023-03-20",
+            "names": 4822,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2023-03-21",
+            "names": 4821,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2023-03-22",
+            "names": 4822,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2023-03-23",
+            "names": 4823,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2023-03-24",
+            "names": 4830,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2023-03-27",
+            "names": 4835,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2023-03-28",
+            "names": 4837,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2023-03-29",
+            "names": 4838,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2023-03-30",
+            "names": 4839,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2023-03-31",
+            "names": 4842,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2023-04-03",
+            "names": 4845,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2023-04-04",
+            "names": 4848,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2023-04-06",
+            "names": 4846,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2023-04-07",
+            "names": 4846,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2023-04-10",
+            "names": 4849,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2023-04-11",
+            "names": 4846,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2023-04-12",
+            "names": 4850,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2023-04-13",
+            "names": 4846,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2023-04-14",
+            "names": 4842,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2023-04-17",
+            "names": 4842,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2023-04-18",
+            "names": 4834,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2023-04-19",
+            "names": 4830,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2023-04-20",
+            "names": 4816,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2023-04-21",
+            "names": 4783,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2023-04-24",
+            "names": 4819,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2023-04-25",
+            "names": 4811,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2023-04-26",
+            "names": 4799,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2023-04-27",
+            "names": 4785,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2023-04-28",
+            "names": 4753,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2023-05-04",
+            "names": 4753,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2023-05-05",
+            "names": 4754,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2023-05-08",
+            "names": 4753,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2023-05-09",
+            "names": 4756,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2023-05-10",
+            "names": 4756,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2023-05-11",
+            "names": 4758,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2023-05-12",
+            "names": 4758,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2023-05-15",
+            "names": 4759,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2023-05-16",
+            "names": 4760,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2023-05-17",
+            "names": 4763,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2023-05-18",
+            "names": 4764,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2023-05-19",
+            "names": 4763,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2023-05-22",
+            "names": 4764,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2023-05-23",
+            "names": 4765,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2023-05-24",
+            "names": 4765,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2023-05-25",
+            "names": 4766,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2023-05-26",
+            "names": 4764,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2023-05-29",
+            "names": 4765,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2023-05-30",
+            "names": 4766,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2023-05-31",
+            "names": 4765,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2023-06-01",
+            "names": 4767,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2023-06-02",
+            "names": 4768,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2023-06-05",
+            "names": 4767,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2023-06-06",
+            "names": 4768,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2023-06-07",
+            "names": 4768,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2023-06-08",
+            "names": 4767,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2023-06-09",
+            "names": 4770,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2023-06-12",
+            "names": 4767,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2023-06-13",
+            "names": 4768,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2023-06-14",
+            "names": 4768,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2023-06-15",
+            "names": 4764,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2023-06-16",
+            "names": 4766,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2023-06-19",
+            "names": 4768,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2023-06-20",
+            "names": 4767,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2023-06-21",
+            "names": 4768,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2023-06-26",
+            "names": 4766,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2023-06-27",
+            "names": 4766,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2023-06-28",
+            "names": 4767,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2023-06-29",
+            "names": 4772,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2023-06-30",
+            "names": 4771,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2023-07-03",
+            "names": 4771,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2023-07-04",
+            "names": 4774,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2023-07-05",
+            "names": 4779,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2023-07-06",
+            "names": 4778,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2023-07-07",
+            "names": 4779,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2023-07-10",
+            "names": 4789,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2023-07-11",
+            "names": 4791,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2023-07-12",
+            "names": 4791,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2023-07-13",
+            "names": 4790,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2023-07-14",
+            "names": 4789,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2023-07-17",
+            "names": 4792,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2023-07-18",
+            "names": 4799,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2023-07-19",
+            "names": 4799,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2023-07-20",
+            "names": 4802,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2023-07-21",
+            "names": 4802,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2023-07-24",
+            "names": 4805,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2023-07-25",
+            "names": 4806,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2023-07-26",
+            "names": 4807,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2023-07-27",
+            "names": 4815,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2023-07-28",
+            "names": 4823,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2023-07-31",
+            "names": 4837,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2023-08-01",
+            "names": 4868,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2023-08-02",
+            "names": 4870,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2023-08-03",
+            "names": 4871,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2023-08-04",
+            "names": 4875,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2023-08-07",
+            "names": 4879,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2023-08-08",
+            "names": 4881,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2023-08-09",
+            "names": 4880,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2023-08-10",
+            "names": 4886,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2023-08-11",
+            "names": 4888,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2023-08-14",
+            "names": 4891,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2023-08-15",
+            "names": 4896,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2023-08-16",
+            "names": 4897,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2023-08-17",
+            "names": 4899,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2023-08-18",
+            "names": 4900,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2023-08-21",
+            "names": 4900,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2023-08-22",
+            "names": 4902,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2023-08-23",
+            "names": 4902,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2023-08-24",
+            "names": 4903,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2023-08-25",
+            "names": 4902,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2023-08-28",
+            "names": 4907,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2023-08-29",
+            "names": 4910,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2023-08-30",
+            "names": 4912,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2023-08-31",
+            "names": 4914,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2023-09-01",
+            "names": 4912,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2023-09-04",
+            "names": 4913,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2023-09-05",
+            "names": 4919,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2023-09-06",
+            "names": 4922,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2023-09-07",
+            "names": 4922,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2023-09-08",
+            "names": 4923,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2023-09-11",
+            "names": 4926,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2023-09-12",
+            "names": 4928,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2023-09-13",
+            "names": 4933,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2023-09-14",
+            "names": 4935,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2023-09-15",
+            "names": 4941,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2023-09-18",
+            "names": 4942,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2023-09-19",
+            "names": 4947,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2023-09-20",
+            "names": 4951,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2023-09-21",
+            "names": 4951,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2023-09-22",
+            "names": 4956,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2023-09-25",
+            "names": 4957,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2023-09-26",
+            "names": 4960,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2023-09-27",
+            "names": 4961,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2023-09-28",
+            "names": 4962,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2023-10-09",
+            "names": 4965,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2023-10-10",
+            "names": 4965,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2023-10-11",
+            "names": 4966,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2023-10-12",
+            "names": 4971,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2023-10-13",
+            "names": 4973,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2023-10-16",
+            "names": 4973,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2023-10-17",
+            "names": 4976,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2023-10-18",
+            "names": 4977,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2023-10-19",
+            "names": 4981,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2023-10-20",
+            "names": 4981,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2023-10-23",
+            "names": 4982,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2023-10-24",
+            "names": 4986,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2023-10-25",
+            "names": 4988,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2023-10-26",
+            "names": 4992,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2023-10-27",
+            "names": 4985,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2023-10-30",
+            "names": 4989,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2023-10-31",
+            "names": 4992,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2023-11-01",
+            "names": 4991,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2023-11-02",
+            "names": 4992,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2023-11-03",
+            "names": 4991,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2023-11-06",
+            "names": 4992,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2023-11-07",
+            "names": 4992,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2023-11-08",
+            "names": 4990,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2023-11-09",
+            "names": 4992,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2023-11-10",
+            "names": 4994,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2023-11-13",
+            "names": 4997,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2023-11-14",
+            "names": 4995,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2023-11-15",
+            "names": 4995,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2023-11-16",
+            "names": 4996,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2023-11-17",
+            "names": 4999,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2023-11-20",
+            "names": 5001,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2023-11-21",
+            "names": 5002,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2023-11-22",
+            "names": 5002,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2023-11-23",
+            "names": 5004,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2023-11-24",
+            "names": 5003,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2023-11-27",
+            "names": 5003,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2023-11-28",
+            "names": 5006,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2023-11-29",
+            "names": 5005,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2023-11-30",
+            "names": 5007,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2023-12-01",
+            "names": 5006,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2023-12-04",
+            "names": 5006,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2023-12-05",
+            "names": 5007,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2023-12-06",
+            "names": 5009,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2023-12-07",
+            "names": 5009,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2023-12-08",
+            "names": 5008,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2023-12-11",
+            "names": 5005,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2023-12-12",
+            "names": 5009,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2023-12-13",
+            "names": 5008,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2023-12-14",
+            "names": 5006,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2023-12-15",
+            "names": 5005,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2023-12-18",
+            "names": 5005,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2023-12-19",
+            "names": 5006,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2023-12-20",
+            "names": 5000,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2023-12-21",
+            "names": 5003,
+            "rank_corr": 1.0
+          }
+        ],
+        "reproduced_profile": {
+          "sessions": 236,
+          "vol_pct": {
+            "mean": 0.6483230004368473,
+            "se": 0.003151921543781601,
+            "t": 205.6913509525382
+          },
+          "range_pct": {
+            "mean": 0.6840092847614142,
+            "se": 0.00283515286631893,
+            "t": 241.26010730755044
+          },
+          "market_vol_median": {
+            "mean": 0.018916585052512206,
+            "se": 0.00013023021139136243,
+            "t": 145.2549669574356
+          },
+          "picked_vol_median": {
+            "mean": 0.02347021713316188,
+            "se": 9.201294868248627e-05,
+            "t": 255.07515484751764
+          }
+        },
+        "cached_profile": {
+          "sessions": 236,
+          "vol_pct": {
+            "mean": 0.6483230004368473,
+            "se": 0.003151921543781601,
+            "t": 205.6913509525382
+          },
+          "range_pct": {
+            "mean": 0.6840092847614142,
+            "se": 0.0028351528663189294,
+            "t": 241.26010730755047
+          },
+          "market_vol_median": {
+            "mean": 0.018916585052512206,
+            "se": 0.00013023021139136243,
+            "t": 145.2549669574356
+          },
+          "picked_vol_median": {
+            "mean": 0.02347021713316188,
+            "se": 9.201294868248627e-05,
+            "t": 255.07515484751764
+          }
+        },
+        "target_check": {
+          "rows": 1146253,
+          "max_abs_diff": 0.0,
+          "share_equal": 1.0
+        },
+        "elapsed_s": 54.0
+      },
+      {
+        "year": 2024,
+        "cache_file": "2024-01-01_2024-12-31.parquet",
+        "cache_rows": 1180500,
+        "cache_sessions": 236,
+        "cache_median_names": 5008.5,
+        "cache_symbols": 5145,
+        "cache_first_date": "2024-01-02",
+        "cache_last_date": "2024-12-23",
+        "replay_record": {
+          "eval_start": "2024-01-01",
+          "eval_end": "2024-12-31",
+          "train_sessions": 750,
+          "validation_sessions": 246,
+          "eval_sessions": 236,
+          "train_rows": 3047326,
+          "trees": 52,
+          "rank_ic": 0.05307355078206721
+        },
+        "status": "ok",
+        "boundary": "2024-01-02",
+        "eval_end": "2024-12-31",
+        "fit": {
+          "trees": 52,
+          "train_rows": 3047326,
+          "valid_rows": 1193487,
+          "train_sessions": 750,
+          "valid_sessions": 246,
+          "train_start": "2019-11-08",
+          "train_end": "2022-12-08",
+          "train_label_max": "2022-12-16",
+          "valid_start": "2022-12-19",
+          "fit_s": 6.1
+        },
+        "reproduced_rows": 1180500,
+        "reproduced_sessions": 236,
+        "agreement": {
+          "rows": 1180500,
+          "sessions": 236,
+          "mean_rank_corr": 1.0,
+          "min_rank_corr": 0.9999999999999999,
+          "share_sessions_above_099": 1.0,
+          "exact_equal_share": 1.0,
+          "max_abs_diff": 0.0
+        },
+        "daily_rank_corr": {
+          "mean": 1.0,
+          "median": 1.0,
+          "min": 0.9999999999999999,
+          "max": 1.0,
+          "sessions": 236,
+          "share_above_099": 1.0,
+          "share_above_095": 1.0
+        },
+        "daily_rank_corr_series": [
+          {
+            "date": "2024-01-02",
+            "names": 5003,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-01-03",
+            "names": 5005,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-01-04",
+            "names": 5004,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-01-05",
+            "names": 5006,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-01-08",
+            "names": 5006,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-01-09",
+            "names": 5007,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2024-01-10",
+            "names": 5010,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-01-11",
+            "names": 5007,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2024-01-12",
+            "names": 5007,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2024-01-15",
+            "names": 5008,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-01-16",
+            "names": 5008,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-01-17",
+            "names": 5009,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-01-18",
+            "names": 5010,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-01-19",
+            "names": 5011,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-01-22",
+            "names": 5011,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-01-23",
+            "names": 5012,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-01-24",
+            "names": 5015,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-01-25",
+            "names": 5015,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-01-26",
+            "names": 5014,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-01-29",
+            "names": 5016,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2024-01-30",
+            "names": 5016,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-01-31",
+            "names": 5019,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2024-02-01",
+            "names": 5020,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-02-02",
+            "names": 5021,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-02-05",
+            "names": 5022,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-02-06",
+            "names": 5025,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-02-07",
+            "names": 5024,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-02-08",
+            "names": 5023,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-02-19",
+            "names": 5025,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-02-20",
+            "names": 5026,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-02-21",
+            "names": 5029,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-02-22",
+            "names": 5031,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2024-02-23",
+            "names": 5030,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2024-02-26",
+            "names": 5031,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-02-27",
+            "names": 5029,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-02-28",
+            "names": 5029,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-02-29",
+            "names": 5029,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-03-01",
+            "names": 5030,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2024-03-04",
+            "names": 5032,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-03-05",
+            "names": 5032,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-03-06",
+            "names": 5032,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2024-03-07",
+            "names": 5032,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-03-08",
+            "names": 5032,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-03-11",
+            "names": 5033,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-03-12",
+            "names": 5035,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-03-13",
+            "names": 5035,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-03-14",
+            "names": 5036,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-03-15",
+            "names": 5037,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-03-18",
+            "names": 5037,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2024-03-19",
+            "names": 5038,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-03-20",
+            "names": 5039,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2024-03-21",
+            "names": 5038,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2024-03-22",
+            "names": 5043,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-03-25",
+            "names": 5046,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-03-26",
+            "names": 5046,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-03-27",
+            "names": 5050,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-03-28",
+            "names": 5053,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-03-29",
+            "names": 5055,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-04-01",
+            "names": 5056,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-04-02",
+            "names": 5059,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2024-04-03",
+            "names": 5059,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-04-08",
+            "names": 5060,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-04-09",
+            "names": 5059,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-04-10",
+            "names": 5060,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-04-11",
+            "names": 5059,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-04-12",
+            "names": 5060,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-04-15",
+            "names": 5060,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-04-16",
+            "names": 5063,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-04-17",
+            "names": 5060,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-04-18",
+            "names": 5052,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-04-19",
+            "names": 5045,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-04-22",
+            "names": 5006,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-04-23",
+            "names": 5047,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-04-24",
+            "names": 5045,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-04-25",
+            "names": 5033,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-04-26",
+            "names": 5018,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2024-04-29",
+            "names": 4972,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-04-30",
+            "names": 4970,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-05-06",
+            "names": 4972,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-05-07",
+            "names": 4971,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-05-08",
+            "names": 4972,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-05-09",
+            "names": 4973,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2024-05-10",
+            "names": 4966,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2024-05-13",
+            "names": 4969,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-05-14",
+            "names": 4969,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2024-05-15",
+            "names": 4970,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-05-16",
+            "names": 4971,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-05-17",
+            "names": 4967,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-05-20",
+            "names": 4967,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-05-21",
+            "names": 4966,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-05-22",
+            "names": 4966,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-05-23",
+            "names": 4965,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-05-24",
+            "names": 4964,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-05-27",
+            "names": 4962,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-05-28",
+            "names": 4964,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-05-29",
+            "names": 4964,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-05-30",
+            "names": 4959,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-05-31",
+            "names": 4958,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2024-06-03",
+            "names": 4959,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-06-04",
+            "names": 4959,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-06-05",
+            "names": 4962,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-06-06",
+            "names": 4957,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-06-07",
+            "names": 4953,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-06-11",
+            "names": 4952,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-06-12",
+            "names": 4951,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-06-13",
+            "names": 4953,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2024-06-14",
+            "names": 4952,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-06-17",
+            "names": 4946,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-06-18",
+            "names": 4951,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-06-19",
+            "names": 4950,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-06-20",
+            "names": 4953,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2024-06-21",
+            "names": 4951,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-06-24",
+            "names": 4947,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2024-06-25",
+            "names": 4946,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2024-06-26",
+            "names": 4946,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-06-27",
+            "names": 4946,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-06-28",
+            "names": 4943,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-07-01",
+            "names": 4947,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-07-02",
+            "names": 4948,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-07-03",
+            "names": 4949,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-07-04",
+            "names": 4948,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-07-05",
+            "names": 4946,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-07-08",
+            "names": 4947,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-07-09",
+            "names": 4944,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-07-10",
+            "names": 4942,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-07-11",
+            "names": 4941,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-07-12",
+            "names": 4942,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-07-15",
+            "names": 4942,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-07-16",
+            "names": 4941,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-07-17",
+            "names": 4939,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-07-18",
+            "names": 4940,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-07-19",
+            "names": 4940,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-07-22",
+            "names": 4943,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-07-23",
+            "names": 4942,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-07-24",
+            "names": 4941,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-07-25",
+            "names": 4945,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-07-26",
+            "names": 4952,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-07-29",
+            "names": 4969,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-07-30",
+            "names": 5001,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-07-31",
+            "names": 5000,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-08-01",
+            "names": 5000,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-08-02",
+            "names": 4999,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2024-08-05",
+            "names": 5000,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2024-08-06",
+            "names": 5002,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-08-07",
+            "names": 5005,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-08-08",
+            "names": 5007,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-08-09",
+            "names": 5007,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-08-12",
+            "names": 5009,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2024-08-13",
+            "names": 5009,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-08-14",
+            "names": 5011,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-08-15",
+            "names": 5011,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-08-16",
+            "names": 5011,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2024-08-19",
+            "names": 5010,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2024-08-20",
+            "names": 5009,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2024-08-21",
+            "names": 5009,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-08-22",
+            "names": 5010,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-08-23",
+            "names": 5009,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-08-26",
+            "names": 5009,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-08-27",
+            "names": 5009,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2024-08-28",
+            "names": 5008,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-08-29",
+            "names": 5011,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-08-30",
+            "names": 5006,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-09-02",
+            "names": 5007,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-09-03",
+            "names": 5013,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-09-04",
+            "names": 5018,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-09-05",
+            "names": 5021,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-09-06",
+            "names": 5017,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-09-09",
+            "names": 5019,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-09-10",
+            "names": 5019,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2024-09-11",
+            "names": 5021,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-09-12",
+            "names": 5023,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2024-09-13",
+            "names": 5020,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-09-18",
+            "names": 5020,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-09-19",
+            "names": 5019,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-09-20",
+            "names": 5022,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-09-23",
+            "names": 5018,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2024-09-24",
+            "names": 5020,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-09-25",
+            "names": 5020,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2024-09-26",
+            "names": 5020,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-09-27",
+            "names": 5022,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-09-30",
+            "names": 5022,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-10-08",
+            "names": 5023,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2024-10-09",
+            "names": 5025,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-10-10",
+            "names": 5028,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2024-10-11",
+            "names": 5029,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-10-14",
+            "names": 5028,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-10-15",
+            "names": 5025,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-10-16",
+            "names": 5025,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-10-17",
+            "names": 5024,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-10-18",
+            "names": 5019,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-10-21",
+            "names": 5020,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-10-22",
+            "names": 5018,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-10-23",
+            "names": 5018,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-10-24",
+            "names": 5015,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-10-25",
+            "names": 5014,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2024-10-28",
+            "names": 5014,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-10-29",
+            "names": 5015,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-10-30",
+            "names": 5012,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-10-31",
+            "names": 5013,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2024-11-01",
+            "names": 5008,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-11-04",
+            "names": 5009,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-11-05",
+            "names": 5010,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-11-06",
+            "names": 5009,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-11-07",
+            "names": 5011,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-11-08",
+            "names": 5005,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-11-11",
+            "names": 5006,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2024-11-12",
+            "names": 5007,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2024-11-13",
+            "names": 5006,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-11-14",
+            "names": 5006,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-11-15",
+            "names": 5002,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-11-18",
+            "names": 5003,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-11-19",
+            "names": 5003,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-11-20",
+            "names": 5001,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-11-21",
+            "names": 5004,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2024-11-22",
+            "names": 5003,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-11-25",
+            "names": 5002,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-11-26",
+            "names": 5001,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-11-27",
+            "names": 5001,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-11-28",
+            "names": 4999,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-11-29",
+            "names": 4997,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-12-02",
+            "names": 4998,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-12-03",
+            "names": 4996,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-12-04",
+            "names": 4997,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-12-05",
+            "names": 4999,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-12-06",
+            "names": 5000,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-12-09",
+            "names": 4999,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-12-10",
+            "names": 4999,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-12-11",
+            "names": 5000,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-12-12",
+            "names": 5001,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-12-13",
+            "names": 5002,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-12-16",
+            "names": 5001,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-12-17",
+            "names": 4998,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-12-18",
+            "names": 5000,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-12-19",
+            "names": 5002,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-12-20",
+            "names": 4999,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2024-12-23",
+            "names": 5001,
+            "rank_corr": 0.9999999999999999
+          }
+        ],
+        "reproduced_profile": {
+          "sessions": 236,
+          "vol_pct": {
+            "mean": 0.37315676635022565,
+            "se": 0.010515296340984834,
+            "t": 35.487042328592786
+          },
+          "range_pct": {
+            "mean": 0.4507049430301658,
+            "se": 0.008764189765361119,
+            "t": 51.425739868332826
+          },
+          "market_vol_median": {
+            "mean": 0.029246744060478475,
+            "se": 0.0005723751302555943,
+            "t": 51.09716078582648
+          },
+          "picked_vol_median": {
+            "mean": 0.02445719002793401,
+            "se": 0.00039461625170482395,
+            "t": 61.977148488623776
+          }
+        },
+        "cached_profile": {
+          "sessions": 236,
+          "vol_pct": {
+            "mean": 0.37315676635022565,
+            "se": 0.010515296340984834,
+            "t": 35.487042328592786
+          },
+          "range_pct": {
+            "mean": 0.4507049430301658,
+            "se": 0.008764189765361119,
+            "t": 51.425739868332826
+          },
+          "market_vol_median": {
+            "mean": 0.029246744060478475,
+            "se": 0.0005723751302555943,
+            "t": 51.09716078582648
+          },
+          "picked_vol_median": {
+            "mean": 0.02445719002793401,
+            "se": 0.00039461625170482395,
+            "t": 61.977148488623776
+          }
+        },
+        "target_check": {
+          "rows": 1180500,
+          "max_abs_diff": 0.0,
+          "share_equal": 1.0
+        },
+        "elapsed_s": 28.8
+      },
+      {
+        "year": 2025,
+        "cache_file": "2025-01-01_2025-12-31.parquet",
+        "cache_rows": 1181650,
+        "cache_sessions": 237,
+        "cache_median_names": 5010.0,
+        "cache_symbols": 5177,
+        "cache_first_date": "2025-01-02",
+        "cache_last_date": "2025-12-23",
+        "replay_record": {
+          "eval_start": "2025-01-01",
+          "eval_end": "2025-12-31",
+          "train_sessions": 750,
+          "validation_sessions": 246,
+          "eval_sessions": 237,
+          "train_rows": 3344783,
+          "trees": 140,
+          "rank_ic": 0.06757891530142718
+        },
+        "status": "ok",
+        "boundary": "2025-01-02",
+        "eval_end": "2025-12-31",
+        "fit": {
+          "trees": 140,
+          "train_rows": 3344783,
+          "valid_rows": 1230526,
+          "train_sessions": 750,
+          "valid_sessions": 246,
+          "train_start": "2020-11-09",
+          "train_end": "2023-12-07",
+          "train_label_max": "2023-12-15",
+          "valid_start": "2023-12-18",
+          "fit_s": 10.9
+        },
+        "reproduced_rows": 1181650,
+        "reproduced_sessions": 237,
+        "agreement": {
+          "rows": 1181650,
+          "sessions": 237,
+          "mean_rank_corr": 1.0,
+          "min_rank_corr": 0.9999999999999999,
+          "share_sessions_above_099": 1.0,
+          "exact_equal_share": 1.0,
+          "max_abs_diff": 0.0
+        },
+        "daily_rank_corr": {
+          "mean": 1.0,
+          "median": 1.0,
+          "min": 0.9999999999999999,
+          "max": 1.0,
+          "sessions": 237,
+          "share_above_099": 1.0,
+          "share_above_095": 1.0
+        },
+        "daily_rank_corr_series": [
+          {
+            "date": "2025-01-02",
+            "names": 4994,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-01-03",
+            "names": 4994,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-01-06",
+            "names": 4991,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2025-01-07",
+            "names": 4992,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-01-08",
+            "names": 4992,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2025-01-09",
+            "names": 4993,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-01-10",
+            "names": 4994,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-01-13",
+            "names": 4994,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-01-14",
+            "names": 4997,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-01-15",
+            "names": 4998,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-01-16",
+            "names": 4994,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-01-17",
+            "names": 4995,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2025-01-20",
+            "names": 4996,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-01-21",
+            "names": 4995,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2025-01-22",
+            "names": 4999,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-01-23",
+            "names": 4998,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-01-24",
+            "names": 4998,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-01-27",
+            "names": 5001,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-02-05",
+            "names": 5004,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-02-06",
+            "names": 5007,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-02-07",
+            "names": 5008,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-02-10",
+            "names": 5009,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-02-11",
+            "names": 5011,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-02-12",
+            "names": 5012,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-02-13",
+            "names": 5014,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-02-14",
+            "names": 5012,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-02-17",
+            "names": 5011,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2025-02-18",
+            "names": 5015,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-02-19",
+            "names": 5014,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2025-02-20",
+            "names": 5016,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-02-21",
+            "names": 5016,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-02-24",
+            "names": 5016,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-02-25",
+            "names": 5017,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-02-26",
+            "names": 5016,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-02-27",
+            "names": 5018,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2025-02-28",
+            "names": 5016,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-03-03",
+            "names": 5016,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-03-04",
+            "names": 5021,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-03-05",
+            "names": 5018,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-03-06",
+            "names": 5019,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2025-03-07",
+            "names": 5015,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-03-10",
+            "names": 5019,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-03-11",
+            "names": 5012,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2025-03-12",
+            "names": 5013,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2025-03-13",
+            "names": 5015,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-03-14",
+            "names": 5012,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-03-17",
+            "names": 5014,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-03-18",
+            "names": 5014,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-03-19",
+            "names": 5016,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-03-20",
+            "names": 5012,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2025-03-21",
+            "names": 5010,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-03-24",
+            "names": 5006,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-03-25",
+            "names": 5012,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-03-26",
+            "names": 5011,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2025-03-27",
+            "names": 5010,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-03-28",
+            "names": 5007,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-03-31",
+            "names": 5011,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-04-01",
+            "names": 5009,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-04-02",
+            "names": 5009,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2025-04-03",
+            "names": 5010,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-04-07",
+            "names": 5007,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-04-08",
+            "names": 5012,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-04-09",
+            "names": 5012,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-04-10",
+            "names": 5014,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-04-11",
+            "names": 5013,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-04-14",
+            "names": 5007,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-04-15",
+            "names": 5010,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2025-04-16",
+            "names": 5007,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-04-17",
+            "names": 5005,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-04-18",
+            "names": 4999,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-04-21",
+            "names": 4967,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-04-22",
+            "names": 4965,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-04-23",
+            "names": 4982,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2025-04-24",
+            "names": 4979,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-04-25",
+            "names": 4972,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-04-28",
+            "names": 4936,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-04-29",
+            "names": 4902,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-04-30",
+            "names": 4905,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-05-06",
+            "names": 4905,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-05-07",
+            "names": 4906,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-05-08",
+            "names": 4905,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-05-09",
+            "names": 4898,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2025-05-12",
+            "names": 4905,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-05-13",
+            "names": 4902,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-05-14",
+            "names": 4899,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2025-05-15",
+            "names": 4901,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2025-05-16",
+            "names": 4896,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2025-05-19",
+            "names": 4896,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-05-20",
+            "names": 4892,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-05-21",
+            "names": 4891,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-05-22",
+            "names": 4891,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-05-23",
+            "names": 4886,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-05-26",
+            "names": 4889,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-05-27",
+            "names": 4888,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-05-28",
+            "names": 4887,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-05-29",
+            "names": 4882,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2025-05-30",
+            "names": 4879,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-06-03",
+            "names": 4882,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2025-06-04",
+            "names": 4880,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-06-05",
+            "names": 4877,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-06-06",
+            "names": 4876,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-06-09",
+            "names": 4879,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-06-10",
+            "names": 4883,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-06-11",
+            "names": 4882,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2025-06-12",
+            "names": 4881,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-06-13",
+            "names": 4875,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2025-06-16",
+            "names": 4880,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-06-17",
+            "names": 4885,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-06-18",
+            "names": 4888,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-06-19",
+            "names": 4887,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-06-20",
+            "names": 4884,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-06-23",
+            "names": 4888,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2025-06-24",
+            "names": 4891,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-06-25",
+            "names": 4890,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-06-26",
+            "names": 4892,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2025-06-27",
+            "names": 4890,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-06-30",
+            "names": 4891,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2025-07-01",
+            "names": 4894,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-07-02",
+            "names": 4896,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2025-07-03",
+            "names": 4896,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-07-04",
+            "names": 4890,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-07-07",
+            "names": 4889,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2025-07-08",
+            "names": 4891,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2025-07-09",
+            "names": 4891,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-07-10",
+            "names": 4890,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2025-07-11",
+            "names": 4887,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-07-14",
+            "names": 4887,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2025-07-15",
+            "names": 4893,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-07-16",
+            "names": 4894,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-07-17",
+            "names": 4896,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-07-18",
+            "names": 4898,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-07-21",
+            "names": 4902,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-07-22",
+            "names": 4906,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-07-23",
+            "names": 4906,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2025-07-24",
+            "names": 4914,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-07-25",
+            "names": 4918,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-07-28",
+            "names": 4933,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-07-29",
+            "names": 4972,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-07-30",
+            "names": 4999,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-07-31",
+            "names": 5002,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2025-08-01",
+            "names": 5002,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-08-04",
+            "names": 5002,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2025-08-05",
+            "names": 4998,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2025-08-06",
+            "names": 5001,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-08-07",
+            "names": 5000,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-08-08",
+            "names": 4997,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-08-11",
+            "names": 5000,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-08-12",
+            "names": 4999,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2025-08-13",
+            "names": 5008,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-08-14",
+            "names": 5007,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-08-15",
+            "names": 5005,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2025-08-18",
+            "names": 5008,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-08-19",
+            "names": 5010,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-08-20",
+            "names": 5010,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-08-21",
+            "names": 5007,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-08-22",
+            "names": 5007,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-08-25",
+            "names": 5008,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-08-26",
+            "names": 5011,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2025-08-27",
+            "names": 5016,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2025-08-28",
+            "names": 5019,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-08-29",
+            "names": 5022,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2025-09-01",
+            "names": 5020,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-09-02",
+            "names": 5028,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2025-09-03",
+            "names": 5030,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-09-04",
+            "names": 5033,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-09-05",
+            "names": 5033,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2025-09-08",
+            "names": 5036,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-09-09",
+            "names": 5039,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-09-10",
+            "names": 5035,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-09-11",
+            "names": 5036,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-09-12",
+            "names": 5034,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-09-15",
+            "names": 5038,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-09-16",
+            "names": 5041,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2025-09-17",
+            "names": 5040,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-09-18",
+            "names": 5041,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-09-19",
+            "names": 5029,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-09-22",
+            "names": 5031,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-09-23",
+            "names": 5029,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-09-24",
+            "names": 5032,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-09-25",
+            "names": 5034,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2025-09-26",
+            "names": 5032,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-09-29",
+            "names": 5032,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2025-09-30",
+            "names": 5034,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-10-09",
+            "names": 5037,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-10-10",
+            "names": 5037,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-10-13",
+            "names": 5039,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-10-14",
+            "names": 5039,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-10-15",
+            "names": 5043,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-10-16",
+            "names": 5046,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-10-17",
+            "names": 5043,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-10-20",
+            "names": 5040,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-10-21",
+            "names": 5044,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-10-22",
+            "names": 5043,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-10-23",
+            "names": 5048,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-10-24",
+            "names": 5044,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-10-27",
+            "names": 5044,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-10-28",
+            "names": 5045,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-10-29",
+            "names": 5047,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-10-30",
+            "names": 5047,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-10-31",
+            "names": 5046,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-11-03",
+            "names": 5044,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-11-04",
+            "names": 5044,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-11-05",
+            "names": 5044,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-11-06",
+            "names": 5043,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-11-07",
+            "names": 5042,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-11-10",
+            "names": 5042,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-11-11",
+            "names": 5044,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2025-11-12",
+            "names": 5045,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-11-13",
+            "names": 5046,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-11-14",
+            "names": 5043,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-11-17",
+            "names": 5038,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-11-18",
+            "names": 5034,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2025-11-19",
+            "names": 5037,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-11-20",
+            "names": 5036,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-11-21",
+            "names": 5034,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-11-24",
+            "names": 5035,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-11-25",
+            "names": 5038,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-11-26",
+            "names": 5039,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-11-27",
+            "names": 5037,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-11-28",
+            "names": 5035,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-12-01",
+            "names": 5033,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-12-02",
+            "names": 5031,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-12-03",
+            "names": 5034,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-12-04",
+            "names": 5035,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-12-05",
+            "names": 5032,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2025-12-08",
+            "names": 5033,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-12-09",
+            "names": 5031,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-12-10",
+            "names": 5029,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-12-11",
+            "names": 5029,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-12-12",
+            "names": 5022,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2025-12-15",
+            "names": 5026,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-12-16",
+            "names": 5027,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-12-17",
+            "names": 5027,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-12-18",
+            "names": 5025,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2025-12-19",
+            "names": 5021,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-12-22",
+            "names": 5017,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2025-12-23",
+            "names": 5017,
+            "rank_corr": 0.9999999999999999
+          }
+        ],
+        "reproduced_profile": {
+          "sessions": 237,
+          "vol_pct": {
+            "mean": 0.2908985131959447,
+            "se": 0.006842686378918016,
+            "t": 42.51232587426319
+          },
+          "range_pct": {
+            "mean": 0.4025156913177751,
+            "se": 0.005615891401961194,
+            "t": 71.67440794478463
+          },
+          "market_vol_median": {
+            "mean": 0.022909595320622127,
+            "se": 0.0003349362749935144,
+            "t": 68.39986299204452
+          },
+          "picked_vol_median": {
+            "mean": 0.017056448703419557,
+            "se": 0.00040777754766430785,
+            "t": 41.82782696378573
+          }
+        },
+        "cached_profile": {
+          "sessions": 237,
+          "vol_pct": {
+            "mean": 0.2908985131959446,
+            "se": 0.006842686378918016,
+            "t": 42.51232587426318
+          },
+          "range_pct": {
+            "mean": 0.4025156913177751,
+            "se": 0.005615891401961194,
+            "t": 71.67440794478463
+          },
+          "market_vol_median": {
+            "mean": 0.022909595320622127,
+            "se": 0.0003349362749935144,
+            "t": 68.39986299204452
+          },
+          "picked_vol_median": {
+            "mean": 0.017056448703419557,
+            "se": 0.00040777754766430785,
+            "t": 41.82782696378573
+          }
+        },
+        "target_check": {
+          "rows": 1181650,
+          "max_abs_diff": 0.0,
+          "share_equal": 1.0
+        },
+        "elapsed_s": 35.1
+      },
+      {
+        "year": 2026,
+        "cache_file": "2026-01-01_2026-10-29.parquet",
+        "cache_rows": 959893,
+        "cache_sessions": 191,
+        "cache_median_names": 5033.0,
+        "cache_symbols": 5218,
+        "cache_first_date": "2026-01-05",
+        "cache_last_date": "2026-10-21",
+        "replay_record": {
+          "eval_start": "2026-01-01",
+          "eval_end": "2026-10-29",
+          "train_sessions": 750,
+          "validation_sessions": 246,
+          "eval_sessions": 191,
+          "train_rows": 3581762,
+          "trees": 62,
+          "rank_ic": 0.06481549347220736
+        },
+        "status": "ok",
+        "boundary": "2026-01-05",
+        "eval_end": "2026-10-29",
+        "fit": {
+          "trees": 62,
+          "train_rows": 3581762,
+          "valid_rows": 1226631,
+          "train_sessions": 750,
+          "valid_sessions": 246,
+          "train_start": "2021-11-09",
+          "train_end": "2024-12-10",
+          "train_label_max": "2024-12-18",
+          "valid_start": "2024-12-19",
+          "fit_s": 8.1
+        },
+        "reproduced_rows": 959893,
+        "reproduced_sessions": 191,
+        "agreement": {
+          "rows": 959893,
+          "sessions": 191,
+          "mean_rank_corr": 1.0,
+          "min_rank_corr": 0.9999999999999999,
+          "share_sessions_above_099": 1.0,
+          "exact_equal_share": 1.0,
+          "max_abs_diff": 0.0
+        },
+        "daily_rank_corr": {
+          "mean": 1.0,
+          "median": 1.0,
+          "min": 0.9999999999999999,
+          "max": 1.0,
+          "sessions": 191,
+          "share_above_099": 1.0,
+          "share_above_095": 1.0
+        },
+        "daily_rank_corr_series": [
+          {
+            "date": "2026-01-05",
+            "names": 5013,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2026-01-06",
+            "names": 5015,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2026-01-07",
+            "names": 5016,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2026-01-08",
+            "names": 5018,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2026-01-09",
+            "names": 5015,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2026-01-12",
+            "names": 5015,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2026-01-13",
+            "names": 5016,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2026-01-14",
+            "names": 5017,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2026-01-15",
+            "names": 5017,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2026-01-16",
+            "names": 5014,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2026-01-19",
+            "names": 5016,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2026-01-20",
+            "names": 5016,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2026-01-21",
+            "names": 5018,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2026-01-22",
+            "names": 5020,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2026-01-23",
+            "names": 5020,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2026-01-26",
+            "names": 5021,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2026-01-27",
+            "names": 5022,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2026-01-28",
+            "names": 5025,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2026-01-29",
+            "names": 5025,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2026-01-30",
+            "names": 5023,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2026-02-02",
+            "names": 5024,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2026-02-03",
+            "names": 5026,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2026-02-04",
+            "names": 5032,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2026-02-05",
+            "names": 5031,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2026-02-06",
+            "names": 5031,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2026-02-09",
+            "names": 5027,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2026-02-10",
+            "names": 5025,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2026-02-11",
+            "names": 5025,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2026-02-12",
+            "names": 5028,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2026-02-13",
+            "names": 5033,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2026-02-24",
+            "names": 5034,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2026-02-25",
+            "names": 5035,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2026-02-26",
+            "names": 5033,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2026-02-27",
+            "names": 5033,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2026-03-02",
+            "names": 5031,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2026-03-03",
+            "names": 5033,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2026-03-04",
+            "names": 5033,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2026-03-05",
+            "names": 5037,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2026-03-06",
+            "names": 5039,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2026-03-09",
+            "names": 5038,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2026-03-10",
+            "names": 5038,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2026-03-11",
+            "names": 5039,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2026-03-12",
+            "names": 5042,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2026-03-13",
+            "names": 5045,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2026-03-16",
+            "names": 5044,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2026-03-17",
+            "names": 5047,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2026-03-18",
+            "names": 5046,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2026-03-19",
+            "names": 5044,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2026-03-20",
+            "names": 5042,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2026-03-23",
+            "names": 5044,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2026-03-24",
+            "names": 5052,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2026-03-25",
+            "names": 5053,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2026-03-26",
+            "names": 5053,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2026-03-27",
+            "names": 5053,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2026-03-30",
+            "names": 5056,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2026-03-31",
+            "names": 5058,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2026-04-01",
+            "names": 5059,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2026-04-02",
+            "names": 5062,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2026-04-03",
+            "names": 5065,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2026-04-07",
+            "names": 5065,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2026-04-08",
+            "names": 5070,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2026-04-09",
+            "names": 5071,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2026-04-10",
+            "names": 5065,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2026-04-13",
+            "names": 5067,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2026-04-14",
+            "names": 5067,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2026-04-15",
+            "names": 5068,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2026-04-16",
+            "names": 5066,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2026-04-17",
+            "names": 5059,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2026-04-20",
+            "names": 5054,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2026-04-21",
+            "names": 5028,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2026-04-22",
+            "names": 5028,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2026-04-23",
+            "names": 5056,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2026-04-24",
+            "names": 5049,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2026-04-27",
+            "names": 5033,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2026-04-28",
+            "names": 4995,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2026-04-29",
+            "names": 4960,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2026-04-30",
+            "names": 4961,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2026-05-06",
+            "names": 4964,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2026-05-07",
+            "names": 4965,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2026-05-08",
+            "names": 4964,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2026-05-11",
+            "names": 4958,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2026-05-12",
+            "names": 4959,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2026-05-13",
+            "names": 4966,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2026-05-14",
+            "names": 4966,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2026-05-15",
+            "names": 4967,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2026-05-18",
+            "names": 4962,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2026-05-19",
+            "names": 4963,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2026-05-20",
+            "names": 4964,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2026-05-21",
+            "names": 4965,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2026-05-22",
+            "names": 4962,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2026-05-25",
+            "names": 4962,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2026-05-26",
+            "names": 4965,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2026-05-27",
+            "names": 4967,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2026-05-28",
+            "names": 4970,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2026-05-29",
+            "names": 4965,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2026-06-01",
+            "names": 4965,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2026-06-02",
+            "names": 4963,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2026-06-03",
+            "names": 4961,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2026-06-04",
+            "names": 4962,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2026-06-05",
+            "names": 4958,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2026-06-08",
+            "names": 4962,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2026-06-09",
+            "names": 4960,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2026-06-10",
+            "names": 4952,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2026-06-11",
+            "names": 4954,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2026-06-12",
+            "names": 4952,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2026-06-15",
+            "names": 4951,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2026-06-16",
+            "names": 4946,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2026-06-17",
+            "names": 4941,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2026-06-18",
+            "names": 4935,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2026-06-22",
+            "names": 4935,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2026-06-23",
+            "names": 4937,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2026-06-24",
+            "names": 4940,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2026-06-25",
+            "names": 4938,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2026-06-26",
+            "names": 4935,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2026-06-29",
+            "names": 4933,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2026-06-30",
+            "names": 4936,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2026-07-01",
+            "names": 4939,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2026-07-02",
+            "names": 4940,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2026-07-03",
+            "names": 4941,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2026-07-06",
+            "names": 4943,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2026-07-07",
+            "names": 4950,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2026-07-08",
+            "names": 4949,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2026-07-09",
+            "names": 4950,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2026-07-10",
+            "names": 4953,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2026-07-13",
+            "names": 4955,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2026-07-14",
+            "names": 4954,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2026-07-15",
+            "names": 4955,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2026-07-16",
+            "names": 4954,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2026-07-17",
+            "names": 4951,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2026-07-20",
+            "names": 4961,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2026-07-21",
+            "names": 4962,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2026-07-22",
+            "names": 4965,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2026-07-23",
+            "names": 4968,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2026-07-24",
+            "names": 4971,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2026-07-27",
+            "names": 4979,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2026-07-28",
+            "names": 4995,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2026-07-29",
+            "names": 5033,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2026-07-30",
+            "names": 5064,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2026-07-31",
+            "names": 5064,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2026-08-03",
+            "names": 5062,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2026-08-04",
+            "names": 5064,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2026-08-05",
+            "names": 5066,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2026-08-06",
+            "names": 5071,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2026-08-07",
+            "names": 5070,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2026-08-10",
+            "names": 5071,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2026-08-11",
+            "names": 5073,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2026-08-12",
+            "names": 5072,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2026-08-13",
+            "names": 5077,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2026-08-14",
+            "names": 5079,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2026-08-17",
+            "names": 5080,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2026-08-18",
+            "names": 5082,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2026-08-19",
+            "names": 5083,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2026-08-20",
+            "names": 5082,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2026-08-21",
+            "names": 5079,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2026-08-24",
+            "names": 5077,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2026-08-25",
+            "names": 5078,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2026-08-26",
+            "names": 5081,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2026-08-27",
+            "names": 5081,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2026-08-28",
+            "names": 5079,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2026-08-31",
+            "names": 5081,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2026-09-01",
+            "names": 5079,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2026-09-02",
+            "names": 5080,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2026-09-03",
+            "names": 5079,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2026-09-04",
+            "names": 5078,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2026-09-07",
+            "names": 5078,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2026-09-08",
+            "names": 5079,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2026-09-09",
+            "names": 5086,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2026-09-10",
+            "names": 5086,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2026-09-11",
+            "names": 5086,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2026-09-14",
+            "names": 5089,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2026-09-15",
+            "names": 5094,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2026-09-16",
+            "names": 5095,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2026-09-17",
+            "names": 5097,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2026-09-18",
+            "names": 5098,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2026-09-21",
+            "names": 5100,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2026-09-22",
+            "names": 5099,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2026-09-23",
+            "names": 5104,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2026-09-24",
+            "names": 5110,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2026-09-28",
+            "names": 5107,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2026-09-29",
+            "names": 5107,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2026-09-30",
+            "names": 5106,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2026-10-08",
+            "names": 5107,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2026-10-09",
+            "names": 5104,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2026-10-12",
+            "names": 5108,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2026-10-13",
+            "names": 5111,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2026-10-14",
+            "names": 5114,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2026-10-15",
+            "names": 5115,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2026-10-16",
+            "names": 5110,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2026-10-19",
+            "names": 5111,
+            "rank_corr": 1.0
+          },
+          {
+            "date": "2026-10-20",
+            "names": 5114,
+            "rank_corr": 0.9999999999999999
+          },
+          {
+            "date": "2026-10-21",
+            "names": 5114,
+            "rank_corr": 0.9999999999999999
+          }
+        ],
+        "reproduced_profile": {
+          "sessions": 191,
+          "vol_pct": {
+            "mean": 0.30462835517838,
+            "se": 0.014713931869052677,
+            "t": 20.703395794505116
+          },
+          "range_pct": {
+            "mean": 0.33963095854743225,
+            "se": 0.01147336155553393,
+            "t": 29.601695798004254
+          },
+          "market_vol_median": {
+            "mean": 0.026718454845054612,
+            "se": 0.0002761344948326643,
+            "t": 96.75884521868889
+          },
+          "picked_vol_median": {
+            "mean": 0.022117633411553518,
+            "se": 0.0009578447396783609,
+            "t": 23.091042311283665
+          }
+        },
+        "cached_profile": {
+          "sessions": 191,
+          "vol_pct": {
+            "mean": 0.30462835517838,
+            "se": 0.014713931869052677,
+            "t": 20.703395794505116
+          },
+          "range_pct": {
+            "mean": 0.33963095854743225,
+            "se": 0.01147336155553393,
+            "t": 29.601695798004254
+          },
+          "market_vol_median": {
+            "mean": 0.026718454845054612,
+            "se": 0.0002761344948326643,
+            "t": 96.75884521868889
+          },
+          "picked_vol_median": {
+            "mean": 0.022117633411553518,
+            "se": 0.0009578447396783609,
+            "t": 23.091042311283665
+          }
+        },
+        "target_check": {
+          "rows": 959893,
+          "max_abs_diff": 0.0,
+          "share_equal": 1.0
+        },
+        "elapsed_s": 29.8
+      }
+    ],
+    "cache_provenance": {
+      "2022": {
+        "score_cache": "outputs\\market\\top_diagnosis\\scores\\2022-01-01_2022-12-30.parquet",
+        "generator": "scripts/top_decile_diagnosis.py:load_predictions -> scripts/market_regime_replay.py:run_window",
+        "split": "split_before(train_sessions=756, valid_sessions=252)",
+        "replay_window": "2022-01-01"
+      },
+      "2023": {
+        "score_cache": "outputs\\market\\top_diagnosis\\scores\\2023-01-01_2023-12-29.parquet",
+        "generator": "scripts/top_decile_diagnosis.py:load_predictions -> scripts/market_regime_replay.py:run_window",
+        "split": "split_before(train_sessions=756, valid_sessions=252)",
+        "replay_window": "2023-01-01"
+      },
+      "2024": {
+        "score_cache": "outputs\\market\\top_diagnosis\\scores\\2024-01-01_2024-12-31.parquet",
+        "generator": "scripts/top_decile_diagnosis.py:load_predictions -> scripts/market_regime_replay.py:run_window",
+        "split": "split_before(train_sessions=756, valid_sessions=252)",
+        "replay_window": "2024-01-01"
+      },
+      "2025": {
+        "score_cache": "outputs\\market\\top_diagnosis\\scores\\2025-01-01_2025-12-31.parquet",
+        "generator": "scripts/top_decile_diagnosis.py:load_predictions -> scripts/market_regime_replay.py:run_window",
+        "split": "split_before(train_sessions=756, valid_sessions=252)",
+        "replay_window": "2025-01-01"
+      },
+      "2026": {
+        "score_cache": "outputs\\market\\top_diagnosis\\scores\\2026-01-01_2026-10-29.parquet",
+        "generator": "scripts/top_decile_diagnosis.py:load_predictions -> scripts/market_regime_replay.py:run_window",
+        "split": "split_before(train_sessions=756, valid_sessions=252)",
+        "replay_window": "2026-01-01"
+      }
+    },
+    "note": ""
+  },
+  "transfer": {
+    "stage": "transfer",
+    "common_year": 2024,
+    "common_rows": 600247,
+    "common_sessions": 120,
+    "common_first_date": "2024-01-02",
+    "common_last_date": "2024-12-23",
+    "common_median_names": 5008.5,
+    "models": {
+      "fixed_2025_09": {
+        "label": "fixed_2025_09",
+        "trained_until": "2025-09-29",
+        "validation_until": "2026-10-29",
+        "trees": 29,
+        "train_rows": 3708443,
+        "train_start": "2022-08-11",
+        "valid_start": "2025-09-30",
+        "fit_s": null,
+        "model_path": "outputs\\market\\training\\runs\\a6e13ad60babda20091e\\h5\\model.joblib",
+        "profile": {
+          "sessions": 120,
+          "vol_pct": {
+            "mean": 0.42355434913956447,
+            "se": 0.020815029080029534,
+            "t": 20.348487024019256
+          },
+          "range_pct": {
+            "mean": 0.42878412538347493,
+            "se": 0.014154830342456938,
+            "t": 30.29242421206218
+          },
+          "market_vol_median": {
+            "mean": 0.02938518243220945,
+            "se": 0.0008153864539552479,
+            "t": 36.03835002368367
+          },
+          "picked_vol_median": {
+            "mean": 0.028659879012654224,
+            "se": 0.0016121091171212667,
+            "t": 17.777877879527157
+          }
+        }
+      },
+      "refit_2022": {
+        "year": 2022,
+        "boundary": "2022-01-01",
+        "train_rows": 2499077,
+        "valid_rows": 1007895,
+        "train_sessions": 750,
+        "valid_sessions": 246,
+        "train_start": "2017-11-13",
+        "train_end": "2020-12-10",
+        "train_label_max": "2020-12-18",
+        "valid_start": "2020-12-21",
+        "trees": 45,
+        "version": "827f37b4763a59e8",
+        "fit_s": 5.8,
+        "label": "refit_2022",
+        "profile": {
+          "sessions": 120,
+          "vol_pct": {
+            "mean": 0.481140209268356,
+            "se": 0.016351119917797346,
+            "t": 29.42552018988374
+          },
+          "range_pct": {
+            "mean": 0.5182614896930844,
+            "se": 0.01189298152811168,
+            "t": 43.57708691197907
+          },
+          "market_vol_median": {
+            "mean": 0.02938518243220945,
+            "se": 0.0008153864539552479,
+            "t": 36.03835002368367
+          },
+          "picked_vol_median": {
+            "mean": 0.02888732043405374,
+            "se": 0.0009045902868090208,
+            "t": 31.934148371142633
+          }
+        },
+        "model_path": "_tmp\\refit_forensics\\model_2022.joblib"
+      },
+      "refit_2023": {
+        "year": 2023,
+        "boundary": "2023-01-01",
+        "train_rows": 2777061,
+        "valid_rows": 1114933,
+        "train_sessions": 750,
+        "valid_sessions": 246,
+        "train_start": "2018-11-09",
+        "train_end": "2021-12-09",
+        "train_label_max": "2021-12-17",
+        "valid_start": "2021-12-20",
+        "trees": 371,
+        "version": "048f291257037145",
+        "fit_s": 21.5,
+        "label": "refit_2023",
+        "profile": {
+          "sessions": 120,
+          "vol_pct": {
+            "mean": 0.5057241775996616,
+            "se": 0.014387482271318192,
+            "t": 35.15029023582781
+          },
+          "range_pct": {
+            "mean": 0.5861965819095573,
+            "se": 0.009717655264969436,
+            "t": 60.322841871402915
+          },
+          "market_vol_median": {
+            "mean": 0.02938518243220945,
+            "se": 0.0008153864539552479,
+            "t": 36.03835002368367
+          },
+          "picked_vol_median": {
+            "mean": 0.029358549555763603,
+            "se": 0.0008782377403683523,
+            "t": 33.428931832797325
+          }
+        },
+        "model_path": "_tmp\\refit_forensics\\model_2023.joblib"
+      },
+      "refit_2024": {
+        "year": 2024,
+        "boundary": "2024-01-01",
+        "train_rows": 3047326,
+        "valid_rows": 1193487,
+        "train_sessions": 750,
+        "valid_sessions": 246,
+        "train_start": "2019-11-08",
+        "train_end": "2022-12-08",
+        "train_label_max": "2022-12-16",
+        "valid_start": "2022-12-19",
+        "trees": 52,
+        "version": "4d49ef2fd7729ea6",
+        "fit_s": 9.3,
+        "label": "refit_2024",
+        "profile": {
+          "sessions": 120,
+          "vol_pct": {
+            "mean": 0.3741180361024295,
+            "se": 0.01507954954136845,
+            "t": 24.80962943064669
+          },
+          "range_pct": {
+            "mean": 0.450422335361669,
+            "se": 0.012855773084053213,
+            "t": 35.03658102991798
+          },
+          "market_vol_median": {
+            "mean": 0.02938518243220945,
+            "se": 0.0008153864539552479,
+            "t": 36.03835002368367
+          },
+          "picked_vol_median": {
+            "mean": 0.024469030695036052,
+            "se": 0.0005181967002173022,
+            "t": 47.21958029600562
+          }
+        },
+        "model_path": "_tmp\\refit_forensics\\model_2024.joblib"
+      },
+      "refit_2025": {
+        "year": 2025,
+        "boundary": "2025-01-01",
+        "train_rows": 3344783,
+        "valid_rows": 1230526,
+        "train_sessions": 750,
+        "valid_sessions": 246,
+        "train_start": "2020-11-09",
+        "train_end": "2023-12-07",
+        "train_label_max": "2023-12-15",
+        "valid_start": "2023-12-18",
+        "trees": 140,
+        "version": "9fe897bca48fccbe",
+        "fit_s": 17.9,
+        "label": "refit_2025",
+        "profile": {
+          "sessions": 120,
+          "vol_pct": {
+            "mean": 0.36419014416017237,
+            "se": 0.01593139556687628,
+            "t": 22.859902174381848
+          },
+          "range_pct": {
+            "mean": 0.4310780448922432,
+            "se": 0.01297191436008232,
+            "t": 33.231644376158805
+          },
+          "market_vol_median": {
+            "mean": 0.02938518243220945,
+            "se": 0.0008153864539552479,
+            "t": 36.03835002368367
+          },
+          "picked_vol_median": {
+            "mean": 0.024995642225258054,
+            "se": 0.0009504139916040469,
+            "t": 26.299741424336602
+          }
+        },
+        "model_path": "_tmp\\refit_forensics\\model_2025.joblib"
+      },
+      "refit_2026": {
+        "year": 2026,
+        "boundary": "2026-01-01",
+        "train_rows": 3581762,
+        "valid_rows": 1226631,
+        "train_sessions": 750,
+        "valid_sessions": 246,
+        "train_start": "2021-11-09",
+        "train_end": "2024-12-10",
+        "train_label_max": "2024-12-18",
+        "valid_start": "2024-12-19",
+        "trees": 62,
+        "version": "8a6d10b1eee84438",
+        "fit_s": 13.2,
+        "label": "refit_2026",
+        "profile": {
+          "sessions": 120,
+          "vol_pct": {
+            "mean": 0.38854957064919804,
+            "se": 0.020854987330378136,
+            "t": 18.631014466416026
+          },
+          "range_pct": {
+            "mean": 0.3870325856091836,
+            "se": 0.01449616045550324,
+            "t": 26.69897224145672
+          },
+          "market_vol_median": {
+            "mean": 0.02938518243220945,
+            "se": 0.0008153864539552479,
+            "t": 36.03835002368367
+          },
+          "picked_vol_median": {
+            "mean": 0.028036624069015186,
+            "se": 0.0015650304689518479,
+            "t": 17.914426987349472
+          }
+        },
+        "model_path": "_tmp\\refit_forensics\\model_2026.joblib"
+      }
+    },
+    "matrix": {
+      "fixed_2025_09_vs_refit_2022": {
+        "rows": 600247,
+        "sessions": 120,
+        "mean_rank_corr": 0.27643600450715766,
+        "min_rank_corr": -0.38353042548577265,
+        "share_sessions_above_099": 0.0,
+        "exact_equal_share": 0.0,
+        "max_abs_diff": 0.08680010504010216
+      },
+      "fixed_2025_09_vs_refit_2023": {
+        "rows": 600247,
+        "sessions": 120,
+        "mean_rank_corr": 0.1688972142223067,
+        "min_rank_corr": -0.3940328399510709,
+        "share_sessions_above_099": 0.0,
+        "exact_equal_share": 0.0,
+        "max_abs_diff": 0.08659605153650016
+      },
+      "fixed_2025_09_vs_refit_2024": {
+        "rows": 600247,
+        "sessions": 120,
+        "mean_rank_corr": 0.18907430918013474,
+        "min_rank_corr": -0.3600904224712626,
+        "share_sessions_above_099": 0.0,
+        "exact_equal_share": 0.0,
+        "max_abs_diff": 0.07640267580656562
+      },
+      "fixed_2025_09_vs_refit_2025": {
+        "rows": 600247,
+        "sessions": 120,
+        "mean_rank_corr": 0.35472551568413896,
+        "min_rank_corr": -0.14856463959980346,
+        "share_sessions_above_099": 0.0,
+        "exact_equal_share": 0.0,
+        "max_abs_diff": 0.09069458430833072
+      },
+      "fixed_2025_09_vs_refit_2026": {
+        "rows": 600247,
+        "sessions": 120,
+        "mean_rank_corr": 0.8975342020596536,
+        "min_rank_corr": 0.7017363710224993,
+        "share_sessions_above_099": 0.0,
+        "exact_equal_share": 0.0,
+        "max_abs_diff": 0.05074334998880476
+      },
+      "refit_2022_vs_refit_2023": {
+        "rows": 600247,
+        "sessions": 120,
+        "mean_rank_corr": 0.7612850264617231,
+        "min_rank_corr": 0.2923197440006122,
+        "share_sessions_above_099": 0.0,
+        "exact_equal_share": 0.0,
+        "max_abs_diff": 0.07605280212986235
+      },
+      "refit_2022_vs_refit_2024": {
+        "rows": 600247,
+        "sessions": 120,
+        "mean_rank_corr": 0.7327566004825651,
+        "min_rank_corr": 0.4307984385144496,
+        "share_sessions_above_099": 0.0,
+        "exact_equal_share": 0.0,
+        "max_abs_diff": 0.024784450853722693
+      },
+      "refit_2022_vs_refit_2025": {
+        "rows": 600247,
+        "sessions": 120,
+        "mean_rank_corr": 0.6229837920267535,
+        "min_rank_corr": 0.2765310082791986,
+        "share_sessions_above_099": 0.0,
+        "exact_equal_share": 0.0,
+        "max_abs_diff": 0.08780985394740844
+      },
+      "refit_2022_vs_refit_2026": {
+        "rows": 600247,
+        "sessions": 120,
+        "mean_rank_corr": 0.28572432437413275,
+        "min_rank_corr": -0.41139288541859315,
+        "share_sessions_above_099": 0.0,
+        "exact_equal_share": 0.0,
+        "max_abs_diff": 0.12084950182991476
+      },
+      "refit_2023_vs_refit_2024": {
+        "rows": 600247,
+        "sessions": 120,
+        "mean_rank_corr": 0.7532222169738243,
+        "min_rank_corr": 0.28044076993432226,
+        "share_sessions_above_099": 0.0,
+        "exact_equal_share": 0.0,
+        "max_abs_diff": 0.08129268633126131
+      },
+      "refit_2023_vs_refit_2025": {
+        "rows": 600247,
+        "sessions": 120,
+        "mean_rank_corr": 0.6757623762746259,
+        "min_rank_corr": 0.40135461570185205,
+        "share_sessions_above_099": 0.0,
+        "exact_equal_share": 0.0,
+        "max_abs_diff": 0.08093342643460744
+      },
+      "refit_2023_vs_refit_2026": {
+        "rows": 600247,
+        "sessions": 120,
+        "mean_rank_corr": 0.16441542406775303,
+        "min_rank_corr": -0.4229753679746375,
+        "share_sessions_above_099": 0.0,
+        "exact_equal_share": 0.0,
+        "max_abs_diff": 0.13240143001738094
+      },
+      "refit_2024_vs_refit_2025": {
+        "rows": 600247,
+        "sessions": 120,
+        "mean_rank_corr": 0.7945455266245889,
+        "min_rank_corr": 0.5216003153007971,
+        "share_sessions_above_099": 0.0,
+        "exact_equal_share": 0.0,
+        "max_abs_diff": 0.08912925460135966
+      },
+      "refit_2024_vs_refit_2026": {
+        "rows": 600247,
+        "sessions": 120,
+        "mean_rank_corr": 0.23338121153629215,
+        "min_rank_corr": -0.368588251374741,
+        "share_sessions_above_099": 0.0,
+        "exact_equal_share": 0.0,
+        "max_abs_diff": 0.11647707560490995
+      },
+      "refit_2025_vs_refit_2026": {
+        "rows": 600247,
+        "sessions": 120,
+        "mean_rank_corr": 0.39609209103021725,
+        "min_rank_corr": -0.2017369562377621,
+        "share_sessions_above_099": 0.0,
+        "exact_equal_share": 0.0,
+        "max_abs_diff": 0.11414327952623987
+      }
+    },
+    "split_census": {
+      "fixed_2025_09": {
+        "trees": 29,
+        "split_nodes": 406,
+        "count_share": {
+          "ret_1": 0.0812807881773399,
+          "ret_5": 0.024630541871921183,
+          "ret_10": 0.04926108374384237,
+          "ret_20": 0.04433497536945813,
+          "ret_60": 0.0665024630541872,
+          "volatility_20": 0.09359605911330049,
+          "volume_ratio_20": 0.07635467980295567,
+          "range_pct": 0.09113300492610837,
+          "ma_gap_20": 0.08374384236453201,
+          "ma_gap_60": 0.0812807881773399,
+          "volume_change_5": 0.019704433497536946,
+          "close_location": 0.046798029556650245,
+          "intraday_return": 0.024630541871921183,
+          "downside_volatility_20": 0.1477832512315271,
+          "momentum_reversal": 0.06896551724137931
+        },
+        "gain_share": {
+          "ret_1": 0.05780089116667674,
+          "ret_5": 0.03324653876992298,
+          "ret_10": 0.038075996867304264,
+          "ret_20": 0.09775023243722858,
+          "ret_60": 0.061437351848303734,
+          "volatility_20": 0.06721964437531497,
+          "volume_ratio_20": 0.05246344305821598,
+          "range_pct": 0.04996919070188413,
+          "ma_gap_20": 0.169426129886072,
+          "ma_gap_60": 0.1322768184632053,
+          "volume_change_5": 0.011905668291360087,
+          "close_location": 0.025560653918065723,
+          "intraday_return": 0.00883437629953293,
+          "downside_volatility_20": 0.14249229326719481,
+          "momentum_reversal": 0.051540770649717786
+        },
+        "volatility_family_share": {
+          "count": 0.33251231527093594,
+          "gain": 0.25968112834439394
+        }
+      },
+      "refit_2022": {
+        "trees": 45,
+        "split_nodes": 630,
+        "count_share": {
+          "ret_1": 0.049206349206349205,
+          "ret_5": 0.07301587301587302,
+          "ret_10": 0.007936507936507936,
+          "ret_20": 0.0761904761904762,
+          "ret_60": 0.07142857142857142,
+          "volatility_20": 0.10317460317460317,
+          "volume_ratio_20": 0.1523809523809524,
+          "range_pct": 0.050793650793650794,
+          "ma_gap_20": 0.09206349206349207,
+          "ma_gap_60": 0.08412698412698413,
+          "volume_change_5": 0.01904761904761905,
+          "close_location": 0.0873015873015873,
+          "intraday_return": 0.025396825396825397,
+          "downside_volatility_20": 0.08412698412698413,
+          "momentum_reversal": 0.023809523809523808
+        },
+        "gain_share": {
+          "ret_1": 0.17215469153957463,
+          "ret_5": 0.0742998145847404,
+          "ret_10": 0.005279379733649245,
+          "ret_20": 0.07377660342015635,
+          "ret_60": 0.04252479017110267,
+          "volatility_20": 0.09924634534493332,
+          "volume_ratio_20": 0.1143461686888623,
+          "range_pct": 0.024311505695218644,
+          "ma_gap_20": 0.14916951919548904,
+          "ma_gap_60": 0.0880169473620913,
+          "volume_change_5": 0.01377776351853872,
+          "close_location": 0.06727213258181207,
+          "intraday_return": 0.010048973346807035,
+          "downside_volatility_20": 0.05216037892980885,
+          "momentum_reversal": 0.013614985887215408
+        },
+        "volatility_family_share": {
+          "count": 0.23809523809523808,
+          "gain": 0.1757182299699608
+        }
+      },
+      "refit_2023": {
+        "trees": 371,
+        "split_nodes": 5194,
+        "count_share": {
+          "ret_1": 0.07239122063919907,
+          "ret_5": 0.07239122063919907,
+          "ret_10": 0.03889102810935695,
+          "ret_20": 0.07989988448209473,
+          "ret_60": 0.07162110127069696,
+          "volatility_20": 0.08971890643049672,
+          "volume_ratio_20": 0.07412398921832884,
+          "range_pct": 0.06391990758567578,
+          "ma_gap_20": 0.058914131690412014,
+          "ma_gap_60": 0.08991143627262226,
+          "volume_change_5": 0.04120138621486331,
+          "close_location": 0.05159799768964189,
+          "intraday_return": 0.044666923373122835,
+          "downside_volatility_20": 0.09318444358875626,
+          "momentum_reversal": 0.057566422795533305
+        },
+        "gain_share": {
+          "ret_1": 0.08343300524182092,
+          "ret_5": 0.06360664361776268,
+          "ret_10": 0.03023189763574924,
+          "ret_20": 0.07909292394121233,
+          "ret_60": 0.0527827260168787,
+          "volatility_20": 0.13892619040882528,
+          "volume_ratio_20": 0.08129285905373945,
+          "range_pct": 0.053364815775956635,
+          "ma_gap_20": 0.09620781904373277,
+          "ma_gap_60": 0.08778903858775966,
+          "volume_change_5": 0.027120640901091495,
+          "close_location": 0.05793723231691436,
+          "intraday_return": 0.033166883620496065,
+          "downside_volatility_20": 0.0732508838772905,
+          "momentum_reversal": 0.04179643996076992
+        },
+        "volatility_family_share": {
+          "count": 0.24682325760492876,
+          "gain": 0.2655418900620724
+        }
+      },
+      "refit_2024": {
+        "trees": 52,
+        "split_nodes": 728,
+        "count_share": {
+          "ret_1": 0.03021978021978022,
+          "ret_5": 0.061813186813186816,
+          "ret_10": 0.03159340659340659,
+          "ret_20": 0.07692307692307693,
+          "ret_60": 0.059065934065934064,
+          "volatility_20": 0.14285714285714285,
+          "volume_ratio_20": 0.07280219780219781,
+          "range_pct": 0.04120879120879121,
+          "ma_gap_20": 0.13324175824175824,
+          "ma_gap_60": 0.11263736263736264,
+          "volume_change_5": 0.0027472527472527475,
+          "close_location": 0.09203296703296704,
+          "intraday_return": 0.04945054945054945,
+          "downside_volatility_20": 0.04945054945054945,
+          "momentum_reversal": 0.04395604395604396
+        },
+        "gain_share": {
+          "ret_1": 0.03094566475679101,
+          "ret_5": 0.05744096319611156,
+          "ret_10": 0.04428236085914563,
+          "ret_20": 0.06823374075953641,
+          "ret_60": 0.044853358213586485,
+          "volatility_20": 0.20640344829586926,
+          "volume_ratio_20": 0.0450471770585683,
+          "range_pct": 0.023278082793119204,
+          "ma_gap_20": 0.20453773990102891,
+          "ma_gap_60": 0.1019979955575705,
+          "volume_change_5": 0.001997477757132493,
+          "close_location": 0.07848089343424951,
+          "intraday_return": 0.03289428882984138,
+          "downside_volatility_20": 0.030052831922378877,
+          "momentum_reversal": 0.029553976665070487
+        },
+        "volatility_family_share": {
+          "count": 0.23351648351648352,
+          "gain": 0.2597343630113673
+        }
+      },
+      "refit_2025": {
+        "trees": 140,
+        "split_nodes": 1960,
+        "count_share": {
+          "ret_1": 0.0653061224489796,
+          "ret_5": 0.053061224489795916,
+          "ret_10": 0.037244897959183676,
+          "ret_20": 0.08061224489795918,
+          "ret_60": 0.08673469387755102,
+          "volatility_20": 0.10918367346938776,
+          "volume_ratio_20": 0.05663265306122449,
+          "range_pct": 0.05765306122448979,
+          "ma_gap_20": 0.07346938775510205,
+          "ma_gap_60": 0.1,
+          "volume_change_5": 0.02959183673469388,
+          "close_location": 0.055612244897959184,
+          "intraday_return": 0.05357142857142857,
+          "downside_volatility_20": 0.08112244897959184,
+          "momentum_reversal": 0.06020408163265306
+        },
+        "gain_share": {
+          "ret_1": 0.048985685461730696,
+          "ret_5": 0.03323018904061449,
+          "ret_10": 0.020278386631774812,
+          "ret_20": 0.1350999669392185,
+          "ret_60": 0.06577427452588581,
+          "volatility_20": 0.14789796716120573,
+          "volume_ratio_20": 0.05472459740808969,
+          "range_pct": 0.06119461502601351,
+          "ma_gap_20": 0.13274821763996056,
+          "ma_gap_60": 0.09812014689998942,
+          "volume_change_5": 0.013166412428488266,
+          "close_location": 0.06577557611098717,
+          "intraday_return": 0.0416394563744128,
+          "downside_volatility_20": 0.04436054586326011,
+          "momentum_reversal": 0.03700396248836842
+        },
+        "volatility_family_share": {
+          "count": 0.2479591836734694,
+          "gain": 0.25345312805047937
+        }
+      },
+      "refit_2026": {
+        "trees": 62,
+        "split_nodes": 868,
+        "count_share": {
+          "ret_1": 0.04608294930875576,
+          "ret_5": 0.05069124423963134,
+          "ret_10": 0.055299539170506916,
+          "ret_20": 0.04723502304147465,
+          "ret_60": 0.0956221198156682,
+          "volatility_20": 0.07834101382488479,
+          "volume_ratio_20": 0.06105990783410138,
+          "range_pct": 0.07373271889400922,
+          "ma_gap_20": 0.07373271889400922,
+          "ma_gap_60": 0.097926267281106,
+          "volume_change_5": 0.026497695852534562,
+          "close_location": 0.04953917050691244,
+          "intraday_return": 0.06105990783410138,
+          "downside_volatility_20": 0.12442396313364056,
+          "momentum_reversal": 0.0587557603686636
+        },
+        "gain_share": {
+          "ret_1": 0.03716681861487256,
+          "ret_5": 0.04641556164849438,
+          "ret_10": 0.04211876065814936,
+          "ret_20": 0.10466075301493702,
+          "ret_60": 0.06826813050586589,
+          "volatility_20": 0.06055016175571731,
+          "volume_ratio_20": 0.04718543715967344,
+          "range_pct": 0.040567133579716676,
+          "ma_gap_20": 0.15423784230469964,
+          "ma_gap_60": 0.16933900546453254,
+          "volume_change_5": 0.013900292953915878,
+          "close_location": 0.034029224531000234,
+          "intraday_return": 0.028077620126303417,
+          "downside_volatility_20": 0.10020395009819308,
+          "momentum_reversal": 0.053279307583928584
+        },
+        "volatility_family_share": {
+          "count": 0.2764976958525346,
+          "gain": 0.20132124543362706
+        }
+      }
+    },
+    "note": "",
+    "summary": {
+      "vol_pct": {
+        "fixed_2025_09": 0.42355434913956447,
+        "refit_2022": 0.481140209268356,
+        "refit_2023": 0.5057241775996616,
+        "refit_2024": 0.3741180361024295,
+        "refit_2025": 0.36419014416017237,
+        "refit_2026": 0.38854957064919804
+      },
+      "range_pct": {
+        "fixed_2025_09": 0.42878412538347493,
+        "refit_2022": 0.5182614896930844,
+        "refit_2023": 0.5861965819095573,
+        "refit_2024": 0.450422335361669,
+        "refit_2025": 0.4310780448922432,
+        "refit_2026": 0.3870325856091836
+      },
+      "vol_pct_span_all": 0.14153403343948923,
+      "vol_pct_span_refits": 0.14153403343948923,
+      "vol_pct_fixed": 0.42355434913956447,
+      "fixed_minus_refit_min": 0.0593642049793921,
+      "fixed_minus_refit_max": -0.08216982846009713,
+      "range_pct_span_refits": 0.19916399630037368,
+      "ranking_by_vol_pct": [
+        "refit_2025",
+        "refit_2024",
+        "refit_2026",
+        "fixed_2025_09",
+        "refit_2022",
+        "refit_2023"
+      ],
+      "refit_2024_rank": 2
+    }
+  }
+}
