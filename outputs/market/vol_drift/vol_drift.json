@@ -1044,5 +1044,74 @@
         "sessions": 10
       }
     ]
+  },
+  "extended": {
+    "by_year": [
+      {
+        "year": 2019,
+        "fixed_vol_pct": 0.3300931672133678,
+        "fixed_range_pct": 0.36645361885121225,
+        "market_vol_median": 0.022504054009914398,
+        "picked_vol_median": 0.016382722184062004,
+        "sessions": 82
+      },
+      {
+        "year": 2020,
+        "fixed_vol_pct": 0.3152447866072795,
+        "fixed_range_pct": 0.34606256952536385,
+        "market_vol_median": 0.02606707438826561,
+        "picked_vol_median": 0.017068784683942795,
+        "sessions": 81
+      },
+      {
+        "year": 2021,
+        "fixed_vol_pct": 0.2684958930036588,
+        "fixed_range_pct": 0.3169868997072534,
+        "market_vol_median": 0.025217019021511078,
+        "picked_vol_median": 0.01674656942486763,
+        "sessions": 81
+      },
+      {
+        "year": 2022,
+        "fixed_vol_pct": 0.31360137021488077,
+        "fixed_range_pct": 0.3516935181319032,
+        "market_vol_median": 0.02598605304956436,
+        "picked_vol_median": 0.018189625814557076,
+        "sessions": 80
+      },
+      {
+        "year": 2023,
+        "fixed_vol_pct": 0.35423700701474214,
+        "fixed_range_pct": 0.3954756457464435,
+        "market_vol_median": 0.018892932683229446,
+        "picked_vol_median": 0.015211398713290691,
+        "sessions": 81
+      },
+      {
+        "year": 2024,
+        "fixed_vol_pct": 0.41472435501858224,
+        "fixed_range_pct": 0.4270060826789549,
+        "market_vol_median": 0.02788100391626358,
+        "picked_vol_median": 0.03753002732992172,
+        "sessions": 81
+      },
+      {
+        "year": 2025,
+        "fixed_vol_pct": 0.3434680842212176,
+        "fixed_range_pct": 0.36770441259412034,
+        "market_vol_median": 0.02251581847667694,
+        "picked_vol_median": 0.015956871211528778,
+        "sessions": 81
+      },
+      {
+        "year": 2026,
+        "fixed_vol_pct": 0.3353403198588465,
+        "fixed_range_pct": 0.37157714568161493,
+        "market_vol_median": 0.02679509110748768,
+        "picked_vol_median": 0.022138522937893867,
+        "sessions": 65
+      }
+    ],
+    "panel_rows": 2809653
   }
 }
