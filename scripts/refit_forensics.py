@@ -36,16 +36,21 @@
 
 为什么不用 ``prepare_samples``
 ------------------------------
-它会往共享的 ``data/market/features/`` 写特征缓存。2022 窗口从 2017-03-10 起，
-当年约 3,256 只证券，一次就是数千个新文件、几 GB。本轮只诊断，不该改共享数据，
+它会往共享的 ``data/market/features/`` 写特征缓存。2022 窗口从 2017-06-09 起，
+当年约 4,900 只证券，一次就是数千个新文件、几 GB。本轮只诊断，不该改共享数据，
 所以这里复刻它读数据的那几行（行情分区 → ``build_features`` / ``build_labels``），
 结果只落 ``_tmp/refit_forensics/``。
 
-已验证：对重叠窗口，重建出的 15 个特征与共享缓存逐位一致
-（maxdiff ≤ 2.2e-16，float32 舍入级别）。
+已验证重建口径：随机抽 30 个共享缓存文件，按同一份 ``bars`` 独立重算 15 个特征
+再逐日对齐，30/30 通过、NaN 失配 0、31,395 个重叠行上 maxdiff 5.6e-06
+（中位数 3.4e-07，最大偏差集中在 ``volume_change_5`` / ``volume_ratio_20``
+这两个比值型特征）。这是 float32 计算顺序差异带来的累加误差，**不是逐位相同**，
+但比特征自身量级小 6～7 个数量级，数值等价。复现脚本：
+``_tmp/refit_forensics/verify_feature_cache.py``。
 
-``data/market/features/`` 的 2022–2025 vintage 已被裁剪
-（67/93/101/96 只证券，当年应有 3256/3524/3625/3856），所以历史训练块一律
+``data/market/features/`` 的 2022–2025 vintage 严重缺证券：vintage 文件数
+2,352 / 2,770 / 3,136 / 3,335，而同年从 ``bars`` 重建的证券数是
+4,869 / 5,108 / 5,149 / 5,185（缺 36%–52%）。所以历史训练块一律
 从 ``data/market/bars`` 重建；2026 窗口的行数与 regime_replay 记录逐位相同。
 
 不修改任何指纹模块
@@ -590,10 +595,60 @@ def fixed_model_info(common: pd.DataFrame) -> dict:
     return info, scored, census
 
 
-def stage_transfer(settings: dict, common_year: int = 2024, sessions: int = 120) -> dict:
-    """五个年度 refit 模型 + 生产固定模型 × 同一批 common_year 输入。"""
+def _model_info(year: int, model) -> dict:
+    """从已保存的 ``FittedModel`` 还原 ``fit_year_model`` 产出的那组字段。
+
+    ``fit_year_model`` 用 ``split_before(..., year-01-01, settings)``，与 Q1 复现
+    的**同一年**完全同一个边界和同一套 756/252，所以检查点缺失时，训练规模可以
+    从同年的复现记录里取，口径一致（不是估的）。两者都没有就标 None。
+    """
+    info = {"year": year, "boundary": f"{year}-01-01",
+            "trees": int(model.best_iteration or 0), "version": model.version,
+            "trained_until": model.trained_until,
+            "validation_until": model.validation_until,
+            "fit_s": None, "source": "joblib-reuse"}
+    fields = ("train_rows", "valid_rows", "train_sessions", "valid_sessions",
+              "train_start", "train_end", "train_label_max", "valid_start", "fit_s")
+    checkpoint = TMP / f"transfer_refit_{year}.json"
+    if checkpoint.exists():
+        cached = json.loads(checkpoint.read_text(encoding="utf-8")).get("model", {})
+        for name in fields:
+            if name in cached:
+                info[name] = cached[name]
+        info["source"] = "checkpoint"
+        return info
+    report_path = OUT / "refit_forensics.json"
+    if report_path.exists():
+        windows = json.loads(report_path.read_text(encoding="utf-8")).get("reproduce", {}).get("windows", [])
+        for window in windows:
+            if window.get("year") == year and window.get("fit"):
+                for name in fields:
+                    if name in window["fit"]:
+                        info[name] = window["fit"][name]
+                info["source"] = "reproduce-record"
+                break
+    return info
+
+
+def _checkpoint(directory: Path, key: str, info: dict, census: dict) -> None:
+    """每完成一个模型就写一份小文件，作为内存不足时的兜底。"""
+    directory.mkdir(parents=True, exist_ok=True)
+    path = directory / f"transfer_{key}.json"
+    path.write_text(json.dumps({"model": info, "split_census": census}, ensure_ascii=False,
+                               indent=1, default=str), encoding="utf-8")
+
+
+def stage_transfer(settings: dict, common_year: int = 2024, sessions: int = 120,
+                   reuse_models: bool = False) -> dict:
+    """五个年度 refit 模型 + 生产固定模型 × 同一批 common_year 输入。
+
+    ``reuse_models`` 直接加载 ``_tmp/refit_forensics/model_<year>.joblib`` 打分，
+    不再拟合。诊断口径不变（同一批输入、同一套指标），只是省掉重复训练；
+    上一轮已经把这五个模型拟合好并在同口径下验过，结果可复用。
+    """
     common = common_input(settings, common_year, sessions)
     report = {"stage": "transfer", "common_year": common_year,
+              "models_reused": bool(reuse_models),
               "common_rows": int(len(common)),
               "common_sessions": int(common.date.nunique()),
               "common_first_date": str(common.date.min().date()),
@@ -609,21 +664,28 @@ def stage_transfer(settings: dict, common_year: int = 2024, sessions: int = 120)
     report["models"]["fixed_2025_09"] = info
     report["split_census"]["fixed_2025_09"] = census
     scores["fixed_2025_09"] = scored
+    _checkpoint(TMP, "fixed_2025_09", info, census)
     print(f"[transfer] fixed_2025_09 trees={info['trees']} "
           f"vol_pct={info['profile'].get('vol_pct', {}).get('mean'):.4f}", flush=True)
 
     for year in (2022, 2023, 2024, 2025, 2026):
         key = f"refit_{year}"
+        model_path = TMP / f"model_{year}.joblib"
         try:
-            model, info, _frame = fit_year_model(year, settings)
+            if reuse_models:
+                import joblib
+
+                model = joblib.load(model_path)
+                info = _model_info(year, model)
+            else:
+                model, info, _frame = fit_year_model(year, settings)
+                import joblib
+
+                joblib.dump(model, model_path)
         except Exception as error:
             report["models"][key] = {"error": f"{type(error).__name__}: {error}"}
             print(f"[transfer] {key} fit failed: {error}", flush=True)
             continue
-        import joblib
-
-        model_path = TMP / f"model_{year}.joblib"
-        joblib.dump(model, model_path)
         scored = predict_scores(model, common)[["date", "symbol", "score"]]
         scored["symbol"] = normalise(scored["symbol"])
         merged = scored.merge(common[["date", "symbol", VOL_COLUMN, RANGE_COLUMN]],
@@ -636,6 +698,9 @@ def stage_transfer(settings: dict, common_year: int = 2024, sessions: int = 120)
         report["models"][key] = info
         report["split_census"][key] = census
         scores[key] = scored
+        # 每个模型跑完立刻落盘：整套六个模型都在内存里时再序列化会 MemoryError，
+        # 失败又是静默的（旧文件保持原样），看起来像「跑完但结果没更新」。
+        _checkpoint(TMP, key, info, census)
         print(f"[transfer] {key} trees={info['trees']} train_rows={info['train_rows']} "
               f"vol_pct={info['profile'].get('vol_pct', {}).get('mean'):.4f} "
               f"range_pct={info['profile'].get('range_pct', {}).get('mean'):.4f}", flush=True)
@@ -672,6 +737,22 @@ def stage_transfer(settings: dict, common_year: int = 2024, sessions: int = 120)
         "refit_2024_rank": ([k for k, _ in sorted(vol.items(), key=lambda kv: kv[1])].index("refit_2024") + 1
                             if "refit_2024" in vol else None),
     }
+    # 偏好强度 vs 观测 vol_pct：单列 volatility_20 到底解释了多少？
+    # 这是本轮最容易被过度解读的一步，所以把相关系数算出来写进报告，而不是肉眼读表。
+    strength = {k: report["models"][k].get("preference", {}).get("volatility_20", {}).get("mean")
+                for k in keys if "preference" in report["models"][k]}
+    pairs = [(strength[k], vol[k]) for k in keys
+             if k in strength and k in vol and strength[k] == strength[k] and vol[k] == vol[k]]
+    if len(pairs) >= 3:
+        left = pd.Series([p[0] for p in pairs])
+        right = pd.Series([p[1] for p in pairs])
+        report["summary"]["strength_vs_vol_pct"] = {
+            "metric": "preference['volatility_20']['mean'] vs profile['vol_pct']['mean']",
+            "spearman": float(left.corr(right, method="spearman")),
+            "pearson": float(left.corr(right)),
+            "models": [k for k in keys if k in strength and k in vol],
+            "strength_ranking_weak_to_strong": [k for k, _ in sorted(strength.items(), key=lambda kv: kv[1])],
+        }
     return report
 
 
@@ -725,6 +806,8 @@ def main() -> None:
     parser.add_argument("--years", default="2022,2023,2024,2025,2026",
                         help="reproduce 阶段要做哪几年（逗号分隔）")
     parser.add_argument("--report", default=str(OUT / "refit_forensics.json"))
+    parser.add_argument("--reuse-models", action="store_true",
+                        help="transfer 直接复用 _tmp 里已保存的年度模型，不重新拟合")
     args = parser.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
     TMP.mkdir(parents=True, exist_ok=True)
@@ -733,12 +816,19 @@ def main() -> None:
     if args.stage in ("reproduce", "all"):
         report["reproduce"] = stage_reproduce(settings, tuple(int(y) for y in args.years.split(",")))
     if args.stage in ("transfer", "all"):
-        report["transfer"] = stage_transfer(settings)
+        report["transfer"] = stage_transfer(settings, reuse_models=args.reuse_models)
     path = Path(args.report)
+    # 分阶段先落一份，合并再写主文件：脚本结束时内存正好处在峰值附近
+    # （600k 行输入 + 6 个模型的分数还在），直接拼大 JSON 会 MemoryError，
+    # 而失败又静默保留旧文件，看起来像「跑成功了结果没变」。
+    stage_path = path.with_name(path.name + f".{args.stage}.part")
+    stage_path.write_text(json.dumps(report, ensure_ascii=False, indent=2, default=_json_default),
+                          encoding="utf-8")
     existing = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
     existing.update(report)
     path.write_text(json.dumps(existing, ensure_ascii=False, indent=2, default=_json_default),
                     encoding="utf-8")
+    stage_path.unlink(missing_ok=True)
     print(f"[report] {path}", flush=True)
 
 
